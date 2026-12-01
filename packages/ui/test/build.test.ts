@@ -153,7 +153,7 @@ test(
 			const original = read(button);
 			fs.writeFileSync(
 				button,
-				original.replace('data-slot="button"', 'data-slot="button" data-live-probe="updated"')
+				`${original}\n<span hidden data-live-probe="updated"></span>\n`
 			);
 			await until(() => read(output).includes('data-live-probe="updated"'));
 			const blockSource = path.join(fixtureRegistry, "blocks/new-issue-01/+page.svelte");
