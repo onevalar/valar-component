@@ -5,21 +5,20 @@
 	import CornerDownLeftIcon from "@lucide/svelte/icons/corner-down-left";
 	import SearchIcon from "@lucide/svelte/icons/search";
 	import SquareDashedIcon from "@lucide/svelte/icons/square-dashed";
-	import { SvelteSet } from "svelte/reactivity";
 	import * as Command from "$lib/registry/ui/command/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import * as Kbd from "$lib/registry/ui/kbd/index.js";
 	import type { ColorPalette } from "$lib/colors.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
-	import { getMainNavItems, getSidebarNavItems } from "$lib/navigation.js";
 	import type { Locale } from "$lib/i18n/config.js";
 	import { t } from "$lib/i18n/index.js";
+	import { getMainNavItems, getSidebarNavItems, type NavItem } from "$lib/navigation.js";
 	import { getCommand } from "$lib/package-manager.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { UserConfigContext, type PackageManager } from "$lib/user-config.svelte.js";
 	import { cn } from "$lib/utils.js";
-	import { loadContentIndex, searchContentIndex } from "$lib/utils/search.js";
+	import { loadContentIndex, searchContentIndex, type SearchResult } from "$lib/utils/search.js";
 	import CommandMenuItem from "./command-menu-item.svelte";
 
 	let {
@@ -143,30 +142,55 @@
 	// re-filter/re-sort every one of them on each keystroke, which is what made the menu lag.
 	// Matching is the same plain substring check shadcn/ui uses.
 	const normalizedSearch = $derived(search.trim().toLowerCase());
+	const searching = $derived(Boolean(normalizedSearch));
+	const labels = $derived(
+		locale === "zh"
+			? { component: "组件", example: "示例", section: "章节", page: "页面" }
+			: { component: "Component", example: "Example", section: "Section", page: "Page" }
+	);
+
+	function exactComponent(item: { title: string; href?: string }) {
+		if (!searching || !item.href?.includes("/components/")) return false;
+		const slug = item.href.split("/").pop();
+		return (
+			item.title.toLowerCase() === normalizedSearch ||
+			slug === normalizedSearch ||
+			slug?.replaceAll("-", " ") === normalizedSearch
+		);
+	}
 
 	function matches(haystack: string) {
 		return normalizedSearch === "" || haystack.includes(normalizedSearch);
 	}
 
 	const pageResults = $derived(
-		mainNavItems.filter((item) =>
-			matches(`${t("command.pages")} ${item.title} page`.toLowerCase())
-		)
+		mainNavItems.filter((item) => matches(`${t("command.pages")} ${item.title} page`.toLowerCase()))
 	);
 
-	const groupResults = $derived(
-		orderedSidebarGroups
+	const groupResults = $derived.by(() => {
+		const groups: { title: string; items: NavItem[] }[] = orderedSidebarGroups
 			.map((group) => ({
 				...group,
-				items: group.items.filter((item) => {
-					const isComponent = item.href?.includes("/components/") ?? false;
-					return matches(
-						`${group.title} ${item.title}${isComponent ? " component" : ""}`.toLowerCase()
-					);
-				}),
+				items: group.items
+					.filter((item) => {
+						const isComponent = item.href?.includes("/components/") ?? false;
+						return (
+							exactComponent(item) ||
+							matches(
+								`${group.title} ${item.title}${isComponent ? " component" : ""}`.toLowerCase()
+							)
+						);
+					})
+					.sort((a, b) => Number(exactComponent(b)) - Number(exactComponent(a))),
 			}))
-			.filter((group) => group.items.length > 0)
-	);
+			.filter((group) => group.items.length > 0);
+		if (searching && pageResults.length) {
+			const seen = new Set(groups.flatMap((group) => group.items.map((item) => item.href)));
+			const pages = pageResults.filter((item) => !seen.has(item.href));
+			if (pages.length) groups.push({ title: t("command.pages"), items: pages });
+		}
+		return groups;
+	});
 
 	const blockResults = $derived(
 		(blocks ?? []).filter((block) =>
@@ -189,15 +213,16 @@
 					.filter((palette) => palette.colors.length > 0)
 	);
 
-	let searchReady = $state(false);
+	let searchData = $state.raw<SearchResult[]>();
 	let searchFailed = $state(false);
 	$effect(() => {
-		if (!open || searchReady) return;
+		searchData = undefined;
+		if (!open || !searching) return;
 		let active = true;
 		searchFailed = false;
-		void loadContentIndex().then(
-			() => {
-				if (active) searchReady = true;
+		void loadContentIndex(locale).then(
+			(data) => {
+				if (active) searchData = data;
 			},
 			() => {
 				if (active) searchFailed = true;
@@ -209,16 +234,11 @@
 	});
 
 	const contentResults = $derived.by(() => {
-		if (!searchReady || !normalizedSearch) return [];
+		if (!searchData || !normalizedSearch) return [];
 		const pageHrefs = new Set(
-			groupResults.flatMap((group) => group.items.map((item) => item.href))
+			groupResults.flatMap((group) => group.items.map((item) => item.href ?? ""))
 		);
-		const seen = new SvelteSet<string>();
-		return searchContentIndex(search, locale).filter((result) => {
-			if (pageHrefs.has(result.href.split("#")[0]) || seen.has(result.href)) return false;
-			seen.add(result.href);
-			return true;
-		});
+		return searchContentIndex(searchData, search, pageHrefs);
 	});
 
 	const hasResults = $derived(
@@ -285,6 +305,16 @@
 	}
 </script>
 
+{#snippet resultLabel(title: string, kind: SearchResult["kind"], href: string, parent?: string)}
+	<span class="min-w-0 flex-1 text-start">
+		<span class="block truncate">{title}</span>
+		<span class="block truncate text-xs text-muted-foreground" title={href}
+			>{parent ? `${parent} · ` : ""}{href}</span
+		>
+	</span>
+	<span class="shrink-0 text-xs text-muted-foreground">{labels[kind]}</span>
+{/snippet}
+
 <svelte:document onkeydown={handleKeydown} />
 
 <Dialog.Root
@@ -326,12 +356,12 @@
 					<div role="status" class="px-3 py-12 text-center text-sm text-muted-foreground">
 						{searchFailed
 							? t("command.failed")
-							: !searchReady
+							: !searchData
 								? t("command.loading")
 								: t("command.noResults")}
 					</div>
 				{/if}
-				{#if pageResults.length}
+				{#if pageResults.length && !searching}
 					<Command.Group
 						heading={t("command.pages")}
 						class="!p-0 [&_[data-command-group-heading]]:scroll-mt-16 [&_[data-command-group-heading]]:!p-3 [&_[data-command-group-heading]]:!pb-1"
@@ -354,7 +384,7 @@
 						{/each}
 					</Command.Group>
 				{/if}
-				{#if renderDelayedGroups}
+				{#if renderDelayedGroups || searching}
 					{#each groupResults as group (group.title)}
 						<Command.Group
 							heading={group.title}
@@ -364,6 +394,7 @@
 								{@const isComponent = item.href?.includes("/components/") ?? false}
 
 								<CommandMenuItem
+									class={searching ? "h-auto min-h-11" : undefined}
 									value={pageValue(group.title, item.title)}
 									keywords={isComponent ? ["component"] : undefined}
 									onSelect={() => {
@@ -381,7 +412,11 @@
 									{:else}
 										<ArrowRightIcon />
 									{/if}
-									{item.title}
+									{#if searching && item.href}
+										{@render resultLabel(item.title, isComponent ? "component" : "page", item.href)}
+									{:else}
+										{item.title}
+									{/if}
 								</CommandMenuItem>
 							{/each}
 						</Command.Group>
@@ -422,10 +457,16 @@
 					>
 						{#each contentResults as result (result.href)}
 							<CommandMenuItem
+								class="h-auto min-h-11"
 								value={`Search ${result.href}`}
 								onSelect={() => runCommand(() => goto(result.href))}
 							>
-								<div class="line-clamp-1 text-sm">{result.title}</div>
+								{@render resultLabel(
+									result.title,
+									result.kind,
+									result.href,
+									result.href.includes("#") ? result.pageTitle : undefined
+								)}
 							</CommandMenuItem>
 						{/each}
 					</Command.Group>

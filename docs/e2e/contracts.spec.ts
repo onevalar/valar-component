@@ -172,7 +172,7 @@ test("full-text search loads on demand, retries failures and shares an in-flight
 	const pending = new Promise<void>((resolve) => {
 		release = resolve;
 	});
-	await page.route("**/api/search.json", async (route) => {
+	await page.route("**/api/search/en.json", async (route) => {
 		requests++;
 		if (requests === 1) return route.fulfill({ status: 503, body: "Unavailable" });
 		await pending;
@@ -190,7 +190,9 @@ test("full-text search loads on demand, retries failures and shares an in-flight
 	await query.fill("upstream-source-manifest");
 	await expect(page.getByRole("status")).toContainText("Full-text search unavailable");
 	await query.fill("Stepper");
-	await expect(page.getByRole("option", { name: "Stepper", exact: true })).toBeVisible();
+	await expect(
+		page.getByRole("option", { name: /^Stepper .*\/docs\/components\/stepper Component$/ })
+	).toBeVisible();
 	await page.keyboard.press("Escape");
 	await open.click();
 	await query.fill("upstream-source-manifest");
@@ -255,7 +257,9 @@ test.describe("phone layout and touch navigation", () => {
 		).toHaveAttribute("aria-expanded", "false");
 		await page.getByRole("button", { name: "Search documentation", exact: true }).tap();
 		await page.getByRole("dialog").getByRole("combobox").fill("Stepper");
-		await expect(page.getByRole("option", { name: "Stepper", exact: true })).toBeVisible();
+		await expect(
+			page.getByRole("option", { name: /^Stepper .*\/docs\/components\/stepper Component$/ })
+		).toBeVisible();
 		await page.setViewportSize({ width: 390, height: 360 });
 		await expect
 			.poll(() => page.getByRole("dialog").evaluate((el) => el.getBoundingClientRect().bottom))

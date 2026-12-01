@@ -5,26 +5,35 @@
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+	let {
+		controls = "Chat controls",
+		addContent = "Add chat content",
+		add = "Add",
+		compose = "Compose chat message",
+		message = "Message",
+		placeholder = "Send a message...",
+		voice = "Voice Mode",
+	} = $props();
 </script>
 
-<ButtonGroup.Root aria-label="Chat controls">
-	<ButtonGroup.Root aria-label="Add chat content">
-		<Button aria-label="Add" variant="outline" size="icon">
+<ButtonGroup.Root aria-label={controls}>
+	<ButtonGroup.Root aria-label={addContent}>
+		<Button aria-label={add} variant="outline" size="icon">
 			<PlusIcon />
 		</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root aria-label="Compose chat message">
+	<ButtonGroup.Root aria-label={compose}>
 		<InputGroup.Root>
-			<InputGroup.Input aria-label="Message" placeholder="Send a message..." />
+			<InputGroup.Input aria-label={message} {placeholder} />
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					{#snippet child({ props })}
-						<InputGroup.Addon {...props} align="inline-end">
+						<InputGroup.Addon {...props} align="inline-end" aria-label={voice}>
 							<AudioLinesIcon />
 						</InputGroup.Addon>
 					{/snippet}
 				</Tooltip.Trigger>
-				<Tooltip.Content>Voice Mode</Tooltip.Content>
+				<Tooltip.Content>{voice}</Tooltip.Content>
 			</Tooltip.Root>
 		</InputGroup.Root>
 	</ButtonGroup.Root>

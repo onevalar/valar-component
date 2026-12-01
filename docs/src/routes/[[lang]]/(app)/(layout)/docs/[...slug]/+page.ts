@@ -30,7 +30,7 @@ export const entries: EntryGenerator = () => {
  */
 const ITEMS_TO_IGNORE = ["combobox", "data-table", "date-picker", "typography"];
 
-export const load: PageLoad = async ({ params, fetch }) => {
+export const load: PageLoad = async ({ params, fetch, data }) => {
 	const locale = toLocale(params.lang);
 	const doc = await getDoc(params.slug, locale);
 	const name = doc.metadata.slug;
@@ -38,8 +38,8 @@ export const load: PageLoad = async ({ params, fetch }) => {
 		const res = await fetch(`/api/block/${name}`);
 		const item: HighlightedBlock = await res.json();
 
-		return { ...doc, locale, viewerData: item };
+		return { ...doc, ...data, locale, viewerData: item };
 	}
 
-	return { ...doc, locale, viewerData: null };
+	return { ...doc, ...data, locale, viewerData: null };
 };

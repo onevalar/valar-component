@@ -1,171 +1,51 @@
 import { base } from "$app/paths";
-import type { Id, Index } from "flexsearch";
+import type { Locale } from "$lib/i18n/config.js";
 
-export type SearchContent = {
+export type SearchResult = {
 	title: string;
-	content: string;
-	description: string;
-	href: string;
-	category: string;
-	type: "page" | "heading" | "text";
 	pageTitle: string;
-	locale?: "en" | "zh";
+	href: string;
+	kind: "component" | "section" | "example" | "page";
+	content: string;
 };
 
-export type SearchResult = SearchContent & {
-	snippet?: string;
-	highlights?: string[];
-};
+const shards = new Map<Locale, Promise<SearchResult[]>>();
 
-let titleIndex: Index | undefined;
-let contentIndex: Index | undefined;
-let content: SearchContent[] = [];
-let indexPromise: Promise<void> | undefined;
-
-export function loadContentIndex(): Promise<void> {
-	// import.meta.env.SSR is replaced with `true` at build time, so rolldown
-	// eliminates the dynamic import below as dead code — flexsearch never
-	// enters the server/worker bundle.
-	if (import.meta.env.SSR) return Promise.resolve();
-
-	return (indexPromise ??= (async () => {
-		const response = await fetch(`${base}/api/search.json`);
-		if (!response.ok) throw new Error("Unable to load documentation search");
-		const data: SearchContent[] = await response.json();
-		const { Index } = await import("flexsearch");
-
-		titleIndex = new Index({
-			tokenize: "forward",
-			resolution: 9,
-		});
-
-		contentIndex = new Index({
-			tokenize: "forward",
-			resolution: 5,
-		});
-
-		for (const [i, item] of data.entries()) {
-			titleIndex.add(i, item.title);
-			contentIndex.add(i, `${item.content} ${item.description}`);
-		}
-
-		content = data;
-	})().catch((error) => {
-		indexPromise = undefined;
-		throw error;
-	}));
-}
-
-function getContentSnippet(text: string, query: string, maxLength = 150): string {
-	const words = query.toLowerCase().split(/\s+/);
-	const textLower = text.toLowerCase();
-
-	let bestIndex = -1;
-
-	for (const word of words) {
-		const index = textLower.indexOf(word);
-		if (index !== -1 && (bestIndex === -1 || index < bestIndex)) {
-			bestIndex = index;
-		}
-	}
-
-	if (bestIndex === -1) {
-		return text.slice(0, maxLength) + (text.length > maxLength ? "..." : "");
-	}
-
-	const start = Math.max(0, bestIndex - Math.floor(maxLength / 2));
-	const end = Math.min(text.length, start + maxLength);
-	const snippet = text.slice(start, end);
-
-	return (start > 0 ? "..." : "") + snippet + (end < text.length ? "..." : "");
-}
-
-function highlightMatches(text: string, query: string): string {
-	const words = query
-		.toLowerCase()
-		.split(/\s+/)
-		.filter((w) => w.length > 1);
-	if (words.length === 0) return escapeHtml(text);
-
-	const escapedWords = words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-	const regex = new RegExp(`(${escapedWords.join("|")})`, "gi");
-	const matches = new Set(words);
-
-	return text
-		.split(regex)
-		.map((part) =>
-			matches.has(part.toLowerCase()) ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)
-		)
-		.join("");
-}
-
-function escapeHtml(text: string): string {
-	return text
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
-
-function substringMatch(text: string, query: string): boolean {
-	return text.toLowerCase().includes(query.toLowerCase());
-}
-
-export function searchContentIndex(query: string, locale?: "en" | "zh"): SearchResult[] {
-	const normalizedQuery = query.trim();
-	if (!normalizedQuery) return [];
-	if (!titleIndex || !contentIndex) return [];
-
-	const titleResults = titleIndex.search(normalizedQuery, { limit: 40 });
-	const contentResults = contentIndex.search(normalizedQuery, { limit: 40 });
-
-	const resultMap = new Map<Id, { score: number; source: string }>();
-
-	for (const id of titleResults) {
-		resultMap.set(id, { score: 10, source: "title" });
-	}
-
-	for (const id of contentResults) {
-		const existing = resultMap.get(id);
-		if (existing) {
-			existing.score += 5;
-		} else {
-			resultMap.set(id, { score: 5, source: "content" });
-		}
-	}
-
-	if (resultMap.size === 0) {
-		content.forEach((item, idx) => {
-			if (substringMatch(item.title, normalizedQuery)) {
-				resultMap.set(idx, { score: 8, source: "substring-title" });
-			} else if (
-				substringMatch(item.content, normalizedQuery) ||
-				substringMatch(item.description, normalizedQuery)
-			) {
-				resultMap.set(idx, { score: 3, source: "substring-content" });
-			}
-		});
-	}
-
-	const sortedResults = Array.from(resultMap.entries())
-		.sort(([, a], [, b]) => b.score - a.score)
-		.filter(([idx]) => {
-			if (!locale) return true;
-			return (content[idx as number]?.locale ?? "en") === locale;
+export function loadContentIndex(locale: Locale): Promise<SearchResult[]> {
+	const cached = shards.get(locale);
+	if (cached) return cached;
+	const pending = fetch(`${base}/api/search/${locale}.json`)
+		.then((response) => {
+			if (!response.ok) throw new Error("Unable to load documentation search");
+			return response.json() as Promise<SearchResult[]>;
 		})
-		.slice(0, 10);
+		.catch((error) => {
+			shards.delete(locale);
+			throw error;
+		});
+	shards.set(locale, pending);
+	return pending;
+}
 
-	return sortedResults.map(([idx]) => {
-		const item = content[idx as number];
-		const snippet = getContentSnippet(item.content, normalizedQuery);
-		return {
-			...item,
-			snippet: highlightMatches(snippet, normalizedQuery),
-			highlights: normalizedQuery
-				.toLowerCase()
-				.split(/\s+/)
-				.filter((w) => w.length > 1),
-		};
-	});
+export function searchContentIndex(data: SearchResult[], query: string, excluded: Set<string>) {
+	const needle = query.trim().toLowerCase();
+	if (!needle) return [];
+	const words = needle.split(/\s+/);
+	return data
+		.flatMap((item) => {
+			if (excluded.has(item.href)) return [];
+			const title = item.title.toLowerCase();
+			let score = 0;
+			if (title === needle) score = item.kind === "component" ? 5 : 4;
+			else if (title.includes(needle)) score = 3;
+			else if (words.every((word) => title.includes(word))) score = 2;
+			else {
+				const text = `${title} ${item.content}`.toLowerCase();
+				if (words.every((word) => text.includes(word))) score = 1;
+			}
+			return score ? [{ item, score }] : [];
+		})
+		.sort((a, b) => b.score - a.score)
+		.slice(0, 10)
+		.map(({ item }) => item);
 }

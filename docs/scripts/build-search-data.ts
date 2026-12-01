@@ -21,6 +21,7 @@ export type SearchEntry = {
 	href: string;
 	category: string;
 	type: "page" | "heading" | "text";
+	example?: true;
 	pageTitle: string;
 	locale: "en" | "zh";
 };
@@ -173,18 +174,16 @@ function parseIntoSections(
 		if (section.heading === null) {
 			// Intro text before first heading — index as 'page' entry
 			const introText = cleanText(section.lines.join("\n"));
-			if (introText.trim().length > 10) {
-				entries.push({
-					title: pageTitle,
-					description,
-					content: introText,
-					href: pageHref,
-					category,
-					type: "page",
-					pageTitle,
-					locale,
-				});
-			}
+			entries.push({
+				title: pageTitle,
+				description,
+				content: introText,
+				href: pageHref,
+				category,
+				type: "page",
+				pageTitle,
+				locale,
+			});
 			continue;
 		}
 
@@ -203,6 +202,9 @@ function parseIntoSections(
 			href,
 			category,
 			type: "heading",
+			...(section.lines.some((line) => /^\s*<ComponentPreview\b/.test(line)) && {
+				example: true as const,
+			}),
 			pageTitle,
 			locale,
 		});

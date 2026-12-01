@@ -10,14 +10,26 @@
 	import * as ButtonGroup from "$lib/registry/ui/button-group/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+	let {
+		actions = "Conversation actions",
+		follow = "Follow",
+		more = "More conversation actions",
+		mute = "Mute Conversation",
+		read = "Mark as Read",
+		report = "Report Conversation",
+		block = "Block User",
+		share = "Share Conversation",
+		copy = "Copy Conversation",
+		remove = "Delete Conversation",
+	} = $props();
 </script>
 
-<ButtonGroup.Root aria-label="Conversation actions">
-	<Button variant="outline">Follow</Button>
+<ButtonGroup.Root aria-label={actions}>
+	<Button variant="outline">{follow}</Button>
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button {...props} aria-label="More conversation actions" variant="outline" class="pl-2!">
+				<Button {...props} aria-label={more} variant="outline" class="pl-2!">
 					<ChevronDown />
 				</Button>
 			{/snippet}
@@ -26,34 +38,34 @@
 			<DropdownMenu.Group>
 				<DropdownMenu.Item>
 					<VolumeOff />
-					Mute Conversation
+					{mute}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
 					<CheckIcon />
-					Mark as Read
+					{read}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
 					<AlertTriangle />
-					Report Conversation
+					{report}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
 					<UserRoundX />
-					Block User
+					{block}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
 					<Share />
-					Share Conversation
+					{share}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
 					<CopyIcon />
-					Copy Conversation
+					{copy}
 				</DropdownMenu.Item>
 			</DropdownMenu.Group>
 			<DropdownMenu.Separator />
 			<DropdownMenu.Group>
 				<DropdownMenu.Item variant="destructive">
 					<Trash />
-					Delete Conversation
+					{remove}
 				</DropdownMenu.Item>
 			</DropdownMenu.Group>
 		</DropdownMenu.Content>

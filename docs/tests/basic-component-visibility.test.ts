@@ -3,6 +3,24 @@ import {
 	isPublishedBasicComponent,
 	isUnpublishedBasicComponentHref,
 } from "../src/lib/basic-component-visibility.js";
+import { componentReview } from "../src/lib/server/component-review.js";
+
+it("describes the evidence for every public guide without treating extensions as Linear samples", () => {
+	const files = Object.keys(import.meta.glob("/content/components/*.md"));
+	const slugs = files
+		.map((path) => path.split("/").pop()!.slice(0, -3))
+		.filter(isPublishedBasicComponent);
+	for (const slug of slugs) {
+		for (const locale of ["en", "zh"] as const) {
+			expect(componentReview(slug, locale)?.body, `${locale}/${slug}`).toBeTruthy();
+		}
+	}
+	expect(componentReview("button", "zh")?.body).toContain("Settings → Teams");
+	expect(componentReview("attachment", "zh")?.body).toContain("仅对照 Linear Agent");
+	expect(componentReview("drawer", "zh")?.body).toContain("未记录独立");
+	expect(componentReview("slider", "zh")?.body).toContain("Valar 扩展");
+	expect(componentReview("issue-detail", "zh")).toBeNull();
+});
 
 it("keeps unreviewed and advanced entries out of basic discovery and localized search", () => {
 	for (const [slug, published] of [

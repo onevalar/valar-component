@@ -12,25 +12,44 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let {
+		toolbar = "Message toolbar",
+		navigation = "Message navigation",
+		back = "Go Back",
+		archiveOrReport = "Archive or report message",
+		archive = "Archive",
+		report = "Report",
+		moreActions = "Snooze and more message actions",
+		snooze = "Snooze",
+		more = "More Options",
+		markRead = "Mark as Read",
+		addCalendar = "Add to Calendar",
+		addList = "Add to List",
+		labelAs = "Label As...",
+		personal = "Personal",
+		work = "Work",
+		other = "Other",
+		trash = "Trash",
+	} = $props();
 	let label = $state("personal");
 </script>
 
-<ButtonGroup.Root aria-label="Message toolbar">
-	<ButtonGroup.Root aria-label="Message navigation" class="hidden sm:flex">
-		<Button variant="outline" size="icon" aria-label="Go Back">
+<ButtonGroup.Root aria-label={toolbar}>
+	<ButtonGroup.Root aria-label={navigation} class="hidden sm:flex">
+		<Button variant="outline" size="icon" aria-label={back}>
 			<ArrowLeft />
 		</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root aria-label="Archive or report message">
-		<Button variant="outline">Archive</Button>
-		<Button variant="outline">Report</Button>
+	<ButtonGroup.Root aria-label={archiveOrReport}>
+		<Button variant="outline">{archive}</Button>
+		<Button variant="outline">{report}</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root aria-label="Snooze and more message actions">
-		<Button variant="outline">Snooze</Button>
+	<ButtonGroup.Root aria-label={moreActions}>
+		<Button variant="outline">{snooze}</Button>
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="outline" size="icon" aria-label="More Options">
+					<Button {...props} variant="outline" size="icon" aria-label={more}>
 						<MoreHorizontal />
 					</Button>
 				{/snippet}
@@ -39,37 +58,37 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<MailCheck />
-						Mark as Read
+						{markRead}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<Archive />
-						Archive
+						{archive}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<Clock />
-						Snooze
+						{snooze}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<CalendarPlus />
-						Add to Calendar
+						{addCalendar}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<ListFilter />
-						Add to List
+						{addList}
 					</DropdownMenu.Item>
 					<DropdownMenu.Sub>
 						<DropdownMenu.SubTrigger>
 							<Tag />
-							Label As...
+							{labelAs}
 						</DropdownMenu.SubTrigger>
 						<DropdownMenu.SubContent>
 							<DropdownMenu.RadioGroup bind:value={label}>
-								<DropdownMenu.RadioItem value="personal">Personal</DropdownMenu.RadioItem>
-								<DropdownMenu.RadioItem value="work">Work</DropdownMenu.RadioItem>
-								<DropdownMenu.RadioItem value="other">Other</DropdownMenu.RadioItem>
+								<DropdownMenu.RadioItem value="personal">{personal}</DropdownMenu.RadioItem>
+								<DropdownMenu.RadioItem value="work">{work}</DropdownMenu.RadioItem>
+								<DropdownMenu.RadioItem value="other">{other}</DropdownMenu.RadioItem>
 							</DropdownMenu.RadioGroup>
 						</DropdownMenu.SubContent>
 					</DropdownMenu.Sub>
@@ -78,7 +97,7 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item variant="destructive">
 						<Trash2 />
-						Trash
+						{trash}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 			</DropdownMenu.Content>

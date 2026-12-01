@@ -21,12 +21,11 @@
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import Markdown from "$lib/components/markdown/markdown.svelte";
-	import { ADVANCED_MODULES, ADVANCED_SCENES } from "$lib/advanced-catalog.js";
 	import { agentChat as chat } from "$lib/agent/chat.svelte.js";
 	import { getComponentInfos, toCodeName } from "$lib/agent/knowledge.js";
 	import { agentSettings } from "$lib/agent/settings.svelte.js";
 	import { usedComponentSlugs, type UiNode } from "$lib/agent/ui-catalog.js";
-	import { isAdvancedModuleSlug } from "$lib/basic-component-visibility.js";
+	import { isPublishedBasicComponent } from "$lib/basic-component-visibility.js";
 	import { localizeHref, type Locale } from "$lib/i18n/config.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
@@ -37,7 +36,7 @@
 
 	const locale = $derived((page.data.locale ?? "en") as Locale);
 	const componentInfos = $derived(
-		getComponentInfos(locale).filter((item) => !isAdvancedModuleSlug(item.slug))
+		getComponentInfos(locale).filter((item) => isPublishedBasicComponent(item.slug))
 	);
 	const componentTitles = $derived(
 		new Map(componentInfos.map((item) => [item.slug, item.title] as const))
@@ -300,6 +299,18 @@
 				onSettings={() => (settingsOpen = true)}
 			/>
 
+			<nav aria-label={locale === "zh" ? "浏览组件库" : "Explore the library"} class="flex flex-wrap items-center justify-center gap-2">
+				<Button href={localizeHref("/docs/components", locale)} variant="outline" size="sm">
+					{locale === "zh" ? "浏览组件" : "Browse components"} · {componentInfos.length}
+				</Button>
+				<Button href={localizeHref("/docs/ai-elements", locale)} variant="outline" size="sm">
+					{locale === "zh" ? "查看界面示例" : "Explore UI examples"}
+				</Button>
+				<Button href={localizeHref("/themes", locale)} variant="ghost" size="sm">
+					{locale === "zh" ? "设计规范" : "Design system"}
+				</Button>
+			</nav>
+
 			<div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
 				{#each SUGGESTION_CARDS as card (card.prompt)}
 					<button
@@ -331,22 +342,6 @@
 						</div>
 					</button>
 				{/each}
-			</div>
-
-			<div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-muted-foreground">
-				<Badge variant="secondary" href={localizeHref("/docs/components", locale)}>
-					{locale === "zh"
-						? `基础组件 · ${componentInfos.length}`
-						: `Basic · ${componentInfos.length}`}
-				</Badge>
-				<Badge variant="secondary" href={localizeHref("/docs/ai-elements", locale)}>
-					{locale === "zh"
-						? `高级界面与模块 · ${ADVANCED_SCENES.length + ADVANCED_MODULES.length}`
-						: `Advanced · ${ADVANCED_SCENES.length + ADVANCED_MODULES.length}`}
-				</Badge>
-				<Badge variant="secondary" href={localizeHref("/themes", locale)}>
-					{locale === "zh" ? "全局设计规范与 Token" : "Design System & Tokens"}
-				</Badge>
 			</div>
 		</div>
 	{:else}

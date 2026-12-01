@@ -5,6 +5,7 @@
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import CopyIcon from "@lucide/svelte/icons/copy";
+	import { tick } from "svelte";
 	import { toast } from "svelte-sonner";
 	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
@@ -12,7 +13,7 @@
 	import ComponentGuide from "$lib/components/component-guide.svelte";
 	import ComponentState from "$lib/components/component-state.svelte";
 	import DocsCopyPage from "$lib/components/docs-copy-page.svelte";
-	import DocsToc from "$lib/components/docs-toc.svelte";
+	import DocsToc, { type TocItem } from "$lib/components/docs-toc.svelte";
 	import FrameworkUsage from "$lib/components/framework-usage.svelte";
 	import Metadata from "$lib/components/metadata.svelte";
 	import NativeFrameworkPreview from "$lib/components/native-framework-preview.svelte";
@@ -63,7 +64,22 @@
 	let copyingAiSpec = $state(false);
 	$effect(() => {
 		path;
-		tab = hasFramework ? "usage" : showStates ? "states" : "guide";
+		const hash = page.url.hash;
+		// Markdown headings live in the Svelte usage tab, not in the initial preview list.
+		// Compare encoded fragments so Chinese headings and literal percent signs work too.
+		const findHeading = (items: TocItem[]): string | undefined => {
+			for (const item of items) {
+				if (new URL(item.url, page.url).hash === hash) return item.url.slice(1);
+				const nested = item.items && findHeading(item.items);
+				if (nested) return nested;
+			}
+		};
+		const heading = isComponent && hash ? findHeading(doc.toc) : undefined;
+		const guideLink = /^#(?:linear-review|when|when-not|rules|a11y|responsive|prose-\d+)$/.test(hash);
+		tab = hasFramework || heading ? "usage" : guideLink || !showStates ? "guide" : "states";
+		if (heading && (!requestedFramework || requestedFramework === "svelte")) {
+			void tick().then(() => document.getElementById(heading)?.scrollIntoView());
+		}
 	});
 	const isFormsGuide = $derived(path === localizeHref("/docs/forms", locale));
 	const showToc = $derived(
@@ -78,6 +94,7 @@
 		copyingAiSpec = true;
 		try {
 			const spec = await buildComponentAiSpec({
+				review: data.review,
 				slug,
 				title: doc.title,
 				description: doc.description,
@@ -213,6 +230,7 @@
 				{#if tab === "guide"}
 					{#key path}
 						<ComponentGuide
+							review={data.review}
 							{slug}
 							sourceDir={isBasicPath ? "components" : "ai-elements"}
 							{locale}

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { getComponentInfos } from "$lib/agent/knowledge.js";
 	import { isPublishedBasicComponent } from "$lib/basic-component-visibility.js";
-	import { buildGuideSections, loadComponentGuideData } from "$lib/component-ai-spec.js";
+	import { buildGuideSections, loadComponentGuideData, type GuideSectionItem } from "$lib/component-ai-spec.js";
 	import { localizeHref, type Locale } from "$lib/i18n/config.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Skeleton } from "$lib/registry/ui/skeleton/index.js";
@@ -17,7 +17,8 @@
 		slug,
 		sourceDir,
 		locale,
-	}: { slug: string; sourceDir: "components" | "ai-elements"; locale: Locale } = $props();
+		review,
+	}: { slug: string; sourceDir: "components" | "ai-elements"; locale: Locale; review: GuideSectionItem | null } = $props();
 
 	const info = $derived(
 		sourceDir === "components"
@@ -35,7 +36,7 @@
 {#await loaded}
 	<Skeleton class="h-64 rounded-xl" />
 {:then { prose, rules }}
-	{@const all = buildGuideSections({ info, titles, rules, prose })}
+	{@const all = buildGuideSections({ review, info, titles, rules, prose })}
 	<div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_11rem]">
 		<div class="flex min-w-0 flex-col gap-8">
 			{#each all as item (item.id)}

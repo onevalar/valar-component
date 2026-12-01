@@ -20,7 +20,7 @@ links:
 
 </script>
 
-<ComponentPreview name="accordion-demo" class="**:[.preview]:min-h-[300px] [&_.preview>[data-slot=accordion]]:max-w-sm" description="An accordion with three items" align="start">
+<ComponentPreview name="accordion-demo" class="**:[.preview]:min-h-[300px] [&_.preview>[data-slot=accordion]]:max-w-sm" description="含三个条目的折叠面板" align="start">
 
 <div></div>
 

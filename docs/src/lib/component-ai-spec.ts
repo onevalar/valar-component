@@ -27,6 +27,7 @@ export async function loadComponentGuideData(options: {
 }
 
 export function buildGuideSections(options: {
+	review: GuideSectionItem | null;
 	info: ComponentInfo | undefined;
 	titles: Map<string, string>;
 	rules: string;
@@ -34,7 +35,7 @@ export function buildGuideSections(options: {
 }): GuideSectionItem[] {
 	const { info, titles, rules, prose } = options;
 	const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
-	const out: GuideSectionItem[] = [];
+	const out: GuideSectionItem[] = options.review ? [options.review] : [];
 	if (info?.whenToUse.length) {
 		out.push({ id: "when", title: "什么时候用", body: list(info.whenToUse) });
 	}
@@ -69,6 +70,7 @@ export function buildGuideSections(options: {
 }
 
 export async function buildComponentAiSpec(options: {
+	review: GuideSectionItem | null;
 	slug: string;
 	title: string;
 	description?: string;
@@ -80,7 +82,7 @@ export async function buildComponentAiSpec(options: {
 	const info = sourceDir === "components" ? infos.find((item) => item.slug === slug) : undefined;
 	const titles = new Map(infos.map((item) => [item.slug, item.title]));
 	const { prose, rules } = await loadComponentGuideData({ slug, sourceDir, locale });
-	const sections = buildGuideSections({ info, titles, rules, prose });
+	const sections = buildGuideSections({ review: options.review, info, titles, rules, prose });
 	const lines: string[] = [
 		`# ${title} (<${toCodeName(slug)} /> · \`${slug}\`)`,
 		"",

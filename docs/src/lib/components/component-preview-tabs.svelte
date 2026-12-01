@@ -66,7 +66,8 @@
 	import ToggleTuner from "$lib/features/workbench/toggle-tuner.svelte";
 	import TooltipTuner from "$lib/features/workbench/tooltip-tuner.svelte";
 	import TraceTuner from "$lib/features/workbench/trace-tuner.svelte";
-	import { t } from "$lib/i18n/index.js";
+	import { getLocale, t } from "$lib/i18n/index.js";
+	import { previewProps } from "$lib/i18n/preview-props.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { PresetConfig } from "@valar/svelte-cli/preset";
@@ -107,7 +108,7 @@
 {#snippet ExampleFallback()}
 	{#if component}
 		{@const Component = component}
-		<Component />
+		<Component {...previewProps(name, getLocale())} />
 	{:else}
 		<p class="text-sm text-muted-foreground">
 			{t("docs.componentNotFound", { name })}

@@ -1,5 +1,18 @@
 import { expect, test } from "@playwright/test";
 
+test("Chinese homepage offers both catalogs in the first narrow viewport", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto("/zh");
+	const nav = page.getByRole("navigation", { name: "浏览组件库" });
+	const components = nav.getByRole("link", { name: /浏览组件/ });
+	const scenes = nav.getByRole("link", { name: "查看界面示例" });
+	await expect(components).toBeInViewport({ ratio: 1 });
+	await expect(scenes).toBeInViewport({ ratio: 1 });
+	await expect(components).toHaveAttribute("href", "/zh/docs/components");
+	await scenes.click();
+	await expect(page).toHaveURL(/\/zh\/docs\/ai-elements$/);
+});
+
 test("language switching preserves the document and URL state", async ({ page }) => {
 	let release!: () => void;
 	const scripts = new Promise<void>((resolve) => {
