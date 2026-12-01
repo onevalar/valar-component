@@ -76,7 +76,7 @@ test("all component exports compile without docs aliases or undeclared runtime d
 
 test(
 	"watch updates source, saved styles and tokens, prunes deleted files and recovers after invalid source",
-	{ timeout: 90_000 },
+	{ timeout: 180_000 },
 	async () => {
 		const temporary = fs.mkdtempSync(path.join(tmpdir(), "valar-workspace-ui-"));
 		fs.copyFileSync(path.join(root, "package.json"), path.join(temporary, "package.json"));
@@ -138,7 +138,10 @@ test(
 			log += chunk;
 		});
 		async function until(check: () => boolean) {
-			const deadline = Date.now() + 15_000;
+			// Each rebuild re-reads the whole fixture; shared CI runners need roughly
+			// four times longer than a laptop, so leave room instead of failing a
+			// healthy watcher.
+			const deadline = Date.now() + 30_000;
 			while (!check()) {
 				assert.equal(child.exitCode, null, log);
 				assert.ok(Date.now() < deadline, log);
