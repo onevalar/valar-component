@@ -158,7 +158,10 @@ test("workspace consumer renders the Linear blocks with package styles and inter
 		.poll(() => darkOption.evaluate((node) => Math.round(node.getBoundingClientRect().height)))
 		.toBe(32);
 	await darkOption.click();
-	await expect(theme).toHaveText("深色");
+	await expect(theme).toContainText("深色");
+	await theme.click();
+	await expect(darkOption).toHaveAttribute("aria-selected", "true");
+	await page.keyboard.press("Escape");
 	const emoji = page.getByRole("switch", { name: "将表情符号转换为 Emoji", exact: true });
 	await expect
 		.poll(() => emoji.evaluate((node) => [node.offsetWidth, node.offsetHeight]))
