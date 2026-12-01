@@ -2,11 +2,13 @@
 	import { REGEXP_ONLY_DIGITS } from "bits-ui";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
+
+	const codeId = $props.id();
 </script>
 
 <Field.Field class="w-fit">
-	<Field.Label for="digits-only">Digits Only</Field.Label>
-	<InputOTP.Root id="digits-only" maxlength={6} pattern={REGEXP_ONLY_DIGITS}>
+	<Field.Label for={codeId}>Digits Only</Field.Label>
+	<InputOTP.Root inputId={codeId} maxlength={6} pattern={REGEXP_ONLY_DIGITS}>
 		{#snippet children({ cells })}
 			<InputOTP.Group>
 				{#each cells as cell (cell)}

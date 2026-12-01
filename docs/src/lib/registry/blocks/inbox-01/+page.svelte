@@ -553,6 +553,7 @@
 									{...props}
 									bind:ref={unreadButton}
 									variant="ghost"
+									size="icon-sm"
 									aria-pressed={unreadOnly}
 									aria-label={unreadOnly
 										? text("显示已读", "Show read")
@@ -569,6 +570,7 @@
 										hugeicons="InboxIcon"
 										phosphor="TrayIcon"
 										remixicon="RiInboxLine"
+										class="size-3.5"
 										aria-hidden="true"
 									/>
 								</Button>

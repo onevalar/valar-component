@@ -2,7 +2,7 @@
 	import * as NativeSelect from "$lib/registry/ui/native-select/index.js";
 </script>
 
-<NativeSelect.Root disabled>
+<NativeSelect.Root aria-label="Fruit" disabled>
 	<NativeSelect.Option value="">Disabled</NativeSelect.Option>
 	<NativeSelect.Option value="apple">Apple</NativeSelect.Option>
 	<NativeSelect.Option value="banana">Banana</NativeSelect.Option>

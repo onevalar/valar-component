@@ -186,7 +186,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			test("empty states have distinct hierarchy and recover after clearing filters", async ({
 				page,
 			}) => {
-				await page.goto(`${base}/empty`);
+				await page.goto(`${base}/empty`, { waitUntil: "networkidle" });
 				const filter = page.getByRole("button", { name: "Urgent priority filter" });
 				const assigned = page.locator('[data-appearance="issue-list"]');
 				const filtered = page.locator('[data-appearance="filtered-list"]');
@@ -205,7 +205,9 @@ for (const colorScheme of ["light", "dark"] as const) {
 				await clear.press("Enter");
 				await expect(filter).toBeFocused();
 				await expect(filter).toHaveAttribute("aria-pressed", "false");
-				await expect(assigned.getByText("No issues assigned to you")).toBeVisible();
+				const assignedTitle = assigned.getByText("No issues assigned to you");
+				await expect(assignedTitle).toBeVisible();
+				await expect(assignedTitle).toHaveCSS("height", "15.5px");
 				await noPageOverflow(page);
 			});
 		});

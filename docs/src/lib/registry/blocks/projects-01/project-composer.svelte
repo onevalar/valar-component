@@ -321,7 +321,7 @@
 				</div>
 
 				<footer
-					class="flex min-h-[60px] shrink-0 flex-wrap items-center justify-end gap-3 border-t border-border px-4 sm:px-5"
+					class="flex shrink-0 flex-wrap items-center justify-end gap-3 border-t border-border px-5 py-3"
 				>
 					{#if invalidRange}<p role="alert" class="mr-auto text-xs text-destructive">
 							{text("目标日期不能早于开始日期。", "Target date cannot precede the start date.")}

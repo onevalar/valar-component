@@ -12,7 +12,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
-<ButtonGroup.Root>
+<ButtonGroup.Root aria-label="Conversation actions">
 	<Button variant="outline">Follow</Button>
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>

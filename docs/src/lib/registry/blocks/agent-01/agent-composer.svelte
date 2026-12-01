@@ -96,7 +96,7 @@
 		style={active
 			? "background-color: var(--agent-reply)"
 			: "background-color: var(--agent-composer)"}
-		class="flex h-auto flex-col items-stretch gap-2 rounded-xl border-[0.5px] border-border px-3 pt-4 pb-2.5 shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-(--agent-focus) has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[[data-slot=input-group-control]:focus-visible]:outline-1 has-[[data-slot=input-group-control]:focus-visible]:-outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-(--agent-focus) has-[[data-slot=input-group-control]:focus-visible]:ring-0 sm:px-4"
+		class="flex h-auto flex-col items-stretch gap-2 rounded-[10px] border-[0.5px] border-border p-3 text-(color:--agent-composer-ink) shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-(--agent-focus) has-[[data-slot=input-group-control]:focus-visible]:outline-solid has-[[data-slot=input-group-control]:focus-visible]:outline-1 has-[[data-slot=input-group-control]:focus-visible]:-outline-offset-1 has-[[data-slot=input-group-control]:focus-visible]:outline-(--agent-focus) has-[[data-slot=input-group-control]:focus-visible]:ring-0"
 	>
 		<div class="flex max-h-[min(35svh,17rem)] flex-col gap-2 overflow-y-auto">
 			<AgentAttachments files={draft.files} {chinese} {onRemove} />
@@ -108,7 +108,7 @@
 				placeholder={active ? text("回复…", "Reply…") : text("问问 Agent…", "Ask Agent…")}
 				rows={1}
 				class={[
-					"field-sizing-content max-h-36 w-full flex-none rounded-none border-0 bg-transparent p-0 text-[15px] leading-6 shadow-none outline-none placeholder:text-(--agent-placeholder) placeholder:opacity-100 focus-visible:ring-0 md:text-[15px]",
+					"field-sizing-content max-h-36 w-full flex-none rounded-none border-0 bg-transparent p-0 text-[15px] leading-6 font-[450] shadow-none outline-none placeholder:text-(--agent-placeholder) placeholder:opacity-100 focus-visible:ring-0 md:text-[15px]",
 					active ? "min-h-[68px]" : "min-h-11",
 				]}
 				onkeydown={keys}
@@ -198,6 +198,7 @@
 									: "disabled:opacity-80")}
 						>
 							<IconPlaceholder
+								class="size-3.5"
 								lucide="ArrowUpIcon"
 								tabler="IconArrowUp"
 								hugeicons="ArrowUp02Icon"

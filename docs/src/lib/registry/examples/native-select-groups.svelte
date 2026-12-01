@@ -2,7 +2,7 @@
 	import * as NativeSelect from "$lib/registry/ui/native-select/index.js";
 </script>
 
-<NativeSelect.Root>
+<NativeSelect.Root aria-label="Department">
 	<NativeSelect.Option value="">Select department</NativeSelect.Option>
 	<NativeSelect.OptGroup label="Engineering">
 		<NativeSelect.Option value="frontend">Frontend</NativeSelect.Option>

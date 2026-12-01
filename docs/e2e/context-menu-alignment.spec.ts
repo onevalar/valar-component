@@ -43,6 +43,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			await expect(status).toHaveCSS("padding-inline-start", "8px");
 			await expect(status).toHaveCSS("padding-inline-end", "12px");
 			await expect(status).toHaveCSS("font-size", "13px");
+			await expect(status).toHaveCSS("font-weight", "450");
 			await fitsViewport(menu);
 			await page.mouse.click(2, 2);
 			await expect(menu).toBeHidden();

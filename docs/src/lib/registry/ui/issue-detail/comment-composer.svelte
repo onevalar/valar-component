@@ -42,8 +42,6 @@
 				? text("保存评论", "Save comment")
 				: text("发表评论", "Post comment")
 	);
-	const iconButton =
-		"size-6 shrink-0 rounded-full p-0 text-muted-foreground hover:text-foreground [&_svg]:size-3.5";
 	const startingContent = untrack(
 		() => initial?.content ?? descriptionFromText(initial?.body ?? "")
 	);
@@ -213,7 +211,8 @@
 			<Button
 				type="button"
 				variant="ghost"
-				class={iconButton}
+				size="icon-sm"
+				class="rounded-full p-0 text-muted-foreground hover:text-foreground"
 				aria-label={text("为评论添加附件", "Attach files to comment")}
 				onclick={() => fileInput.click()}
 			>
@@ -223,6 +222,7 @@
 					hugeicons="AttachmentIcon"
 					phosphor="PaperclipIcon"
 					remixicon="RiAttachmentLine"
+					class="size-3.5"
 					aria-hidden="true"
 				/>
 			</Button>
@@ -245,9 +245,9 @@
 			{:else}
 				<Button
 					type="submit"
+					size="icon-xs"
 					disabled={!canSubmit}
-					class={iconButton +
-						" bg-(--detail-accent) text-white hover:bg-(--detail-accent)/90 disabled:bg-accent disabled:text-muted-foreground"}
+					class="rounded-full bg-(--detail-accent) p-0 text-white hover:bg-(--detail-accent)/90 disabled:bg-accent disabled:text-muted-foreground"
 					aria-label={submitLabel}
 					aria-keyshortcuts="Meta+Enter Control+Enter"
 				>
@@ -257,6 +257,7 @@
 						hugeicons="ArrowUp02Icon"
 						phosphor="ArrowUpIcon"
 						remixicon="RiArrowUpLine"
+						class="size-3.5"
 						aria-hidden="true"
 					/>
 				</Button>

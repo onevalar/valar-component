@@ -26,9 +26,12 @@
 	import * as Table from "$lib/registry/ui/table/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
+	import { Label } from "$lib/registry/ui/label/index.js";
 	import DataTableActions from "./data-table/data-table-actions.svelte";
 	import DataTableCheckbox from "./data-table/data-table-checkbox.svelte";
 	import DataTableEmailButton from "./data-table/data-table-email-button.svelte";
+
+	const filterId = $props.id();
 
 	type Payment = {
 		id: string;
@@ -124,6 +127,7 @@
 			header: ({ column }) =>
 				renderComponent(DataTableEmailButton, {
 					onclick: column.getToggleSortingHandler(),
+					"aria-label": "Sort by Email",
 				}),
 			cell: ({ row }) => {
 				const emailSnippet = createRawSnippet<[{ email: string }]>((getEmail) => {
@@ -190,12 +194,18 @@
 		},
 		onRowSelectionChange: setRowSelection,
 	});
+	const emailDirection = $derived(table.getColumn("email")?.getIsSorted());
+	const emailSort = $derived(
+		emailDirection === "asc" ? "ascending" : emailDirection === "desc" ? "descending" : "none"
+	);
 </script>
 
 <div class="w-full">
 	<div class="flex items-center gap-2 py-3">
+		<Label for={filterId} class="shrink-0">Filter by email</Label>
 		<Input
-			placeholder="Filter emails..."
+			id={filterId}
+			placeholder="name@example.com"
 			value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
 			oninput={(e) => table.getColumn("email")?.setFilterValue(e.currentTarget.value)}
 			onchange={(e) => {
@@ -231,7 +241,7 @@
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row>
 						{#each headerGroup.headers as header (header.id)}
-							<Table.Head>
+							<Table.Head aria-sort={header.column.id === "email" ? emailSort : undefined}>
 								{#if !header.isPlaceholder}
 									<FlexRender {header} />
 								{/if}

@@ -5,8 +5,8 @@
 	import { Input } from "$lib/registry/ui/input/index.js";
 </script>
 
-<ButtonGroup.Root>
-	<Input placeholder="Search..." />
+<ButtonGroup.Root aria-label="Search controls">
+	<Input aria-label="Search query" placeholder="Search..." />
 	<Button variant="outline" aria-label="Search">
 		<Search />
 	</Button>

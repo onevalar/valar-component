@@ -12,8 +12,15 @@ for (const { colorScheme, width } of [
 		const preview = page.locator('[data-example="sheet-timeline"]');
 		const trigger = preview.getByRole("button", { name: "Timeline sidebar" });
 		const panel = preview.getByRole("region", { name: "Timeline insights" });
+		await expect(trigger).toHaveCSS("width", "28px");
+		await expect(trigger.locator("svg")).toHaveCSS("width", "14px");
 		await trigger.press("Enter");
 		await expect(panel).toBeVisible();
+		await expect(panel.getByRole("tablist")).toHaveCSS("gap", "2px");
+		await expect(panel.getByRole("tab", { name: "Health" })).toHaveCSS(
+			"padding-inline-start",
+			"12px"
+		);
 		await expect(trigger).toBeFocused();
 		await expect(trigger).toHaveAttribute("aria-controls", (await panel.getAttribute("id"))!);
 		await expect(trigger).toHaveAttribute("aria-expanded", "true");

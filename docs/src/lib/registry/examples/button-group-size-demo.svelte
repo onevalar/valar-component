@@ -5,7 +5,7 @@
 </script>
 
 <div class="flex flex-col items-start gap-8">
-	<ButtonGroup.Root>
+	<ButtonGroup.Root aria-label="Small button examples">
 		<Button variant="outline" size="sm">Small</Button>
 		<Button variant="outline" size="sm">Button</Button>
 		<Button variant="outline" size="sm">Group</Button>
@@ -13,7 +13,7 @@
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root>
+	<ButtonGroup.Root aria-label="Default button examples">
 		<Button variant="outline">Default</Button>
 		<Button variant="outline">Button</Button>
 		<Button variant="outline">Group</Button>
@@ -21,7 +21,7 @@
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root>
+	<ButtonGroup.Root aria-label="Large button examples">
 		<Button variant="outline" size="lg">Large</Button>
 		<Button variant="outline" size="lg">Button</Button>
 		<Button variant="outline" size="lg">Group</Button>

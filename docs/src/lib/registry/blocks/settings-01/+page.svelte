@@ -48,6 +48,16 @@
 	`;
 </script>
 
+{#snippet thumbnail(value: string)}
+	<span
+		aria-hidden="true"
+		class="inline-flex h-[21px] w-[33px] shrink-0 items-center justify-center gap-1 rounded-[8px] border border-black/10 bg-[#f8f8f9] text-[11px]/none font-medium text-[#29292c] data-[theme=dark]:border-white/15 data-[theme=dark]:bg-[#29292c] data-[theme=dark]:text-white"
+		data-theme={value}
+	>
+		<span class="size-[5px] rounded-full bg-primary"></span>Aa
+	</span>
+{/snippet}
+
 <Sidebar.Provider
 	id={shellId}
 	style="--sidebar-width: 204px; {tokens} {theme === 'system' ? '' : `color-scheme: ${theme};`}"
@@ -162,12 +172,12 @@
 				<Card.Root size="settings">
 					<Card.Content>
 						<Field.Group class="gap-0">
-							<Field.Field orientation="responsive" class={row}>
+							<Field.Field orientation="responsive" appearance="settings" class="min-h-[65px]">
 								<Field.Content>
-									<Field.Label for="{id}-theme" class="text-[13px]"
+									<Field.Label for="{id}-theme" class="leading-[16px]!"
 										>{chinese ? "界面主题" : "Interface theme"}</Field.Label
 									>
-									<Field.Description id="{id}-theme-description" class="text-[13px]"
+									<Field.Description id="{id}-theme-description" class="leading-[14px]!"
 										>{chinese
 											? "选择偏好选项。"
 											: "Choose your preferred appearance."}</Field.Description
@@ -178,18 +188,24 @@
 										id="{id}-theme"
 										size="settings"
 										aria-describedby="{id}-theme-description"
-										class="w-full @md/field-group:w-auto"
+										class="w-full shrink-0 rounded-[8px] ps-1 font-[450] @md/field-group:w-[188px]! [&>svg]:size-2.5!"
 									>
-										<Select.Value />
+										<Select.Value class="flex items-center gap-1.5">
+											{@render thumbnail(theme)}
+											{themes.find((item) => item.value === theme)?.label}
+										</Select.Value>
 									</Select.Trigger>
 									<Select.Content
 										appearance="settings"
 										portalProps={{ to: `[id="${shellId}"]` }}
 										align="end"
-										class="min-w-[202px]"
+										class="w-[202px] [&>div]:px-0"
 									>
 										{#each themes as item (item.value)}
-											<Select.Item value={item.value} label={item.label} />
+											<Select.Item value={item.value} label={item.label} class="ps-1.5 pe-8 font-[450]">
+												{@render thumbnail(item.value)}
+												{item.label}
+											</Select.Item>
 										{/each}
 									</Select.Content>
 								</Select.Root>

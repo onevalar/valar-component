@@ -9,15 +9,16 @@
 	let voiceEnabled = $state(false);
 </script>
 
-<ButtonGroup.Root class="[--radius:9999rem]">
-	<ButtonGroup.Root>
+<ButtonGroup.Root aria-label="Message composer" class="[--radius:9999rem]">
+	<ButtonGroup.Root aria-label="Add message content">
 		<Button aria-label="Add" variant="outline" size="icon">
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root>
+	<ButtonGroup.Root aria-label="Text and voice input">
 		<InputGroup.Root>
 			<InputGroup.Input
+				aria-label="Message"
 				placeholder={voiceEnabled ? "Record and send audio..." : "Send a message..."}
 				disabled={voiceEnabled}
 			/>

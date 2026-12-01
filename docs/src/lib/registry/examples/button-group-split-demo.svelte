@@ -4,7 +4,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
-<ButtonGroup.Root>
+<ButtonGroup.Root aria-label="Split button actions">
 	<Button variant="secondary">Button</Button>
 	<ButtonGroup.Separator />
 	<Button aria-label="Add" variant="secondary" size="icon">

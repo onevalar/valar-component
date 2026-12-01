@@ -32,10 +32,11 @@
 	const tokens = `
 		--agent-panel: light-dark(#f7f7f8, #131313);
 		--agent-base: light-dark(#ededee, #0b0b0b);
-		--agent-composer: light-dark(#fff, #181819);
+		--agent-composer: light-dark(lch(99.997% .5 282), lch(7.32% .85 272));
+		--agent-composer-ink: light-dark(lch(9.794% 0 282), white);
 		--agent-reply: light-dark(#fff, #1e1f21);
 		--agent-file: light-dark(#f2f2f4, #252628);
-		--agent-bubble: light-dark(#ebebee, #222325);
+		--agent-bubble: light-dark(lch(96.5% 0 282), #222325);
 		--agent-placeholder: light-dark(#77777c, #929296);
 		--agent-send: light-dark(lch(46% 70 267), lch(48% 72 267));
 		--agent-focus: light-dark(lch(46% 70 267), lch(48% 72 267));
@@ -394,11 +395,11 @@
 													<Bubble.Root
 														variant="muted"
 														align="end"
-														style="--muted: var(--agent-bubble)"
 														class="max-w-[92%] sm:max-w-[77%]"
 													>
 														<Bubble.Content
-															class="space-y-2 rounded-lg border-0 bg-(--agent-bubble) px-3 py-2 text-[15px] leading-6"
+															style="background-color: var(--agent-bubble)"
+															class="space-y-2 rounded-[8px] border-0 px-3 py-2 text-[15px] leading-6 font-[450]"
 														>
 															{#if turn.files.length}<AgentAttachments
 																	files={turn.files}

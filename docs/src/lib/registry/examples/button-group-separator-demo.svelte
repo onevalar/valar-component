@@ -3,7 +3,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
-<ButtonGroup.Root>
+<ButtonGroup.Root aria-label="Clipboard actions">
 	<Button variant="secondary" size="sm">Copy</Button>
 	<ButtonGroup.Separator />
 	<Button variant="secondary" size="sm">Paste</Button>

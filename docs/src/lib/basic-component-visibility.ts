@@ -100,7 +100,7 @@ export function basicComponentAlignment(slug: string): "aligned" | "partial" | "
 }
 
 export function isPublishedBasicComponent(slug: string): boolean {
-	return !ADVANCED_MODULE_SLUGS.has(slug);
+	return !isAdvancedModuleSlug(slug) && basicComponentAlignment(slug) === "aligned";
 }
 
 /** Technical links to draft pages work, but public component discovery omits those pages. */

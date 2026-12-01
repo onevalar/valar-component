@@ -7,15 +7,15 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
-<ButtonGroup.Root>
-	<ButtonGroup.Root>
+<ButtonGroup.Root aria-label="Chat controls">
+	<ButtonGroup.Root aria-label="Add chat content">
 		<Button aria-label="Add" variant="outline" size="icon">
 			<PlusIcon />
 		</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root>
+	<ButtonGroup.Root aria-label="Compose chat message">
 		<InputGroup.Root>
-			<InputGroup.Input placeholder="Send a message..." />
+			<InputGroup.Input aria-label="Message" placeholder="Send a message..." />
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					{#snippet child({ props })}

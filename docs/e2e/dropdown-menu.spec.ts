@@ -19,6 +19,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 		await expect(all).toHaveCSS("background-color", highlight);
 		const choiceGeometry = [
 			["height", "32px"],
+			["font-weight", "450"],
 			["border-radius", "8px"],
 			["padding-inline-start", "8px"],
 			["padding-inline-end", "32px"],

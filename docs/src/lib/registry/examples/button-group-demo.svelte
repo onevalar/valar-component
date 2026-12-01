@@ -15,17 +15,17 @@
 	let label = $state("personal");
 </script>
 
-<ButtonGroup.Root>
-	<ButtonGroup.Root class="hidden sm:flex">
+<ButtonGroup.Root aria-label="Message toolbar">
+	<ButtonGroup.Root aria-label="Message navigation" class="hidden sm:flex">
 		<Button variant="outline" size="icon" aria-label="Go Back">
 			<ArrowLeft />
 		</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root>
+	<ButtonGroup.Root aria-label="Archive or report message">
 		<Button variant="outline">Archive</Button>
 		<Button variant="outline">Report</Button>
 	</ButtonGroup.Root>
-	<ButtonGroup.Root>
+	<ButtonGroup.Root aria-label="Snooze and more message actions">
 		<Button variant="outline">Snooze</Button>
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>

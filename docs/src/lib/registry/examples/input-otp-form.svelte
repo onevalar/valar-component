@@ -4,6 +4,8 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	const codeId = $props.id();
 </script>
 
 <Card.Root class="mx-auto max-w-md">
@@ -17,13 +19,13 @@
 	<Card.Content>
 		<Field.Field>
 			<div class="flex items-center justify-between">
-				<Field.Label for="otp-verification">Verification code</Field.Label>
+				<Field.Label for={codeId}>Verification code</Field.Label>
 				<Button variant="outline" size="xs">
 					<RefreshCwIcon />
 					Resend Code
 				</Button>
 			</div>
-			<InputOTP.Root maxlength={6} id="otp-verification" required>
+			<InputOTP.Root maxlength={6} inputId={codeId} required>
 				{#snippet children({ cells })}
 					<InputOTP.Group
 						class="*:data-[slot=input-otp-slot]:h-12 *:data-[slot=input-otp-slot]:w-11 *:data-[slot=input-otp-slot]:text-xl"

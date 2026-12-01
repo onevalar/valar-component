@@ -211,7 +211,9 @@
 					class="cn-date-picker-precision h-8 w-full"
 				>
 					{#each available as item (item)}
-						<Tabs.Trigger value={item}>{labels[item][chinese ? 0 : 1]}</Tabs.Trigger>
+						<Tabs.Trigger value={item} class="flex-none px-[5px]!"
+							>{labels[item][chinese ? 0 : 1]}</Tabs.Trigger
+						>
 					{/each}
 				</Tabs.List>
 				<Tabs.Content value={grain} class="min-w-0">

@@ -4,7 +4,7 @@
 	let value = $state("123456");
 </script>
 
-<InputOTP.Root maxlength={6} bind:value>
+<InputOTP.Root aria-label="Verification code" maxlength={6} bind:value>
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells as cell (cell)}

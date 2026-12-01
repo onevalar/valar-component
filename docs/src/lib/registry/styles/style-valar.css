@@ -268,11 +268,11 @@
 
   /* MARK: Button Group */
   .cn-button-group {
-    @apply has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-lg;
+    @apply has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-e-lg;
   }
 
   .cn-button-group-orientation-horizontal {
-    @apply [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-lg!;
+    @apply [&>[data-slot]:not(:has(~[data-slot]))]:rounded-e-lg!;
   }
 
   .cn-button-group-orientation-vertical {
@@ -282,7 +282,7 @@
   .cn-button-group-variant-pill {
     @apply items-center rounded-full bg-[lch(99.997%_0.5_282)] text-[color:lch(39.176%_1.25_282)] shadow-[0_0_0_0.5px_rgb(0_0_0_/_9%),0_3px_6px_-2px_rgb(0_0_0_/_2%),0_1px_1px_rgb(0_0_0_/_4%)] dark:bg-[lch(10.149%_0.689_272)] dark:text-[color:lch(61.803%_1.2_272)] dark:shadow-[0_0_0_0.5px_rgb(255_255_255_/_13.7%),0_0.5px_1px_1px_rgb(0_0_0_/_30%)];
     @apply [&>:is(button,a)]:border-0 [&>:is(button,a)]:text-inherit [&>:is(button,a)]:shadow-none [&>:is(button,a)]:active:translate-y-0;
-    @apply [&[data-variant=pill]>:is(button,a):first-child]:rounded-l-full! [&[data-variant=pill]>:is(button,a):last-child]:rounded-r-full!;
+    @apply [&[data-variant=pill]>:is(button,a):first-child]:rounded-s-full! [&[data-variant=pill]>:is(button,a):last-child]:rounded-e-full!;
     @apply [&>:is(button,a):is(:hover,[aria-expanded=true])]:bg-[lch(95.883%_0.157_282)] [&>:is(button,a):is(:hover,[aria-expanded=true])]:text-[color:lch(19.588%_1.25_282)] dark:[&>:is(button,a):is(:hover,[aria-expanded=true])]:bg-[lch(14.777%_1.075_272)] dark:[&>:is(button,a):is(:hover,[aria-expanded=true])]:text-[color:lch(90.451%_1.2_272)];
     @apply [&>:is(button,a):focus-visible]:ring-0 [&>:is(button,a):focus-visible]:outline-1 [&>:is(button,a):focus-visible]:-outline-offset-1 [&>:is(button,a):focus-visible]:outline-solid [&>:is(button,a):focus-visible]:outline-[color:lch(46%_70_267)] dark:[&>:is(button,a):focus-visible]:outline-[color:lch(48%_72_267)];
     @apply [&>[data-slot=button-group-separator]]:m-0 [&>[data-slot=button-group-separator]]:h-5 [&>[data-slot=button-group-separator]]:w-[0.5px] [&>[data-slot=button-group-separator]]:self-center [&>[data-slot=button-group-separator]]:bg-black/[4.5%] dark:[&>[data-slot=button-group-separator]]:bg-white/[6.85%];
@@ -349,8 +349,7 @@
   }
 
   .cn-date-picker-precision {
-    @apply [--tabs-capsule-bg:transparent] [--tabs-capsule-shadow:none] [--tabs-capsule-shadow-active:none] dark:bg-transparent dark:[--tabs-capsule-active:lch(27.618%_1.879_272)];
-    @apply [&_[data-slot=tabs-trigger]]:px-1!;
+    @apply justify-between gap-1 bg-transparent px-px dark:bg-transparent;
   }
 
   .cn-date-picker-period {
@@ -430,7 +429,7 @@
   }
 
   .cn-collapsible-properties {
-    @apply *:data-[slot=collapsible-trigger]:flex *:data-[slot=collapsible-trigger]:min-h-7 *:data-[slot=collapsible-trigger]:py-1 *:data-[slot=collapsible-trigger]:wrap-anywhere *:data-[slot=collapsible-trigger]:w-full *:data-[slot=collapsible-trigger]:items-center *:data-[slot=collapsible-trigger]:gap-[3px] *:data-[slot=collapsible-trigger]:rounded-lg *:data-[slot=collapsible-trigger]:bg-transparent *:data-[slot=collapsible-trigger]:px-2 *:data-[slot=collapsible-trigger]:text-start *:data-[slot=collapsible-trigger]:text-[13px]/5 *:data-[slot=collapsible-trigger]:font-medium;
+    @apply *:data-[slot=collapsible-trigger]:flex *:data-[slot=collapsible-trigger]:min-h-7 *:data-[slot=collapsible-trigger]:py-1 *:data-[slot=collapsible-trigger]:wrap-anywhere *:data-[slot=collapsible-trigger]:w-full *:data-[slot=collapsible-trigger]:items-center *:data-[slot=collapsible-trigger]:gap-[3px] *:data-[slot=collapsible-trigger]:rounded-[8px] *:data-[slot=collapsible-trigger]:bg-transparent *:data-[slot=collapsible-trigger]:px-2 *:data-[slot=collapsible-trigger]:text-start *:data-[slot=collapsible-trigger]:text-[13px]/5 *:data-[slot=collapsible-trigger]:font-medium;
     @apply *:data-[slot=collapsible-trigger]:text-[color:lch(40%_1_282)] *:data-[slot=collapsible-trigger]:enabled:hover:text-[color:lch(20%_1_282)] dark:*:data-[slot=collapsible-trigger]:text-[color:lch(63.304%_1.425_272)] dark:*:data-[slot=collapsible-trigger]:enabled:hover:text-[color:lch(90.826%_1.425_272)];
     @apply *:data-[slot=collapsible-trigger]:focus-visible:outline-1 *:data-[slot=collapsible-trigger]:focus-visible:-outline-offset-1 *:data-[slot=collapsible-trigger]:focus-visible:outline-ring *:data-[slot=collapsible-trigger]:disabled:opacity-50;
     @apply [&>[data-slot=collapsible-trigger]_[data-slot=collapsible-indicator]]:size-4 [&>[data-slot=collapsible-trigger]_[data-slot=collapsible-indicator]]:shrink-0 [&>[data-slot=collapsible-trigger]_[data-slot=collapsible-indicator]]:transition-transform [&>[data-slot=collapsible-trigger]_[data-slot=collapsible-indicator]]:duration-150 motion-reduce:[&>[data-slot=collapsible-trigger]_[data-slot=collapsible-indicator]]:transition-none data-open:[&>[data-slot=collapsible-trigger]_[data-slot=collapsible-indicator]]:rotate-90 rtl:data-closed:[&>[data-slot=collapsible-trigger]_[data-slot=collapsible-indicator]]:rotate-180;
@@ -622,15 +621,15 @@
   }
 
   .cn-context-menu-item {
-    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-context-menu-checkbox-item {
-    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-context-menu-radio-item {
-    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-context-menu-item-indicator {
@@ -650,7 +649,7 @@
   }
 
   .cn-context-menu-sub-trigger {
-    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] data-open:bg-[color:var(--valar-context-menu-highlight)] data-open:text-[color:var(--valar-context-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply focus:bg-[color:var(--valar-context-menu-highlight)] focus:text-[color:var(--valar-context-menu-highlight-text)] data-open:bg-[color:var(--valar-context-menu-highlight)] data-open:text-[color:var(--valar-context-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-context-menu-sub-content {
@@ -763,15 +762,15 @@
   }
 
   .cn-dropdown-menu-item {
-    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] not-data-[variant=destructive]:data-highlighted:text-[color:var(--valar-menu-highlight-text)] data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] not-data-[variant=destructive]:data-highlighted:text-[color:var(--valar-menu-highlight-text)] data-[variant=destructive]:text-destructive data-[variant=destructive]:*:[svg]:text-destructive min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-dropdown-menu-checkbox-item {
-    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] data-highlighted:text-[color:var(--valar-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] data-highlighted:text-[color:var(--valar-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-dropdown-menu-radio-item {
-    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] data-highlighted:text-[color:var(--valar-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] data-highlighted:text-[color:var(--valar-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] py-1 pe-8 ps-2 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-dropdown-menu-item-indicator {
@@ -791,7 +790,7 @@
   }
 
   .cn-dropdown-menu-sub-trigger {
-    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] data-highlighted:text-[color:var(--valar-menu-highlight-text)] data-open:bg-[color:var(--valar-menu-highlight)] data-open:text-[color:var(--valar-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-normal wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
+    @apply data-highlighted:bg-[color:var(--valar-menu-highlight)] data-highlighted:text-[color:var(--valar-menu-highlight-text)] data-open:bg-[color:var(--valar-menu-highlight)] data-open:text-[color:var(--valar-menu-highlight-text)] min-h-8 gap-2 rounded-[8px] ps-2 py-1 pe-3 text-[13px]/[19.5px] font-[450] wrap-anywhere data-inset:ps-8 [&_svg:not([class*='size-'])]:size-4;
   }
 
   .cn-dropdown-menu-sub-content {
@@ -808,7 +807,7 @@
   }
 
   .cn-empty-issue-list {
-    @apply gap-5 rounded-none border-0 bg-transparent p-0 **:data-[slot=empty-title]:text-[13px] **:data-[slot=empty-title]:font-medium **:data-[slot=empty-title]:tracking-normal **:data-[slot=empty-title]:text-[color:var(--valar-empty-issue-title)];
+    @apply gap-5 rounded-none border-0 bg-transparent p-0 **:data-[slot=empty-title]:text-[13px]/[15.5px] **:data-[slot=empty-title]:font-medium **:data-[slot=empty-title]:tracking-normal **:data-[slot=empty-title]:text-[color:var(--valar-empty-issue-title)];
     @apply [--valar-empty-issue-title:lch(39.176%_1.25_282)] [--valar-empty-issue-accent:lch(46%_70_267)] [--valar-empty-issue-accent-foreground:lch(100%_3_267)] dark:[--valar-empty-issue-title:lch(61.803%_1.2_272)] dark:[--valar-empty-issue-accent:lch(48%_72_267)] dark:[--valar-empty-issue-accent-foreground:lch(100%_3_267)];
   }
 

@@ -8,7 +8,7 @@
 	import { Textarea } from "$lib/registry/ui/textarea/index.js";
 </script>
 
-<ButtonGroup.Root>
+<ButtonGroup.Root aria-label="Copilot task actions">
 	<Button variant="outline">
 		<Bot /> Copilot
 	</Button>

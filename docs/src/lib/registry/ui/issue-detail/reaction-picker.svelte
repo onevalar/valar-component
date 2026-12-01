@@ -90,21 +90,23 @@
 		aria-label={text("选择表情", "Choose emoji")}
 		align="end"
 		sideOffset={4}
-		class="w-[272px] max-w-[calc(100vw-24px)] gap-0 p-0"
+		class="w-[272px] max-w-[calc(100vw-24px)] gap-0 rounded-[8px] p-0"
 		onkeydown={keydown}
 		onOpenAutoFocus={(event) => {
 			event.preventDefault();
 			input?.focus();
 		}}
 	>
-		<Input
-			bind:ref={input}
-			bind:value={query}
-			type="search"
-			aria-label={text("搜索表情", "Search emoji")}
-			placeholder={text("搜索或粘贴表情…", "Search or paste emoji…")}
-			class="h-9 rounded-b-none border-x-0 border-t-0 bg-transparent px-3 text-xs shadow-none focus-visible:border-border focus-visible:ring-0"
-		/>
+		<div class="px-1 pt-1">
+			<Input
+				bind:ref={input}
+				bind:value={query}
+				type="search"
+				aria-label={text("搜索表情", "Search emoji")}
+				placeholder={text("搜索或粘贴表情…", "Search or paste emoji…")}
+				class="h-7 rounded-[6px] bg-transparent px-2 text-xs"
+			/>
+		</div>
 		<div class="max-h-60 overflow-auto px-2 pt-2 pb-2.5">
 			{#if matches.length}
 				<p class="px-1 pb-1 text-xs text-muted-foreground">

@@ -8,10 +8,11 @@ test.beforeEach(async ({ page }) => {
 test("Collapsible keeps the Properties layout and the composed trigger contract", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/collapsible");
+	await page.goto("/docs/components/collapsible", { waitUntil: "networkidle" });
 	const properties = page.getByRole("button", { name: "Properties", exact: true });
 	const lock = page.getByRole("button", { name: "Lock properties", exact: true });
 	await expect(properties).toHaveCSS("height", "28px");
+	await expect(properties).toHaveCSS("border-radius", "8px");
 	await expect(properties).toHaveCSS("column-gap", "3px");
 	await expect(properties.locator('[data-slot="collapsible-indicator"]')).toHaveCSS(
 		"transition-property",

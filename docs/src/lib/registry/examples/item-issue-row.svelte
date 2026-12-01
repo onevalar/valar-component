@@ -38,7 +38,7 @@
 	}
 </script>
 
-<div class="grid w-full max-w-xl gap-3">
+<div class="grid w-full max-w-xl min-w-0 grid-cols-1 gap-3">
 	<Item.Group aria-label="Created issues" class="gap-0">
 		{#each issues as issue (issue.id)}
 			<div role="listitem">

@@ -3,7 +3,8 @@
 	import * as Carousel from "$lib/registry/ui/carousel/index.js";
 </script>
 
-<Carousel.Root aria-label="Numbered slides" class="w-full max-w-[12rem] sm:max-w-xs">
+<!-- Leave room in the host for the arrows positioned 3rem beyond either slide edge. -->
+<Carousel.Root aria-label="Numbered slides" class="mx-auto w-[calc(100%-6rem)] max-w-48 sm:max-w-xs">
 	<Carousel.Content>
 		{#each Array(5), i}
 			<Carousel.Item>

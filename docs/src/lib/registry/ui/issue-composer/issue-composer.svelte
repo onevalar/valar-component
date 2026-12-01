@@ -290,11 +290,11 @@
 							aria-label={text("描述", "Description")}
 							placeholder={text("添加描述…", "Add description…")}
 							onkeydown={handleSubmitShortcut}
-							class="{editorField} field-sizing-fixed min-h-0 flex-1 resize-none pt-1.5 pb-3 text-[15px] leading-5 font-[450] md:text-[15px]"
+							class="{editorField} field-sizing-fixed min-h-0 flex-1 resize-none pt-1.5 pb-3 text-[15px] leading-[22.5px] font-[450] md:text-[15px]"
 						/>
 					</div>
 
-					<div class="flex shrink-0 flex-wrap gap-1.5 px-[19px] pt-1.5 pb-2">
+					<div class="flex shrink-0 flex-wrap gap-1.5 px-3 pt-1.5 pb-2">
 						{#each fields as field (field)}
 							{@const selected = field === "status" ? status : priority}
 							<Popover.Root
@@ -302,7 +302,7 @@
 							>
 								<Popover.Trigger
 									aria-label={`${label(field)} · ${label(selected)}`}
-									class="inline-flex h-6 items-center gap-1.5 rounded-full border-[0.5px] border-border bg-(--composer-chip) px-2 text-xs leading-none font-medium text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-expanded:bg-accent"
+									class="inline-flex h-6 items-center gap-1.5 rounded-full border-[0.5px] border-border bg-(--composer-chip) ps-1.5 pe-2 text-xs leading-none font-medium text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-expanded:bg-accent"
 								>
 									<IssueGlyph value={selected} />
 									{selected === "none" ? label("priority") : label(selected)}
@@ -397,7 +397,8 @@
 									{...props}
 									type="button"
 									variant="ghost"
-									class={iconButton}
+									size="icon-sm"
+									class="rounded-full p-0 text-foreground"
 									aria-label={text("添加附件", "Add attachment")}
 									onclick={() => fileInput.click()}
 									><IconPlaceholder
@@ -407,18 +408,13 @@
 										phosphor="PaperclipIcon"
 										remixicon="RiAttachmentLine"
 										aria-hidden="true"
-										class="size-4"
+										class="size-3.5"
 									/></Button
 								>
 							{/snippet}
 						</Tooltip.Hint>
 						<div class="flex min-w-0 items-center gap-3">
 							<div class="flex items-center gap-1.5">
-								<label
-									for="{id}-more"
-									class="cursor-pointer text-xs whitespace-nowrap text-muted-foreground"
-									>{text("继续创建", "Create more")}</label
-								>
 								<Switch
 									id="{id}-more"
 									bind:checked={createMore}
@@ -426,6 +422,11 @@
 									appearance="settings"
 									class="shrink-0 after:inset-x-0 after:inset-y-0"
 								/>
+								<label
+									for="{id}-more"
+									class="cursor-pointer text-xs whitespace-nowrap text-muted-foreground"
+									>{text("继续创建", "Create more")}</label
+								>
 							</div>
 							<Button
 								type="submit"

@@ -54,12 +54,18 @@
 	</li>
 {/snippet}
 
-<NavigationMenu.Root>
-	<NavigationMenu.List>
+{#snippet componentLinks()}
+	{#each components as component (component.title)}
+		{@render ListItem({ title: component.title, href: component.href, content: component.description })}
+	{/each}
+{/snippet}
+
+<NavigationMenu.Root class="@container mx-auto w-full min-w-0 max-w-full">
+	<NavigationMenu.List class="flex-wrap">
 		<NavigationMenu.Item>
 			<NavigationMenu.Trigger>Getting started</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
-				<ul class="w-96">
+				<ul class="w-96 max-w-[calc(100cqi-2rem)]">
 					{@render ListItem({
 						href: "/docs",
 						title: "Introduction",
@@ -76,19 +82,16 @@
 						content: "Styles for headings, paragraphs, lists...etc",
 					})}
 				</ul>
+				<ul aria-label="Components" class="w-96 max-w-[calc(100cqi-2rem)] md:hidden">
+					{@render componentLinks()}
+				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
 		<NavigationMenu.Item class="hidden md:flex">
 			<NavigationMenu.Trigger>Components</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
-				<ul class="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-					{#each components as component (component.title)}
-						{@render ListItem({
-							href: component.href,
-							title: component.title,
-							content: component.description,
-						})}
-					{/each}
+				<ul class="grid w-[500px] max-w-[calc(100cqi-2rem)] gap-2 @md:grid-cols-2 lg:w-[600px]">
+					{@render componentLinks()}
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>

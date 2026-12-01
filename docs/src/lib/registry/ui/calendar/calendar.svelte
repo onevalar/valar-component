@@ -57,7 +57,11 @@
 		showWeekNumbers?: boolean;
 	} = $props();
 
-	const appearanceClass = $derived(appearance === "project-date" && "cn-calendar-project-date");
+	const projectDate = $derived(appearance === "project-date");
+	const appearanceClass = $derived(projectDate && "cn-calendar-project-date");
+	// The column header centers its band horizontally; the grid sizes it vertically.
+	const weekendBand =
+		"before:pointer-events-none before:absolute before:inset-y-1 before:-z-10 before:w-[calc((100%-var(--week-number-width))/7)] before:bg-[#f7f7f7] dark:before:bg-[lch(19.5%_1.3_272)]";
 	const hasCaptionSelect = $derived(captionLayout !== "label");
 	const monthFormat = $derived.by(() => {
 		if (monthFormatProp) return monthFormatProp;
@@ -113,9 +117,11 @@ get along, so we shut typescript up by casting `value` to `never`.
 						: undefined}
 				>
 					<CalendarHeader
-						class={hasCaptionSelect
-							? "justify-center! gap-2 px-[calc(max(var(--cell-size),1.75rem)+0.5rem)]!"
-							: undefined}
+						class={cn(
+							projectDate && "bg-white dark:bg-[lch(16.433%_1.3_272)]",
+							hasCaptionSelect &&
+								"justify-center! gap-2 px-[calc(max(var(--cell-size),1.75rem)+0.5rem)]!"
+						)}
 					>
 						<CalendarCaption
 							{captionLayout}
@@ -129,16 +135,41 @@ get along, so we shut typescript up by casting `value` to `never`.
 							{monthIndex}
 						/>
 					</CalendarHeader>
-					<CalendarGrid>
-						<CalendarGridHead>
+					<CalendarGrid
+						class={projectDate
+							? "relative isolate bg-white dark:bg-[lch(16.433%_1.3_272)]"
+							: undefined}
+						style={projectDate
+							? `--week-number-width: ${showWeekNumbers ? "var(--cell-size)" : "0px"}`
+							: undefined}
+					>
+						<CalendarGridHead
+							class={projectDate
+								? "shadow-[inset_0_-1px_rgb(0_0_0/.10)] dark:shadow-[inset_0_-1px_rgb(255_255_255/.10)]"
+								: undefined}
+						>
 							<CalendarGridRow class="select-none">
 								{#if showWeekNumbers}
-									<CalendarHeadCell aria-label={weekLabel} title={weekLabel}>
+									<CalendarHeadCell
+										aria-label={weekLabel}
+										title={weekLabel}
+										class={projectDate ? "flex-none!" : undefined}
+									>
 										{locale.startsWith("zh") ? "周" : "Wk"}
 									</CalendarHeadCell>
 								{/if}
 								{#each weekdays as weekday, i (i)}
-									<CalendarHeadCell class={hasCaptionSelect ? "flex-1" : undefined}>
+									{@const weekdayIndex = (weekStartsOn + i) % 7}
+									{@const weekend = projectDate && (weekdayIndex === 6 || weekdayIndex === 0)}
+									<CalendarHeadCell
+										data-weekend={weekend ? "" : undefined}
+										class={cn(
+											hasCaptionSelect && "flex-1",
+											weekend && weekendBand,
+											weekend &&
+												(weekdayIndex === 6 ? "before:rounded-s-lg" : "before:rounded-e-lg")
+										)}
+									>
 										{weekday.slice(0, 2)}
 									</CalendarHeadCell>
 								{/each}

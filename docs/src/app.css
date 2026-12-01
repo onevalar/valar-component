@@ -362,8 +362,6 @@
 	--sidebar-accent-foreground: oklch(0.205 0 0);
 	--sidebar-border: oklch(0.908 0.003 282);
 	--sidebar-ring: oklch(0.57 0.191 255.5);
-	--selection: oklch(0.57 0.191 255.5 / 22%);
-	--selection-foreground: oklch(0.218 0.003 282);
 
 	@variant dark {
 		--background: oklch(0.182 0.004 272);

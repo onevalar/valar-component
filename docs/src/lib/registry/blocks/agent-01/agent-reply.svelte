@@ -94,7 +94,7 @@
 		{/if}
 		{#if turn.reply.length}
 			<Bubble.Root variant="ghost" class="w-full">
-				<Bubble.Content class="w-full border-0 text-[15px] leading-6">
+				<Bubble.Content class="w-full border-0 text-[15px] leading-6 font-[450]">
 					{#each turn.reply as paragraph, index (index)}
 						<p class="mb-3 last:mb-0">{paragraph}</p>
 					{/each}

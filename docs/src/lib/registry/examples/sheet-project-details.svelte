@@ -35,7 +35,8 @@
 			<Button
 				bind:ref={trigger}
 				variant="ghost"
-				size="icon-xs"
+				size="icon-sm"
+				shape="pill"
 				aria-label="Timeline sidebar"
 				aria-controls={panelId}
 				aria-expanded={open}
@@ -66,7 +67,7 @@
 		>
 			<Sheet.Header>
 				<Tabs.Root value="health">
-					<Tabs.List class="h-8 w-full" aria-label="Timeline insights">
+					<Tabs.List variant="capsule" class="h-8" aria-label="Timeline insights">
 						<Tabs.Trigger value="health">Health</Tabs.Trigger>
 						<Tabs.Trigger value="leads">Leads</Tabs.Trigger>
 					</Tabs.List>
