@@ -36,6 +36,8 @@
 		//
 		// Stroke around dots/marks when hovering
 		"[&_.lc-highlight-point]:stroke-transparent",
+		// Solid dots: React and Vue draw the same markers without an outline
+		"[&_.lc-point]:stroke-0",
 		// override the default stroke color of lines
 		"[&_.lc-line]:stroke-border/50",
 

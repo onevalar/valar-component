@@ -24,7 +24,7 @@ const forwardedProps = useForwardProps(delegatedProps);
 		:class="
 			cn(
 				buttonVariants({ variant: 'ghost' }),
-				'cn-calendar-day size-(--cell-size) cursor-default rounded-(--cell-radius) p-0 font-normal data-outside-view:not-data-selected:text-(color:--calendar-date-muted) data-unavailable:line-through data-disabled:opacity-50',
+				'cn-calendar-day size-(--cell-size) cursor-default rounded-(--cell-radius) bg-clip-border p-0 text-[13px]/none font-normal data-outside-view:not-data-selected:text-(color:--calendar-date-muted) data-unavailable:line-through data-disabled:opacity-50',
 				props.class
 			)
 		"

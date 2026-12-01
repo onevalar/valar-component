@@ -194,11 +194,22 @@ function Calendar({
 				DayButton: ({ className, ...dayProps }) => (
 					<CalendarDayButton
 						locale={locale}
+						range={props.mode === "range"}
 						data-today={dayProps.modifiers.today ? "" : undefined}
 						data-selected={dayProps.modifiers.selected ? "" : undefined}
 						data-outside-month={dayProps.modifiers.outside ? "" : undefined}
 						data-disabled={dayProps.modifiers.disabled ? "" : undefined}
-						className={cn(props.mode !== "range" && "cn-calendar-day", className)}
+						className={cn(
+							props.mode !== "range" && "cn-calendar-day",
+							// Keep the Svelte reference metrics: 13px text on a 1× line box.
+							// A later text-* utility would otherwise drop leading-none in the merge.
+							"text-[13px]/none",
+							// Range mode skips cn-calendar-day, so outside days need the muted
+							// colour here to match the single calendar and the other frameworks.
+							props.mode === "range" &&
+								"data-[outside-month]:not-data-selected:text-muted-foreground",
+							className
+						)}
 						{...dayProps}
 					/>
 				),
@@ -223,8 +234,9 @@ function CalendarDayButton({
 	day,
 	modifiers,
 	locale,
+	range = false,
 	...props
-}: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale> }) {
+}: React.ComponentProps<typeof DayButton> & { locale?: Partial<Locale>; range?: boolean }) {
 	const defaultClassNames = getDefaultClassNames();
 
 	const ref = React.useRef<HTMLButtonElement>(null);
@@ -249,7 +261,16 @@ function CalendarDayButton({
 			data-range-end={modifiers.range_end}
 			data-range-middle={modifiers.range_middle}
 			className={cn(
-				"cn-calendar-day-button relative isolate z-10 flex size-(--cell-size) max-w-full flex-col gap-1 rounded-(--cell-radius) border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-1 group-data-[focused=true]/day:ring-ring/50 group-data-[focused=true]/day:ring-inset data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-middle=true]:hover:bg-accent data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground dark:data-[range-middle=true]:hover:bg-accent [&>span]:text-xs [&>span]:opacity-70",
+				"cn-calendar-day-button relative isolate z-10 flex size-(--cell-size) max-w-full flex-col gap-1 rounded-(--cell-radius) border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-1 group-data-[focused=true]/day:ring-ring/50 group-data-[focused=true]/day:ring-inset data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-accent data-[range-middle=true]:text-accent-foreground data-[range-middle=true]:hover:bg-accent data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-(--calendar-date-accent) data-[selected-single=true]:text-(color:--calendar-date-accent-text) dark:hover:text-foreground dark:data-[range-middle=true]:hover:bg-accent [&>span]:text-xs [&>span]:opacity-70",
+				// The Svelte range reference uses tabular figures so day numbers keep a
+				// stable column width; the single calendar stays proportional.
+				range && "tabular-nums",
+				// ...and inherits the page foreground instead of the button ink, which
+				// the Svelte range day does by not setting a colour at all.
+				range && "text-foreground",
+				// Paint the day background under the transparent border, as the Svelte
+				// reference does; padding-box clipping shrinks the selected circle by 2px.
+				"bg-clip-border",
 				defaultClassNames.day,
 				className
 			)}

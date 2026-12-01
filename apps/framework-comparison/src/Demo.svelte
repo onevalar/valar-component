@@ -172,6 +172,7 @@
 							x="index"
 							yDomain={[0, 40]}
 							points={{ r: 3 }}
+							padding={{ top: 12, right: 4, bottom: 20, left: 20 }}
 							series={[{ key: "value", label: "用量", color: chartConfig.value.color }]}
 							props={{
 								spline: { curve: curveLinear, motion: "none", strokeWidth: 2 },

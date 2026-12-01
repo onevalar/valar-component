@@ -240,10 +240,10 @@ function FirstBatch({ disabled, reset }: { disabled: boolean; reset: () => void 
 					<LineChart
 						accessibilityLayer
 						data={fixture.chart}
-						margin={{ top: 4, right: 15, bottom: 0, left: 0 }}
+						margin={{ top: 12, right: 4, bottom: 0, left: 0 }}
 					>
 						<CartesianGrid vertical={false} />
-						<XAxis dataKey="label" tickLine={false} axisLine={false} height={20} tickMargin={0} />
+						<XAxis dataKey="label" tickLine={false} axisLine={false} height={20} tickMargin={0.5} />
 						<YAxis
 							domain={[0, 40]}
 							tickLine={false}
@@ -251,6 +251,7 @@ function FirstBatch({ disabled, reset }: { disabled: boolean; reset: () => void 
 							axisLine={false}
 							width={20}
 							tickMargin={4}
+							tick={{ dy: -0.8 }}
 						/>
 						<ChartTooltip content={<ChartTooltipContent hideLabel />} />
 						<Line

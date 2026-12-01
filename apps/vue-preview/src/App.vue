@@ -213,6 +213,10 @@ onMounted(async () => {
 						:height="220"
 						:y-domain="[0, 40]"
 						:duration="reducedMotion ? 0 : 300"
+						:auto-margin="false"
+						:margin="{ top: 12, right: 4, bottom: 20, left: 20 }"
+						:bleed="{ top: 0, right: 0, bottom: 0, left: 0 }"
+						:clip-path-extend="4"
 					>
 						<VisLine
 							:x="x"
@@ -229,6 +233,9 @@ onMounted(async () => {
 							:grid-line="false"
 							:domain-line="false"
 							:tick-line="false"
+							:label-margin="4"
+							:tick-size="0"
+							:tick-padding="5"
 						/>
 						<VisAxis
 							type="y"
@@ -236,6 +243,9 @@ onMounted(async () => {
 							:grid-line="true"
 							:domain-line="false"
 							:tick-line="false"
+							:label-margin="4"
+							:tick-size="0"
+							:tick-padding="4"
 						/>
 						<ChartTooltip />
 						<ChartCrosshair :template="tooltipTemplate" color="var(--chart-2)" />
