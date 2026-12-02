@@ -15,6 +15,7 @@
 		id,
 		mobileTitle = "侧边栏",
 		mobileCloseButton = true,
+		mobileCloseLabel,
 		mobileDescription = "显示移动端侧边栏。",
 		...restProps
 	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
@@ -25,6 +26,7 @@
 		mobileTitle?: string;
 		/** Set false when the mobile header supplies its own close button. */
 		mobileCloseButton?: boolean;
+		mobileCloseLabel?: string;
 		mobileDescription?: string;
 	} = $props();
 
@@ -61,6 +63,7 @@
 			style="--sidebar-width: {SIDEBAR_WIDTH_MOBILE};"
 			{side}
 			showCloseButton={mobileCloseButton}
+			closeLabel={mobileCloseLabel}
 			onCloseAutoFocus={(event) => {
 				const opener = sidebar.mobileOpener;
 				sidebar.mobileOpener = null;

@@ -1,13 +1,26 @@
 <script lang="ts">
 	import * as Select from "$lib/registry/ui/select/index.js";
 
-	const fruits = [
-		{ value: "apple", label: "Apple" },
-		{ value: "banana", label: "Banana" },
-		{ value: "blueberry", label: "Blueberry" },
-		{ value: "grapes", label: "Grapes", disabled: true },
-		{ value: "pineapple", label: "Pineapple" },
-	];
+	let {
+		lockedFruit = "Locked fruit",
+		managedByYourWorkspace = "Managed by your workspace.",
+		availableFruit = "Available fruit",
+		selectAFruit = "Select a fruit",
+		availableFruitOptions = "Available fruit options",
+		apple = "Apple",
+		banana = "Banana",
+		blueberry = "Blueberry",
+		grapes = "Grapes",
+		pineapple = "Pineapple",
+	} = $props();
+
+	const fruits = $derived([
+		{ value: "apple", label: apple },
+		{ value: "banana", label: banana },
+		{ value: "blueberry", label: blueberry },
+		{ value: "grapes", label: grapes, disabled: true },
+		{ value: "pineapple", label: pineapple },
+	]);
 
 	const id = $props.id();
 	let value = $state("");
@@ -15,16 +28,16 @@
 
 <div class="flex w-full max-w-48 flex-col gap-3">
 	<Select.Root type="single" items={fruits} value="apple" disabled>
-		<Select.Trigger class="w-full" aria-label="Locked fruit" aria-describedby={id}>
+		<Select.Trigger class="w-full" aria-label={lockedFruit} aria-describedby={id}>
 			<Select.Value />
 		</Select.Trigger>
 	</Select.Root>
-	<p {id} class="text-xs text-muted-foreground">Managed by your workspace.</p>
+	<p {id} class="text-xs text-muted-foreground">{managedByYourWorkspace}</p>
 	<Select.Root type="single" items={fruits} bind:value>
-		<Select.Trigger class="w-full" aria-label="Available fruit">
-			<Select.Value placeholder="Select a fruit" />
+		<Select.Trigger class="w-full" aria-label={availableFruit}>
+			<Select.Value placeholder={selectAFruit} />
 		</Select.Trigger>
-		<Select.Content aria-label="Available fruit options">
+		<Select.Content aria-label={availableFruitOptions}>
 			{#each fruits as fruit (fruit.value)}
 				<Select.Item value={fruit.value} label={fruit.label} disabled={fruit.disabled}>
 					{fruit.label}

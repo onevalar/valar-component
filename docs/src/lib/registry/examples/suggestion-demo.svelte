@@ -6,29 +6,42 @@
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const suggestions = [
-		"Add a dark mode toggle",
-		"Fix the failing build",
-		"Write tests for the form",
-		"Upgrade to Next.js 16",
-		"Add a loading state",
-		"Find unused dependencies",
-	];
+	let {
+		askTheAgentToChange = "Ask the agent to change your code...",
+		attachFiles = "Attach files",
+		sendLabel = "Send",
+		addADarkModeToggle = "Add a dark mode toggle",
+		fixTheFailingBuild = "Fix the failing build",
+		writeTestsForTheForm = "Write tests for the form",
+		upgradeToNextJs16 = "Upgrade to Next.js 16",
+		addALoadingState = "Add a loading state",
+		findUnusedDependencies = "Find unused dependencies",
+		addedAModetoggleToThe = "Added a ModeToggle to the site header. It calls setTheme from next-themes.",
+		theBuildFailedOnA = "The build failed on a missing import in app/page.tsx. I added it and the build passes.",
+		addedFourTestsInSignup = "Added four tests in signup-form.test.tsx. They cover the empty, invalid and valid states.",
+		ranTheCodemodAndBumped = "Ran the codemod and bumped next to 16. Two routes needed async params, so I updated them.",
+		addedALoadingTsxTo = "Added a loading.tsx to the dashboard route. It shows skeletons while the data loads.",
+		threePackagesAreNotImported = "Three packages are not imported anywhere: lodash, moment and classnames. Should I remove them?",
+		thisDemoOnlyKnowsThe = "This demo only knows the suggestions. Pick one.",
+	} = $props();
 
-	const replies: Record<string, string> = {
-		"Add a dark mode toggle":
-			"Added a ModeToggle to the site header. It calls setTheme from next-themes.",
-		"Fix the failing build":
-			"The build failed on a missing import in app/page.tsx. I added it and the build passes.",
-		"Write tests for the form":
-			"Added four tests in signup-form.test.tsx. They cover the empty, invalid and valid states.",
-		"Upgrade to Next.js 16":
-			"Ran the codemod and bumped next to 16. Two routes needed async params, so I updated them.",
-		"Add a loading state":
-			"Added a loading.tsx to the dashboard route. It shows skeletons while the data loads.",
-		"Find unused dependencies":
-			"Three packages are not imported anywhere: lodash, moment and classnames. Should I remove them?",
-	};
+	const suggestions = $derived([
+		addADarkModeToggle,
+		fixTheFailingBuild,
+		writeTestsForTheForm,
+		upgradeToNextJs16,
+		addALoadingState,
+		findUnusedDependencies,
+	]);
+
+	const replies: Record<string, string> = $derived({
+		[addADarkModeToggle]: addedAModetoggleToThe,
+		[fixTheFailingBuild]: theBuildFailedOnA,
+		[writeTestsForTheForm]: addedFourTestsInSignup,
+		[upgradeToNextJs16]: ranTheCodemodAndBumped,
+		[addALoadingState]: addedALoadingTsxTo,
+		[findUnusedDependencies]: threePackagesAreNotImported,
+	});
 
 	let text = $state("");
 	let turn = $state<{ prompt: string; reply: string } | null>(null);
@@ -38,7 +51,7 @@
 	function send(prompt: string) {
 		turn = {
 			prompt,
-			reply: replies[prompt] ?? "This demo only knows the suggestions. Pick one.",
+			reply: replies[prompt] ?? thisDemoOnlyKnowsThe,
 		};
 		text = "";
 	}
@@ -88,7 +101,7 @@
 			<InputGroup.Root appearance="composer">
 				<InputGroup.Textarea
 					bind:value={text}
-					placeholder="Ask the agent to change your code..."
+					placeholder={askTheAgentToChange}
 					rows={2}
 					onkeydown={(event) => {
 						if (event.key === "Enter" && !event.shiftKey) {
@@ -104,7 +117,7 @@
 							shape="pill"
 							variant="ghost"
 							class="size-6 rounded-full p-0 text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-3.5"
-							aria-label="Attach files"
+							aria-label={attachFiles}
 						>
 							<PlusIcon />
 						</InputGroup.Button>
@@ -115,7 +128,7 @@
 							variant="default"
 							class="size-6 rounded-full bg-primary p-0 text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 [&_svg]:size-3.5"
 							disabled={!canSend}
-							aria-label="Send"
+							aria-label={sendLabel}
 						>
 							<ArrowUpIcon />
 						</InputGroup.Button>

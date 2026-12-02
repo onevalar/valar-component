@@ -4,6 +4,13 @@
 	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
 	import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
+
+	let {
+		ranPnpmInstall = "Ran pnpm install",
+		failedToRunPnpmLint = "Failed to run pnpm lint",
+		runningPnpmBuild = "Running pnpm build",
+		runPnpmTest = "Run pnpm test",
+	} = $props();
 </script>
 
 <Trace.Root class="max-w-sm">
@@ -11,24 +18,24 @@
 		<Trace.Icon>
 			<CircleCheckIcon />
 		</Trace.Icon>
-		<Trace.Title>Ran pnpm install</Trace.Title>
+		<Trace.Title>{ranPnpmInstall}</Trace.Title>
 	</Trace.Line>
 	<Trace.Line status="error">
 		<Trace.Icon>
 			<CircleAlertIcon />
 		</Trace.Icon>
-		<Trace.Title>Failed to run pnpm lint</Trace.Title>
+		<Trace.Title>{failedToRunPnpmLint}</Trace.Title>
 	</Trace.Line>
 	<Trace.Line status="running">
 		<Trace.Icon>
 			<LoaderCircleIcon class="animate-spin" />
 		</Trace.Icon>
-		<Trace.Title>Running pnpm build</Trace.Title>
+		<Trace.Title>{runningPnpmBuild}</Trace.Title>
 	</Trace.Line>
 	<Trace.Line status="pending">
 		<Trace.Icon>
 			<CircleIcon />
 		</Trace.Icon>
-		<Trace.Title>Run pnpm test</Trace.Title>
+		<Trace.Title>{runPnpmTest}</Trace.Title>
 	</Trace.Line>
 </Trace.Root>

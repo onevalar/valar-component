@@ -2,11 +2,12 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="Simple">
 	<Field.Field>
-		<Field.Label for="simple">Simple</Field.Label>
+		<Field.Label for="simple">{previewCopy("Simple", "简单示例")}</Field.Label>
 		<InputOTP.Root id="simple" maxlength={6}>
 			{#snippet children({ cells })}
 				<InputOTP.Group>

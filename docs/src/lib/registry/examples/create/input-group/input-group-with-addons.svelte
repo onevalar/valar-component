@@ -3,12 +3,15 @@
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="With Addons">
 	<Field.Group>
 		<Field.Field>
-			<Field.Label for="input-icon-left-05">Addon (inline-start)</Field.Label>
+			<Field.Label for="input-icon-left-05"
+				>{previewCopy("Addon (inline-start)", "附加项（inline-start）")}</Field.Label
+			>
 			<InputGroup.Root>
 				<InputGroup.Input id="input-icon-left-05" />
 				<InputGroup.Addon>
@@ -24,7 +27,9 @@
 			</InputGroup.Root>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-icon-right-07">Addon (inline-end)</Field.Label>
+			<Field.Label for="input-icon-right-07"
+				>{previewCopy("Addon (inline-end)", "附加项（inline-end）")}</Field.Label
+			>
 			<InputGroup.Root>
 				<InputGroup.Input id="input-icon-right-07" />
 				<InputGroup.Addon align="inline-end">
@@ -39,7 +44,12 @@
 			</InputGroup.Root>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-icon-both-09">Addon (inline-start and inline-end)</Field.Label>
+			<Field.Label for="input-icon-both-09"
+				>{previewCopy(
+					"Addon (inline-start and inline-end)",
+					"附加项（inline-start 和 inline-end）"
+				)}</Field.Label
+			>
 			<InputGroup.Root>
 				<InputGroup.Input id="input-icon-both-09" />
 				<InputGroup.Addon>
@@ -65,11 +75,13 @@
 			</InputGroup.Root>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-addon-20">Addon (block-start)</Field.Label>
+			<Field.Label for="input-addon-20"
+				>{previewCopy("Addon (block-start)", "附加项（block-start）")}</Field.Label
+			>
 			<InputGroup.Root class="h-auto">
 				<InputGroup.Input id="input-addon-20" />
 				<InputGroup.Addon align="block-start">
-					<InputGroup.Text>First Name</InputGroup.Text>
+					<InputGroup.Text>{previewCopy("First Name", "名字")}</InputGroup.Text>
 					<IconPlaceholder
 						lucide="InfoIcon"
 						tabler="IconInfoCircle"
@@ -82,11 +94,13 @@
 			</InputGroup.Root>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-addon-21">Addon (block-end)</Field.Label>
+			<Field.Label for="input-addon-21"
+				>{previewCopy("Addon (block-end)", "附加项（block-end）")}</Field.Label
+			>
 			<InputGroup.Root class="h-auto">
 				<InputGroup.Input id="input-addon-21" />
 				<InputGroup.Addon align="block-end">
-					<InputGroup.Text>20/240 characters</InputGroup.Text>
+					<InputGroup.Text>{previewCopy("20/240 characters", "20/240 字符")}</InputGroup.Text>
 					<IconPlaceholder
 						lucide="InfoIcon"
 						tabler="IconInfoCircle"
@@ -99,7 +113,8 @@
 			</InputGroup.Root>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-icon-both-10">Multiple Icons</Field.Label>
+			<Field.Label for="input-icon-both-10">{previewCopy("Multiple Icons", "多个图标")}</Field.Label
+			>
 			<InputGroup.Root>
 				<InputGroup.Input id="input-icon-both-10" />
 				<InputGroup.Addon align="inline-end">
@@ -110,7 +125,11 @@
 						phosphor="StarIcon"
 						remixicon="RiStarLine"
 					/>
-					<InputGroup.Button aria-label="Copy" size="icon-xs" onclick={() => {}}>
+					<InputGroup.Button
+						aria-label={previewCopy("Copy", "复制")}
+						size="icon-xs"
+						onclick={() => {}}
+					>
 						<IconPlaceholder
 							lucide="CopyIcon"
 							tabler="IconCopy"
@@ -133,7 +152,7 @@
 			</InputGroup.Root>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-description-10">Description</Field.Label>
+			<Field.Label for="input-description-10">{previewCopy("Description", "说明")}</Field.Label>
 			<InputGroup.Root>
 				<InputGroup.Input id="input-description-10" />
 				<InputGroup.Addon align="inline-end">
@@ -146,20 +165,25 @@
 					/>
 				</InputGroup.Addon>
 			</InputGroup.Root>
-			<Field.Description>This is a description of the input group.</Field.Description>
+			<Field.Description
+				>{previewCopy(
+					"This is a description of the input group.",
+					"这是输入组的说明。"
+				)}</Field.Description
+			>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-label-10">Label</Field.Label>
+			<Field.Label for="input-label-10">{previewCopy("Label", "标签")}</Field.Label>
 			<InputGroup.Root>
 				<InputGroup.Addon>
-					<Field.Label for="input-label-10">Label</Field.Label>
+					<Field.Label for="input-label-10">{previewCopy("Label", "标签")}</Field.Label>
 				</InputGroup.Addon>
 				<InputGroup.Input id="input-label-10" />
 			</InputGroup.Root>
 			<InputGroup.Root>
-				<InputGroup.Input id="input-optional-12" aria-label="Optional" />
+				<InputGroup.Input id="input-optional-12" aria-label={previewCopy("Optional", "可选")} />
 				<InputGroup.Addon align="inline-end">
-					<InputGroup.Text>(optional)</InputGroup.Text>
+					<InputGroup.Text>{previewCopy("(optional)", "（可选）")}</InputGroup.Text>
 				</InputGroup.Addon>
 			</InputGroup.Root>
 		</Field.Field>

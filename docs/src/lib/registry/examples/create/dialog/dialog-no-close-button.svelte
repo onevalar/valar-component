@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -8,20 +9,23 @@
 	<Dialog.Root>
 		<Dialog.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" {...props}>No Close Button</Button>
+				<Button variant="outline" {...props}>{previewCopy("No Close Button", "无关闭按钮")}</Button>
 			{/snippet}
 		</Dialog.Trigger>
 		<Dialog.Content showCloseButton={false}>
 			<Dialog.Header>
-				<Dialog.Title>No Close Button</Dialog.Title>
+				<Dialog.Title>{previewCopy("No Close Button", "无关闭按钮")}</Dialog.Title>
 				<Dialog.Description>
-					This dialog doesn&apos;t have a close button in the top-right corner.
+					{previewCopy(
+						"This dialog doesn't have a close button in the top-right corner.",
+						"此对话框的右上角没有关闭按钮。"
+					)}
 				</Dialog.Description>
 			</Dialog.Header>
 			<Dialog.Footer>
 				<Dialog.Close>
 					{#snippet child({ props })}
-						<Button variant="outline" {...props}>Close</Button>
+						<Button variant="outline" {...props}>{previewCopy("Close", "关闭")}</Button>
 					{/snippet}
 				</Dialog.Close>
 			</Dialog.Footer>

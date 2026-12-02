@@ -3,6 +3,13 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	let {
+		ranGitStatusShort = "Ran git status --short",
+		failedToRunPnpmDev = "Failed to run pnpm dev",
+		deniedRmRfDist = "Denied rm -rf dist",
+		runningPnpmTest = "Running pnpm test",
+	} = $props();
+
 	const status = ` M app/api/chat/route.ts
  M components/chat.tsx`;
 </script>
@@ -14,7 +21,7 @@
 				<Trace.Icon>
 					<TerminalIcon />
 				</Trace.Icon>
-				<Trace.Title>Ran git status --short</Trace.Title>
+				<Trace.Title>{ranGitStatusShort}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -29,7 +36,7 @@
 				<Trace.Icon>
 					<TerminalIcon />
 				</Trace.Icon>
-				<Trace.Title>Failed to run pnpm dev</Trace.Title>
+				<Trace.Title>{failedToRunPnpmDev}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -42,12 +49,12 @@
 		<Trace.Icon>
 			<TerminalIcon />
 		</Trace.Icon>
-		<Trace.Title>Denied rm -rf dist</Trace.Title>
+		<Trace.Title>{deniedRmRfDist}</Trace.Title>
 	</Trace.Line>
 	<Trace.Line status="running">
 		<Trace.Icon>
 			<TerminalIcon />
 		</Trace.Icon>
-		<Trace.Title>Running pnpm test</Trace.Title>
+		<Trace.Title>{runningPnpmTest}</Trace.Title>
 	</Trace.Line>
 </Trace.Root>

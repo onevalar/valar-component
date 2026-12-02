@@ -2,6 +2,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
 	import { getFont, getStyle } from "$lib/registry/config.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 
 	const designSystem = useDesignSystem();
 	const currentFont = $derived(getFont(designSystem.font));
@@ -30,8 +31,10 @@
 				{currentStyle?.title ?? "Vega"} - {currentFont?.title ?? "Inter"}
 			</div>
 			<div class="line-clamp-2 text-base text-muted-foreground">
-				Designers love packing quirky glyphs into test phrases. This is a preview of the typography
-				styles.
+				{previewCopy(
+					"Designers love packing quirky glyphs into test phrases. This is a preview of the typography styles.",
+					"排版测试通常选用字形丰富的短句。这里展示的是当前字体和排版效果。"
+				)}
 			</div>
 		</div>
 		<div class="grid grid-cols-6 gap-3">

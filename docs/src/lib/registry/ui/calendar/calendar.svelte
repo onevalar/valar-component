@@ -34,7 +34,7 @@
 		weekdayFormat = "short",
 		buttonVariant = "ghost",
 		captionLayout = "label",
-		locale = "zh-CN",
+		locale: suppliedLocale,
 		weekStartsOn = 1,
 		months: monthsProp,
 		years,
@@ -57,6 +57,8 @@
 		showWeekNumbers?: boolean;
 	} = $props();
 
+	const locale = $derived(suppliedLocale ?? "zh-CN");
+	const chineseNavigation = $derived(/^zh(?:-|$)/i.test(suppliedLocale ?? ""));
 	const projectDate = $derived(appearance === "project-date");
 	const appearanceClass = $derived(projectDate && "cn-calendar-project-date");
 	// The column header centers its band horizontally; the grid sizes it vertically.
@@ -106,8 +108,14 @@ get along, so we shut typescript up by casting `value` to `never`.
 	{#snippet children({ months, weekdays })}
 		<CalendarMonths>
 			<CalendarNav data-slot="calendar-nav">
-				<CalendarPrevButton variant={buttonVariant} />
-				<CalendarNextButton variant={buttonVariant} />
+				<CalendarPrevButton
+					variant={buttonVariant}
+					aria-label={chineseNavigation ? "上个月" : undefined}
+				/>
+				<CalendarNextButton
+					variant={buttonVariant}
+					aria-label={chineseNavigation ? "下个月" : undefined}
+				/>
 			</CalendarNav>
 			{#each months as month, monthIndex (month)}
 				<CalendarMonth

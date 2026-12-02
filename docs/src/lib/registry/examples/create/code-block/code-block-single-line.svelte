@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -17,9 +18,13 @@
 	<div class="flex flex-col gap-4">
 		<CodeBlock.Root>
 			<CodeBlock.Header>
-				<CodeBlock.Title>Install</CodeBlock.Title>
+				<CodeBlock.Title>{previewCopy("Install", "安装")}</CodeBlock.Title>
 				<CodeBlock.Actions>
-					<CodeBlock.CopyButton value="pnpm --filter @valar/svelte-cli start add code-block" />
+					<CodeBlock.CopyButton
+						copyLabel={previewCopy("Copy", "复制")}
+						copiedLabel={previewCopy("Copied", "已复制")}
+						value="pnpm --filter @valar/svelte-cli start add code-block"
+					/>
 				</CodeBlock.Actions>
 			</CodeBlock.Header>
 			<CodeBlock.Content>

@@ -3,7 +3,17 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 
-	const settings = ["Profile", "Preferences", "Notifications"];
+	let {
+		searchText = "Search...",
+		profile = "Profile",
+		clearSearch = "Clear search",
+		preferences = "Preferences",
+		searchSettings = "Search settings",
+		notifications = "Notifications",
+		noMatchingSettings = "No matching settings",
+	} = $props();
+
+	const settings = $derived([profile, preferences, notifications]);
 	const resultsId = $props.id();
 	let query = $state("");
 	let input = $state<HTMLInputElement | null>(null);
@@ -23,9 +33,9 @@
 			bind:ref={input}
 			bind:value={query}
 			type="search"
-			aria-label="Search settings"
+			aria-label={searchSettings}
 			aria-controls={resultsId}
-			placeholder="Search..."
+			placeholder={searchText}
 			onkeydown={(event) => {
 				if (event.key === "Escape" && query) {
 					event.preventDefault();
@@ -37,11 +47,7 @@
 		<InputGroup.Addon aria-hidden="true"><SearchIcon /></InputGroup.Addon>
 		<InputGroup.Addon align="inline-end">
 			{#if query}
-				<InputGroup.Button
-					size="icon-xs"
-					aria-label="Clear search"
-					onclick={clear}
-				>
+				<InputGroup.Button size="icon-xs" aria-label={clearSearch} onclick={clear}>
 					<XIcon class="size-3" />
 				</InputGroup.Button>
 			{/if}
@@ -55,7 +61,7 @@
 				{/each}
 			</ul>
 		{:else}
-			<p>No matching settings</p>
+			<p>{noMatchingSettings}</p>
 		{/if}
 	</div>
 </div>

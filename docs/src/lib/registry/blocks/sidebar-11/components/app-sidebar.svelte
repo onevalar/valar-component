@@ -43,13 +43,17 @@
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import type { ComponentProps } from "svelte";
 
-	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
+	let {
+		chinese = false,
+		ref = $bindable(null),
+		...restProps
+	}: ComponentProps<typeof Sidebar.Root> & { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Root bind:ref {...restProps}>
 	<Sidebar.Content>
 		<Sidebar.Group>
-			<Sidebar.GroupLabel>Changes</Sidebar.GroupLabel>
+			<Sidebar.GroupLabel>{chinese ? "更改" : "Changes"}</Sidebar.GroupLabel>
 			<Sidebar.GroupContent>
 				<Sidebar.Menu>
 					{#each data.changes as item, index (index)}
@@ -65,7 +69,7 @@
 			</Sidebar.GroupContent>
 		</Sidebar.Group>
 		<Sidebar.Group>
-			<Sidebar.GroupLabel>Files</Sidebar.GroupLabel>
+			<Sidebar.GroupLabel>{chinese ? "文件" : "Files"}</Sidebar.GroupLabel>
 			<Sidebar.GroupContent>
 				<Sidebar.Menu>
 					{#each data.tree as item, index (index)}
@@ -75,7 +79,10 @@
 			</Sidebar.GroupContent>
 		</Sidebar.Group>
 	</Sidebar.Content>
-	<Sidebar.Rail />
+	<Sidebar.Rail
+		aria-label={chinese ? "切换侧边栏" : "Toggle sidebar"}
+		title={chinese ? "切换侧边栏" : "Toggle sidebar"}
+	/>
 </Sidebar.Root>
 
 <!-- eslint-disable-next-line @typescript-eslint/no-explicit-any -->

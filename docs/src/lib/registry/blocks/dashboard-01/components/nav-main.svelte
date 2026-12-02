@@ -5,7 +5,10 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { Icon } from "@tabler/icons-svelte";
 
-	let { items }: { items: { title: string; url: string; icon?: Icon }[] } = $props();
+	let {
+		chinese = false,
+		items,
+	}: { items: { title: string; url: string; icon?: Icon }[] } & { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Group>
@@ -14,13 +17,13 @@
 			<Sidebar.MenuItem class="flex items-center gap-2">
 				<Sidebar.MenuButton
 					class="min-w-8 bg-primary text-primary-foreground duration-200 ease-linear hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground"
-					tooltipContent="Quick create"
+					tooltipContent={chinese ? "快速创建" : "Quick create"}
 				>
 					<CirclePlusFilledIcon />
-					<span>Quick Create</span>
+					<span>{chinese ? "快速创建" : "Quick Create"}</span>
 				</Sidebar.MenuButton>
 				<Button
-					aria-label="Inbox"
+					aria-label={chinese ? "收件箱" : "Inbox"}
 					size="icon-sm"
 					class="group-data-[collapsible=icon]:opacity-0"
 					variant="outline"

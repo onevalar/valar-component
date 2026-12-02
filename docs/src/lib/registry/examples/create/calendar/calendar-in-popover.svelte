@@ -4,6 +4,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="In Popover">
@@ -19,12 +20,12 @@
 						remixicon="RiCalendarLine"
 						data-icon="inline-start"
 					/>
-					Open Calendar
+					{previewCopy("Open Calendar", "打开日历")}
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
 		<Popover.Content class="w-auto p-0" align="start">
-			<Calendar type="single" />
+			<Calendar locale={previewCopy("en-US", "zh-CN")} type="single" />
 		</Popover.Content>
 	</Popover.Root>
 </Example>

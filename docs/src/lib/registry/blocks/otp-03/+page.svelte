@@ -1,6 +1,8 @@
-<script>
+<script lang="ts">
 	import GalleryVerticalEndIcon from "@lucide/svelte/icons/gallery-vertical-end";
 	import OTPForm from "./components/otp-form.svelte";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <div class="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
@@ -13,6 +15,6 @@
 			</div>
 			Acme Inc.
 		</a>
-		<OTPForm />
+		<OTPForm {chinese} />
 	</div>
 </div>

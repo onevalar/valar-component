@@ -7,39 +7,60 @@
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
 
-	const deliveryTimes = [
+	const defaultCopy = {
+		openDrawer: "Open Drawer",
+		pickADeliveryTime: "Pick a delivery time",
+		weLlPrepareYourOrderAs: "We'll prepare your order as soon as possible.",
+		confirmDeliveryTime: "Confirm Delivery Time",
+		cancel: "Cancel",
+		standardDelivery: "Standard delivery",
+		label2535MinDriverAssignedNow: "25–35 min · Driver assigned now",
+		fastest: "Fastest",
+		label500Pm515Pm: "5:00 PM – 5:15 PM",
+		prepStartsAt445Pm: "Prep starts at 4:45 PM",
+		label530Pm545Pm: "5:30 PM – 5:45 PM",
+		goodIfYouReHeadingHome: "Good if you're heading home",
+		label600Pm615Pm: "6:00 PM – 6:15 PM",
+		mostPopularHighDemand: "Most popular · High demand",
+		label630Pm645Pm: "6:30 PM – 6:45 PM",
+		lastSlotBeforeKitchenCloses: "Last slot before kitchen closes",
+		deliveryTimeConfirmed: "Delivery time confirmed",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const deliveryTimes = $derived([
 		{
 			value: "asap",
 			id: "delivery-asap",
-			label: "Standard delivery",
-			description: "25–35 min · Driver assigned now",
-			badge: "Fastest",
+			label: copy.standardDelivery,
+			description: copy.label2535MinDriverAssignedNow,
+			badge: copy.fastest,
 		},
 		{
 			value: "5-00",
 			id: "delivery-5-00",
-			label: "5:00 PM – 5:15 PM",
-			description: "Prep starts at 4:45 PM",
+			label: copy.label500Pm515Pm,
+			description: copy.prepStartsAt445Pm,
 		},
 		{
 			value: "5-30",
 			id: "delivery-5-30",
-			label: "5:30 PM – 5:45 PM",
-			description: "Good if you're heading home",
+			label: copy.label530Pm545Pm,
+			description: copy.goodIfYouReHeadingHome,
 		},
 		{
 			value: "6-00",
 			id: "delivery-6-00",
-			label: "6:00 PM – 6:15 PM",
-			description: "Most popular · High demand",
+			label: copy.label600Pm615Pm,
+			description: copy.mostPopularHighDemand,
 		},
 		{
 			value: "6-30",
 			id: "delivery-6-30",
-			label: "6:30 PM – 6:45 PM",
-			description: "Last slot before kitchen closes",
+			label: copy.label630Pm645Pm,
+			description: copy.lastSlotBeforeKitchenCloses,
 		},
-	];
+	]);
 
 	let open = $state(false);
 	let deliveryTime = $state("asap");
@@ -53,18 +74,19 @@
 		}
 
 		open = false;
-		toast("Delivery time confirmed", {
+		toast(copy.deliveryTimeConfirmed, {
 			description: selected.label,
 		});
 	}
 </script>
 
 <Drawer.Root bind:open direction={isMobile.current ? "bottom" : "right"}>
-	<Drawer.Trigger class={buttonVariants({ variant: "secondary" })}>Open Drawer</Drawer.Trigger>
+	<Drawer.Trigger class={buttonVariants({ variant: "secondary" })}>{copy.openDrawer}</Drawer.Trigger
+	>
 	<Drawer.Content>
 		<Drawer.Header>
-			<Drawer.Title>Pick a delivery time</Drawer.Title>
-			<Drawer.Description>We&apos;ll prepare your order as soon as possible.</Drawer.Description>
+			<Drawer.Title>{copy.pickADeliveryTime}</Drawer.Title>
+			<Drawer.Description>{copy.weLlPrepareYourOrderAs}</Drawer.Description>
 		</Drawer.Header>
 		<div class="flex-1 overflow-y-auto p-4">
 			<RadioGroup.Root bind:value={deliveryTime} class="gap-2">
@@ -87,8 +109,8 @@
 			</RadioGroup.Root>
 		</div>
 		<Drawer.Footer>
-			<Button onclick={handleConfirm}>Confirm Delivery Time</Button>
-			<Drawer.Close class={buttonVariants({ variant: "outline" })}>Cancel</Drawer.Close>
+			<Button onclick={handleConfirm}>{copy.confirmDeliveryTime}</Button>
+			<Drawer.Close class={buttonVariants({ variant: "outline" })}>{copy.cancel}</Drawer.Close>
 		</Drawer.Footer>
 	</Drawer.Content>
 </Drawer.Root>

@@ -1,7 +1,19 @@
 <script lang="ts">
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { NumberField } from "$lib/registry/ui/number-field/index.js";
-	let result = $state("尚未提交");
+
+	let {
+		submit = "Submit",
+		reset = "Reset",
+		notSubmitted = "Not submitted",
+		try123456 = "Try 1.234,56 €",
+		amountRequired = "Amount (required)",
+		decrementLabel = "Decrease",
+		incrementLabel = "Increase",
+		invalidMessage = "Enter a valid number.",
+	} = $props();
+
+	let result = $state<string>();
 </script>
 
 <form
@@ -11,8 +23,11 @@
 		result = JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)));
 	}}
 >
-	<label for="number-amount" class="text-sm font-medium">金额 / Amount（必填）</label>
+	<label for="number-amount" class="text-sm font-medium">{amountRequired}</label>
 	<NumberField
+		{decrementLabel}
+		{incrementLabel}
+		{invalidMessage}
 		id="number-amount"
 		name="amount"
 		required
@@ -21,10 +36,10 @@
 		step={0.01}
 		locale="de-DE"
 		formatOptions={{ style: "currency", currency: "EUR" }}
-		placeholder="可输入 1.234,56 €"
+		placeholder={try123456}
 	/>
 	<div class="flex gap-2">
-		<Button type="submit">提交</Button><Button type="reset" variant="outline">重置</Button>
+		<Button type="submit">{submit}</Button><Button type="reset" variant="outline">{reset}</Button>
 	</div>
-	<output class="text-sm break-all text-muted-foreground">{result}</output>
+	<output class="text-sm break-all text-muted-foreground">{result ?? notSubmitted}</output>
 </form>

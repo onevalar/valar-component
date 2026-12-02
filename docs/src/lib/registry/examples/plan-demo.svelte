@@ -11,6 +11,19 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIMessage } from "ai";
 
+	let {
+		ofText = "of",
+		doneText = "done",
+		replay = "Replay",
+		runTheTypeChecker = "Run the type checker",
+		installBaseUiReact = "Install @base-ui/react",
+		renameAsChildToRender = "Rename asChild to render",
+		planMigrateToBaseUI = "Plan: migrate to Base UI",
+		replaceTheRadixImports = "Replace the Radix imports",
+		migrateTheDialogComponentsToBase = "Migrate the dialog components to Base UI.",
+		migratedDialogAndAlertDialogTheType = "Migrated Dialog and AlertDialog. The type checker passes.",
+	} = $props();
+
 	type ChatMessage = UIMessage<
 		unknown,
 		{
@@ -23,16 +36,16 @@
 
 	type PlanPart = Extract<ChatMessage["parts"][number], { type: "data-plan" }>;
 
-	const STEPS = [
-		"Install @base-ui/react",
-		"Replace the Radix imports",
-		"Rename asChild to render",
-		"Run the type checker",
-	];
+	const STEPS = $derived([
+		installBaseUiReact,
+		replaceTheRadixImports,
+		renameAsChildToRender,
+		runTheTypeChecker,
+	]);
 
 	function planAt(current: number) {
 		return {
-			title: "Plan: migrate to Base UI",
+			title: planMigrateToBaseUI,
 			steps: STEPS.map((title, index) => ({
 				title,
 				status: index < current ? "done" : index === current ? "running" : "pending",
@@ -40,21 +53,23 @@
 		} satisfies PlanPart["data"];
 	}
 
-	const script = createChat<ChatMessage>()
-		.user("Migrate the dialog components to Base UI.")
-		.assistant(({ writer }) => {
-			STEPS.forEach((_, index) => {
-				writer.data({ type: "data-plan", id: "plan", data: planAt(index) }).sleep(1200);
-			});
-			writer.data({ type: "data-plan", id: "plan", data: planAt(STEPS.length) });
-			writer.text("Migrated Dialog and AlertDialog. The type checker passes.");
-		});
+	const script = $derived(
+		createChat<ChatMessage>()
+			.user(migrateTheDialogComponentsToBase)
+			.assistant(({ writer }) => {
+				STEPS.forEach((_, index) => {
+					writer.data({ type: "data-plan", id: "plan", data: planAt(index) }).sleep(1200);
+				});
+				writer.data({ type: "data-plan", id: "plan", data: planAt(STEPS.length) });
+				writer.text(migratedDialogAndAlertDialogTheType);
+			})
+	);
 
-	const transcript = script.get();
-	const [question] = script.get(1);
-	const transport = script.transport({ delayMs: 20 });
+	const transcript = $derived(script.get());
+	const [question] = $derived(script.get(1));
+	const transport = $derived(script.transport({ delayMs: 20 }));
 
-	const chat = new Chat<ChatMessage>({ messages: transcript, transport });
+	const chat = $derived(new Chat<ChatMessage>({ messages: transcript, transport }));
 	const busy = $derived(chat.status === "submitted" || chat.status === "streaming");
 </script>
 
@@ -69,7 +84,10 @@
 				</Trace.Icon>
 				<Trace.Title>{plan.title}</Trace.Title>
 				<Trace.Description>
-					{done} of {plan.steps.length} done
+					{done}
+					{ofText}
+					{plan.steps.length}
+					{doneText}
 				</Trace.Description>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
@@ -138,7 +156,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

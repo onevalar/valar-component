@@ -1,12 +1,23 @@
 <script lang="ts">
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Carousel from "$lib/registry/ui/carousel/index.js";
+
+	const defaultCopy = {
+		carousel: "Carousel",
+		slide: "Slide",
+		previousSlide: "Previous slide",
+		nextSlide: "Next slide",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
-<Carousel.Root class="w-full max-w-[12rem] sm:max-w-xs md:max-w-sm">
+<Carousel.Root
+	aria-roledescription={copy.carousel}
+	class="w-full max-w-[12rem] sm:max-w-xs md:max-w-sm"
+>
 	<Carousel.Content class="-ms-1">
 		{#each Array(5) as _, i (i)}
-			<Carousel.Item class="basis-1/2 ps-1 lg:basis-1/3">
+			<Carousel.Item aria-roledescription={copy.slide} class="basis-1/2 ps-1 lg:basis-1/3">
 				<div class="p-1">
 					<Card.Root>
 						<Card.Content class="flex aspect-square items-center justify-center p-6">
@@ -17,6 +28,6 @@
 			</Carousel.Item>
 		{/each}
 	</Carousel.Content>
-	<Carousel.Previous />
-	<Carousel.Next />
+	<Carousel.Previous label={copy.previousSlide} />
+	<Carousel.Next label={copy.nextSlide} />
 </Carousel.Root>

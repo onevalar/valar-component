@@ -2,17 +2,18 @@
 	import { Label } from "$lib/registry/ui/label/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="Sizes">
 	<div class="flex flex-col gap-12">
 		<div class="flex items-center gap-2">
 			<Switch id="switch-size-sm" size="sm" />
-			<Label for="switch-size-sm">Small</Label>
+			<Label for="switch-size-sm">{previewCopy("Small", "小号")}</Label>
 		</div>
 		<div class="flex items-center gap-2">
 			<Switch id="switch-size-default" size="default" />
-			<Label for="switch-size-default">Default</Label>
+			<Label for="switch-size-default">{previewCopy("Default", "默认")}</Label>
 		</div>
 	</div>
 </Example>

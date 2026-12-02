@@ -7,6 +7,12 @@
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		explorer: "Explorer",
+		outline: "Outline",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] };
 
 	const fileTree: FileTreeItem[] = [
@@ -95,8 +101,8 @@
 	<Card.Header>
 		<Tabs.Root value="explorer">
 			<Tabs.List class="w-full">
-				<Tabs.Trigger value="explorer">Explorer</Tabs.Trigger>
-				<Tabs.Trigger value="settings">Outline</Tabs.Trigger>
+				<Tabs.Trigger value="explorer">{copy.explorer}</Tabs.Trigger>
+				<Tabs.Trigger value="settings">{copy.outline}</Tabs.Trigger>
 			</Tabs.List>
 		</Tabs.Root>
 	</Card.Header>

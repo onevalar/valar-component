@@ -1,53 +1,72 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+
+	const defaultCopy = {
+		open: "Open",
+		myAccount: "My Account",
+		profile: "Profile",
+		billing: "Billing",
+		settings: "Settings",
+		team: "Team",
+		inviteUsers: "Invite users",
+		email: "Email",
+		message: "Message",
+		more: "More...",
+		newTeam: "New Team",
+		support: "Support",
+		logOut: "Log out",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <DropdownMenu.Root>
-	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}>Open</DropdownMenu.Trigger>
+	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}
+		>{copy.open}</DropdownMenu.Trigger
+	>
 	<DropdownMenu.Content class="w-40" align="start">
 		<DropdownMenu.Group>
-			<DropdownMenu.Label>My Account</DropdownMenu.Label>
+			<DropdownMenu.Label>{copy.myAccount}</DropdownMenu.Label>
 			<DropdownMenu.Item>
-				Profile
+				{copy.profile}
 				<DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
-				Billing
+				{copy.billing}
 				<DropdownMenu.Shortcut>⌘B</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
-				Settings
+				{copy.settings}
 				<DropdownMenu.Shortcut>⌘S</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Group>
-			<DropdownMenu.Item>Team</DropdownMenu.Item>
+			<DropdownMenu.Item>{copy.team}</DropdownMenu.Item>
 			<DropdownMenu.Sub>
-				<DropdownMenu.SubTrigger>Invite users</DropdownMenu.SubTrigger>
+				<DropdownMenu.SubTrigger>{copy.inviteUsers}</DropdownMenu.SubTrigger>
 				<DropdownMenu.SubContent>
-					<DropdownMenu.Item>Email</DropdownMenu.Item>
-					<DropdownMenu.Item>Message</DropdownMenu.Item>
+					<DropdownMenu.Item>{copy.email}</DropdownMenu.Item>
+					<DropdownMenu.Item>{copy.message}</DropdownMenu.Item>
 					<DropdownMenu.Separator />
-					<DropdownMenu.Item>More...</DropdownMenu.Item>
+					<DropdownMenu.Item>{copy.more}</DropdownMenu.Item>
 				</DropdownMenu.SubContent>
 			</DropdownMenu.Sub>
 			<DropdownMenu.Item>
-				New Team
+				{copy.newTeam}
 				<DropdownMenu.Shortcut>⌘+T</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Group>
 			<DropdownMenu.Item>GitHub</DropdownMenu.Item>
-			<DropdownMenu.Item>Support</DropdownMenu.Item>
+			<DropdownMenu.Item>{copy.support}</DropdownMenu.Item>
 			<DropdownMenu.Item disabled>API</DropdownMenu.Item>
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Group>
 			<DropdownMenu.Item>
-				Log out
+				{copy.logOut}
 				<DropdownMenu.Shortcut>⇧⌘Q</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>

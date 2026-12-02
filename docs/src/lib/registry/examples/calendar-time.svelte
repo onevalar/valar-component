@@ -6,6 +6,13 @@
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 
+	const defaultCopy = {
+		locale: "en-US",
+		startTime: "Start Time",
+		endTime: "End Time",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const now = today(getLocalTimeZone());
 
 	let value = $state<CalendarDate | undefined>(new CalendarDate(now.year, now.month, 12));
@@ -13,12 +20,12 @@
 
 <Card.Root size="sm" class="mx-auto w-fit">
 	<Card.Content>
-		<Calendar type="single" bind:value class="p-0" />
+		<Calendar locale={copy.locale} type="single" bind:value class="p-0" />
 	</Card.Content>
 	<Card.Footer class="border-t bg-card">
 		<Field.Group>
 			<Field.Field>
-				<Field.Label for="time-from">Start Time</Field.Label>
+				<Field.Label for="time-from">{copy.startTime}</Field.Label>
 				<InputGroup.Root>
 					<InputGroup.Input
 						id="time-from"
@@ -33,7 +40,7 @@
 				</InputGroup.Root>
 			</Field.Field>
 			<Field.Field>
-				<Field.Label for="time-to">End Time</Field.Label>
+				<Field.Label for="time-to">{copy.endTime}</Field.Label>
 				<InputGroup.Root>
 					<InputGroup.Input
 						id="time-to"

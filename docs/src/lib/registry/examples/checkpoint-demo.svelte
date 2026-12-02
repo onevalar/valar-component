@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { Chat } from "@ai-sdk/svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Marker from "$lib/registry/ui/marker/index.js";
@@ -6,6 +7,18 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIMessage } from "ai";
+
+	const defaultCopy = {
+		restoreToValue: "Restore to {value}",
+		restore: "Restore",
+		continue: "Continue",
+		renameTheButtonComponentToAction: "Rename the button component to action.",
+		renamedButtonToActionInComponents: "Renamed Button to Action in components/ui/button.tsx.",
+		buttonRenamed: "Button renamed",
+		updateTheDocsToMatch: "Update the docs to match.",
+		updatedTheButtonPageToSay: "Updated the Button page to say Action.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 
 	type ChatMessage = UIMessage<
 		unknown,
@@ -18,20 +31,22 @@
 
 	type CheckpointPart = Extract<ChatMessage["parts"][number], { type: "data-checkpoint" }>;
 
-	const script = createChat<ChatMessage>()
-		.user("Rename the button component to action.")
-		.assistant(({ writer }) => {
-			writer.text("Renamed Button to Action in components/ui/button.tsx.");
-			writer.data({
-				type: "data-checkpoint",
-				id: "rename",
-				data: { label: "Button renamed" },
-			});
-		})
-		.user("Update the docs to match.")
-		.assistant(({ writer }) => {
-			writer.text("Updated the Button page to say Action.");
-		});
+	const script = untrack(() =>
+		createChat<ChatMessage>()
+			.user(copy.renameTheButtonComponentToAction)
+			.assistant(({ writer }) => {
+				writer.text(copy.renamedButtonToActionInComponents);
+				writer.data({
+					type: "data-checkpoint",
+					id: "rename",
+					data: { label: copy.buttonRenamed },
+				});
+			})
+			.user(copy.updateTheDocsToMatch)
+			.assistant(({ writer }) => {
+				writer.text(copy.updatedTheButtonPageToSay);
+			})
+	);
 
 	const transcript = script.get();
 	const transport = script.transport({ delayMs: 20 });
@@ -81,10 +96,12 @@
 							size="xs"
 							variant="outline"
 							class="text-foreground"
-							aria-label="Restore to {checkpoint.data.label}"
+							aria-label={copy.restoreToValue.replace("{value}", () =>
+								String(checkpoint.data.label)
+							)}
 							onclick={() => restore(message.id)}
 						>
-							Restore
+							{copy.restore}
 						</Button>
 					{/if}
 				</Marker.Content>
@@ -98,7 +115,7 @@
 			class="mt-auto self-start"
 			onclick={() => void chat.sendMessage(nextMessage)}
 		>
-			Continue
+			{copy.continue}
 		</Button>
 	{/if}
 </div>

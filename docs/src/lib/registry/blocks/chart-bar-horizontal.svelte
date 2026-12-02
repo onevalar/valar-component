@@ -6,33 +6,38 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
-	const chartData = [
-		{ month: "January", desktop: 186 },
-		{ month: "February", desktop: 305 },
-		{ month: "March", desktop: 237 },
-		{ month: "April", desktop: 73 },
-		{ month: "May", desktop: 209 },
-		{ month: "June", desktop: 214 },
-	];
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "条形图 · 横向" : "Bar Chart - Horizontal");
 
-	const chartConfig = {
-		desktop: { label: "Desktop", color: "var(--chart-1)" },
-	} satisfies Chart.ChartConfig;
+	const chartData = $derived([
+		{ month: chinese ? "1月" : "January", desktop: 186 },
+		{ month: chinese ? "2月" : "February", desktop: 305 },
+		{ month: chinese ? "3月" : "March", desktop: 237 },
+		{ month: chinese ? "4月" : "April", desktop: 73 },
+		{ month: chinese ? "5月" : "May", desktop: 209 },
+		{ month: chinese ? "6月" : "June", desktop: 214 },
+	]);
+
+	const chartConfig = $derived({
+		desktop: { label: chinese ? "桌面端" : "Desktop", color: "var(--chart-1)" },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Bar Chart - Horizontal</Card.Title>
-		<Card.Description>January - June 2024</Card.Description>
+		<Card.Title>{title}</Card.Title>
+		<Card.Description>{chinese ? "2024 年 1 月至 6 月" : "January - June 2024"}</Card.Description>
 	</Card.Header>
 	<Card.Content>
-		<Chart.Container config={chartConfig}>
+		<Chart.Container role="group" aria-label={title} config={chartConfig}>
 			<BarChart
 				data={chartData}
 				orientation="horizontal"
 				yScale={scaleBand().padding(0.25)}
 				y="month"
-				series={[{ key: "desktop", label: "Desktop", color: chartConfig.desktop.color }]}
+				series={[
+					{ key: "desktop", label: chartConfig.desktop.label, color: chartConfig.desktop.color },
+				]}
 				padding={{ left: 20 }}
 				grid={false}
 				rule={false}
@@ -61,10 +66,11 @@
 		<div class="flex w-full items-start gap-2 text-sm">
 			<div class="grid gap-2">
 				<div class="flex items-center gap-2 leading-none font-medium">
-					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
+					{chinese ? "本月增长 5.2%" : "Trending up by 5.2% this month"}
+					<TrendingUpIcon class="size-4" />
 				</div>
 				<div class="flex items-center gap-2 leading-none text-muted-foreground">
-					Showing total visitors for the last 6 months
+					{chinese ? "最近 6 个月的访客总数" : "Showing total visitors for the last 6 months"}
 				</div>
 			</div>
 		</div>

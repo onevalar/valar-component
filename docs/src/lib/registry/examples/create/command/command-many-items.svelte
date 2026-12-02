@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Command from "$lib/registry/ui/command/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -9,13 +10,20 @@
 
 <Example title="Many Groups & Items">
 	<div class="flex flex-col gap-4">
-		<Button onclick={() => (open = true)} variant="outline" class="w-fit">Open Menu</Button>
-		<Command.Dialog bind:open>
-			<Command.Input placeholder="Type a command or search..." />
-			<Command.List>
-				<Command.Empty>No results found.</Command.Empty>
-				<Command.Group heading="Navigation">
-					<Command.Item>
+		<Button onclick={() => (open = true)} variant="outline" class="w-fit"
+			>{previewCopy("Open Menu", "打开菜单")}</Button
+		>
+		<Command.Dialog
+			title={previewCopy("Command palette", "命令面板")}
+			description={previewCopy("Search for a command to run", "搜索要执行的命令")}
+			label={previewCopy("Commands", "命令")}
+			bind:open
+		>
+			<Command.Input placeholder={previewCopy("Type a command or search...", "输入命令或搜索…")} />
+			<Command.List aria-label={previewCopy("Suggestions", "建议")}>
+				<Command.Empty>{previewCopy("No results found.", "未找到结果。")}</Command.Empty>
+				<Command.Group value="navigation" heading={previewCopy("Navigation", "导航")}>
+					<Command.Item value="Home ⌘H" keywords={[previewCopy("Home", "首页")]}>
 						<IconPlaceholder
 							lucide="HomeIcon"
 							tabler="IconHome"
@@ -23,10 +31,10 @@
 							phosphor="HouseIcon"
 							remixicon="RiHomeLine"
 						/>
-						<span>Home</span>
+						<span>{previewCopy("Home", "首页")}</span>
 						<Command.Shortcut>⌘H</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Inbox ⌘I" keywords={[previewCopy("Inbox", "收件箱")]}>
 						<IconPlaceholder
 							lucide="InboxIcon"
 							tabler="IconInbox"
@@ -34,10 +42,10 @@
 							phosphor="TrayIcon"
 							remixicon="RiInboxLine"
 						/>
-						<span>Inbox</span>
+						<span>{previewCopy("Inbox", "收件箱")}</span>
 						<Command.Shortcut>⌘I</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Documents ⌘D" keywords={[previewCopy("Documents", "文档")]}>
 						<IconPlaceholder
 							lucide="FileTextIcon"
 							tabler="IconFileText"
@@ -45,10 +53,10 @@
 							phosphor="FileTextIcon"
 							remixicon="RiFileTextLine"
 						/>
-						<span>Documents</span>
+						<span>{previewCopy("Documents", "文档")}</span>
 						<Command.Shortcut>⌘D</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Folders ⌘F" keywords={[previewCopy("Folders", "文件夹")]}>
 						<IconPlaceholder
 							lucide="FolderIcon"
 							tabler="IconFolder"
@@ -56,13 +64,13 @@
 							phosphor="FolderIcon"
 							remixicon="RiFolderLine"
 						/>
-						<span>Folders</span>
+						<span>{previewCopy("Folders", "文件夹")}</span>
 						<Command.Shortcut>⌘F</Command.Shortcut>
 					</Command.Item>
 				</Command.Group>
 				<Command.Separator />
-				<Command.Group heading="Actions">
-					<Command.Item>
+				<Command.Group value="actions" heading={previewCopy("Actions", "操作")}>
+					<Command.Item value="New File ⌘N" keywords={[previewCopy("New File", "新建文件")]}>
 						<IconPlaceholder
 							lucide="PlusIcon"
 							tabler="IconPlus"
@@ -70,10 +78,10 @@
 							phosphor="PlusIcon"
 							remixicon="RiAddLine"
 						/>
-						<span>New File</span>
+						<span>{previewCopy("New File", "新建文件")}</span>
 						<Command.Shortcut>⌘N</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="New Folder ⇧⌘N" keywords={[previewCopy("New Folder", "新建文件夹")]}>
 						<IconPlaceholder
 							lucide="FolderPlusIcon"
 							tabler="IconFolderPlus"
@@ -81,10 +89,10 @@
 							phosphor="FolderPlusIcon"
 							remixicon="RiFolderAddLine"
 						/>
-						<span>New Folder</span>
+						<span>{previewCopy("New Folder", "新建文件夹")}</span>
 						<Command.Shortcut>⇧⌘N</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Copy ⌘C" keywords={[previewCopy("Copy", "复制")]}>
 						<IconPlaceholder
 							lucide="CopyIcon"
 							tabler="IconCopy"
@@ -92,10 +100,10 @@
 							phosphor="CopyIcon"
 							remixicon="RiFileCopyLine"
 						/>
-						<span>Copy</span>
+						<span>{previewCopy("Copy", "复制")}</span>
 						<Command.Shortcut>⌘C</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Cut ⌘X" keywords={[previewCopy("Cut", "剪切")]}>
 						<IconPlaceholder
 							lucide="ScissorsIcon"
 							tabler="IconCut"
@@ -103,10 +111,10 @@
 							phosphor="ScissorsIcon"
 							remixicon="RiScissorsLine"
 						/>
-						<span>Cut</span>
+						<span>{previewCopy("Cut", "剪切")}</span>
 						<Command.Shortcut>⌘X</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Paste ⌘V" keywords={[previewCopy("Paste", "粘贴")]}>
 						<IconPlaceholder
 							lucide="ClipboardPasteIcon"
 							tabler="IconClipboard"
@@ -114,10 +122,10 @@
 							phosphor="ClipboardIcon"
 							remixicon="RiClipboardLine"
 						/>
-						<span>Paste</span>
+						<span>{previewCopy("Paste", "粘贴")}</span>
 						<Command.Shortcut>⌘V</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Delete ⌫" keywords={[previewCopy("Delete", "删除")]}>
 						<IconPlaceholder
 							lucide="TrashIcon"
 							tabler="IconTrash"
@@ -125,13 +133,13 @@
 							phosphor="TrashIcon"
 							remixicon="RiDeleteBinLine"
 						/>
-						<span>Delete</span>
+						<span>{previewCopy("Delete", "删除")}</span>
 						<Command.Shortcut>⌫</Command.Shortcut>
 					</Command.Item>
 				</Command.Group>
 				<Command.Separator />
-				<Command.Group heading="View">
-					<Command.Item>
+				<Command.Group value="view" heading={previewCopy("View", "视图")}>
+					<Command.Item value="Grid View" keywords={[previewCopy("Grid View", "网格视图")]}>
 						<IconPlaceholder
 							lucide="LayoutGridIcon"
 							tabler="IconLayoutGrid"
@@ -139,9 +147,9 @@
 							phosphor="GridFourIcon"
 							remixicon="RiGridLine"
 						/>
-						<span>Grid View</span>
+						<span>{previewCopy("Grid View", "网格视图")}</span>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="List View" keywords={[previewCopy("List View", "列表视图")]}>
 						<IconPlaceholder
 							lucide="ListIcon"
 							tabler="IconList"
@@ -149,9 +157,9 @@
 							phosphor="ListIcon"
 							remixicon="RiListUnordered"
 						/>
-						<span>List View</span>
+						<span>{previewCopy("List View", "列表视图")}</span>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Zoom In ⌘+" keywords={[previewCopy("Zoom In", "放大")]}>
 						<IconPlaceholder
 							lucide="ZoomInIcon"
 							tabler="IconZoomIn"
@@ -159,10 +167,10 @@
 							phosphor="MagnifyingGlassPlusIcon"
 							remixicon="RiZoomInLine"
 						/>
-						<span>Zoom In</span>
+						<span>{previewCopy("Zoom In", "放大")}</span>
 						<Command.Shortcut>⌘+</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Zoom Out ⌘-" keywords={[previewCopy("Zoom Out", "缩小")]}>
 						<IconPlaceholder
 							lucide="ZoomOutIcon"
 							tabler="IconZoomOut"
@@ -170,13 +178,13 @@
 							phosphor="MagnifyingGlassMinusIcon"
 							remixicon="RiSearchEyeLine"
 						/>
-						<span>Zoom Out</span>
+						<span>{previewCopy("Zoom Out", "缩小")}</span>
 						<Command.Shortcut>⌘-</Command.Shortcut>
 					</Command.Item>
 				</Command.Group>
 				<Command.Separator />
-				<Command.Group heading="Account">
-					<Command.Item>
+				<Command.Group value="account" heading={previewCopy("Account", "账户")}>
+					<Command.Item value="Profile ⌘P" keywords={[previewCopy("Profile", "个人资料")]}>
 						<IconPlaceholder
 							lucide="UserIcon"
 							tabler="IconUser"
@@ -184,10 +192,10 @@
 							phosphor="UserIcon"
 							remixicon="RiUserLine"
 						/>
-						<span>Profile</span>
+						<span>{previewCopy("Profile", "个人资料")}</span>
 						<Command.Shortcut>⌘P</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Billing ⌘B" keywords={[previewCopy("Billing", "账单")]}>
 						<IconPlaceholder
 							lucide="CreditCardIcon"
 							tabler="IconCreditCard"
@@ -195,10 +203,10 @@
 							phosphor="CreditCardIcon"
 							remixicon="RiBankCardLine"
 						/>
-						<span>Billing</span>
+						<span>{previewCopy("Billing", "账单")}</span>
 						<Command.Shortcut>⌘B</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Settings ⌘S" keywords={[previewCopy("Settings", "设置")]}>
 						<IconPlaceholder
 							lucide="SettingsIcon"
 							tabler="IconSettings"
@@ -206,10 +214,10 @@
 							phosphor="GearIcon"
 							remixicon="RiSettingsLine"
 						/>
-						<span>Settings</span>
+						<span>{previewCopy("Settings", "设置")}</span>
 						<Command.Shortcut>⌘S</Command.Shortcut>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Notifications" keywords={[previewCopy("Notifications", "通知")]}>
 						<IconPlaceholder
 							lucide="BellIcon"
 							tabler="IconBell"
@@ -217,9 +225,12 @@
 							phosphor="BellIcon"
 							remixicon="RiNotificationLine"
 						/>
-						<span>Notifications</span>
+						<span>{previewCopy("Notifications", "通知")}</span>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item
+						value="Help & Support"
+						keywords={[previewCopy("Help & Support", "帮助与支持")]}
+					>
 						<IconPlaceholder
 							lucide="HelpCircleIcon"
 							tabler="IconHelpCircle"
@@ -227,12 +238,12 @@
 							phosphor="QuestionIcon"
 							remixicon="RiQuestionLine"
 						/>
-						<span>Help & Support</span>
+						<span>{previewCopy("Help & Support", "帮助与支持")}</span>
 					</Command.Item>
 				</Command.Group>
 				<Command.Separator />
-				<Command.Group heading="Tools">
-					<Command.Item>
+				<Command.Group value="tools" heading={previewCopy("Tools", "工具")}>
+					<Command.Item value="Calculator" keywords={[previewCopy("Calculator", "计算器")]}>
 						<IconPlaceholder
 							lucide="CalculatorIcon"
 							tabler="IconCalculator"
@@ -240,9 +251,9 @@
 							phosphor="CalculatorIcon"
 							remixicon="RiCalculatorLine"
 						/>
-						<span>Calculator</span>
+						<span>{previewCopy("Calculator", "计算器")}</span>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Calendar" keywords={[previewCopy("Calendar", "日历")]}>
 						<IconPlaceholder
 							lucide="CalendarIcon"
 							tabler="IconCalendar"
@@ -250,9 +261,9 @@
 							phosphor="CalendarBlankIcon"
 							remixicon="RiCalendarLine"
 						/>
-						<span>Calendar</span>
+						<span>{previewCopy("Calendar", "日历")}</span>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Image Editor" keywords={[previewCopy("Image Editor", "图像编辑器")]}>
 						<IconPlaceholder
 							lucide="ImageIcon"
 							tabler="IconPhoto"
@@ -260,9 +271,9 @@
 							phosphor="ImageIcon"
 							remixicon="RiImageLine"
 						/>
-						<span>Image Editor</span>
+						<span>{previewCopy("Image Editor", "图像编辑器")}</span>
 					</Command.Item>
-					<Command.Item>
+					<Command.Item value="Code Editor" keywords={[previewCopy("Code Editor", "代码编辑器")]}>
 						<IconPlaceholder
 							lucide="CodeIcon"
 							tabler="IconCode"
@@ -270,7 +281,7 @@
 							phosphor="CodeIcon"
 							remixicon="RiCodeLine"
 						/>
-						<span>Code Editor</span>
+						<span>{previewCopy("Code Editor", "代码编辑器")}</span>
 					</Command.Item>
 				</Command.Group>
 			</Command.List>

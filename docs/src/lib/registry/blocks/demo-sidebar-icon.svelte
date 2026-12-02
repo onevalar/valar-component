@@ -27,73 +27,76 @@
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	// This is sample data.
-	const data = {
+	const data = $derived({
 		user: {
 			name: "Valar",
 			email: "m@example.com",
 			avatar: "/favicon.svg",
 		},
 		teams: [
-			{ name: "Acme Inc", logo: GalleryVerticalEndIcon, plan: "Enterprise" },
-			{ name: "Acme Corp.", logo: AudioWaveformIcon, plan: "Startup" },
-			{ name: "Evil Corp.", logo: CommandIcon, plan: "Free" },
+			{ name: "Acme Inc", logo: GalleryVerticalEndIcon, plan: chinese ? "企业版" : "Enterprise" },
+			{ name: "Acme Corp.", logo: AudioWaveformIcon, plan: chinese ? "初创版" : "Startup" },
+			{ name: "Evil Corp.", logo: CommandIcon, plan: chinese ? "免费版" : "Free" },
 		],
 		navMain: [
 			{
-				title: "Playground",
+				title: chinese ? "试验场" : "Playground",
 				url: "#",
 				icon: SquareTerminalIcon,
 				isActive: true,
 				items: [
-					{ title: "History", url: "#" },
-					{ title: "Starred", url: "#" },
-					{ title: "Settings", url: "#" },
+					{ title: chinese ? "历史记录" : "History", url: "#" },
+					{ title: chinese ? "星标" : "Starred", url: "#" },
+					{ title: chinese ? "设置" : "Settings", url: "#" },
 				],
 			},
 			{
-				title: "Models",
+				title: chinese ? "模型" : "Models",
 				url: "#",
 				icon: BotIcon,
 				items: [
 					{ title: "Genesis", url: "#" },
-					{ title: "Explorer", url: "#" },
+					{ title: chinese ? "探索" : "Explorer", url: "#" },
 					{ title: "Quantum", url: "#" },
 				],
 			},
 			{
-				title: "Documentation",
+				title: chinese ? "文档" : "Documentation",
 				url: "#",
 				icon: BookOpenIcon,
 				items: [
-					{ title: "Introduction", url: "#" },
-					{ title: "Get Started", url: "#" },
-					{ title: "Tutorials", url: "#" },
-					{ title: "Changelog", url: "#" },
+					{ title: chinese ? "简介" : "Introduction", url: "#" },
+					{ title: chinese ? "开始使用" : "Get Started", url: "#" },
+					{ title: chinese ? "教程" : "Tutorials", url: "#" },
+					{ title: chinese ? "更新日志" : "Changelog", url: "#" },
 				],
 			},
 			{
-				title: "Settings",
+				title: chinese ? "设置" : "Settings",
 				url: "#",
 				icon: Settings2Icon,
 				items: [
-					{ title: "General", url: "#" },
-					{ title: "Team", url: "#" },
-					{ title: "Billing", url: "#" },
-					{ title: "Limits", url: "#" },
+					{ title: chinese ? "常规" : "General", url: "#" },
+					{ title: chinese ? "团队" : "Team", url: "#" },
+					{ title: chinese ? "账单" : "Billing", url: "#" },
+					{ title: chinese ? "限额" : "Limits", url: "#" },
 				],
 			},
 		],
 		projects: [
-			{ name: "Design Engineering", url: "#", icon: FrameIcon },
-			{ name: "Sales & Marketing", url: "#", icon: ChartPieIcon },
-			{ name: "Travel", url: "#", icon: MapIcon },
+			{ name: chinese ? "设计工程" : "Design Engineering", url: "#", icon: FrameIcon },
+			{ name: chinese ? "销售与市场" : "Sales & Marketing", url: "#", icon: ChartPieIcon },
+			{ name: chinese ? "旅行" : "Travel", url: "#", icon: MapIcon },
 		],
-	};
+	});
 
 	const isMobile = new IsMobile();
 
-	let activeTeam = $state(data.teams[0]);
+	let teamIndex = $state(0);
+	const activeTeam = $derived(data.teams[teamIndex]);
 </script>
 
 <Sidebar.Provider>
@@ -108,14 +111,17 @@
 		<Sidebar.Footer>
 			{@render navUser()}
 		</Sidebar.Footer>
-		<Sidebar.Rail />
+		<Sidebar.Rail
+			aria-label={chinese ? "切换侧边栏" : "Toggle sidebar"}
+			title={chinese ? "切换侧边栏" : "Toggle sidebar"}
+		/>
 	</Sidebar.Root>
 	<Sidebar.Inset>
 		<header
 			class="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
 		>
 			<div class="flex items-center gap-2 px-4">
-				<Sidebar.Trigger class="-ms-1" />
+				<Sidebar.Trigger label={chinese ? "切换侧边栏" : "Toggle sidebar"} class="-ms-1" />
 			</div>
 		</header>
 	</Sidebar.Inset>
@@ -152,9 +158,11 @@
 					sideOffset={4}
 				>
 					<DropdownMenu.Group>
-						<DropdownMenu.Label class="text-xs text-muted-foreground">Teams</DropdownMenu.Label>
+						<DropdownMenu.Label class="text-xs text-muted-foreground"
+							>{chinese ? "团队" : "Teams"}</DropdownMenu.Label
+						>
 						{#each data.teams as team, index (team.name)}
-							<DropdownMenu.Item onSelect={() => (activeTeam = team)} class="gap-2 p-2">
+							<DropdownMenu.Item onSelect={() => (teamIndex = index)} class="gap-2 p-2">
 								<div class="flex size-6 items-center justify-center rounded-md border">
 									<team.logo class="size-3.5 shrink-0" />
 								</div>
@@ -169,7 +177,9 @@
 							<div class="flex size-6 items-center justify-center rounded-md border bg-transparent">
 								<PlusIcon class="size-4" />
 							</div>
-							<div class="font-medium text-muted-foreground">Add team</div>
+							<div class="font-medium text-muted-foreground">
+								{chinese ? "添加团队" : "Add team"}
+							</div>
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 				</DropdownMenu.Content>
@@ -180,7 +190,7 @@
 
 {#snippet navMain()}
 	<Sidebar.Group>
-		<Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
+		<Sidebar.GroupLabel>{chinese ? "平台" : "Platform"}</Sidebar.GroupLabel>
 		<Sidebar.Menu>
 			{#each data.navMain as item (item.title)}
 				<Collapsible.Root open={item.isActive} class="group/collapsible">
@@ -222,7 +232,7 @@
 
 {#snippet navProjects()}
 	<Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-		<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+		<Sidebar.GroupLabel>{chinese ? "项目" : "Projects"}</Sidebar.GroupLabel>
 		<Sidebar.Menu>
 			{#each data.projects as item (item.name)}
 				<Sidebar.MenuItem>
@@ -239,7 +249,7 @@
 							{#snippet child({ props })}
 								<Sidebar.MenuAction showOnHover {...props}>
 									<EllipsisIcon />
-									<span class="sr-only">More</span>
+									<span class="sr-only">{chinese ? "更多" : "More"}</span>
 								</Sidebar.MenuAction>
 							{/snippet}
 						</DropdownMenu.Trigger>
@@ -250,16 +260,16 @@
 						>
 							<DropdownMenu.Item>
 								<FolderIcon class="text-muted-foreground" />
-								<span>View Project</span>
+								<span>{chinese ? "查看项目" : "View Project"}</span>
 							</DropdownMenu.Item>
 							<DropdownMenu.Item>
 								<ForwardIcon class="text-muted-foreground" />
-								<span>Share Project</span>
+								<span>{chinese ? "分享项目" : "Share Project"}</span>
 							</DropdownMenu.Item>
 							<DropdownMenu.Separator />
 							<DropdownMenu.Item>
 								<Trash2Icon class="text-muted-foreground" />
-								<span>Delete Project</span>
+								<span>{chinese ? "删除项目" : "Delete Project"}</span>
 							</DropdownMenu.Item>
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
@@ -268,7 +278,7 @@
 			<Sidebar.MenuItem>
 				<Sidebar.MenuButton class="text-sidebar-foreground/70">
 					<EllipsisIcon class="text-sidebar-foreground/70" />
-					<span>More</span>
+					<span>{chinese ? "更多" : "More"}</span>
 				</Sidebar.MenuButton>
 			</Sidebar.MenuItem>
 		</Sidebar.Menu>
@@ -322,29 +332,29 @@
 					<DropdownMenu.Group>
 						<DropdownMenu.Item>
 							<SparklesIcon />
-							Upgrade to Pro
+							{chinese ? "升级到专业版" : "Upgrade to Pro"}
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 					<DropdownMenu.Separator />
 					<DropdownMenu.Group>
 						<DropdownMenu.Item>
 							<BadgeCheckIcon />
-							Account
+							{chinese ? "账户" : "Account"}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<CreditCardIcon />
-							Billing
+							{chinese ? "账单" : "Billing"}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<BellIcon />
-							Notifications
+							{chinese ? "通知" : "Notifications"}
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 					<DropdownMenu.Separator />
 					<DropdownMenu.Group>
 						<DropdownMenu.Item>
 							<LogOutIcon />
-							Log out
+							{chinese ? "退出登录" : "Log out"}
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 				</DropdownMenu.Content>

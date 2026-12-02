@@ -27,6 +27,47 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		complexMenu: "Complex Menu",
+		file: "File",
+		newFile: "New File",
+		newFolder: "New Folder",
+		openRecent: "Open Recent",
+		recentProjects: "Recent Projects",
+		projectAlpha: "Project Alpha",
+		projectBeta: "Project Beta",
+		moreProjects: "More Projects",
+		projectGamma: "Project Gamma",
+		projectDelta: "Project Delta",
+		browse: "Browse...",
+		save: "Save",
+		export: "Export",
+		view: "View",
+		showSidebar: "Show Sidebar",
+		showStatusBar: "Show Status Bar",
+		theme: "Theme",
+		appearance: "Appearance",
+		light: "Light",
+		dark: "Dark",
+		system: "System",
+		account: "Account",
+		profile: "Profile",
+		billing: "Billing",
+		settings: "Settings",
+		preferences: "Preferences",
+		keyboardShortcuts: "Keyboard Shortcuts",
+		language: "Language",
+		notifications: "Notifications",
+		notificationTypes: "Notification Types",
+		pushNotifications: "Push Notifications",
+		emailNotifications: "Email Notifications",
+		privacySecurity: "Privacy & Security",
+		helpSupport: "Help & Support",
+		documentation: "Documentation",
+		signOut: "Sign Out",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let notifications = $state({
 		email: true,
 		sms: false,
@@ -37,50 +78,50 @@
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}>
-		Complex Menu
+		{copy.complexMenu}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content class="w-44">
 		<DropdownMenu.Group>
-			<DropdownMenu.Label>File</DropdownMenu.Label>
+			<DropdownMenu.Label>{copy.file}</DropdownMenu.Label>
 			<DropdownMenu.Item>
 				<FileIcon />
-				New File
+				{copy.newFile}
 				<DropdownMenu.Shortcut>⌘N</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
 				<FolderIcon />
-				New Folder
+				{copy.newFolder}
 				<DropdownMenu.Shortcut>⇧⌘N</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 			<DropdownMenu.Sub>
 				<DropdownMenu.SubTrigger>
 					<FolderOpenIcon />
-					Open Recent
+					{copy.openRecent}
 				</DropdownMenu.SubTrigger>
 				<DropdownMenu.SubContent>
 					<DropdownMenu.Group>
-						<DropdownMenu.Label>Recent Projects</DropdownMenu.Label>
+						<DropdownMenu.Label>{copy.recentProjects}</DropdownMenu.Label>
 						<DropdownMenu.Item>
 							<FileCodeIcon />
-							Project Alpha
+							{copy.projectAlpha}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<FileCodeIcon />
-							Project Beta
+							{copy.projectBeta}
 						</DropdownMenu.Item>
 						<DropdownMenu.Sub>
 							<DropdownMenu.SubTrigger>
 								<EllipsisIcon />
-								More Projects
+								{copy.moreProjects}
 							</DropdownMenu.SubTrigger>
 							<DropdownMenu.SubContent>
 								<DropdownMenu.Item>
 									<FileCodeIcon />
-									Project Gamma
+									{copy.projectGamma}
 								</DropdownMenu.Item>
 								<DropdownMenu.Item>
 									<FileCodeIcon />
-									Project Delta
+									{copy.projectDelta}
 								</DropdownMenu.Item>
 							</DropdownMenu.SubContent>
 						</DropdownMenu.Sub>
@@ -89,7 +130,7 @@
 					<DropdownMenu.Group>
 						<DropdownMenu.Item>
 							<FolderSearchIcon />
-							Browse...
+							{copy.browse}
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 				</DropdownMenu.SubContent>
@@ -97,46 +138,46 @@
 			<DropdownMenu.Separator />
 			<DropdownMenu.Item>
 				<SaveIcon />
-				Save
+				{copy.save}
 				<DropdownMenu.Shortcut>⌘S</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
 				<DownloadIcon />
-				Export
+				{copy.export}
 				<DropdownMenu.Shortcut>⇧⌘E</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Group>
-			<DropdownMenu.Label>View</DropdownMenu.Label>
+			<DropdownMenu.Label>{copy.view}</DropdownMenu.Label>
 			<DropdownMenu.CheckboxItem bind:checked={notifications.email}>
 				<EyeIcon />
-				Show Sidebar
+				{copy.showSidebar}
 			</DropdownMenu.CheckboxItem>
 			<DropdownMenu.CheckboxItem bind:checked={notifications.sms}>
 				<LayoutIcon />
-				Show Status Bar
+				{copy.showStatusBar}
 			</DropdownMenu.CheckboxItem>
 			<DropdownMenu.Sub>
 				<DropdownMenu.SubTrigger>
 					<PaletteIcon />
-					Theme
+					{copy.theme}
 				</DropdownMenu.SubTrigger>
 				<DropdownMenu.SubContent>
 					<DropdownMenu.Group>
-						<DropdownMenu.Label>Appearance</DropdownMenu.Label>
+						<DropdownMenu.Label>{copy.appearance}</DropdownMenu.Label>
 						<DropdownMenu.RadioGroup bind:value={theme}>
 							<DropdownMenu.RadioItem value="light">
 								<SunIcon />
-								Light
+								{copy.light}
 							</DropdownMenu.RadioItem>
 							<DropdownMenu.RadioItem value="dark">
 								<MoonIcon />
-								Dark
+								{copy.dark}
 							</DropdownMenu.RadioItem>
 							<DropdownMenu.RadioItem value="system">
 								<MonitorIcon />
-								System
+								{copy.system}
 							</DropdownMenu.RadioItem>
 						</DropdownMenu.RadioGroup>
 					</DropdownMenu.Group>
@@ -145,47 +186,47 @@
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Group>
-			<DropdownMenu.Label>Account</DropdownMenu.Label>
+			<DropdownMenu.Label>{copy.account}</DropdownMenu.Label>
 			<DropdownMenu.Item>
 				<UserIcon />
-				Profile
+				{copy.profile}
 				<DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
 				<CreditCardIcon />
-				Billing
+				{copy.billing}
 			</DropdownMenu.Item>
 			<DropdownMenu.Sub>
 				<DropdownMenu.SubTrigger>
 					<SettingsIcon />
-					Settings
+					{copy.settings}
 				</DropdownMenu.SubTrigger>
 				<DropdownMenu.SubContent>
 					<DropdownMenu.Group>
-						<DropdownMenu.Label>Preferences</DropdownMenu.Label>
+						<DropdownMenu.Label>{copy.preferences}</DropdownMenu.Label>
 						<DropdownMenu.Item>
 							<KeyboardIcon />
-							Keyboard Shortcuts
+							{copy.keyboardShortcuts}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<LanguagesIcon />
-							Language
+							{copy.language}
 						</DropdownMenu.Item>
 						<DropdownMenu.Sub>
 							<DropdownMenu.SubTrigger>
 								<BellIcon />
-								Notifications
+								{copy.notifications}
 							</DropdownMenu.SubTrigger>
 							<DropdownMenu.SubContent>
 								<DropdownMenu.Group>
-									<DropdownMenu.Label>Notification Types</DropdownMenu.Label>
+									<DropdownMenu.Label>{copy.notificationTypes}</DropdownMenu.Label>
 									<DropdownMenu.CheckboxItem bind:checked={notifications.push}>
 										<BellIcon />
-										Push Notifications
+										{copy.pushNotifications}
 									</DropdownMenu.CheckboxItem>
 									<DropdownMenu.CheckboxItem bind:checked={notifications.email}>
 										<MailIcon />
-										Email Notifications
+										{copy.emailNotifications}
 									</DropdownMenu.CheckboxItem>
 								</DropdownMenu.Group>
 							</DropdownMenu.SubContent>
@@ -195,7 +236,7 @@
 					<DropdownMenu.Group>
 						<DropdownMenu.Item>
 							<ShieldIcon />
-							Privacy & Security
+							{copy.privacySecurity}
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 				</DropdownMenu.SubContent>
@@ -205,18 +246,18 @@
 		<DropdownMenu.Group>
 			<DropdownMenu.Item>
 				<CircleQuestionMarkIcon />
-				Help & Support
+				{copy.helpSupport}
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
 				<FileTextIcon />
-				Documentation
+				{copy.documentation}
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Group>
 			<DropdownMenu.Item variant="destructive">
 				<LogOutIcon />
-				Sign Out
+				{copy.signOut}
 				<DropdownMenu.Shortcut>⇧⌘Q</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>

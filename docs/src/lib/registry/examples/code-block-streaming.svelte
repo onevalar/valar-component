@@ -5,6 +5,13 @@
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		copied: "Copied",
+		copy: "Copy",
+		replay: "Replay",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const blocks: {
 		title?: string;
 		language: string;
@@ -146,6 +153,8 @@ export async function POST(request: Request) {
 						<CodeBlock.Title>{block.title}</CodeBlock.Title>
 						<CodeBlock.Actions>
 							<CodeBlock.CopyButton
+								copiedLabel={copy.copied}
+								copyLabel={copy.copy}
 								value={stream.source}
 								disabled={length - offsets[blockIndex] < block.code.length}
 							/>
@@ -162,6 +171,6 @@ export async function POST(request: Request) {
 	{/each}
 	<Button variant="outline" size="sm" class="self-start" disabled={length < total} onclick={replay}>
 		<RotateCcwIcon />
-		Replay
+		{copy.replay}
 	</Button>
 </div>

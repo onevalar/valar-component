@@ -12,69 +12,6 @@
 	import Settings2Icon from "@lucide/svelte/icons/settings-2";
 	import TrashIcon from "@lucide/svelte/icons/trash";
 	import Trash2Icon from "@lucide/svelte/icons/trash-2";
-
-	const data = [
-		[
-			{
-				label: "Customize Page",
-				icon: Settings2Icon,
-			},
-			{
-				label: "Turn into wiki",
-				icon: FileTextIcon,
-			},
-		],
-		[
-			{
-				label: "Copy Link",
-				icon: LinkIcon,
-			},
-			{
-				label: "Duplicate",
-				icon: CopyIcon,
-			},
-			{
-				label: "Move to",
-				icon: CornerUpRightIcon,
-			},
-			{
-				label: "Move to Trash",
-				icon: Trash2Icon,
-			},
-		],
-		[
-			{
-				label: "Undo",
-				icon: CornerUpLeftIcon,
-			},
-			{
-				label: "View analytics",
-				icon: ChartLineIcon,
-			},
-			{
-				label: "Version History",
-				icon: GalleryVerticalEndIcon,
-			},
-			{
-				label: "Show delete pages",
-				icon: TrashIcon,
-			},
-			{
-				label: "Notifications",
-				icon: BellIcon,
-			},
-		],
-		[
-			{
-				label: "Import",
-				icon: ArrowUpIcon,
-			},
-			{
-				label: "Export",
-				icon: ArrowDownIcon,
-			},
-		],
-	];
 </script>
 
 <script lang="ts">
@@ -84,6 +21,71 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
+
+	const data = $derived([
+		[
+			{
+				label: chinese ? "自定义页面" : "Customize Page",
+				icon: Settings2Icon,
+			},
+			{
+				label: chinese ? "转换为知识库" : "Turn into wiki",
+				icon: FileTextIcon,
+			},
+		],
+		[
+			{
+				label: chinese ? "复制链接" : "Copy Link",
+				icon: LinkIcon,
+			},
+			{
+				label: chinese ? "创建副本" : "Duplicate",
+				icon: CopyIcon,
+			},
+			{
+				label: chinese ? "移动到" : "Move to",
+				icon: CornerUpRightIcon,
+			},
+			{
+				label: chinese ? "移到回收站" : "Move to Trash",
+				icon: Trash2Icon,
+			},
+		],
+		[
+			{
+				label: chinese ? "撤销" : "Undo",
+				icon: CornerUpLeftIcon,
+			},
+			{
+				label: chinese ? "查看分析" : "View analytics",
+				icon: ChartLineIcon,
+			},
+			{
+				label: chinese ? "版本历史" : "Version History",
+				icon: GalleryVerticalEndIcon,
+			},
+			{
+				label: chinese ? "显示已删除页面" : "Show delete pages",
+				icon: TrashIcon,
+			},
+			{
+				label: chinese ? "通知" : "Notifications",
+				icon: BellIcon,
+			},
+		],
+		[
+			{
+				label: chinese ? "导入" : "Import",
+				icon: ArrowUpIcon,
+			},
+			{
+				label: chinese ? "导出" : "Export",
+				icon: ArrowDownIcon,
+			},
+		],
+	]);
 
 	let open = $state(false);
 
@@ -95,8 +97,10 @@
 </script>
 
 <div class="flex items-center gap-2 text-sm">
-	<div class="hidden font-medium text-muted-foreground md:inline-block">Edit Oct 08</div>
-	<Button aria-label="Add to favorites" variant="ghost" size="icon-sm">
+	<div class="hidden font-medium text-muted-foreground md:inline-block">
+		{chinese ? "10 月 8 日编辑" : "Edit Oct 08"}
+	</div>
+	<Button aria-label={chinese ? "添加到收藏" : "Add to favorites"} variant="ghost" size="icon-sm">
 		<StarIcon />
 	</Button>
 	<Popover.Root bind:open>

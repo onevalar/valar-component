@@ -3,6 +3,8 @@
 	import * as ButtonGroup from "$lib/registry/ui/button-group/index.js";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import * as Label from "$lib/registry/ui/label/index.js";
+
+	let { websiteAddress = "Website address" } = $props();
 </script>
 
 <div class="grid w-full max-w-sm gap-6">
@@ -11,7 +13,7 @@
 			<Label.Root for="url">https://</Label.Root>
 		</ButtonGroup.Text>
 		<InputGroup.Root>
-			<InputGroup.Input id="url" />
+			<InputGroup.Input aria-label={websiteAddress} id="url" />
 			<InputGroup.Addon align="inline-end">
 				<Link2Icon />
 			</InputGroup.Addon>

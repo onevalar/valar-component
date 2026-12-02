@@ -2,6 +2,7 @@
 	import { PieChart, Text } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 
 	const chartData = [
@@ -10,8 +11,18 @@
 	];
 
 	const chartConfig = {
-		saved: { label: "Saved", color: "var(--chart-2)" },
-		remaining: { label: "Remaining", color: "var(--chart-1)" },
+		saved: {
+			get label() {
+				return previewCopy("Saved", "已存入");
+			},
+			color: "var(--chart-2)",
+		},
+		remaining: {
+			get label() {
+				return previewCopy("Remaining", "剩余");
+			},
+			color: "var(--chart-1)",
+		},
 	} satisfies Chart.ChartConfig;
 </script>
 
@@ -28,7 +39,7 @@
 						dy={-8}
 					/>
 					<Text
-						value="80% of $30,000"
+						value={previewCopy("80% of $30,000", "已存入目标 $30,000 的 80%")}
 						textAnchor="middle"
 						verticalAnchor="middle"
 						class="fill-muted-foreground! text-muted-foreground"
@@ -43,18 +54,23 @@
 	</Card.Content>
 	<Card.Footer class="flex-col gap-0">
 		<div class="flex w-full items-center justify-between py-3">
-			<span class="text-sm text-muted-foreground">Projected Finish</span>
-			<span class="text-sm font-semibold">October 2024</span>
+			<span class="text-sm text-muted-foreground"
+				>{previewCopy("Projected Finish", "预计完成时间")}</span
+			>
+			<span class="text-sm font-semibold">{previewCopy("October 2024", "2024 年 10 月")}</span>
 		</div>
 		<Separator />
 		<div class="flex w-full items-center justify-between py-3">
-			<span class="text-sm text-muted-foreground">Monthly Average</span>
+			<span class="text-sm text-muted-foreground">{previewCopy("Monthly Average", "月平均额")}</span
+			>
 			<span class="text-sm font-semibold tabular-nums">$1,250</span>
 		</div>
 		<Separator />
 		<div class="flex w-full items-center justify-between py-3">
-			<span class="text-sm text-muted-foreground">Top Contributor</span>
-			<span class="text-sm font-semibold">Auto-Transfer</span>
+			<span class="text-sm text-muted-foreground"
+				>{previewCopy("Top Contributor", "主要资金来源")}</span
+			>
+			<span class="text-sm font-semibold">{previewCopy("Auto-Transfer", "自动转账")}</span>
 		</div>
 	</Card.Footer>
 </Card.Root>

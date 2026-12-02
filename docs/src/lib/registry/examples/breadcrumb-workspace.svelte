@@ -1,15 +1,25 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { tick } from "svelte";
 	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	const defaultCopy = {
+		workspaceNavigation: "Workspace navigation",
+		issueLocation: "Issue location",
+		myIssues: "My issues",
+		vlr12RefineWorkspaceNavigationAnd:
+			"VLR-12 Refine workspace navigation and preserve keyboard focus",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 
 	let viewingIssue = $state(true);
 	let issuesLink = $state<HTMLAnchorElement | null>(null);
 	let issueButton = $state<HTMLButtonElement | null>(null);
 	const issueListId = $props.id();
-	const issueTitle = "VLR-12 Refine workspace navigation and preserve keyboard focus";
-	const views = ["Workspace navigation", "My issues", issueTitle] as const;
-	let section = $state<(typeof views)[number]>(issueTitle);
+	const issueTitle = $derived(copy.vlr12RefineWorkspaceNavigationAnd);
+	const views = $derived([copy.workspaceNavigation, copy.myIssues, issueTitle] as const);
+	let section = $state<(typeof views)[number]>(untrack(() => issueTitle));
 
 	async function showIssues(event: MouseEvent, destination: (typeof views)[0 | 1]) {
 		event.preventDefault();
@@ -28,7 +38,7 @@
 </script>
 
 <div class="w-full max-w-md">
-	<Breadcrumb.Root appearance="workspace" aria-label="Issue location">
+	<Breadcrumb.Root appearance="workspace" aria-label={copy.issueLocation}>
 		<Breadcrumb.List>
 			{#if viewingIssue}
 				<Breadcrumb.Item>
@@ -46,7 +56,7 @@
 						href={`#${issueListId}`}
 						onclick={(event) => showIssues(event, views[1])}
 					>
-						My issues
+						{copy.myIssues}
 					</Breadcrumb.Link>
 				</Breadcrumb.Item>
 				<Breadcrumb.Separator />

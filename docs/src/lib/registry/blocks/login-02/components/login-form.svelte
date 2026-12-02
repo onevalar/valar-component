@@ -12,10 +12,11 @@
 	import type { HTMLFormAttributes } from "svelte/elements";
 
 	let {
+		chinese = false,
 		ref = $bindable(null),
 		class: className,
 		...restProps
-	}: WithElementRef<HTMLFormAttributes> = $props();
+	}: WithElementRef<HTMLFormAttributes> & { chinese?: boolean } = $props();
 
 	const id = $props.id();
 </script>
@@ -23,28 +24,28 @@
 <form class={cn("flex flex-col gap-6", className)} bind:this={ref} {...restProps}>
 	<FieldGroup>
 		<div class="flex flex-col items-center gap-1 text-center">
-			<h1 class="text-2xl font-bold">Login to your account</h1>
+			<h1 class="text-2xl font-bold">{chinese ? "登录账户" : "Login to your account"}</h1>
 			<p class="text-sm text-balance text-muted-foreground">
-				Enter your email below to login to your account
+				{chinese ? "输入邮箱以登录账户" : "Enter your email below to login to your account"}
 			</p>
 		</div>
 		<Field>
-			<FieldLabel for="email-{id}">Email</FieldLabel>
+			<FieldLabel for="email-{id}">{chinese ? "邮箱" : "Email"}</FieldLabel>
 			<Input id="email-{id}" type="email" placeholder="m@example.com" required />
 		</Field>
 		<Field>
 			<div class="flex items-center">
-				<FieldLabel for="password-{id}">Password</FieldLabel>
+				<FieldLabel for="password-{id}">{chinese ? "密码" : "Password"}</FieldLabel>
 				<a href="##" class="ms-auto text-sm underline-offset-4 hover:underline">
-					Forgot your password?
+					{chinese ? "忘记密码？" : "Forgot your password?"}
 				</a>
 			</div>
 			<Input id="password-{id}" type="password" required />
 		</Field>
 		<Field>
-			<Button type="submit">Login</Button>
+			<Button type="submit">{chinese ? "登录" : "Login"}</Button>
 		</Field>
-		<FieldSeparator>Or continue with</FieldSeparator>
+		<FieldSeparator>{chinese ? "或使用以下方式继续" : "Or continue with"}</FieldSeparator>
 		<Field>
 			<Button variant="outline" type="button">
 				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -53,11 +54,11 @@
 						fill="currentColor"
 					/>
 				</svg>
-				Login with GitHub
+				{chinese ? "使用 GitHub 登录" : "Login with GitHub"}
 			</Button>
 			<FieldDescription class="text-center">
-				Don't have an account?
-				<a href="##" class="underline underline-offset-4">Sign up</a>
+				{chinese ? "还没有账户？" : "Don't have an account?"}
+				<a href="##" class="underline underline-offset-4">{chinese ? "注册" : "Sign up"}</a>
 			</FieldDescription>
 		</Field>
 	</FieldGroup>

@@ -3,22 +3,30 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
+
+	let {
+		width = "Width",
+		height = "Height",
+		dimensions = "Dimensions",
+		openPopover = "Open Popover",
+		setTheDimensionsForTheLayer = "Set the dimensions for the layer.",
+	} = $props();
 </script>
 
 <Popover.Root>
-	<Popover.Trigger class={buttonVariants({ variant: "outline" })}>Open Popover</Popover.Trigger>
+	<Popover.Trigger class={buttonVariants({ variant: "outline" })}>{openPopover}</Popover.Trigger>
 	<Popover.Content class="w-64" align="start">
 		<Popover.Header>
-			<Popover.Title>Dimensions</Popover.Title>
-			<Popover.Description>Set the dimensions for the layer.</Popover.Description>
+			<Popover.Title>{dimensions}</Popover.Title>
+			<Popover.Description>{setTheDimensionsForTheLayer}</Popover.Description>
 		</Popover.Header>
 		<Field.Group class="gap-4">
 			<Field.Field orientation="horizontal">
-				<Field.Label for="width" class="w-1/2">Width</Field.Label>
+				<Field.Label for="width" class="w-1/2">{width}</Field.Label>
 				<Input id="width" value="100%" />
 			</Field.Field>
 			<Field.Field orientation="horizontal">
-				<Field.Label for="height" class="w-1/2">Height</Field.Label>
+				<Field.Label for="height" class="w-1/2">{height}</Field.Label>
 				<Input id="height" value="25px" />
 			</Field.Field>
 		</Field.Group>

@@ -1,15 +1,22 @@
 <script lang="ts">
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
+
+	let {
+		shareAcrossDevices = "Share across devices",
+		focusIsSharedAcrossDevices = "Focus is shared across devices, and turns off when you leave the app.",
+		enableNotifications = "Enable notifications",
+		receiveNotificationsWhenFocusMode = "Receive notifications when focus mode is enabled or disabled.",
+	} = $props();
 </script>
 
 <Field.Group class="w-full max-w-sm">
 	<Field.Label for="switch-share">
 		<Field.Field orientation="horizontal">
 			<Field.Content>
-				<Field.Title>Share across devices</Field.Title>
+				<Field.Title>{shareAcrossDevices}</Field.Title>
 				<Field.Description>
-					Focus is shared across devices, and turns off when you leave the app.
+					{focusIsSharedAcrossDevices}
 				</Field.Description>
 			</Field.Content>
 			<Switch id="switch-share" />
@@ -18,9 +25,9 @@
 	<Field.Label for="switch-notifications">
 		<Field.Field orientation="horizontal">
 			<Field.Content>
-				<Field.Title>Enable notifications</Field.Title>
+				<Field.Title>{enableNotifications}</Field.Title>
 				<Field.Description>
-					Receive notifications when focus mode is enabled or disabled.
+					{receiveNotificationsWhenFocusMode}
 				</Field.Description>
 			</Field.Content>
 			<Switch id="switch-notifications" checked />

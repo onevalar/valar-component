@@ -11,6 +11,8 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { DateRange } from "bits-ui";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let value = $state<DateRange | undefined>({
 		start: new CalendarDate(2025, 6, 5),
 		end: new CalendarDate(2025, 6, 20),
@@ -51,12 +53,12 @@
 
 	const total = chartData.reduce((acc, curr) => acc + curr.visitors, 0);
 
-	const chartConfig = {
+	const chartConfig = $derived({
 		visitors: {
-			label: "Visitors",
+			label: chinese ? "访客" : "Visitors",
 			color: "var(--color-primary)",
 		},
-	} satisfies Chart.ChartConfig;
+	} satisfies Chart.ChartConfig);
 
 	const filteredData = $derived.by(() => {
 		if (!value?.start || !value?.end) return chartData;
@@ -74,8 +76,10 @@
 
 <Card.Root class="@container/card w-full max-w-xl">
 	<Card.Header class="flex flex-col border-b @md/card:grid">
-		<Card.Title>Web Analytics</Card.Title>
-		<Card.Description>Showing total visitors for this month.</Card.Description>
+		<Card.Title>{chinese ? "网站分析" : "Web Analytics"}</Card.Title>
+		<Card.Description
+			>{chinese ? "本月访客总数。" : "Showing total visitors for this month."}</Card.Description
+		>
 		<Card.Action class="mt-2 @md/card:mt-0">
 			<Popover.Root>
 				<Popover.Trigger>
@@ -83,13 +87,16 @@
 						<Button {...props} variant="outline">
 							<CalendarIcon />
 							{value?.start && value?.end
-								? `${value.start.toDate(getLocalTimeZone()).toLocaleDateString()} - ${value.end.toDate(getLocalTimeZone()).toLocaleDateString()}`
-								: "June 2025"}
+								? `${value.start.toDate(getLocalTimeZone()).toLocaleDateString(chinese ? "zh-CN" : "en-US")} - ${value.end.toDate(getLocalTimeZone()).toLocaleDateString(chinese ? "zh-CN" : "en-US")}`
+								: chinese
+									? "2025 年 6 月"
+									: "June 2025"}
 						</Button>
 					{/snippet}
 				</Popover.Trigger>
 				<Popover.Content class="w-auto overflow-hidden p-0" align="end">
 					<RangeCalendar
+						locale={chinese ? "zh-CN" : "en-US"}
 						class="w-full"
 						fixedWeeks
 						bind:value
@@ -115,7 +122,9 @@
 						radius: 4,
 						motion: { type: "tween", duration: 500, easing: cubicInOut },
 					},
-					xAxis: { format: (d) => d.toLocaleDateString("en-US", { day: "numeric" }) },
+					xAxis: {
+						format: (d) => d.toLocaleDateString(chinese ? "zh-CN" : "en-US", { day: "numeric" }),
+					},
 				}}
 			>
 				{#snippet belowMarks()}
@@ -126,7 +135,7 @@
 						class="w-[150px]"
 						nameKey="visitors"
 						labelFormatter={(d) =>
-							d.toLocaleDateString("en-US", {
+							d.toLocaleDateString(chinese ? "zh-CN" : "en-US", {
 								month: "short",
 								day: "numeric",
 								year: "numeric",
@@ -138,9 +147,9 @@
 	</Card.Content>
 	<Card.Footer class="border-t">
 		<div class="text-sm">
-			You had
+			{chinese ? "六月共有" : "You had"}
 			<span class="font-semibold">{total.toLocaleString()}</span>
-			visitors for the month of June.
+			{chinese ? "位访客。" : "visitors for the month of June."}
 		</div>
 	</Card.Footer>
 </Card.Root>

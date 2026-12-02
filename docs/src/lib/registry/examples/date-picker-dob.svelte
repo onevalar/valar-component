@@ -5,22 +5,32 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 
+	const defaultCopy = {
+		dateOfBirth: "Date of birth",
+		selectDate: "Select date",
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let open = $state(false);
 	let value = $state<DateValue | undefined>();
 </script>
 
 <Field.Field class="mx-auto w-44">
-	<Field.Label for="date">Date of birth</Field.Label>
+	<Field.Label for="date">{copy.dateOfBirth}</Field.Label>
 	<Popover.Root bind:open>
 		<Popover.Trigger id="date">
 			{#snippet child({ props })}
 				<Button {...props} variant="outline" class="justify-start font-normal">
-					{value ? value.toDate(getLocalTimeZone()).toLocaleDateString() : "Select date"}
+					{value
+						? value.toDate(getLocalTimeZone()).toLocaleDateString(copy.locale)
+						: copy.selectDate}
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
 		<Popover.Content class="w-auto overflow-hidden p-0" align="start">
 			<Calendar
+				locale={copy.locale}
 				type="single"
 				bind:value
 				captionLayout="dropdown"

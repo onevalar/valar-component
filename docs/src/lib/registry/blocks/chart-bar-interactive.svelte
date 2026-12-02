@@ -5,6 +5,10 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "条形图 · 交互式" : "Bar Chart - Interactive");
+	const locale = $derived(chinese ? "zh-CN" : "en-US");
+
 	const chartData = [
 		{ date: new Date("2024-04-01"), desktop: 222, mobile: 150 },
 		{ date: new Date("2024-04-02"), desktop: 97, mobile: 180 },
@@ -99,11 +103,11 @@
 		{ date: new Date("2024-06-30"), desktop: 446, mobile: 400 },
 	];
 
-	const chartConfig = {
-		views: { label: "Page Views", color: "" },
-		desktop: { label: "Desktop", color: "var(--chart-2)" },
-		mobile: { label: "Mobile", color: "var(--chart-1)" },
-	} satisfies Chart.ChartConfig;
+	const chartConfig = $derived({
+		views: { label: chinese ? "页面浏览量" : "Page Views", color: "" },
+		desktop: { label: chinese ? "桌面端" : "Desktop", color: "var(--chart-2)" },
+		mobile: { label: chinese ? "移动端" : "Mobile", color: "var(--chart-1)" },
+	} satisfies Chart.ChartConfig);
 
 	let activeChart = $state<keyof typeof chartConfig>("desktop");
 
@@ -124,13 +128,18 @@
 <Card.Root class="w-full">
 	<Card.Header class="flex flex-col items-stretch space-y-0 border-b p-0 sm:flex-row">
 		<div class="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
-			<Card.Title>Bar Chart - Interactive</Card.Title>
-			<Card.Description>Showing total visitors for the last 3 months</Card.Description>
+			<Card.Title>{title}</Card.Title>
+			<Card.Description
+				>{chinese
+					? "最近 3 个月的访客总数"
+					: "Showing total visitors for the last 3 months"}</Card.Description
+			>
 		</div>
 		<div class="flex">
 			{#each ["desktop", "mobile"] as key (key)}
 				{@const chart = key as keyof typeof chartConfig}
 				<button
+					aria-pressed={activeChart === chart}
 					data-active={activeChart === chart}
 					class="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-start even:border-s data-[active=true]:bg-muted/50 sm:border-s sm:border-t-0 sm:px-8 sm:py-6"
 					onclick={() => (activeChart = chart)}
@@ -139,14 +148,19 @@
 						{chartConfig[chart].label}
 					</span>
 					<span class="text-lg leading-none font-bold sm:text-3xl">
-						{total[key as keyof typeof total].toLocaleString()}
+						{total[key as keyof typeof total].toLocaleString(locale)}
 					</span>
 				</button>
 			{/each}
 		</div>
 	</Card.Header>
 	<Card.Content class="px-2 sm:p-6">
-		<Chart.Container config={chartConfig} class="aspect-auto h-[250px] w-full">
+		<Chart.Container
+			role="group"
+			aria-label={title}
+			config={chartConfig}
+			class="aspect-auto h-[250px] w-full"
+		>
 			<BarChart
 				data={chartData}
 				x="date"
@@ -161,7 +175,8 @@
 					highlight: { area: { fill: "none" } },
 					xAxis: {
 						format: (d: Date) => {
-							return d.toLocaleDateString("en-US", {
+							return d.toLocaleDateString(locale, {
+								timeZone: "UTC",
 								month: "short",
 								day: "2-digit",
 							});
@@ -184,7 +199,8 @@
 					<Chart.Tooltip
 						nameKey="views"
 						labelFormatter={(v: Date) => {
-							return v.toLocaleDateString("en-US", {
+							return v.toLocaleDateString(locale, {
+								timeZone: "UTC",
 								month: "short",
 								day: "numeric",
 								year: "numeric",

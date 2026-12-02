@@ -6,41 +6,43 @@
 	import SettingsIcon from "@lucide/svelte/icons/settings";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	// Menu items.
-	const items = [
+	const items = $derived([
 		{
-			title: "Home",
+			title: chinese ? "首页" : "Home",
 			url: "#",
 			icon: HouseIcon,
 		},
 		{
-			title: "Inbox",
+			title: chinese ? "收件箱" : "Inbox",
 			url: "#",
 			icon: InboxIcon,
 		},
 		{
-			title: "Calendar",
+			title: chinese ? "日历" : "Calendar",
 			url: "#",
 			icon: CalendarIcon,
 		},
 		{
-			title: "Search",
+			title: chinese ? "搜索" : "Search",
 			url: "#",
 			icon: SearchIcon,
 		},
 		{
-			title: "Settings",
+			title: chinese ? "设置" : "Settings",
 			url: "#",
 			icon: SettingsIcon,
 		},
-	];
+	]);
 </script>
 
 <Sidebar.Provider>
 	<Sidebar.Root>
 		<Sidebar.Content>
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>Application</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{chinese ? "应用" : "Application"}</Sidebar.GroupLabel>
 				<Sidebar.GroupContent>
 					<Sidebar.Menu>
 						{#each items as item (item.title)}
@@ -62,7 +64,7 @@
 	</Sidebar.Root>
 	<Sidebar.Inset>
 		<header class="flex h-12 items-center justify-between px-4">
-			<Sidebar.Trigger />
+			<Sidebar.Trigger label={chinese ? "切换侧边栏" : "Toggle sidebar"} />
 		</header>
 	</Sidebar.Inset>
 </Sidebar.Provider>

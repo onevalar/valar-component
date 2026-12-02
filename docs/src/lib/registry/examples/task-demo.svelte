@@ -3,12 +3,33 @@
 	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
 	import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIMessage } from "ai";
+
+	let {
+		replay = "Replay",
+		findingTheProjectFiles = "Finding the project files",
+		foundTheProjectFiles = "Found the project files",
+		searchingForGeneratemetadata = "Searching for generateMetadata",
+		searchedForGeneratemetadata = "Searched for generateMetadata",
+		readingAppLayoutTsx = "Reading app/layout.tsx",
+		readAppLayoutTsx = "Read app/layout.tsx",
+		readingAppPageTsx = "Reading app/page.tsx",
+		readAppPageTsx = "Read app/page.tsx",
+		updatingThePageMetadata = "Updating the page metadata",
+		updatedThePageMetadata = "Updated the page metadata",
+		editingAppLayoutTsx = "Editing app/layout.tsx",
+		editedAppLayoutTsx = "Edited app/layout.tsx",
+		editingAppPageTsx = "Editing app/page.tsx",
+		editedAppPageTsx = "Edited app/page.tsx",
+		addOpenGraphMetadataTo = "Add Open Graph metadata to the home page.",
+		addedOpenGraphDefaultsTo = "Added Open Graph defaults to app/layout.tsx and a title, description and image for the home page in app/page.tsx.",
+	} = $props();
 
 	type ChatMessage = UIMessage<
 		unknown,
@@ -24,25 +45,25 @@
 
 	type Status = "running" | "error" | undefined;
 
-	const TASKS = [
+	const TASKS = $derived([
 		{
 			id: "find",
-			title: ["Finding the project files", "Found the project files"],
+			title: [findingTheProjectFiles, foundTheProjectFiles],
 			steps: [
-				["Searching for generateMetadata", "Searched for generateMetadata"],
-				["Reading app/layout.tsx", "Read app/layout.tsx"],
-				["Reading app/page.tsx", "Read app/page.tsx"],
+				[searchingForGeneratemetadata, searchedForGeneratemetadata],
+				[readingAppLayoutTsx, readAppLayoutTsx],
+				[readingAppPageTsx, readAppPageTsx],
 			],
 		},
 		{
 			id: "update",
-			title: ["Updating the page metadata", "Updated the page metadata"],
+			title: [updatingThePageMetadata, updatedThePageMetadata],
 			steps: [
-				["Editing app/layout.tsx", "Edited app/layout.tsx"],
-				["Editing app/page.tsx", "Edited app/page.tsx"],
+				[editingAppLayoutTsx, editedAppLayoutTsx],
+				[editingAppPageTsx, editedAppPageTsx],
 			],
 		},
-	];
+	]);
 
 	function taskAt(task: (typeof TASKS)[number], done: number) {
 		return {
@@ -55,16 +76,14 @@
 	}
 
 	const script = createChat<ChatMessage>()
-		.user("Add Open Graph metadata to the home page.")
+		.user(untrack(() => addOpenGraphMetadataTo))
 		.assistant(({ writer }) => {
 			TASKS.forEach((task) => {
 				for (let done = 0; done <= task.steps.length; done++) {
 					writer.data({ type: "data-task", id: task.id, data: taskAt(task, done) }).sleep(900);
 				}
 			});
-			writer.text(
-				"Added Open Graph defaults to app/layout.tsx and a title, description and image for the home page in app/page.tsx."
-			);
+			writer.text(addedOpenGraphDefaultsTo);
 		});
 
 	const transcript = script.get();
@@ -174,7 +193,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

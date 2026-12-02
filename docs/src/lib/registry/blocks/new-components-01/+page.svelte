@@ -16,6 +16,8 @@
 	import NotionPromptForm from "./components/notion-prompt-form.svelte";
 	import SpinnerBadge from "./components/spinner-badge.svelte";
 	import SpinnerEmpty from "./components/spinner-empty.svelte";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Tooltip.Provider>
@@ -24,46 +26,46 @@
 			class="mx-auto grid max-w-[2200px] gap-8 p-6 theme-container md:grid-cols-2 md:p-8 lg:grid-cols-3 xl:grid-cols-4"
 		>
 			<div class="flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full">
-				<FieldDemo />
+				<FieldDemo {chinese} />
 			</div>
 			<div class="flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full">
 				<div class="*:[div]:border">
-					<EmptyAvatarGroup />
+					<EmptyAvatarGroup {chinese} />
 				</div>
-				<ButtonGroupInputGroup />
-				<FieldSlider />
-				<InputGroupDemo />
+				<ButtonGroupInputGroup {chinese} />
+				<FieldSlider {chinese} />
+				<InputGroupDemo {chinese} />
 			</div>
 			<div class="flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full">
-				<ItemDemo />
-				<Field.Separator>Appearance Settings</Field.Separator>
-				<AppearanceSettings />
+				<ItemDemo {chinese} />
+				<Field.Separator>{chinese ? "外观设置" : "Appearance Settings"}</Field.Separator>
+				<AppearanceSettings {chinese} />
 			</div>
 			<div
 				class="order-first flex flex-col gap-6 min-[1400px]:order-last *:[div]:w-full *:[div]:max-w-full"
 			>
 				<div class="flex gap-2">
-					<SpinnerBadge />
+					<SpinnerBadge {chinese} />
 				</div>
-				<InputGroupButtonExample />
-				<NotionPromptForm />
-				<ButtonGroupDemo />
+				<InputGroupButtonExample {chinese} />
+				<NotionPromptForm {chinese} />
+				<ButtonGroupDemo {chinese} />
 				<div class="flex gap-6">
 					<Field.Label for="checkbox-demo">
 						<Field.Field orientation="horizontal">
 							<Checkbox id="checkbox-demo" checked />
 							<Field.Label for="checkbox-demo" class="line-clamp-1">
-								I agree to the terms and conditions
+								{chinese ? "我同意相关条款" : "I agree to the terms and conditions"}
 							</Field.Label>
 						</Field.Field>
 					</Field.Label>
 				</div>
 				<div class="flex gap-4">
-					<ButtonGroupNested />
-					<ButtonGroupPopover />
+					<ButtonGroupNested {chinese} />
+					<ButtonGroupPopover {chinese} />
 				</div>
 				<div class="*:[div]:border">
-					<SpinnerEmpty />
+					<SpinnerEmpty {chinese} />
 				</div>
 			</div>
 		</div>

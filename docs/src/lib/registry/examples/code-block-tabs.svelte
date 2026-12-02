@@ -3,6 +3,12 @@
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 
+	const defaultCopy = {
+		copied: "Copied",
+		copy: "Copy",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const files = [
 		{
 			id: "route",
@@ -59,7 +65,11 @@ export function Chat() {
 				<CodeBlock.Header>
 					<CodeBlock.Title>{file.title}</CodeBlock.Title>
 					<CodeBlock.Actions>
-						<CodeBlock.CopyButton value={file.code} />
+						<CodeBlock.CopyButton
+							copiedLabel={copy.copied}
+							copyLabel={copy.copy}
+							value={file.code}
+						/>
 					</CodeBlock.Actions>
 				</CodeBlock.Header>
 				<CodeBlock.Content lineNumbers>

@@ -7,6 +7,15 @@
 	import * as Sheet from "$lib/registry/ui/sheet/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	let {
+		committedA1b2c3FixTheLogin = "Committed a1b2c3: Fix the login redirect",
+		addedLabel = "Added",
+		edited = "Edited",
+		additionsLabel = "additions,",
+		deletionsLabel = "deletions",
+		closeLabel = "Close",
+	} = $props();
+
 	const files = [
 		{
 			path: "app/login/page.tsx",
@@ -70,7 +79,7 @@
 				<Trace.Icon>
 					<GitCommitHorizontalIcon />
 				</Trace.Icon>
-				<Trace.Title>Committed a1b2c3: Fix the login redirect</Trace.Title>
+				<Trace.Title>{committedA1b2c3FixTheLogin}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -87,7 +96,7 @@
 									{/if}
 								</Trace.Icon>
 								<Trace.Title>
-									{file.added ? "Added" : "Edited"}
+									{file.added ? addedLabel : edited}
 									{file.path}
 								</Trace.Title>
 								<Trace.Description class="font-mono">
@@ -98,11 +107,14 @@
 								</Trace.Icon>
 							</Trace.Line>
 						</Sheet.Trigger>
-						<Sheet.Content>
+						<Sheet.Content {closeLabel}>
 							<Sheet.Header>
 								<Sheet.Title class="font-mono">{file.path}</Sheet.Title>
 								<Sheet.Description>
-									{file.additions} additions, {file.deletions} deletions
+									{file.additions}
+									{additionsLabel}
+									{file.deletions}
+									{deletionsLabel}
 								</Sheet.Description>
 							</Sheet.Header>
 							<CodeBlock.Root class="mx-6 mb-6 w-auto">

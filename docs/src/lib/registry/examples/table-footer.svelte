@@ -1,36 +1,52 @@
 <script lang="ts">
 	import * as Table from "$lib/registry/ui/table/index.js";
 
-	const invoices = [
+	let {
+		aListOfYourRecent = "A list of your recent invoices.",
+		invoiceLabel = "Invoice",
+		status = "Status",
+		method = "Method",
+		amount = "Amount",
+		total = "Total",
+		paid = "Paid",
+		creditCard = "Credit Card",
+		pending = "Pending",
+		unpaid = "Unpaid",
+		bankTransfer = "Bank Transfer",
+		locale = "en-US",
+	} = $props();
+
+	const invoices = $derived([
 		{
 			invoice: "INV001",
-			paymentStatus: "Paid",
-			totalAmount: "$250.00",
-			paymentMethod: "Credit Card",
+			paymentStatus: paid,
+			totalAmount: 250,
+			paymentMethod: creditCard,
 		},
 		{
 			invoice: "INV002",
-			paymentStatus: "Pending",
-			totalAmount: "$150.00",
+			paymentStatus: pending,
+			totalAmount: 150,
 			paymentMethod: "PayPal",
 		},
 		{
 			invoice: "INV003",
-			paymentStatus: "Unpaid",
-			totalAmount: "$350.00",
-			paymentMethod: "Bank Transfer",
+			paymentStatus: unpaid,
+			totalAmount: 350,
+			paymentMethod: bankTransfer,
 		},
-	];
+	]);
+	const currency = $derived(new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }));
 </script>
 
 <Table.Root>
-	<Table.Caption>A list of your recent invoices.</Table.Caption>
+	<Table.Caption>{aListOfYourRecent}</Table.Caption>
 	<Table.Header>
 		<Table.Row>
-			<Table.Head class="w-[100px]">Invoice</Table.Head>
-			<Table.Head>Status</Table.Head>
-			<Table.Head>Method</Table.Head>
-			<Table.Head class="text-right">Amount</Table.Head>
+			<Table.Head class="w-[100px]">{invoiceLabel}</Table.Head>
+			<Table.Head>{status}</Table.Head>
+			<Table.Head>{method}</Table.Head>
+			<Table.Head class="text-right">{amount}</Table.Head>
 		</Table.Row>
 	</Table.Header>
 	<Table.Body>
@@ -39,14 +55,14 @@
 				<Table.Cell class="font-medium">{invoice.invoice}</Table.Cell>
 				<Table.Cell>{invoice.paymentStatus}</Table.Cell>
 				<Table.Cell>{invoice.paymentMethod}</Table.Cell>
-				<Table.Cell class="text-right">{invoice.totalAmount}</Table.Cell>
+				<Table.Cell class="text-right">{currency.format(invoice.totalAmount)}</Table.Cell>
 			</Table.Row>
 		{/each}
 	</Table.Body>
 	<Table.Footer>
 		<Table.Row>
-			<Table.Cell colspan={3}>Total</Table.Cell>
-			<Table.Cell class="text-right">$2,500.00</Table.Cell>
+			<Table.Cell colspan={3}>{total}</Table.Cell>
+			<Table.Cell class="text-right">{currency.format(2500)}</Table.Cell>
 		</Table.Row>
 	</Table.Footer>
 </Table.Root>

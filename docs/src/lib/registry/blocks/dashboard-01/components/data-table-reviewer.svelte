@@ -5,7 +5,10 @@
 	import type { Schema } from "./schemas.js";
 	import type { Row } from "@tanstack/svelte-table";
 
-	let { row }: { row: Row<DashboardTableFeatures, Schema> } = $props();
+	let {
+		chinese = false,
+		row,
+	}: { row: Row<DashboardTableFeatures, Schema> } & { chinese?: boolean } = $props();
 
 	const isAssigned = $derived(row.original.reviewer !== "Assign reviewer");
 	let reviewer = $state("");
@@ -14,7 +17,7 @@
 {#if isAssigned}
 	{row.original.reviewer}
 {:else}
-	<Label for="{row.original.id}-reviewer" class="sr-only">Reviewer</Label>
+	<Label for="{row.original.id}-reviewer" class="sr-only">{chinese ? "审核人" : "Reviewer"}</Label>
 	<Select.Root type="single" bind:value={reviewer}>
 		<Select.Trigger
 			class="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
@@ -22,7 +25,7 @@
 			id="{row.original.id}-reviewer"
 		>
 			<span data-slot="select-value">
-				{reviewer !== "" ? reviewer : "Assign reviewer"}
+				{reviewer !== "" ? reviewer : chinese ? "分配审核人" : "Assign reviewer"}
 			</span>
 		</Select.Trigger>
 		<Select.Content align="end">

@@ -12,24 +12,31 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let label = $state("personal");
 </script>
 
 <ButtonGroup.Root>
 	<ButtonGroup.Root class="hidden sm:flex">
-		<Button variant="outline" size="icon" aria-label="Go Back">
+		<Button variant="outline" size="icon" aria-label={chinese ? "返回" : "Go Back"}>
 			<ArrowLeftIcon />
 		</Button>
 	</ButtonGroup.Root>
 	<ButtonGroup.Root>
-		<Button variant="outline">Archive</Button>
+		<Button variant="outline">{chinese ? "归档" : "Archive"}</Button>
 	</ButtonGroup.Root>
 	<ButtonGroup.Root>
-		<Button variant="outline">Snooze</Button>
+		<Button variant="outline">{chinese ? "稍后提醒" : "Snooze"}</Button>
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
-					<Button variant="outline" size="icon" aria-label="More Options" {...props}>
+					<Button
+						variant="outline"
+						size="icon"
+						aria-label={chinese ? "更多选项" : "More Options"}
+						{...props}
+					>
 						<MoreHorizontalIcon />
 					</Button>
 				{/snippet}
@@ -38,37 +45,43 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<MailCheckIcon />
-						Mark as Read
+						{chinese ? "标为已读" : "Mark as Read"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<ArchiveIcon />
-						Archive
+						{chinese ? "归档" : "Archive"}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<ClockIcon />
-						Snooze
+						{chinese ? "稍后提醒" : "Snooze"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<CalendarPlusIcon />
-						Add to Calendar
+						{chinese ? "添加到日历" : "Add to Calendar"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<ListFilterIcon />
-						Add to List
+						{chinese ? "添加到列表" : "Add to List"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Sub>
 						<DropdownMenu.SubTrigger>
 							<TagIcon />
-							Label As...
+							{chinese ? "添加标签…" : "Label As..."}
 						</DropdownMenu.SubTrigger>
 						<DropdownMenu.SubContent>
 							<DropdownMenu.RadioGroup bind:value={label}>
-								<DropdownMenu.RadioItem value="personal">Personal</DropdownMenu.RadioItem>
-								<DropdownMenu.RadioItem value="work">Work</DropdownMenu.RadioItem>
-								<DropdownMenu.RadioItem value="other">Other</DropdownMenu.RadioItem>
+								<DropdownMenu.RadioItem value="personal"
+									>{chinese ? "个人" : "Personal"}</DropdownMenu.RadioItem
+								>
+								<DropdownMenu.RadioItem value="work"
+									>{chinese ? "工作" : "Work"}</DropdownMenu.RadioItem
+								>
+								<DropdownMenu.RadioItem value="other"
+									>{chinese ? "其他" : "Other"}</DropdownMenu.RadioItem
+								>
 							</DropdownMenu.RadioGroup>
 						</DropdownMenu.SubContent>
 					</DropdownMenu.Sub>
@@ -77,7 +90,7 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item variant="destructive">
 						<Trash2Icon />
-						Trash
+						{chinese ? "回收站" : "Trash"}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 			</DropdownMenu.Content>

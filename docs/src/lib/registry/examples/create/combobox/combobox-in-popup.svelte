@@ -5,20 +5,9 @@
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
+	import { countries } from "./countries.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
-
-	const countries = [
-		{ code: "us", value: "united-states", label: "United States", continent: "North America" },
-		{ code: "gb", value: "united-kingdom", label: "United Kingdom", continent: "Europe" },
-		{ code: "ca", value: "canada", label: "Canada", continent: "North America" },
-		{ code: "au", value: "australia", label: "Australia", continent: "Oceania" },
-		{ code: "de", value: "germany", label: "Germany", continent: "Europe" },
-		{ code: "fr", value: "france", label: "France", continent: "Europe" },
-		{ code: "jp", value: "japan", label: "Japan", continent: "Asia" },
-		{ code: "cn", value: "china", label: "China", continent: "Asia" },
-		{ code: "br", value: "brazil", label: "Brazil", continent: "South America" },
-		{ code: "in", value: "india", label: "India", continent: "Asia" },
-	];
+	import { previewCopy } from "../copy.js";
 
 	let open = $state(false);
 	let value = $state<(typeof countries)[0] | null>(countries[0]);
@@ -41,9 +30,10 @@
 					variant="outline"
 					class="w-64 justify-between font-normal"
 					role="combobox"
+					aria-label={previewCopy("Select country", "选择国家或地区")}
 					aria-expanded={open}
 				>
-					{value?.label ?? "Select country"}
+					{value?.label ?? previewCopy("Select country", "选择国家或地区")}
 					<IconPlaceholder
 						lucide="ChevronDownIcon"
 						tabler="IconChevronDown"
@@ -57,13 +47,14 @@
 		</Popover.Trigger>
 		<Popover.Content class="w-64 p-0" align="start">
 			<Command.Root>
-				<Command.Input placeholder="Search" />
+				<Command.Input placeholder={previewCopy("Search", "搜索")} />
 				<Command.List>
-					<Command.Empty>No items found.</Command.Empty>
+					<Command.Empty>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty>
 					<Command.Group value="countries">
 						{#each countries as country (country.code)}
 							<Command.Item
-								value={country.label}
+								value={country.valueLabel}
+								keywords={[country.label, country.continent, country.code]}
 								onSelect={() => {
 									value = country;
 									closeAndFocusTrigger();

@@ -4,6 +4,7 @@
 	import * as Sheet from "$lib/registry/ui/sheet/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -61,13 +62,13 @@
 	<Trace.Root class="max-w-md">
 		<Trace.Line status="running">
 			<Trace.Icon>{@render fileSearchGlyph()}</Trace.Icon>
-			<Trace.Title>Scanning 52 files</Trace.Title>
+			<Trace.Title>{previewCopy("Scanning 52 files", "正在扫描 52 个文件")}</Trace.Title>
 		</Trace.Line>
 		<Trace.Collapsible>
 			<Trace.CollapsibleTrigger>
 				<Trace.Line>
 					<Trace.Icon>{@render terminalGlyph()}</Trace.Icon>
-					<Trace.Title>Ran node --version</Trace.Title>
+					<Trace.Title>{previewCopy("Ran node --version", "已运行 node --version")}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -79,7 +80,9 @@
 		<a href="#rows">
 			<Trace.Line>
 				<Trace.Icon>{@render fileGlyph()}</Trace.Icon>
-				<Trace.Title>Read apps/v4/lib/docs.ts</Trace.Title>
+				<Trace.Title
+					>{previewCopy("Read apps/v4/lib/docs.ts", "已读取 apps/v4/lib/docs.ts")}</Trace.Title
+				>
 				<Trace.Icon>{@render chevronRightGlyph()}</Trace.Icon>
 			</Trace.Line>
 		</a>
@@ -87,14 +90,19 @@
 			<Sheet.Trigger>
 				<Trace.Line>
 					<Trace.Icon>{@render fileSearchGlyph()}</Trace.Icon>
-					<Trace.Title>Explored 4 files</Trace.Title>
+					<Trace.Title>{previewCopy("Explored 4 files", "已浏览 4 个文件")}</Trace.Title>
 					<Trace.Icon>{@render chevronRightGlyph()}</Trace.Icon>
 				</Trace.Line>
 			</Sheet.Trigger>
-			<Sheet.Content>
+			<Sheet.Content closeLabel={previewCopy("Close", "关闭")}>
 				<Sheet.Header>
-					<Sheet.Title>Explored 4 files</Sheet.Title>
-					<Sheet.Description>Files read while preparing the response.</Sheet.Description>
+					<Sheet.Title>{previewCopy("Explored 4 files", "已浏览 4 个文件")}</Sheet.Title>
+					<Sheet.Description
+						>{previewCopy(
+							"Files read while preparing the response.",
+							"准备回复时读取的文件。"
+						)}</Sheet.Description
+					>
 				</Sheet.Header>
 				<ul class="flex flex-col gap-2 px-4 font-mono text-xs">
 					<li>apps/v4/lib/docs.ts</li>
@@ -108,19 +116,28 @@
 			<Dialog.Trigger>
 				<Trace.Line>
 					<Trace.Icon>{@render globeGlyph()}</Trace.Icon>
-					<Trace.Title>Searched the web for cache keys</Trace.Title>
+					<Trace.Title
+						>{previewCopy("Searched the web for cache keys", "已在网上搜索缓存键")}</Trace.Title
+					>
 					<Trace.Icon>{@render chevronRightGlyph()}</Trace.Icon>
 				</Trace.Line>
 			</Dialog.Trigger>
-			<Dialog.Content>
+			<Dialog.Content closeLabel={previewCopy("Close", "关闭")}>
 				<Dialog.Header>
-					<Dialog.Title>Searched the web for cache keys</Dialog.Title>
-					<Dialog.Description>Three results were used in the response.</Dialog.Description>
+					<Dialog.Title
+						>{previewCopy("Searched the web for cache keys", "已在网上搜索缓存键")}</Dialog.Title
+					>
+					<Dialog.Description
+						>{previewCopy(
+							"Three results were used in the response.",
+							"回复中使用了三个结果。"
+						)}</Dialog.Description
+					>
 				</Dialog.Header>
 				<ul class="flex flex-col gap-2 text-sm">
-					<li>Caching build outputs</li>
-					<li>Image optimization reference</li>
-					<li>Deploy hooks and cache keys</li>
+					<li>{previewCopy("Caching build outputs", "缓存构建产物")}</li>
+					<li>{previewCopy("Image optimization reference", "图片优化参考")}</li>
+					<li>{previewCopy("Deploy hooks and cache keys", "部署钩子与缓存键")}</li>
 				</ul>
 			</Dialog.Content>
 		</Dialog.Root>

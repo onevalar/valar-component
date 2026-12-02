@@ -3,6 +3,12 @@
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import * as Label from "$lib/registry/ui/label/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+
+	let {
+		help = "Help",
+		email = "Email",
+		weLlUseThisToSend = "We'll use this to send you notifications",
+	} = $props();
 </script>
 
 <div class="grid w-full max-w-sm gap-4">
@@ -15,14 +21,14 @@
 	<InputGroup.Root>
 		<InputGroup.Input id="email-2" placeholder="hello@example.com" />
 		<InputGroup.Addon align="block-start">
-			<Label.Root for="email-2" class="text-foreground">Email</Label.Root>
+			<Label.Root for="email-2" class="text-foreground">{email}</Label.Root>
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					{#snippet child({ props })}
 						<InputGroup.Button
 							{...props}
 							variant="ghost"
-							aria-label="Help"
+							aria-label={help}
 							class="ms-auto"
 							size="icon-xs"
 						>
@@ -31,7 +37,7 @@
 					{/snippet}
 				</Tooltip.Trigger>
 				<Tooltip.Content>
-					<p>We'll use this to send you notifications</p>
+					<p>{weLlUseThisToSend}</p>
 				</Tooltip.Content>
 			</Tooltip.Root>
 		</InputGroup.Addon>

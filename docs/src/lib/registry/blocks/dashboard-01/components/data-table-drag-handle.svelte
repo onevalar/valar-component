@@ -3,11 +3,11 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { Attachment } from "svelte/attachments";
 
-	let { attach }: { attach?: Attachment } = $props();
+	let { chinese = false, attach }: { attach?: Attachment } & { chinese?: boolean } = $props();
 </script>
 
 <Button
-	aria-label="Drag to reorder"
+	aria-label={chinese ? "拖动以调整顺序" : "Drag to reorder"}
 	{@attach attach}
 	variant="ghost"
 	size="icon-xs"

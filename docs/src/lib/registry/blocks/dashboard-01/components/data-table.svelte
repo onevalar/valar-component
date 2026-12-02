@@ -38,9 +38,10 @@
 	import DataTableTarget from "./data-table-target.svelte";
 	import DataTableType from "./data-table-type.svelte";
 	import { features, type DashboardTableFeatures } from "./data-table-features.js";
+	import { documentLabel } from "./document-label.js";
 	import type { Schema } from "./schemas.js";
 
-	let { data }: { data: Schema[] } = $props();
+	let { chinese = false, data }: { data: Schema[] } & { chinese?: boolean } = $props();
 
 	const columnHelper = createColumnHelper<DashboardTableFeatures, Schema>();
 
@@ -56,45 +57,45 @@
 					checked: table.getIsAllPageRowsSelected(),
 					indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
 					onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(!!value),
-					"aria-label": "Select all",
+					"aria-label": chinese ? "全选" : "Select all",
 				}),
 			cell: ({ row }) =>
 				renderComponent(DataTableCheckbox, {
 					checked: row.getIsSelected(),
 					onCheckedChange: (value: boolean) => row.toggleSelected(!!value),
-					"aria-label": "Select row",
+					"aria-label": chinese ? "选择行" : "Select row",
 				}),
 			enableSorting: false,
 			enableHiding: false,
 		}),
 		columnHelper.accessor("header", {
-			header: "Header",
-			cell: ({ row }) => renderComponent(DataTableCellViewer, { item: row.original }),
+			header: () => (chinese ? "标题" : "Header"),
+			cell: ({ row }) => renderComponent(DataTableCellViewer, { chinese, item: row.original }),
 			enableHiding: false,
 		}),
 		columnHelper.accessor("type", {
-			header: "Section Type",
-			cell: ({ row }) => renderComponent(DataTableType, { row }),
+			header: () => (chinese ? "章节类型" : "Section Type"),
+			cell: ({ row }) => renderComponent(DataTableType, { chinese, row }),
 		}),
 		columnHelper.accessor("status", {
-			header: "Status",
-			cell: ({ row }) => renderComponent(DataTableStatus, { row }),
+			header: () => (chinese ? "状态" : "Status"),
+			cell: ({ row }) => renderComponent(DataTableStatus, { chinese, row }),
 		}),
 		columnHelper.accessor("target", {
-			header: () => renderComponent(DataTableHeaderTarget, {}),
-			cell: ({ row }) => renderComponent(DataTableTarget, { row }),
+			header: () => renderComponent(DataTableHeaderTarget, { chinese }),
+			cell: ({ row }) => renderComponent(DataTableTarget, { chinese, row }),
 		}),
 		columnHelper.accessor("limit", {
-			header: () => renderComponent(DataTableHeaderLimit, {}),
-			cell: ({ row }) => renderComponent(DataTableLimit, { row }),
+			header: () => renderComponent(DataTableHeaderLimit, { chinese }),
+			cell: ({ row }) => renderComponent(DataTableLimit, { chinese, row }),
 		}),
 		columnHelper.accessor("reviewer", {
-			header: "Reviewer",
-			cell: ({ row }) => renderComponent(DataTableReviewer, { row }),
+			header: () => (chinese ? "审核人" : "Reviewer"),
+			cell: ({ row }) => renderComponent(DataTableReviewer, { chinese, row }),
 		}),
 		columnHelper.display({
 			id: "actions",
-			cell: () => renderComponent(DataTableActions, {}),
+			cell: () => renderComponent(DataTableActions, { chinese }),
 		}),
 	]);
 
@@ -122,36 +123,38 @@
 
 	const pagination = $derived(table.atoms.pagination.get());
 
-	let views = [
+	let views = $derived([
 		{
 			id: "outline",
-			label: "Outline",
+			label: chinese ? "大纲" : "Outline",
 			badge: 0,
 		},
 		{
 			id: "past-performance",
-			label: "Past Performance",
+			label: chinese ? "往期业绩" : "Past Performance",
 			badge: 3,
 		},
 		{
 			id: "key-personnel",
-			label: "Key Personnel",
+			label: chinese ? "核心成员" : "Key Personnel",
 			badge: 2,
 		},
 		{
 			id: "focus-documents",
-			label: "Focus Documents",
+			label: chinese ? "重点文档" : "Focus Documents",
 			badge: 0,
 		},
-	];
+	]);
 
 	let view = $state("outline");
-	let viewLabel = $derived(views.find((v) => view === v.id)?.label ?? "Select a view");
+	let viewLabel = $derived(
+		views.find((v) => view === v.id)?.label ?? (chinese ? "选择视图" : "Select a view")
+	);
 </script>
 
 <Tabs.Root value="outline" class="w-full flex-col justify-start gap-6">
 	<div class="flex items-center justify-between px-4 lg:px-6">
-		<Label for="view-selector" class="sr-only">View</Label>
+		<Label for="view-selector" class="sr-only">{chinese ? "视图" : "View"}</Label>
 		<Select.Root type="single" bind:value={view}>
 			<Select.Trigger class="flex w-fit @4xl/main:hidden" size="sm" id="view-selector">
 				{viewLabel}
@@ -180,8 +183,8 @@
 					{#snippet child({ props })}
 						<Button variant="outline" size="sm" {...props}>
 							<LayoutColumnsIcon />
-							<span class="hidden lg:inline">Customize Columns</span>
-							<span class="lg:hidden">Columns</span>
+							<span class="hidden lg:inline">{chinese ? "自定义列" : "Customize Columns"}</span>
+							<span class="lg:hidden">{chinese ? "列" : "Columns"}</span>
 							<ChevronDownIcon />
 						</Button>
 					{/snippet}
@@ -195,14 +198,14 @@
 							checked={column.getIsVisible()}
 							onCheckedChange={(value) => column.toggleVisibility(!!value)}
 						>
-							{column.id}
+							{documentLabel(column.id, chinese)}
 						</DropdownMenu.CheckboxItem>
 					{/each}
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 			<Button variant="outline" size="sm">
 				<PlusIcon />
-				<span class="hidden lg:inline">Add Section</span>
+				<span class="hidden lg:inline">{chinese ? "添加章节" : "Add Section"}</span>
 			</Button>
 		</div>
 	</div>
@@ -237,7 +240,7 @@
 						{:else}
 							<Table.Row>
 								<Table.Cell colspan={columns.length} class="h-24 text-center">
-									No results.
+									{chinese ? "无匹配结果。" : "No results."}
 								</Table.Cell>
 							</Table.Row>
 						{/if}
@@ -247,12 +250,16 @@
 		</div>
 		<div class="relative flex items-center justify-between px-4">
 			<div class="hidden flex-1 text-sm text-muted-foreground lg:flex">
-				{table.getFilteredSelectedRowModel().rows.length} of
-				{table.getFilteredRowModel().rows.length} row(s) selected.
+				{table.getFilteredSelectedRowModel().rows.length}
+				{chinese ? "/" : "of"}
+				{table.getFilteredRowModel().rows.length}
+				{chinese ? "行已选中。" : "row(s) selected."}
 			</div>
 			<div class="flex w-full items-center gap-8 lg:w-fit">
 				<div class="hidden items-center gap-2 lg:flex">
-					<Label for="rows-per-page" class="text-sm font-medium">Rows per page</Label>
+					<Label for="rows-per-page" class="text-sm font-medium"
+						>{chinese ? "每页行数" : "Rows per page"}</Label
+					>
 					<Select.Root
 						type="single"
 						bind:value={() => `${pagination.pageSize}`, (v) => table.setPageSize(Number(v))}
@@ -270,12 +277,14 @@
 					</Select.Root>
 				</div>
 				<div class="flex w-fit items-center justify-center text-sm font-medium">
-					Page {pagination.pageIndex + 1} of
+					{chinese ? "页码" : "Page"}
+					{pagination.pageIndex + 1}
+					{chinese ? "/" : "of"}
 					{table.getPageCount()}
 				</div>
 				<div class="ms-auto flex items-center gap-2 lg:ms-0">
 					<Button
-						aria-label="Go to first page"
+						aria-label={chinese ? "转到第一页" : "Go to first page"}
 						size="icon-sm"
 						variant="outline"
 						class="hidden lg:flex"
@@ -285,7 +294,7 @@
 						<ChevronsLeftIcon />
 					</Button>
 					<Button
-						aria-label="Go to previous page"
+						aria-label={chinese ? "上一页" : "Go to previous page"}
 						variant="outline"
 						size="icon-sm"
 						onclick={() => table.previousPage()}
@@ -294,7 +303,7 @@
 						<ChevronLeftIcon />
 					</Button>
 					<Button
-						aria-label="Go to next page"
+						aria-label={chinese ? "下一页" : "Go to next page"}
 						variant="outline"
 						size="icon-sm"
 						onclick={() => table.nextPage()}
@@ -303,7 +312,7 @@
 						<ChevronRightIcon />
 					</Button>
 					<Button
-						aria-label="Go to last page"
+						aria-label={chinese ? "转到最后一页" : "Go to last page"}
 						variant="outline"
 						class="hidden lg:flex"
 						size="icon-sm"
@@ -344,7 +353,7 @@
 				{#if cell.column.id === "drag"}
 					<!-- The drag handle needs this row's sortable handleRef, so it renders
 						here instead of through the column def. -->
-					<DataTableDragHandle attach={handleRef} />
+					<DataTableDragHandle {chinese} attach={handleRef} />
 				{:else}
 					<FlexRender {cell} />
 				{/if}

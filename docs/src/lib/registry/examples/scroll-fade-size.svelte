@@ -1,4 +1,6 @@
 <script lang="ts">
+	let { itemLabel = "Item" } = $props();
+
 	const items = Array.from({ length: 8 }, (_, index) => index + 1);
 </script>
 
@@ -6,7 +8,8 @@
 	<div class="flex flex-col gap-1.5 p-1.5">
 		{#each items as item (item)}
 			<div class="rounded-lg bg-muted px-3 py-2.5 text-sm">
-				Item {item}
+				{itemLabel}
+				{item}
 			</div>
 		{/each}
 	</div>

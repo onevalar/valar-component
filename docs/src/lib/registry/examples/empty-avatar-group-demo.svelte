@@ -3,6 +3,13 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as Empty from "$lib/registry/ui/empty/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	const defaultCopy = {
+		noTeamMembers: "No Team Members",
+		inviteYourTeamToCollaborateOn: "Invite your team to collaborate on this project.",
+		inviteMembers: "Invite Members",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <Empty.Root>
@@ -25,13 +32,13 @@
 				</Avatar.Root>
 			</div>
 		</Empty.Media>
-		<Empty.Title>No Team Members</Empty.Title>
-		<Empty.Description>Invite your team to collaborate on this project.</Empty.Description>
+		<Empty.Title>{copy.noTeamMembers}</Empty.Title>
+		<Empty.Description>{copy.inviteYourTeamToCollaborateOn}</Empty.Description>
 	</Empty.Header>
 	<Empty.Content>
 		<Button size="sm">
 			<PlusIcon />
-			Invite Members
+			{copy.inviteMembers}
 		</Button>
 	</Empty.Content>
 </Empty.Root>

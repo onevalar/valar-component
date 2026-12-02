@@ -7,11 +7,14 @@
 
 	// This should be `Component` after @lucide/svelte updates types
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	let { teams }: { teams: { name: string; logo: any; plan: string }[] } = $props();
+	let {
+		chinese = false,
+		teams,
+	}: { teams: { name: string; logo: any; plan: string }[] } & { chinese?: boolean } = $props();
 	const sidebar = useSidebar();
 
-	// svelte-ignore state_referenced_locally
-	let activeTeam = $state(teams[0]);
+	let teamIndex = $state(0);
+	const activeTeam = $derived(teams[teamIndex]);
 </script>
 
 <Sidebar.Menu>
@@ -45,9 +48,11 @@
 				side={sidebar.isMobile ? "bottom" : "right"}
 				sideOffset={4}
 			>
-				<DropdownMenu.Label class="text-xs text-muted-foreground">Teams</DropdownMenu.Label>
+				<DropdownMenu.Label class="text-xs text-muted-foreground"
+					>{chinese ? "团队" : "Teams"}</DropdownMenu.Label
+				>
 				{#each teams as team, index (team.name)}
-					<DropdownMenu.Item onSelect={() => (activeTeam = team)} class="gap-2 p-2">
+					<DropdownMenu.Item onSelect={() => (teamIndex = index)} class="gap-2 p-2">
 						<div class="flex size-6 items-center justify-center rounded-md border">
 							<team.logo class="size-3.5 shrink-0" />
 						</div>
@@ -60,7 +65,7 @@
 					<div class="flex size-6 items-center justify-center rounded-md border bg-transparent">
 						<PlusIcon class="size-4" />
 					</div>
-					<div class="font-medium text-muted-foreground">Add team</div>
+					<div class="font-medium text-muted-foreground">{chinese ? "添加团队" : "Add team"}</div>
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>

@@ -5,20 +5,28 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		paymentMethod: "Payment Method",
+		selectPaymentMethod: "Select Payment Method",
+		creditCard: "Credit Card",
+		bankTransfer: "Bank Transfer",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let paymentMethod = $state("card");
 </script>
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}>
-		Payment Method
+		{copy.paymentMethod}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content class="min-w-56">
 		<DropdownMenu.Group>
-			<DropdownMenu.Label>Select Payment Method</DropdownMenu.Label>
+			<DropdownMenu.Label>{copy.selectPaymentMethod}</DropdownMenu.Label>
 			<DropdownMenu.RadioGroup bind:value={paymentMethod}>
 				<DropdownMenu.RadioItem value="card">
 					<CreditCardIcon />
-					Credit Card
+					{copy.creditCard}
 				</DropdownMenu.RadioItem>
 				<DropdownMenu.RadioItem value="paypal">
 					<WalletIcon />
@@ -26,7 +34,7 @@
 				</DropdownMenu.RadioItem>
 				<DropdownMenu.RadioItem value="bank">
 					<Building2Icon />
-					Bank Transfer
+					{copy.bankTransfer}
 				</DropdownMenu.RadioItem>
 			</DropdownMenu.RadioGroup>
 		</DropdownMenu.Group>

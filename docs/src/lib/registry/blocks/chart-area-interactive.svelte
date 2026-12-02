@@ -7,6 +7,10 @@
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "面积图 · 交互式" : "Area Chart - Interactive");
+	const locale = $derived(chinese ? "zh-CN" : "en-US");
+
 	const chartData = [
 		{ date: new Date("2024-04-01"), desktop: 222, mobile: 150 },
 		{ date: new Date("2024-04-02"), desktop: 97, mobile: 180 },
@@ -106,13 +110,13 @@
 	const selectedLabel = $derived.by(() => {
 		switch (timeRange) {
 			case "90d":
-				return "Last 3 months";
+				return chinese ? "最近 3 个月" : "Last 3 months";
 			case "30d":
-				return "Last 30 days";
+				return chinese ? "最近 30 天" : "Last 30 days";
 			case "7d":
-				return "Last 7 days";
+				return chinese ? "最近 7 天" : "Last 7 days";
 			default:
-				return "Last 3 months";
+				return chinese ? "最近 3 个月" : "Last 3 months";
 		}
 	});
 
@@ -132,31 +136,49 @@
 		})
 	);
 
-	const chartConfig = {
-		desktop: { label: "Desktop", color: "var(--chart-1)" },
-		mobile: { label: "Mobile", color: "var(--chart-2)" },
-	} satisfies Chart.ChartConfig;
+	const chartConfig = $derived({
+		desktop: { label: chinese ? "桌面端" : "Desktop", color: "var(--chart-1)" },
+		mobile: { label: chinese ? "移动端" : "Mobile", color: "var(--chart-2)" },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root>
 	<Card.Header class="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
 		<div class="grid flex-1 gap-1 text-center sm:text-start">
-			<Card.Title>Area Chart - Interactive</Card.Title>
-			<Card.Description>Showing total visitors for the last 3 months</Card.Description>
+			<Card.Title>{title}</Card.Title>
+			<Card.Description
+				>{chinese
+					? "最近 3 个月的访客总数"
+					: "Showing total visitors for the last 3 months"}</Card.Description
+			>
 		</div>
 		<Select.Root type="single" bind:value={timeRange}>
-			<Select.Trigger class="w-40 rounded-lg sm:ms-auto" aria-label="Select a value">
+			<Select.Trigger
+				class="w-40 rounded-lg sm:ms-auto"
+				aria-label={chinese ? "选择时间范围" : "Select time range"}
+			>
 				{selectedLabel}
 			</Select.Trigger>
 			<Select.Content class="rounded-xl">
-				<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
-				<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
-				<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+				<Select.Item value="90d" class="rounded-lg"
+					>{chinese ? "最近 3 个月" : "Last 3 months"}</Select.Item
+				>
+				<Select.Item value="30d" class="rounded-lg"
+					>{chinese ? "最近 30 天" : "Last 30 days"}</Select.Item
+				>
+				<Select.Item value="7d" class="rounded-lg"
+					>{chinese ? "最近 7 天" : "Last 7 days"}</Select.Item
+				>
 			</Select.Content>
 		</Select.Root>
 	</Card.Header>
 	<Card.Content>
-		<Chart.Container config={chartConfig} class="-ml-3 aspect-auto h-[250px] w-full">
+		<Chart.Container
+			role="group"
+			aria-label={title}
+			config={chartConfig}
+			class="-ml-3 aspect-auto h-[250px] w-full"
+		>
 			<AreaChart
 				legend
 				data={filteredData}
@@ -165,12 +187,12 @@
 				series={[
 					{
 						key: "mobile",
-						label: "Mobile",
+						label: chartConfig.mobile.label,
 						color: chartConfig.mobile.color,
 					},
 					{
 						key: "desktop",
-						label: "Desktop",
+						label: chartConfig.desktop.label,
 						color: chartConfig.desktop.color,
 					},
 				]}
@@ -179,7 +201,8 @@
 					xAxis: {
 						ticks: timeRange === "7d" ? 7 : undefined,
 						format: (v) => {
-							return v.toLocaleDateString("en-US", {
+							return v.toLocaleDateString(locale, {
+								timeZone: "UTC",
 								month: "short",
 								day: "numeric",
 							});
@@ -221,7 +244,8 @@
 				{#snippet tooltip()}
 					<Chart.Tooltip
 						labelFormatter={(v: Date) => {
-							return v.toLocaleDateString("en-US", {
+							return v.toLocaleDateString(locale, {
+								timeZone: "UTC",
 								month: "long",
 							});
 						}}

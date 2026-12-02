@@ -6,10 +6,13 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
-	const df = new DateFormatter("en-US", {
-		dateStyle: "long",
-	});
+	const df = $derived(
+		new DateFormatter(previewCopy("en-US", "zh-CN"), {
+			dateStyle: "long",
+		})
+	);
 
 	let date = $state<DateValue | undefined>();
 	let open = $state(false);
@@ -18,7 +21,9 @@
 <Example title="Date Picker with Dropdowns">
 	<Field.Field class="mx-auto w-72">
 		<Popover.Root bind:open>
-			<Field.Label for="date-picker-with-dropdowns-desktop">Date</Field.Label>
+			<Field.Label for="date-picker-with-dropdowns-desktop"
+				>{previewCopy("Date", "日期")}</Field.Label
+			>
 			<Popover.Trigger>
 				{#snippet child({ props })}
 					<Button
@@ -27,7 +32,9 @@
 						id="date-picker-with-dropdowns-desktop"
 						class="justify-start font-normal"
 					>
-						{date ? df.format(date.toDate(getLocalTimeZone())) : "Pick a date"}
+						{date
+							? df.format(date.toDate(getLocalTimeZone()))
+							: previewCopy("Pick a date", "选择日期")}
 						<IconPlaceholder
 							lucide="ChevronDownIcon"
 							tabler="IconChevronDown"
@@ -41,10 +48,15 @@
 				{/snippet}
 			</Popover.Trigger>
 			<Popover.Content class="w-auto p-0" align="start">
-				<Calendar type="single" bind:value={date} captionLayout="dropdown" />
+				<Calendar
+					locale={previewCopy("en-US", "zh-CN")}
+					type="single"
+					bind:value={date}
+					captionLayout="dropdown"
+				/>
 				<div class="flex gap-2 border-t p-2">
 					<Button variant="outline" size="sm" class="w-full" onclick={() => (open = false)}>
-						Done
+						{previewCopy("Done", "完成")}
 					</Button>
 				</div>
 			</Popover.Content>

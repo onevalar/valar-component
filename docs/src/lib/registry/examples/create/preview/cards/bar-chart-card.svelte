@@ -4,6 +4,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
+	import { monthTick, previewCopy } from "$lib/registry/examples/create/copy.js";
 
 	const barChartData = [
 		{ month: "January", desktop: 186, mobile: 80 },
@@ -16,11 +17,15 @@
 
 	const barChartConfig = {
 		desktop: {
-			label: "Desktop",
+			get label() {
+				return previewCopy("Desktop", "桌面端");
+			},
 			color: "var(--chart-1)",
 		},
 		mobile: {
-			label: "Mobile",
+			get label() {
+				return previewCopy("Mobile", "移动端");
+			},
 			color: "var(--chart-2)",
 		},
 	} satisfies Chart.ChartConfig;
@@ -33,18 +38,23 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Traffic Channels</Card.Title>
-		<Card.Description>Desktop vs mobile over the last 6 months</Card.Description>
+		<Card.Title>{previewCopy("Traffic Channels", "流量渠道")}</Card.Title>
+		<Card.Description
+			>{previewCopy(
+				"Desktop vs mobile over the last 6 months",
+				"过去 6 个月桌面端与移动端对比"
+			)}</Card.Description
+		>
 		<Card.Action>
 			<ToggleGroup.Root
-				aria-label="Time range"
+				aria-label={previewCopy("Time range", "时间范围")}
 				type="single"
 				value="6m"
 				variant="outline"
 				size="sm"
 			>
-				<ToggleGroup.Item value="6m">6M</ToggleGroup.Item>
-				<ToggleGroup.Item value="12m">12M</ToggleGroup.Item>
+				<ToggleGroup.Item value="6m">{previewCopy("6M", "6 个月")}</ToggleGroup.Item>
+				<ToggleGroup.Item value="12m">{previewCopy("12M", "12 个月")}</ToggleGroup.Item>
 			</ToggleGroup.Root>
 		</Card.Action>
 	</Card.Header>
@@ -64,7 +74,7 @@
 						rounded: "all",
 					},
 					xAxis: {
-						format: (d: string) => d.slice(0, 3),
+						format: (d: string) => monthTick(d),
 						tickLength: 0,
 					},
 				}}
@@ -90,19 +100,25 @@
 	<Card.Footer>
 		<div class="grid w-full grid-cols-3 divide-x divide-border/60">
 			<div class="px-2 text-center">
-				<div class="text-[0.65rem] text-muted-foreground uppercase">Desktop</div>
+				<div class="text-[0.65rem] text-muted-foreground uppercase">
+					{previewCopy("Desktop", "桌面端")}
+				</div>
 				<div class="text-sm font-medium tabular-nums">
 					{desktopTotal.toLocaleString()}
 				</div>
 			</div>
 			<div class="px-2 text-center">
-				<div class="text-[0.65rem] text-muted-foreground uppercase">Mobile</div>
+				<div class="text-[0.65rem] text-muted-foreground uppercase">
+					{previewCopy("Mobile", "移动端")}
+				</div>
 				<div class="text-sm font-medium tabular-nums">
 					{mobileTotal.toLocaleString()}
 				</div>
 			</div>
 			<div class="px-2 text-center">
-				<div class="text-[0.65rem] text-muted-foreground uppercase">Mix Delta</div>
+				<div class="text-[0.65rem] text-muted-foreground uppercase">
+					{previewCopy("Mix Delta", "占比变化")}
+				</div>
 				<div class="text-sm font-medium tabular-nums">
 					{desktopDeltaPrefix}{desktopDelta}%
 				</div>

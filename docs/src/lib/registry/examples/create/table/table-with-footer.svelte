@@ -1,38 +1,50 @@
 <script lang="ts">
 	import * as Table from "$lib/registry/ui/table/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const invoices = [
 		{
 			invoice: "INV001",
-			paymentStatus: "Paid",
+			get paymentStatus() {
+				return previewCopy("Paid", "已付款");
+			},
 			totalAmount: "$250.00",
-			paymentMethod: "Credit Card",
+			get paymentMethod() {
+				return previewCopy("Credit Card", "信用卡");
+			},
 		},
 		{
 			invoice: "INV002",
-			paymentStatus: "Pending",
+			get paymentStatus() {
+				return previewCopy("Pending", "待处理");
+			},
 			totalAmount: "$150.00",
 			paymentMethod: "PayPal",
 		},
 		{
 			invoice: "INV003",
-			paymentStatus: "Unpaid",
+			get paymentStatus() {
+				return previewCopy("Unpaid", "未付款");
+			},
 			totalAmount: "$350.00",
-			paymentMethod: "Bank Transfer",
+			get paymentMethod() {
+				return previewCopy("Bank Transfer", "银行转账");
+			},
 		},
 	];
 </script>
 
 <Example title="With Footer">
 	<Table.Root>
-		<Table.Caption>A list of your recent invoices.</Table.Caption>
+		<Table.Caption>{previewCopy("A list of your recent invoices.", "近期发票列表。")}</Table.Caption
+		>
 		<Table.Header>
 			<Table.Row>
-				<Table.Head class="w-[100px]">Invoice</Table.Head>
-				<Table.Head>Status</Table.Head>
-				<Table.Head>Method</Table.Head>
-				<Table.Head class="text-right">Amount</Table.Head>
+				<Table.Head class="w-[100px]">{previewCopy("Invoice", "发票")}</Table.Head>
+				<Table.Head>{previewCopy("Status", "状态")}</Table.Head>
+				<Table.Head>{previewCopy("Method", "付款方式")}</Table.Head>
+				<Table.Head class="text-right">{previewCopy("Amount", "金额")}</Table.Head>
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
@@ -47,7 +59,7 @@
 		</Table.Body>
 		<Table.Footer>
 			<Table.Row>
-				<Table.Cell colspan={3}>Total</Table.Cell>
+				<Table.Cell colspan={3}>{previewCopy("Total", "合计")}</Table.Cell>
 				<Table.Cell class="text-right">$2,500.00</Table.Cell>
 			</Table.Row>
 		</Table.Footer>

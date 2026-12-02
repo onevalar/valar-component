@@ -6,33 +6,46 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		setStatus: "+ Set status",
+		filterStatus: "Filter status...",
+		noResultsFound: "No results found.",
+		setStatus2: "Set status",
+		backlog: "Backlog",
+		todo: "Todo",
+		inProgress: "In Progress",
+		done: "Done",
+		canceled: "Canceled",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	type Status = {
 		value: string;
 		label: string;
 	};
 
-	const statuses: Status[] = [
+	const statuses: Status[] = $derived([
 		{
 			value: "backlog",
-			label: "Backlog",
+			label: copy.backlog,
 		},
 		{
 			value: "todo",
-			label: "Todo",
+			label: copy.todo,
 		},
 		{
 			value: "in progress",
-			label: "In Progress",
+			label: copy.inProgress,
 		},
 		{
 			value: "done",
-			label: "Done",
+			label: copy.done,
 		},
 		{
 			value: "canceled",
-			label: "Canceled",
+			label: copy.canceled,
 		},
-	];
+	]);
 
 	let open = $state(false);
 	let selectedStatus: Status | null = $state(null);
@@ -61,18 +74,22 @@
 		<Popover.Trigger>
 			{#snippet child({ props })}
 				<Button {...props} variant="outline" class="w-[150px] justify-start">
-					{selectedStatus ? selectedStatus.label : "+ Set status"}
+					{selectedStatus ? selectedStatus.label : copy.setStatus}
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
 		<Popover.Content class="w-[200px] p-0" align="start">
 			<Command.Root>
-				<Command.Input placeholder="Filter status..." />
+				<Command.Input placeholder={copy.filterStatus} />
 				<Command.List>
-					<Command.Empty>No results found.</Command.Empty>
+					<Command.Empty>{copy.noResultsFound}</Command.Empty>
 					<Command.Group>
 						{#each statuses as status (status.value)}
-							<Command.Item value={status.value} onSelect={() => handleStatusSelect(status.value)}>
+							<Command.Item
+								value={status.value}
+								keywords={[status.label]}
+								onSelect={() => handleStatusSelect(status.value)}
+							>
 								{status.label}
 							</Command.Item>
 						{/each}
@@ -86,21 +103,22 @@
 		<Drawer.Trigger>
 			{#snippet child({ props })}
 				<Button {...props} variant="outline" class="w-[150px] justify-start">
-					{selectedStatus ? selectedStatus.label : "+ Set status"}
+					{selectedStatus ? selectedStatus.label : copy.setStatus}
 				</Button>
 			{/snippet}
 		</Drawer.Trigger>
 		<Drawer.Content>
-			<Drawer.Title class="sr-only">Set status</Drawer.Title>
+			<Drawer.Title class="sr-only">{copy.setStatus2}</Drawer.Title>
 			<div class="mt-4 border-t">
 				<Command.Root>
-					<Command.Input placeholder="Filter status..." />
+					<Command.Input placeholder={copy.filterStatus} />
 					<Command.List>
-						<Command.Empty>No results found.</Command.Empty>
+						<Command.Empty>{copy.noResultsFound}</Command.Empty>
 						<Command.Group>
 							{#each statuses as status (status.value)}
 								<Command.Item
 									value={status.value}
+									keywords={[status.label]}
 									onSelect={() => handleStatusSelect(status.value)}
 								>
 									{status.label}

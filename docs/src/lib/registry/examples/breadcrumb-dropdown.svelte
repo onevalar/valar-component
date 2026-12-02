@@ -3,12 +3,22 @@
 	import DotIcon from "@lucide/svelte/icons/dot";
 	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
+
+	const defaultCopy = {
+		breadcrumbNavigation: "Breadcrumb navigation",
+		home: "Home",
+		components: "Components",
+		documentation: "Documentation",
+		themes: "Themes",
+		breadcrumb: "Breadcrumb",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
-<Breadcrumb.Root>
+<Breadcrumb.Root aria-label={copy.breadcrumbNavigation}>
 	<Breadcrumb.List>
 		<Breadcrumb.Item>
-			<Breadcrumb.Link href="/">Home</Breadcrumb.Link>
+			<Breadcrumb.Link href="/">{copy.home}</Breadcrumb.Link>
 		</Breadcrumb.Item>
 		<Breadcrumb.Separator>
 			<DotIcon />
@@ -16,13 +26,13 @@
 		<Breadcrumb.Item>
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger class="flex items-center gap-1">
-					Components
+					{copy.components}
 					<ChevronDownIcon data-icon="inline-end" class="size-3.5" />
 				</DropdownMenu.Trigger>
 				<DropdownMenu.Content align="start">
 					<DropdownMenu.Group>
-						<DropdownMenu.Item>Documentation</DropdownMenu.Item>
-						<DropdownMenu.Item>Themes</DropdownMenu.Item>
+						<DropdownMenu.Item>{copy.documentation}</DropdownMenu.Item>
+						<DropdownMenu.Item>{copy.themes}</DropdownMenu.Item>
 						<DropdownMenu.Item>GitHub</DropdownMenu.Item>
 					</DropdownMenu.Group>
 				</DropdownMenu.Content>
@@ -32,7 +42,7 @@
 			<DotIcon />
 		</Breadcrumb.Separator>
 		<Breadcrumb.Item>
-			<Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
+			<Breadcrumb.Page>{copy.breadcrumb}</Breadcrumb.Page>
 		</Breadcrumb.Item>
 	</Breadcrumb.List>
 </Breadcrumb.Root>

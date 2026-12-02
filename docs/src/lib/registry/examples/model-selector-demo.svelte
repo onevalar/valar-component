@@ -5,6 +5,18 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 
+	let {
+		send = "Send",
+		lowText = "Low",
+		effortText = "Effort",
+		attach = "Attach",
+		highText = "High",
+		mediumText = "Medium",
+		askTheAgentToChangeYour = "Ask the agent to change your code...",
+		modelLabel = "Model:",
+		effortLabel = "Effort:",
+	} = $props();
+
 	const providers = [
 		{
 			name: "OpenAI",
@@ -24,15 +36,15 @@
 
 	const models = providers.flatMap((provider) => provider.models);
 
-	const efforts = [
-		{ id: "low", name: "Low" },
-		{ id: "medium", name: "Medium" },
-		{ id: "high", name: "High" },
-	];
+	const efforts = $derived([
+		{ id: "low", name: lowText },
+		{ id: "medium", name: mediumText },
+		{ id: "high", name: highText },
+	]);
 
 	let text = $state("");
 	let model = $state(models[0].id);
-	let effort = $state(efforts[1].id);
+	let effort = $state("medium");
 	let form = $state<HTMLFormElement | null>(null);
 	const currentModel = $derived(models.find((item) => item.id === model) ?? models[0]);
 	const currentEffort = $derived(efforts.find((item) => item.id === effort) ?? efforts[1]);
@@ -53,7 +65,7 @@
 		<InputGroup.Root appearance="composer">
 			<InputGroup.Textarea
 				bind:value={text}
-				placeholder="Ask the agent to change your code..."
+				placeholder={askTheAgentToChangeYour}
 				rows={2}
 				onkeydown={(event) => {
 					if (event.key === "Enter" && !event.shiftKey) {
@@ -72,7 +84,7 @@
 									size="xs"
 									shape="pill"
 									variant="ghost"
-									aria-label="Model: {currentModel.name}"
+									aria-label="{modelLabel} {currentModel.name}"
 									class="h-6 rounded-full px-2 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
 								>
 									{currentModel.name}
@@ -106,10 +118,10 @@
 									size="xs"
 									shape="pill"
 									variant="ghost"
-									aria-label="Effort: {currentEffort.name}"
+									aria-label="{effortLabel} {currentEffort.name}"
 									class="h-6 rounded-full px-2 text-xs font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
 								>
-									<span>Effort</span>
+									<span>{effortText}</span>
 									{currentEffort.name}
 									<ChevronDownIcon class="size-3 opacity-60" />
 								</InputGroup.Button>
@@ -117,7 +129,7 @@
 						</DropdownMenu.Trigger>
 						<DropdownMenu.Content align="start" class="w-36">
 							<DropdownMenu.Group>
-								<DropdownMenu.Label>Effort</DropdownMenu.Label>
+								<DropdownMenu.Label>{effortText}</DropdownMenu.Label>
 								<DropdownMenu.RadioGroup bind:value={effort}>
 									{#each efforts as item (item.id)}
 										<DropdownMenu.RadioItem value={item.id} closeOnSelect>
@@ -136,7 +148,7 @@
 						shape="pill"
 						variant="ghost"
 						class="size-6 rounded-full p-0 text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-3.5"
-						aria-label="Attach"
+						aria-label={attach}
 					>
 						<PlusIcon />
 					</InputGroup.Button>
@@ -147,7 +159,7 @@
 						variant="default"
 						class="size-6 rounded-full bg-primary p-0 text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 [&_svg]:size-3.5"
 						disabled={!canSend}
-						aria-label="Send"
+						aria-label={send}
 					>
 						<ArrowUpIcon />
 					</InputGroup.Button>

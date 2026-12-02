@@ -2,6 +2,7 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -16,7 +17,12 @@
 			</Message.Avatar>
 			<Message.Content>
 				<Bubble.Root variant="muted">
-					<Bubble.Content>Something went wrong. Any idea?</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"Something went wrong. Any idea?",
+							"出错了。知道是什么原因吗？"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 			</Message.Content>
 		</Message.Root>
@@ -30,8 +36,10 @@
 			<Message.Content>
 				<Bubble.Root variant="muted">
 					<Bubble.Content>
-						I checked the latest deployment and found the build failed during dependency
-						installation.
+						{previewCopy(
+							"I checked the latest deployment and found the build failed during dependency installation.",
+							"我看了最近一次部署，发现构建在安装依赖时失败了。"
+						)}
 					</Bubble.Content>
 				</Bubble.Root>
 			</Message.Content>
@@ -45,7 +53,12 @@
 			</Message.Avatar>
 			<Message.Content>
 				<Bubble.Root variant="muted">
-					<Bubble.Content>Something went wrong. Any idea?</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"Something went wrong. Any idea?",
+							"出错了。知道是什么原因吗？"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 			</Message.Content>
 		</Message.Root>
@@ -60,10 +73,17 @@
 				<Bubble.Root variant="muted">
 					<Bubble.Content class="space-y-2">
 						<div>
-							I checked the latest deployment and found the build failed during dependency
-							installation.
+							{previewCopy(
+								"I checked the latest deployment and found the build failed during dependency installation.",
+								"我看了最近一次部署，发现构建在安装依赖时失败了。"
+							)}
 						</div>
-						<div>Can you share the exact error message from the logs?</div>
+						<div>
+							{previewCopy(
+								"Can you share the exact error message from the logs?",
+								"能把日志里的具体错误信息发给我吗？"
+							)}
+						</div>
 					</Bubble.Content>
 				</Bubble.Root>
 			</Message.Content>
@@ -76,7 +96,12 @@
 			</Message.Avatar>
 			<Message.Content>
 				<Bubble.Root variant="destructive">
-					<Bubble.Content>Something went wrong. Any idea?</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"Something went wrong. Any idea?",
+							"出错了。知道是什么原因吗？"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 			</Message.Content>
 		</Message.Root>

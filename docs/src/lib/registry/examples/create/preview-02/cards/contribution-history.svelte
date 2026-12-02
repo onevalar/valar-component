@@ -4,6 +4,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import * as Item from "$lib/registry/ui/item/index.js";
+	import { monthTick, previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
@@ -18,7 +19,9 @@
 
 	const chartConfig = {
 		amount: {
-			label: "Contribution",
+			get label() {
+				return previewCopy("Contribution", "存入金额");
+			},
 			color: "var(--chart-2)",
 		},
 	} satisfies Chart.ChartConfig;
@@ -26,10 +29,12 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Contribution History</Card.Title>
-		<Card.Description>Last 6 months of activity</Card.Description>
+		<Card.Title>{previewCopy("Contribution History", "存入记录")}</Card.Title>
+		<Card.Description
+			>{previewCopy("Last 6 months of activity", "最近 6 个月的存入情况")}</Card.Description
+		>
 		<Card.Action>
-			<Badge variant="secondary">+12% vs last month</Badge>
+			<Badge variant="secondary">{previewCopy("+12% vs last month", "较上月增长 12%")}</Badge>
 		</Card.Action>
 	</Card.Header>
 	<Card.Content>
@@ -49,7 +54,7 @@
 				]}
 				props={{
 					bars: { stroke: "none", rounded: "top" },
-					xAxis: { tickLength: 0 },
+					xAxis: { tickLength: 0, format: (d: string) => monthTick(d) },
 				}}
 			>
 				{#snippet tooltip()}
@@ -65,10 +70,14 @@
 					<Item.Description
 						class="text-xs font-medium tracking-wider text-muted-foreground uppercase"
 					>
-						Upcoming
+						{previewCopy("Upcoming", "下次存入")}
 					</Item.Description>
-					<span class="cn-font-heading text-lg font-semibold">May 25, 2024</span>
-					<span class="text-sm text-muted-foreground">$1,000 scheduled</span>
+					<span class="cn-font-heading text-lg font-semibold"
+						>{previewCopy("May 25, 2024", "2024 年 5 月 25 日")}</span
+					>
+					<span class="text-sm text-muted-foreground"
+						>{previewCopy("$1,000 scheduled", "计划存入 $1,000")}</span
+					>
 				</Item.Content>
 			</Item.Root>
 			<Item.Root variant="muted" class="flex-col items-stretch">
@@ -76,13 +85,17 @@
 					<Item.Description
 						class="text-xs font-medium tracking-wider text-muted-foreground uppercase"
 					>
-						Auto-Save Plan
+						{previewCopy("Auto-Save Plan", "自动储蓄计划")}
 					</Item.Description>
-					<span class="cn-font-heading text-lg font-semibold">Accelerated</span>
-					<span class="text-sm text-muted-foreground">Recurring weekly</span>
+					<span class="cn-font-heading text-lg font-semibold"
+						>{previewCopy("Accelerated", "加速储蓄")}</span
+					>
+					<span class="text-sm text-muted-foreground"
+						>{previewCopy("Recurring weekly", "每周存入")}</span
+					>
 				</Item.Content>
 			</Item.Root>
 		</div>
-		<Button class="w-full">View Full Report</Button>
+		<Button class="w-full">{previewCopy("View Full Report", "查看完整报告")}</Button>
 	</Card.Footer>
 </Card.Root>

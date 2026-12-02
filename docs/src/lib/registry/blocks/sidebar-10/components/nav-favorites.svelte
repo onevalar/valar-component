@@ -9,6 +9,7 @@
 	import { useSidebar } from "$lib/registry/ui/sidebar/index.js";
 
 	let {
+		chinese = false,
 		favorites,
 	}: {
 		favorites: {
@@ -16,13 +17,13 @@
 			url: string;
 			emoji: string;
 		}[];
-	} = $props();
+	} & { chinese?: boolean } = $props();
 
 	const sidebar = useSidebar();
 </script>
 
 <Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-	<Sidebar.GroupLabel>Favorites</Sidebar.GroupLabel>
+	<Sidebar.GroupLabel>{chinese ? "收藏夹" : "Favorites"}</Sidebar.GroupLabel>
 	<Sidebar.Menu>
 		{#each favorites as item (item.name)}
 			<Sidebar.MenuItem>
@@ -39,7 +40,7 @@
 						{#snippet child({ props })}
 							<Sidebar.MenuAction showOnHover {...props}>
 								<EllipsisIcon />
-								<span class="sr-only">More</span>
+								<span class="sr-only">{chinese ? "更多" : "More"}</span>
 							</Sidebar.MenuAction>
 						{/snippet}
 					</DropdownMenu.Trigger>
@@ -50,21 +51,21 @@
 					>
 						<DropdownMenu.Item>
 							<StarOffIcon class="text-muted-foreground" />
-							<span>Remove from Favorites</span>
+							<span>{chinese ? "取消收藏" : "Remove from Favorites"}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Item>
 							<LinkIcon class="text-muted-foreground" />
-							<span>Copy Link</span>
+							<span>{chinese ? "复制链接" : "Copy Link"}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<ArrowUpRightIcon class="text-muted-foreground" />
-							<span>Open in New Tab</span>
+							<span>{chinese ? "在新标签页中打开" : "Open in New Tab"}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Item>
 							<Trash2Icon class="text-muted-foreground" />
-							<span>Delete</span>
+							<span>{chinese ? "删除" : "Delete"}</span>
 						</DropdownMenu.Item>
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>
@@ -73,7 +74,7 @@
 		<Sidebar.MenuItem>
 			<Sidebar.MenuButton class="text-sidebar-foreground/70">
 				<EllipsisIcon />
-				<span>More</span>
+				<span>{chinese ? "更多" : "More"}</span>
 			</Sidebar.MenuButton>
 		</Sidebar.MenuItem>
 	</Sidebar.Menu>

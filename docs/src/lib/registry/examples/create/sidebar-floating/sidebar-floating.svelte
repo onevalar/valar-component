@@ -5,127 +5,184 @@
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
 	const data = {
 		navMain: [
 			{
-				title: "Getting Started",
+				get title() {
+					return previewCopy("Getting Started", "快速入门");
+				},
 				url: "#",
 				items: [
 					{
-						title: "Installation",
+						get title() {
+							return previewCopy("Installation", "安装");
+						},
 						url: "#",
 					},
 					{
-						title: "Project Structure",
+						get title() {
+							return previewCopy("Project Structure", "项目结构");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Build Your Application",
+				get title() {
+					return previewCopy("Build Your Application", "构建应用");
+				},
 				url: "#",
 				items: [
 					{
-						title: "Routing",
+						get title() {
+							return previewCopy("Routing", "路由");
+						},
 						url: "#",
 					},
 					{
-						title: "Data Fetching",
+						get title() {
+							return previewCopy("Data Fetching", "数据获取");
+						},
 						url: "#",
 						isActive: true,
 					},
 					{
-						title: "Rendering",
+						get title() {
+							return previewCopy("Rendering", "渲染");
+						},
 						url: "#",
 					},
 					{
-						title: "Caching",
+						get title() {
+							return previewCopy("Caching", "缓存");
+						},
 						url: "#",
 					},
 					{
-						title: "Styling",
+						get title() {
+							return previewCopy("Styling", "样式");
+						},
 						url: "#",
 					},
 					{
-						title: "Optimizing",
+						get title() {
+							return previewCopy("Optimizing", "优化");
+						},
 						url: "#",
 					},
 					{
-						title: "Configuring",
+						get title() {
+							return previewCopy("Configuring", "配置");
+						},
 						url: "#",
 					},
 					{
-						title: "Testing",
+						get title() {
+							return previewCopy("Testing", "测试");
+						},
 						url: "#",
 					},
 					{
-						title: "Authentication",
+						get title() {
+							return previewCopy("Authentication", "身份验证");
+						},
 						url: "#",
 					},
 					{
-						title: "Deploying",
+						get title() {
+							return previewCopy("Deploying", "部署");
+						},
 						url: "#",
 					},
 					{
-						title: "Upgrading",
+						get title() {
+							return previewCopy("Upgrading", "升级");
+						},
 						url: "#",
 					},
 					{
-						title: "Examples",
-						url: "#",
-					},
-				],
-			},
-			{
-				title: "API Reference",
-				url: "#",
-				items: [
-					{
-						title: "Components",
-						url: "#",
-					},
-					{
-						title: "File Conventions",
-						url: "#",
-					},
-					{
-						title: "Functions",
-						url: "#",
-					},
-					{
-						title: "next.config.js Options",
-						url: "#",
-					},
-					{
-						title: "CLI",
-						url: "#",
-					},
-					{
-						title: "Edge Runtime",
+						get title() {
+							return previewCopy("Examples", "示例");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Architecture",
+				get title() {
+					return previewCopy("API Reference", "API 参考");
+				},
 				url: "#",
 				items: [
 					{
-						title: "Accessibility",
+						get title() {
+							return previewCopy("Components", "组件");
+						},
 						url: "#",
 					},
 					{
-						title: "Fast Refresh",
+						get title() {
+							return previewCopy("File Conventions", "文件约定");
+						},
 						url: "#",
 					},
 					{
-						title: "Next.js Compiler",
+						get title() {
+							return previewCopy("Functions", "函数");
+						},
 						url: "#",
 					},
 					{
-						title: "Supported Browsers",
+						get title() {
+							return previewCopy("next.config.js Options", "next.config.js 配置项");
+						},
+						url: "#",
+					},
+					{
+						get title() {
+							return previewCopy("CLI", "命令行工具");
+						},
+						url: "#",
+					},
+					{
+						get title() {
+							return previewCopy("Edge Runtime", "边缘运行时");
+						},
+						url: "#",
+					},
+				],
+			},
+			{
+				get title() {
+					return previewCopy("Architecture", "架构");
+				},
+				url: "#",
+				items: [
+					{
+						get title() {
+							return previewCopy("Accessibility", "无障碍访问");
+						},
+						url: "#",
+					},
+					{
+						get title() {
+							return previewCopy("Fast Refresh", "快速刷新");
+						},
+						url: "#",
+					},
+					{
+						get title() {
+							return previewCopy("Next.js Compiler", "Next.js 编译器");
+						},
+						url: "#",
+					},
+					{
+						get title() {
+							return previewCopy("Supported Browsers", "支持的浏览器");
+						},
 						url: "#",
 					},
 					{
@@ -139,7 +196,13 @@
 </script>
 
 <Sidebar.Provider class="bg-background">
-	<Sidebar.Root variant="floating" class="absolute">
+	<Sidebar.Root
+		mobileTitle={previewCopy("Sidebar", "侧边栏")}
+		mobileDescription={previewCopy("Mobile sidebar navigation", "移动端侧边栏导航")}
+		mobileCloseLabel={previewCopy("Close", "关闭")}
+		variant="floating"
+		class="absolute"
+	>
 		<Sidebar.Header>
 			<Sidebar.Menu>
 				<Sidebar.MenuItem>
@@ -148,7 +211,7 @@
 							<a href="/" {...props}>
 								<Item.Root class="p-0" size="xs">
 									<Item.Content>
-										<Item.Title class="text-sm">Documentation</Item.Title>
+										<Item.Title class="text-sm">{previewCopy("Documentation", "文档")}</Item.Title>
 										<Item.Description>v1.0.0</Item.Description>
 									</Item.Content>
 								</Item.Root>
@@ -161,7 +224,7 @@
 		<Sidebar.Content>
 			<Sidebar.Group>
 				<Sidebar.Menu>
-					{#each data.navMain as item (item.title)}
+					{#each data.navMain as item (item)}
 						<DropdownMenu.Root>
 							<Sidebar.MenuItem>
 								<DropdownMenu.Trigger>
@@ -185,7 +248,7 @@
 								{#if item.items?.length}
 									<DropdownMenu.Content side="right" align="start">
 										<DropdownMenu.Group>
-											{#each item.items as subItem (subItem.title)}
+											{#each item.items as subItem (subItem)}
 												<DropdownMenu.Item>
 													{#snippet child({ props })}
 														<a href={subItem.url} {...props}>{subItem.title}</a>
@@ -205,17 +268,22 @@
 			<Sidebar.Group>
 				<Card.Root size="sm" class="-mx-2">
 					<Card.Header>
-						<Card.Title class="text-sm">Subscribe to our newsletter</Card.Title>
+						<Card.Title class="text-sm"
+							>{previewCopy("Subscribe to our newsletter", "订阅我们的通讯")}</Card.Title
+						>
 						<Card.Description>
-							Opt-in to receive updates and news about the sidebar.
+							{previewCopy(
+								"Opt-in to receive updates and news about the sidebar.",
+								"订阅后即可收到有关侧边栏的更新与资讯。"
+							)}
 						</Card.Description>
 					</Card.Header>
 					<Card.Content>
 						<form>
 							<Field.Field>
-								<Sidebar.Input type="email" placeholder="Email" />
+								<Sidebar.Input type="email" placeholder={previewCopy("Email", "电子邮件")} />
 								<Button class="w-full bg-sidebar-primary text-sidebar-primary-foreground" size="sm">
-									Subscribe
+									{previewCopy("Subscribe", "订阅")}
 								</Button>
 							</Field.Field>
 						</form>
@@ -223,11 +291,14 @@
 				</Card.Root>
 			</Sidebar.Group>
 		</Sidebar.Footer>
-		<Sidebar.Rail />
+		<Sidebar.Rail
+			aria-label={previewCopy("Toggle sidebar", "切换侧边栏")}
+			title={previewCopy("Toggle sidebar", "切换侧边栏")}
+		/>
 	</Sidebar.Root>
 	<Sidebar.Inset>
 		<header class="flex h-16 shrink-0 items-center gap-2 px-4">
-			<Sidebar.Trigger class="-ml-1" />
+			<Sidebar.Trigger label={previewCopy("Toggle sidebar", "切换侧边栏")} class="-ml-1" />
 		</header>
 		<div class="flex flex-1 flex-col gap-4 p-4 pt-0">
 			<div class="grid auto-rows-min gap-4 md:grid-cols-3">

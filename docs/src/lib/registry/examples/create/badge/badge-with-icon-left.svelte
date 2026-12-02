@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -15,7 +16,7 @@
 				remixicon="RiCheckboxCircleLine"
 				data-icon="inline-start"
 			/>
-			Default
+			{previewCopy("Default", "默认")}
 		</Badge>
 		<Badge variant="secondary">
 			<IconPlaceholder
@@ -26,7 +27,7 @@
 				remixicon="RiCheckboxCircleLine"
 				data-icon="inline-start"
 			/>
-			Secondary
+			{previewCopy("Secondary", "次要")}
 		</Badge>
 		<Badge variant="destructive">
 			<IconPlaceholder
@@ -37,7 +38,7 @@
 				remixicon="RiCheckboxCircleLine"
 				data-icon="inline-start"
 			/>
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 		</Badge>
 		<Badge variant="outline">
 			<IconPlaceholder
@@ -48,7 +49,7 @@
 				remixicon="RiCheckboxCircleLine"
 				data-icon="inline-start"
 			/>
-			Outline
+			{previewCopy("Outline", "描边")}
 		</Badge>
 		<Badge variant="ghost">
 			<IconPlaceholder
@@ -59,7 +60,7 @@
 				remixicon="RiCheckboxCircleLine"
 				data-icon="inline-start"
 			/>
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 		</Badge>
 		<Badge variant="link">
 			<IconPlaceholder
@@ -70,7 +71,7 @@
 				remixicon="RiCheckboxCircleLine"
 				data-icon="inline-start"
 			/>
-			Link
+			{previewCopy("Link", "链接")}
 		</Badge>
 	</div>
 </Example>

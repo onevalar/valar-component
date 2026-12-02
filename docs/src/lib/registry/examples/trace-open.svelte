@@ -4,6 +4,14 @@
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let {
+		ranNodeVersion = "Ran node --version",
+		ranPnpmVersion = "Ran pnpm --version",
+		hide = "Hide",
+		show = "Show",
+		thePnpmOutput = "the pnpm output",
+	} = $props();
+
 	let open = $state(false);
 
 	const nodeOutput = "$ node --version\nv24.18.0";
@@ -17,7 +25,7 @@
 				<Trace.Icon>
 					<TerminalIcon />
 				</Trace.Icon>
-				<Trace.Title>Ran node --version</Trace.Title>
+				<Trace.Title>{ranNodeVersion}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -32,7 +40,7 @@
 				<Trace.Icon>
 					<TerminalIcon />
 				</Trace.Icon>
-				<Trace.Title>Ran pnpm --version</Trace.Title>
+				<Trace.Title>{ranPnpmVersion}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -42,6 +50,7 @@
 		</Trace.CollapsibleContent>
 	</Trace.Collapsible>
 	<Button variant="outline" size="sm" onclick={() => (open = !open)}>
-		{open ? "Hide" : "Show"} the pnpm output
+		{open ? hide : show}
+		{thePnpmOutput}
 	</Button>
 </div>

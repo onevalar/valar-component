@@ -4,6 +4,8 @@
 	import LayersIcon from "@lucide/svelte/icons/layers";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	let { failed = "Failed:", inLabel = "in", frameworkFrames = "framework frames" } = $props();
+
 	const STACK = `TypeError: Cannot read properties of undefined (reading 'total')
     at formatInvoice (app/lib/billing.ts:42:31)
     at InvoiceRow (app/components/invoice-row.tsx:18:12)
@@ -37,7 +39,7 @@
 				<Trace.Icon>
 					<CircleXIcon />
 				</Trace.Icon>
-				<Trace.Title>Failed: {error}</Trace.Title>
+				<Trace.Title>{failed} {error}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent class="flex flex-col gap-2">
@@ -50,7 +52,9 @@
 								<FileCodeIcon />
 							</Trace.Icon>
 							<Trace.Title>
-								{frame.name} in {frame.file}:{frame.lineNumber}
+								{frame.name}
+								{inLabel}
+								{frame.file}:{frame.lineNumber}
 							</Trace.Title>
 						</Trace.Line>
 					</a>
@@ -62,7 +66,8 @@
 								<LayersIcon />
 							</Trace.Icon>
 							<Trace.Title>
-								{internalFrames.length} framework frames
+								{internalFrames.length}
+								{frameworkFrames}
 							</Trace.Title>
 						</Trace.Line>
 					</Trace.CollapsibleTrigger>

@@ -19,6 +19,8 @@
 		onAdd?: (tag: string) => void;
 		onRemove?: (tag: string) => void;
 		onInvalid?: (tag: string, reason: string) => void;
+		/** Accessible name of the tag list, independent of the text input's label. */
+		listLabel?: string;
 		removeLabel?: (tag: string) => string;
 		requiredMessage?: string;
 		/** Error and screen reader texts; each one replaces the Chinese default. */
@@ -63,6 +65,7 @@
 		onAdd,
 		onRemove,
 		onInvalid,
+		listLabel = "标签",
 		removeLabel = (tag) => `移除 ${tag}`,
 		requiredMessage = "请至少添加一个标签。",
 		messages: messageOverrides,
@@ -250,7 +253,7 @@
 		className
 	)}
 >
-	<ul id={`${uid}-tags`} aria-label="标签" class="contents">
+	<ul id={`${uid}-tags`} aria-label={listLabel} class="contents">
 		{#each value as tag, index (index)}
 			<li
 				data-slot="tags-input-item"

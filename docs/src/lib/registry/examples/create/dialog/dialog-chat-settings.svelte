@@ -7,6 +7,8 @@
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Checkbox } from "$lib/registry/ui/checkbox/index.js";
 	import { Kbd } from "$lib/registry/ui/kbd/index.js";
@@ -14,26 +16,26 @@
 	import { Textarea } from "$lib/registry/ui/textarea/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
-	const spokenLanguages = [
-		{ label: "Auto", value: "auto" },
-		{ label: "English", value: "en" },
-		{ label: "Spanish", value: "es" },
-		{ label: "French", value: "fr" },
-		{ label: "German", value: "de" },
-		{ label: "Italian", value: "it" },
-		{ label: "Portuguese", value: "pt" },
-		{ label: "Russian", value: "ru" },
-		{ label: "Chinese", value: "zh" },
-		{ label: "Japanese", value: "ja" },
-		{ label: "Korean", value: "ko" },
-		{ label: "Arabic", value: "ar" },
-		{ label: "Hindi", value: "hi" },
-		{ label: "Bengali", value: "bn" },
-		{ label: "Telugu", value: "te" },
-		{ label: "Marathi", value: "mr" },
-		{ label: "Kannada", value: "kn" },
-		{ label: "Malayalam", value: "ml" },
-	];
+	const spokenLanguages = $derived([
+		{ label: previewCopy("Auto", "自动识别"), value: "auto" },
+		{ label: previewCopy("English", "英语"), value: "en" },
+		{ label: previewCopy("Spanish", "西班牙语"), value: "es" },
+		{ label: previewCopy("French", "法语"), value: "fr" },
+		{ label: previewCopy("German", "德语"), value: "de" },
+		{ label: previewCopy("Italian", "意大利语"), value: "it" },
+		{ label: previewCopy("Portuguese", "葡萄牙语"), value: "pt" },
+		{ label: previewCopy("Russian", "俄语"), value: "ru" },
+		{ label: previewCopy("Chinese", "中文"), value: "zh" },
+		{ label: previewCopy("Japanese", "日语"), value: "ja" },
+		{ label: previewCopy("Korean", "韩语"), value: "ko" },
+		{ label: previewCopy("Arabic", "阿拉伯语"), value: "ar" },
+		{ label: previewCopy("Hindi", "印地语"), value: "hi" },
+		{ label: previewCopy("Bengali", "孟加拉语"), value: "bn" },
+		{ label: previewCopy("Telugu", "泰卢固语"), value: "te" },
+		{ label: previewCopy("Marathi", "马拉地语"), value: "mr" },
+		{ label: previewCopy("Kannada", "卡纳达语"), value: "kn" },
+		{ label: previewCopy("Malayalam", "马拉雅拉姆语"), value: "ml" },
+	]);
 
 	const voices = [
 		{ label: "Samantha", value: "samantha" },
@@ -46,20 +48,20 @@
 		{ label: "Daniel", value: "daniel" },
 	];
 
-	const themes = [
-		{ label: "Light", value: "light" },
-		{ label: "Dark", value: "dark" },
-		{ label: "System", value: "system" },
-	];
+	const themes = $derived([
+		{ label: previewCopy("Light", "浅色"), value: "light" },
+		{ label: previewCopy("Dark", "深色"), value: "dark" },
+		{ label: previewCopy("System", "跟随系统"), value: "system" },
+	]);
 
-	const accents = [
-		{ label: "Default", value: "default" },
-		{ label: "Red", value: "red" },
-		{ label: "Blue", value: "blue" },
-		{ label: "Green", value: "green" },
-		{ label: "Purple", value: "purple" },
-		{ label: "Pink", value: "pink" },
-	];
+	const accents = $derived([
+		{ label: editorLabel("Default"), value: "default" },
+		{ label: editorLabel("Red"), value: "red" },
+		{ label: editorLabel("Blue"), value: "blue" },
+		{ label: editorLabel("Green"), value: "green" },
+		{ label: editorLabel("Purple"), value: "purple" },
+		{ label: editorLabel("Pink"), value: "pink" },
+	]);
 
 	let tab = $state("general");
 	let theme = $state("system");
@@ -67,10 +69,12 @@
 	let spokenLanguage = $state("en");
 	let voice = $state("samantha");
 
-	const themeLabel = $derived(themes.find((t) => t.value === theme)?.label ?? "System");
-	const accentLabel = $derived(accents.find((a) => a.value === accentColor)?.label ?? "Default");
+	const themeLabel = $derived(themes.find((t) => t.value === theme)?.label ?? themes[2].label);
+	const accentLabel = $derived(
+		accents.find((a) => a.value === accentColor)?.label ?? accents[0].label
+	);
 	const spokenLanguageLabel = $derived(
-		spokenLanguages.find((l) => l.value === spokenLanguage)?.label ?? "English"
+		spokenLanguages.find((l) => l.value === spokenLanguage)?.label ?? spokenLanguages[1].label
 	);
 	const voiceLabel = $derived(voices.find((v) => v.value === voice)?.label ?? "Samantha");
 </script>
@@ -79,30 +83,46 @@
 	<Dialog.Root>
 		<Dialog.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" {...props}>Chat Settings</Button>
+				<Button variant="outline" {...props}>{previewCopy("Chat Settings", "聊天设置")}</Button>
 			{/snippet}
 		</Dialog.Trigger>
-		<Dialog.Content class="min-w-md">
+		<Dialog.Content closeLabel={previewCopy("Close", "关闭")} class="min-w-md">
 			<Dialog.Header>
-				<Dialog.Title>Chat Settings</Dialog.Title>
+				<Dialog.Title>{previewCopy("Chat Settings", "聊天设置")}</Dialog.Title>
 				<Dialog.Description>
-					Customize your chat settings: theme, accent color, spoken language, voice, personality,
-					and custom instructions.
+					{previewCopy(
+						"Customize your chat settings: theme, accent color, spoken language, voice, personality, and custom instructions.",
+						"自定义聊天的主题、强调色、口语语言、语音、个性以及指令。"
+					)}
 				</Dialog.Description>
 			</Dialog.Header>
 			<div class="flex flex-col gap-4">
-				<NativeSelect.Root bind:value={tab} class="w-full md:hidden">
-					<NativeSelect.Option value="general">General</NativeSelect.Option>
-					<NativeSelect.Option value="notifications">Notifications</NativeSelect.Option>
-					<NativeSelect.Option value="personalization">Personalization</NativeSelect.Option>
-					<NativeSelect.Option value="security">Security</NativeSelect.Option>
+				<NativeSelect.Root
+					aria-label={previewCopy("Settings category", "设置类别")}
+					bind:value={tab}
+					class="w-full md:hidden"
+				>
+					<NativeSelect.Option value="general">{previewCopy("General", "常规")}</NativeSelect.Option
+					>
+					<NativeSelect.Option value="notifications"
+						>{previewCopy("Notifications", "通知")}</NativeSelect.Option
+					>
+					<NativeSelect.Option value="personalization"
+						>{previewCopy("Personalization", "个性化")}</NativeSelect.Option
+					>
+					<NativeSelect.Option value="security"
+						>{previewCopy("Security", "安全")}</NativeSelect.Option
+					>
 				</NativeSelect.Root>
 				<Tabs.Root bind:value={tab}>
 					<Tabs.List class="hidden w-full md:flex">
-						<Tabs.Trigger value="general">General</Tabs.Trigger>
-						<Tabs.Trigger value="notifications">Notifications</Tabs.Trigger>
-						<Tabs.Trigger value="personalization">Personalization</Tabs.Trigger>
-						<Tabs.Trigger value="security">Security</Tabs.Trigger>
+						<Tabs.Trigger value="general">{previewCopy("General", "常规")}</Tabs.Trigger>
+						<Tabs.Trigger value="notifications">{previewCopy("Notifications", "通知")}</Tabs.Trigger
+						>
+						<Tabs.Trigger value="personalization"
+							>{previewCopy("Personalization", "个性化")}</Tabs.Trigger
+						>
+						<Tabs.Trigger value="security">{previewCopy("Security", "安全")}</Tabs.Trigger>
 					</Tabs.List>
 					<div
 						class="border **:data-[slot=select-trigger]:min-w-[125px] style-valar:min-h-[460px] style-valar:rounded-lg style-valar:p-4"
@@ -111,7 +131,7 @@
 							<Field.Set>
 								<Field.Group>
 									<Field.Field orientation="horizontal">
-										<Field.Label for="theme">Theme</Field.Label>
+										<Field.Label for="theme">{previewCopy("Theme", "主题")}</Field.Label>
 										<Select.Root type="single" bind:value={theme}>
 											<Select.Trigger id="theme">
 												{themeLabel}
@@ -119,7 +139,7 @@
 											<Select.Content align="end">
 												<Select.Group>
 													{#each themes as themeItem (themeItem.value)}
-														<Select.Item value={themeItem.value}>
+														<Select.Item value={themeItem.value} label={themeItem.label}>
 															{themeItem.label}
 														</Select.Item>
 													{/each}
@@ -129,7 +149,9 @@
 									</Field.Field>
 									<Field.Separator />
 									<Field.Field orientation="horizontal">
-										<Field.Label for="accent-color">Accent Color</Field.Label>
+										<Field.Label for="accent-color"
+											>{previewCopy("Accent Color", "强调色")}</Field.Label
+										>
 										<Select.Root type="single" bind:value={accentColor}>
 											<Select.Trigger id="accent-color">
 												{accentLabel}
@@ -137,7 +159,7 @@
 											<Select.Content align="end">
 												<Select.Group>
 													{#each accents as accent (accent.value)}
-														<Select.Item value={accent.value}>
+														<Select.Item value={accent.value} label={accent.label}>
 															{accent.label}
 														</Select.Item>
 													{/each}
@@ -148,10 +170,14 @@
 									<Field.Separator />
 									<Field.Field orientation="responsive">
 										<Field.Content>
-											<Field.Label for="spoken-language">Spoken Language</Field.Label>
+											<Field.Label for="spoken-language"
+												>{previewCopy("Spoken Language", "口语语言")}</Field.Label
+											>
 											<Field.Description>
-												For best results, select the language you mainly speak. If it&apos;s not
-												listed, it may still be supported via auto-detection.
+												{previewCopy(
+													"For best results, select the language you mainly speak. If it's not listed, it may still be supported via auto-detection.",
+													"请选择你最常说的语言以获得更好的效果。如果列表中没有，也可以尝试自动识别。"
+												)}
 											</Field.Description>
 										</Field.Content>
 										<Select.Root type="single" bind:value={spokenLanguage}>
@@ -161,7 +187,7 @@
 											<Select.Content align="end">
 												<Select.Group>
 													{#each spokenLanguages as language (language.value)}
-														<Select.Item value={language.value}>
+														<Select.Item value={language.value} label={language.label}>
 															{language.label}
 														</Select.Item>
 													{/each}
@@ -171,7 +197,7 @@
 									</Field.Field>
 									<Field.Separator />
 									<Field.Field orientation="horizontal">
-										<Field.Label for="voice">Voice</Field.Label>
+										<Field.Label for="voice">{previewCopy("Voice", "语音")}</Field.Label>
 										<Select.Root type="single" bind:value={voice}>
 											<Select.Trigger id="voice">
 												{voiceLabel}
@@ -179,7 +205,7 @@
 											<Select.Content align="end">
 												<Select.Group>
 													{#each voices as voiceItem (voiceItem.value)}
-														<Select.Item value={voiceItem.value}>
+														<Select.Item value={voiceItem.value} label={voiceItem.label}>
 															{voiceItem.label}
 														</Select.Item>
 													{/each}
@@ -193,37 +219,42 @@
 						<Tabs.Content value="notifications">
 							<Field.Group>
 								<Field.Set>
-									<Field.Label>Responses</Field.Label>
+									<Field.Label>{previewCopy("Responses", "回复")}</Field.Label>
 									<Field.Description>
-										Get notified when ChatGPT responds to requests that take time, like research or
-										image generation.
+										{previewCopy(
+											"Get notified when ChatGPT responds to requests that take time, like research or image generation.",
+											"当 ChatGPT 完成研究、图片生成等耗时请求时通知你。"
+										)}
 									</Field.Description>
 									<Field.Group data-slot="checkbox-group">
 										<Field.Field orientation="horizontal">
 											<Checkbox id="push" checked disabled />
-											<Field.Label for="push" class="font-normal">Push notifications</Field.Label>
+											<Field.Label for="push" class="font-normal"
+												>{previewCopy("Push notifications", "推送通知")}</Field.Label
+											>
 										</Field.Field>
 									</Field.Group>
 								</Field.Set>
 								<Field.Separator />
 								<Field.Set>
-									<Field.Label>Tasks</Field.Label>
+									<Field.Label>{previewCopy("Tasks", "任务")}</Field.Label>
 									<Field.Description>
-										Get notified when tasks you&apos;ve created have updates. <a href="#/"
-											>Manage tasks</a
-										>
+										{previewCopy(
+											"Get notified when tasks you've created have updates.",
+											"你创建的任务有更新时通知你。"
+										)} <a href="#/">{previewCopy("Manage tasks", "管理任务")}</a>
 									</Field.Description>
 									<Field.Group data-slot="checkbox-group">
 										<Field.Field orientation="horizontal">
 											<Checkbox id="push-tasks" />
 											<Field.Label for="push-tasks" class="font-normal">
-												Push notifications
+												{previewCopy("Push notifications", "推送通知")}
 											</Field.Label>
 										</Field.Field>
 										<Field.Field orientation="horizontal">
 											<Checkbox id="email-tasks" />
 											<Field.Label for="email-tasks" class="font-normal">
-												Email notifications
+												{previewCopy("Email notifications", "邮件通知")}
 											</Field.Label>
 										</Field.Field>
 									</Field.Group>
@@ -233,7 +264,7 @@
 						<Tabs.Content value="personalization">
 							<Field.Group>
 								<Field.Field orientation="responsive">
-									<Field.Label for="nickname">Nickname</Field.Label>
+									<Field.Label for="nickname">{previewCopy("Nickname", "昵称")}</Field.Label>
 									<InputGroup.Root>
 										<InputGroup.Input
 											id="nickname"
@@ -244,7 +275,11 @@
 											<Tooltip.Root>
 												<Tooltip.Trigger>
 													{#snippet child({ props })}
-														<InputGroup.Button size="icon-xs" {...props}>
+														<InputGroup.Button
+															aria-label={previewCopy("About your nickname", "关于昵称")}
+															size="icon-xs"
+															{...props}
+														>
 															<IconPlaceholder
 																lucide="InfoIcon"
 																tabler="IconInfoCircle"
@@ -256,7 +291,11 @@
 													{/snippet}
 												</Tooltip.Trigger>
 												<Tooltip.Content class="flex items-center gap-2">
-													Used to identify you in the chat. <Kbd>N</Kbd>
+													{previewCopy(
+														"Used to identify you in the chat.",
+														"用于在聊天中识别你的身份。"
+													)}
+													<Kbd>N</Kbd>
 												</Tooltip.Content>
 											</Tooltip.Root>
 										</InputGroup.Addon>
@@ -268,15 +307,17 @@
 									class="@md/field-group:flex-col @2xl/field-group:flex-row"
 								>
 									<Field.Content>
-										<Field.Label for="about">More about you</Field.Label>
+										<Field.Label for="about">{previewCopy("More about you", "关于你")}</Field.Label>
 										<Field.Description>
-											Tell us more about yourself. This will be used to help us personalize your
-											experience.
+											{previewCopy(
+												"Tell us more about yourself. This will be used to help us personalize your experience.",
+												"介绍一下自己，方便我们根据你的偏好调整聊天体验。"
+											)}
 										</Field.Description>
 									</Field.Content>
 									<Textarea
 										id="about"
-										placeholder="I'm a software engineer..."
+										placeholder={previewCopy("I'm a software engineer...", "我是一名软件工程师……")}
 										class="min-h-[120px] @md/field-group:min-w-full @2xl/field-group:min-w-[300px]"
 									/>
 								</Field.Field>
@@ -284,9 +325,14 @@
 								<Field.Label>
 									<Field.Field orientation="horizontal">
 										<Field.Content>
-											<Field.Label for="customization">Enable customizations</Field.Label>
+											<Field.Label for="customization"
+												>{previewCopy("Enable customizations", "启用个性化设置")}</Field.Label
+											>
 											<Field.Description>
-												Enable customizations to make ChatGPT more personalized.
+												{previewCopy(
+													"Enable customizations to make ChatGPT more personalized.",
+													"启用自定义选项，让 ChatGPT 更符合你的偏好。"
+												)}
 											</Field.Description>
 										</Field.Content>
 										<Switch id="customization" checked />
@@ -298,11 +344,14 @@
 							<Field.Group>
 								<Field.Field orientation="horizontal">
 									<Field.Content>
-										<Field.Label for="2fa">Multi-factor authentication</Field.Label>
+										<Field.Label for="2fa"
+											>{previewCopy("Multi-factor authentication", "多因素认证")}</Field.Label
+										>
 										<Field.Description>
-											Enable multi-factor authentication to secure your account. If you do not have
-											a two-factor authentication device, you can use a one-time code sent to your
-											email.
+											{previewCopy(
+												"Enable multi-factor authentication to secure your account. If you do not have a two-factor authentication device, you can use a one-time code sent to your email.",
+												"启用多因素认证以保护账户。如果没有双重认证设备，可使用发送到邮箱的一次性验证码。"
+											)}
 										</Field.Description>
 									</Field.Content>
 									<Switch id="2fa" />
@@ -310,21 +359,32 @@
 								<Field.Separator />
 								<Field.Field orientation="horizontal">
 									<Field.Content>
-										<Field.Title>Log out</Field.Title>
-										<Field.Description>Log out of your account on this device.</Field.Description>
+										<Field.Title>{previewCopy("Log out", "退出登录")}</Field.Title>
+										<Field.Description
+											>{previewCopy(
+												"Log out of your account on this device.",
+												"在此设备上退出你的账户。"
+											)}</Field.Description
+										>
 									</Field.Content>
-									<Button variant="outline" size="sm">Log Out</Button>
+									<Button variant="outline" size="sm">{previewCopy("Log Out", "退出登录")}</Button>
 								</Field.Field>
 								<Field.Separator />
 								<Field.Field orientation="horizontal">
 									<Field.Content>
-										<Field.Title>Log out of all devices</Field.Title>
+										<Field.Title
+											>{previewCopy("Log out of all devices", "退出所有设备")}</Field.Title
+										>
 										<Field.Description>
-											This will log you out of all devices, including the current session. It may
-											take up to 30 minutes for the changes to take effect.
+											{previewCopy(
+												"This will log you out of all devices, including the current session. It may take up to 30 minutes for the changes to take effect.",
+												"这会退出所有设备上的账户，包括当前会话。更改最多可能需要 30 分钟才能生效。"
+											)}
 										</Field.Description>
 									</Field.Content>
-									<Button variant="outline" size="sm">Log Out All</Button>
+									<Button variant="outline" size="sm"
+										>{previewCopy("Log Out All", "全部退出")}</Button
+									>
 								</Field.Field>
 							</Field.Group>
 						</Tabs.Content>

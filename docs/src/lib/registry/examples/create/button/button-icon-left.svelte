@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -15,7 +16,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Default
+			{previewCopy("Default", "默认")}
 		</Button>
 		<Button size="xs" variant="secondary">
 			<IconPlaceholder
@@ -26,7 +27,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Secondary
+			{previewCopy("Secondary", "次要")}
 		</Button>
 		<Button size="xs" variant="outline">
 			<IconPlaceholder
@@ -37,7 +38,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Outline
+			{previewCopy("Outline", "描边")}
 		</Button>
 		<Button size="xs" variant="ghost">
 			<IconPlaceholder
@@ -48,7 +49,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 		</Button>
 		<Button size="xs" variant="destructive">
 			<IconPlaceholder
@@ -59,7 +60,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 		</Button>
 		<Button size="xs" variant="link">
 			<IconPlaceholder
@@ -70,7 +71,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Link
+			{previewCopy("Link", "链接")}
 		</Button>
 	</div>
 	<div class="flex flex-wrap items-center gap-2">
@@ -83,7 +84,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Default
+			{previewCopy("Default", "默认")}
 		</Button>
 		<Button size="sm" variant="secondary">
 			<IconPlaceholder
@@ -94,7 +95,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Secondary
+			{previewCopy("Secondary", "次要")}
 		</Button>
 		<Button size="sm" variant="outline">
 			<IconPlaceholder
@@ -105,7 +106,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Outline
+			{previewCopy("Outline", "描边")}
 		</Button>
 		<Button size="sm" variant="ghost">
 			<IconPlaceholder
@@ -116,7 +117,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 		</Button>
 		<Button size="sm" variant="destructive">
 			<IconPlaceholder
@@ -127,7 +128,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 		</Button>
 		<Button size="sm" variant="link">
 			<IconPlaceholder
@@ -138,7 +139,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Link
+			{previewCopy("Link", "链接")}
 		</Button>
 	</div>
 	<div class="flex flex-wrap items-center gap-2">
@@ -151,7 +152,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Default
+			{previewCopy("Default", "默认")}
 		</Button>
 		<Button variant="secondary">
 			<IconPlaceholder
@@ -162,7 +163,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Secondary
+			{previewCopy("Secondary", "次要")}
 		</Button>
 		<Button variant="outline">
 			<IconPlaceholder
@@ -173,7 +174,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Outline
+			{previewCopy("Outline", "描边")}
 		</Button>
 		<Button variant="ghost">
 			<IconPlaceholder
@@ -184,7 +185,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 		</Button>
 		<Button variant="destructive">
 			<IconPlaceholder
@@ -195,7 +196,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 		</Button>
 		<Button variant="link">
 			<IconPlaceholder
@@ -206,7 +207,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Link
+			{previewCopy("Link", "链接")}
 		</Button>
 	</div>
 	<div class="flex flex-wrap items-center gap-2">
@@ -219,7 +220,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Default
+			{previewCopy("Default", "默认")}
 		</Button>
 		<Button size="lg" variant="secondary">
 			<IconPlaceholder
@@ -230,7 +231,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Secondary
+			{previewCopy("Secondary", "次要")}
 		</Button>
 		<Button size="lg" variant="outline">
 			<IconPlaceholder
@@ -241,7 +242,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Outline
+			{previewCopy("Outline", "描边")}
 		</Button>
 		<Button size="lg" variant="ghost">
 			<IconPlaceholder
@@ -252,7 +253,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 		</Button>
 		<Button size="lg" variant="destructive">
 			<IconPlaceholder
@@ -263,7 +264,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 		</Button>
 		<Button size="lg" variant="link">
 			<IconPlaceholder
@@ -274,7 +275,7 @@
 				remixicon="RiArrowLeftCircleLine"
 				data-icon="inline-start"
 			/>
-			Link
+			{previewCopy("Link", "链接")}
 		</Button>
 	</div>
 </Example>

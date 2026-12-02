@@ -3,6 +3,17 @@
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Marker from "$lib/registry/ui/marker/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
+
+	let {
+		delivered = "Delivered",
+		isTyping = "is typing...",
+		reactionsThumbsUp = "Reactions: thumbs up",
+		itSAOneLineChange = "It's a one-line change.",
+		itS455PMOn = "It's 4:55 PM. On a Friday.",
+		alrightLetMeTakeALook = "Alright, let me take a look.",
+		deployingToProdRealQuick = "Deploying to prod real quick.",
+		itSAlwaysAOneLine = "It's always a one-line change 😭.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-6 py-12">
@@ -15,7 +26,7 @@
 		</Message.Avatar>
 		<Message.Content>
 			<Bubble.Root>
-				<Bubble.Content>Deploying to prod real quick.</Bubble.Content>
+				<Bubble.Content>{deployingToProdRealQuick}</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
 	</Message.Root>
@@ -28,7 +39,7 @@
 		</Message.Avatar>
 		<Message.Content>
 			<Bubble.Root variant="muted">
-				<Bubble.Content>It's 4:55 PM. On a Friday.</Bubble.Content>
+				<Bubble.Content>{itS455PMOn}</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
 	</Message.Root>
@@ -41,9 +52,9 @@
 		</Message.Avatar>
 		<Message.Content>
 			<Bubble.Root>
-				<Bubble.Content>It's a one-line change.</Bubble.Content>
+				<Bubble.Content>{itSAOneLineChange}</Bubble.Content>
 			</Bubble.Root>
-			<Message.Footer>Delivered</Message.Footer>
+			<Message.Footer>{delivered}</Message.Footer>
 		</Message.Content>
 	</Message.Root>
 	<Message.Root>
@@ -56,11 +67,11 @@
 		<Message.Content>
 			<Bubble.Group>
 				<Bubble.Root variant="muted">
-					<Bubble.Content>It's always a one-line change 😭.</Bubble.Content>
+					<Bubble.Content>{itSAlwaysAOneLine}</Bubble.Content>
 				</Bubble.Root>
 				<Bubble.Root variant="muted">
-					<Bubble.Content>Alright, let me take a look.</Bubble.Content>
-					<Bubble.Reactions aria-label="Reactions: thumbs up">
+					<Bubble.Content>{alrightLetMeTakeALook}</Bubble.Content>
+					<Bubble.Reactions aria-label={reactionsThumbsUp}>
 						<span>👍</span>
 					</Bubble.Reactions>
 				</Bubble.Root>
@@ -69,7 +80,8 @@
 	</Message.Root>
 	<Marker.Root role="status">
 		<Marker.Content class="shimmer">
-			<span class="font-medium">Oliver</span> is typing...
+			<span class="font-medium">Oliver</span>
+			{isTyping}
 		</Marker.Content>
 	</Marker.Root>
 </div>

@@ -3,6 +3,13 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
+	let {
+		search = "Search",
+		search2 = "Search...",
+		searchIssues = "Search issues",
+		searchQuery = "Search query:",
+	} = $props();
+
 	const id = $props.id();
 	let query = $state("");
 	let result = $state("");
@@ -15,12 +22,13 @@
 		result = query.trim();
 	}}
 >
-	<Field.Label for={id}>Search issues</Field.Label>
+	<Field.Label for={id}>{searchIssues}</Field.Label>
 	<Field.Field orientation="horizontal">
-		<Input {id} type="search" bind:value={query} placeholder="Search..." />
-		<Button type="submit" disabled={!query.trim()}>Search</Button>
+		<Input {id} type="search" bind:value={query} placeholder={search2} />
+		<Button type="submit" disabled={!query.trim()}>{search}</Button>
 	</Field.Field>
-	{#if result}<p role="status" class="text-muted-foreground text-xs [overflow-wrap:anywhere]">
-			Search query: {result}
+	{#if result}<p role="status" class="text-xs [overflow-wrap:anywhere] text-muted-foreground">
+			{searchQuery}
+			{result}
 		</p>{/if}
 </form>

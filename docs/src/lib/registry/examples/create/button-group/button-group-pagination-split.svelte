@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { ButtonGroup } from "$lib/registry/ui/button-group/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -15,7 +16,7 @@
 			<Button variant="outline" size="sm">5</Button>
 		</ButtonGroup>
 		<ButtonGroup>
-			<Button aria-label="Previous page" variant="outline" size="icon-xs">
+			<Button aria-label={previewCopy("Previous page", "上一页")} variant="outline" size="icon-xs">
 				<IconPlaceholder
 					lucide="ArrowLeftIcon"
 					tabler="IconArrowLeft"
@@ -24,7 +25,7 @@
 					remixicon="RiArrowLeftLine"
 				/>
 			</Button>
-			<Button aria-label="Next page" variant="outline" size="icon-xs">
+			<Button aria-label={previewCopy("Next page", "下一页")} variant="outline" size="icon-xs">
 				<IconPlaceholder
 					lucide="ArrowRightIcon"
 					tabler="IconArrowRight"

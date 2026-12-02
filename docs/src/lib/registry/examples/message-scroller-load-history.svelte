@@ -10,29 +10,46 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const script = createChat()
-		.user("Can you summarize the incident channel?")
-		.assistant(
-			"The first alert was a delayed export job. It started backing up around 09:42 UTC and triggered the warning once the retry queue crossed the threshold.\n\nNo customer-facing checkout paths were affected, but exports for larger workspaces were running about 12 minutes behind."
-		)
-		.user("Was checkout affected?")
-		.assistant(
-			"No checkout errors were reported. Payment authorization, order creation, and confirmation emails stayed inside their normal latency bands.\n\nThe only elevated metric was export queue depth, which maps to analytics downloads instead of checkout."
-		)
-		.user("What changed in the last deploy?")
-		.assistant(
-			"Only the export queue worker changed. The deploy moved large CSV jobs onto the shared retry policy, which made each failed attempt hold a worker slot longer than before.\n\nThe app deploy did not include checkout, pricing, or billing API changes."
-		)
-		.user("Do we need to roll back?")
-		.assistant(
-			"Not yet. Queue depth is recovering after we reduced retry concurrency, and the oldest pending job is now under five minutes old.\n\nKeep rollback ready if the queue starts climbing again, but the current trend points toward recovery."
-		)
-		.user("Keep watching for customer-visible issues.")
-		.assistant(
-			"I will watch the queue and support tags for another 15 minutes. I am tracking export failures, delayed download requests, and any support thread that mentions missing reports.\n\nIf those stay quiet through the next batch window, we can close this as an internal degradation."
-		);
+	let {
+		messagesLabel = "Messages",
+		reset = "Reset",
+		loadHistory = "Load History",
+		historyLoaded = "History loaded",
+		historyLoaded2 = "History Loaded",
+		endOfConversation = "End of Conversation",
+		resetLoadedMessages = "Reset loaded messages",
+		wasCheckoutAffected = "Was checkout affected?",
+		doWeNeedToRollBack = "Do we need to roll back?",
+		whatChangedInTheLastDeploy = "What changed in the last deploy?",
+		prependedMessagesKeepYourPlace = "Prepended messages keep your place.",
+		scrollUpToSeeEarlierMessages = "Scroll up to see earlier messages.",
+		canYouSummarizeTheIncidentChannel = "Can you summarize the incident channel?",
+		keepWatchingForCustomerVisibleIssues = "Keep watching for customer-visible issues.",
+		clickLoadHistoryToLoadThe = "Click Load History to load the entire conversation",
+		restoreEarlierMessagesWhileKeepingYour = "Restore earlier messages while keeping your place.",
+		notYetQueueDepthIsRecovering = "Not yet. Queue depth is recovering after we reduced retry concurrency, and the oldest pending job is now under five minutes old.\n\nKeep rollback ready if the queue starts climbing again, but the current trend points toward recovery.",
+		noCheckoutErrorsWereReportedPayment = "No checkout errors were reported. Payment authorization, order creation, and confirmation emails stayed inside their normal latency bands.\n\nThe only elevated metric was export queue depth, which maps to analytics downloads instead of checkout.",
+		onlyTheExportQueueWorkerChanged = "Only the export queue worker changed. The deploy moved large CSV jobs onto the shared retry policy, which made each failed attempt hold a worker slot longer than before.\n\nThe app deploy did not include checkout, pricing, or billing API changes.",
+		theFirstAlertWasADelayed = "The first alert was a delayed export job. It started backing up around 09:42 UTC and triggered the warning once the retry queue crossed the threshold.\n\nNo customer-facing checkout paths were affected, but exports for larger workspaces were running about 12 minutes behind.",
+		iWillWatchTheQueueAnd = "I will watch the queue and support tags for another 15 minutes. I am tracking export failures, delayed download requests, and any support thread that mentions missing reports.\n\nIf those stay quiet through the next batch window, we can close this as an internal degradation.",
+		scrollToBottom = "Scroll to bottom",
+	} = $props();
 
-	const history = script.get();
+	const script = $derived(
+		createChat()
+			.user(canYouSummarizeTheIncidentChannel)
+			.assistant(theFirstAlertWasADelayed)
+			.user(wasCheckoutAffected)
+			.assistant(noCheckoutErrorsWereReportedPayment)
+			.user(whatChangedInTheLastDeploy)
+			.assistant(onlyTheExportQueueWorkerChanged)
+			.user(doWeNeedToRollBack)
+			.assistant(notYetQueueDepthIsRecovering)
+			.user(keepWatchingForCustomerVisibleIssues)
+			.assistant(iWillWatchTheQueueAnd)
+	);
+
+	const history = $derived(script.get());
 	const INITIAL_VISIBLE_COUNT = 5;
 
 	let demoKey = $state(0);
@@ -45,8 +62,8 @@
 	<div class="relative flex flex-col gap-4">
 		<Card.Root class="mx-auto h-140 w-full max-w-sm gap-0">
 			<Card.Header class="gap-1 border-b">
-				<Card.Title>Load History</Card.Title>
-				<Card.Description>Prepended messages keep your place.</Card.Description>
+				<Card.Title>{loadHistory}</Card.Title>
+				<Card.Description>{prependedMessagesKeepYourPlace}</Card.Description>
 				<Card.Action>
 					<Tooltip.Root>
 						<Tooltip.Trigger>
@@ -56,7 +73,7 @@
 									type="button"
 									variant="outline"
 									size="icon"
-									aria-label="Reset loaded messages"
+									aria-label={resetLoadedMessages}
 									disabled={visibleCount === INITIAL_VISIBLE_COUNT}
 									onclick={() => {
 										visibleCount = INITIAL_VISIBLE_COUNT;
@@ -68,7 +85,7 @@
 							{/snippet}
 						</Tooltip.Trigger>
 						<Tooltip.Content>
-							<p>Reset</p>
+							<p>{reset}</p>
 						</Tooltip.Content>
 					</Tooltip.Root>
 				</Card.Action>
@@ -76,7 +93,7 @@
 			<Card.Content class="flex-1 overflow-hidden p-0">
 				{#key demoKey}
 					<MessageScroller.Root>
-						<MessageScroller.Viewport>
+						<MessageScroller.Viewport aria-label={messagesLabel}>
 							<MessageScroller.Content class="p-(--card-spacing)">
 								{#each visibleMessages as message (message.id)}
 									{@const isUserMessage = message.role === "user"}
@@ -100,12 +117,12 @@
 								{/each}
 								<MessageScroller.Item scrollAnchor={false}>
 									<Marker.Root variant="separator">
-										<Marker.Content>End of Conversation</Marker.Content>
+										<Marker.Content>{endOfConversation}</Marker.Content>
 									</Marker.Root>
 								</MessageScroller.Item>
 							</MessageScroller.Content>
 						</MessageScroller.Viewport>
-						<MessageScroller.Button />
+						<MessageScroller.Button label={scrollToBottom} />
 					</MessageScroller.Root>
 				{/key}
 			</Card.Content>
@@ -115,22 +132,22 @@
 					disabled={!canLoadHistory}
 					onclick={() => {
 						visibleCount = history.length;
-						toast("History loaded", {
-							description: "Scroll up to see earlier messages.",
+						toast(historyLoaded, {
+							description: scrollUpToSeeEarlierMessages,
 						});
 					}}
 					class="w-full"
 					variant="secondary"
 				>
-					{canLoadHistory ? "Load History" : "History Loaded"}
+					{canLoadHistory ? loadHistory : historyLoaded2}
 				</Button>
 				<p class="text-xs text-muted-foreground">
-					Restore earlier messages while keeping your place.
+					{restoreEarlierMessagesWhileKeepingYour}
 				</p>
 			</Card.Footer>
 		</Card.Root>
 		<div class="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
-			Click Load History to load the entire conversation
+			{clickLoadHistoryToLoadThe}
 		</div>
 	</div>
 </MessageScroller.Provider>

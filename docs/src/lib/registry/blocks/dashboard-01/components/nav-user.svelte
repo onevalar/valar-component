@@ -8,7 +8,10 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 
-	let { user }: { user: { name: string; email: string; avatar: string } } = $props();
+	let {
+		chinese = false,
+		user,
+	}: { user: { name: string; email: string; avatar: string } } & { chinese?: boolean } = $props();
 
 	const sidebar = Sidebar.useSidebar();
 </script>
@@ -61,21 +64,21 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<UserCircleIcon />
-						Account
+						{chinese ? "账户" : "Account"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<CreditCardIcon />
-						Billing
+						{chinese ? "账单" : "Billing"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<NotificationIcon />
-						Notifications
+						{chinese ? "通知" : "Notifications"}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Item>
 					<LogoutIcon />
-					Log out
+					{chinese ? "退出登录" : "Log out"}
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>

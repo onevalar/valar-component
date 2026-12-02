@@ -7,9 +7,19 @@
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
-	const df = new DateFormatter("en-US", {
-		dateStyle: "long",
-	});
+	const defaultCopy = {
+		date: "Date",
+		selectDate: "Select date",
+		locale: "en-US",
+		time: "Time",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const df = $derived(
+		new DateFormatter(copy.locale, {
+			dateStyle: "long",
+		})
+	);
 
 	let open = $state(false);
 	let value = $state<DateValue | undefined>();
@@ -17,18 +27,19 @@
 
 <Field.Group class="mx-auto max-w-xs flex-row">
 	<Field.Field>
-		<Field.Label for="date-picker-optional">Date</Field.Label>
+		<Field.Label for="date-picker-optional">{copy.date}</Field.Label>
 		<Popover.Root bind:open>
 			<Popover.Trigger id="date-picker-optional">
 				{#snippet child({ props })}
 					<Button {...props} variant="outline" class="w-32 justify-between font-normal">
-						{value ? df.format(value.toDate(getLocalTimeZone())) : "Select date"}
+						{value ? df.format(value.toDate(getLocalTimeZone())) : copy.selectDate}
 						<ChevronDownIcon data-icon="inline-end" />
 					</Button>
 				{/snippet}
 			</Popover.Trigger>
 			<Popover.Content class="w-auto overflow-hidden p-0" align="start">
 				<Calendar
+					locale={copy.locale}
 					type="single"
 					bind:value
 					captionLayout="dropdown"
@@ -40,7 +51,7 @@
 		</Popover.Root>
 	</Field.Field>
 	<Field.Field class="w-32">
-		<Field.Label for="time-picker-optional">Time</Field.Label>
+		<Field.Label for="time-picker-optional">{copy.time}</Field.Label>
 		<Input
 			type="time"
 			id="time-picker-optional"

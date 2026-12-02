@@ -9,6 +9,8 @@
 	export type ColorPickerProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
 		/** Visible label; also names the trigger and the inputs. */
 		label: string;
+		/** Panel language. English (en, en-*) is opt-in; Chinese is the installation default. */
+		locale?: string;
 		/** Hex color such as `#1e40af` (or `#1e40af80` when `alpha` is enabled). Shorthand input is expanded. */
 		value?: string;
 		/** Optional swatches offered for one-click selection. */
@@ -96,6 +98,7 @@
 
 	let {
 		label,
+		locale = "zh",
 		value = $bindable("#000000"),
 		presets = [],
 		alpha = true,
@@ -110,6 +113,14 @@
 		class: className,
 		...restProps
 	}: ColorPickerProps = $props();
+
+	const english = $derived(/^en(?:-|$)/i.test(locale));
+	const text = (zh: string, en: string) => english ? en : zh;
+	const named = (part: string) => `${label}${text("：", ": ")}${part}`;
+	const opacityName = $derived(named(text("不透明度百分比", "Opacity percentage")));
+	const presetsLabel = $derived(text("预设色", "Presets"));
+	const recentLabel = $derived(text("最近使用", "Recent colors"));
+	const eyedropperLabel = $derived(text("吸管取色", "Eyedropper"));
 
 	const generated = $props.id();
 	const id = $derived(idProp ?? generated);
@@ -484,6 +495,7 @@
 		<Popover.Content
 			aria-label={label}
 			align="start"
+			lang={text("zh", "en")}
 			{...contentProps}
 			data-slot="color-picker-content"
 			data-color-picker-editor={editorOwned || undefined}
@@ -498,11 +510,11 @@
 				role="slider"
 				tabindex={disabled ? -1 : 0}
 				data-slot="color-picker-area"
-				aria-label={`${label}：饱和度与明度`}
+				aria-label={named(text("饱和度与明度", "Saturation and brightness"))}
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-valuenow={Math.round(hsva.s)}
-				aria-valuetext={`饱和度 ${Math.round(hsva.s)}%，明度 ${Math.round(hsva.v)}%`}
+				aria-valuetext={text(`饱和度 ${Math.round(hsva.s)}%，明度 ${Math.round(hsva.v)}%`, `Saturation ${Math.round(hsva.s)}%, brightness ${Math.round(hsva.v)}%`)}
 				class="[forced-color-adjust:none] relative h-26 w-full cursor-crosshair overflow-hidden rounded-md select-none touch-none outline-none ring-1 ring-inset ring-black/10 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:ring-white/15"
 				style:background-color={pureHueCss}
 				style:background-image="linear-gradient(to top, #000000, transparent), linear-gradient(to right, #ffffff, transparent)"
@@ -541,8 +553,8 @@
 				{#if eyeDropperSupported}
 					<button
 						type="button"
-						aria-label={`${label}：吸管取色`}
-						title="吸管取色"
+						aria-label={named(eyedropperLabel)}
+						title={eyedropperLabel}
 						disabled={disabled || pickingEyeDropper}
 						onclick={pickWithEyeDropper}
 						class="inline-flex size-7 shrink-0 items-center justify-center rounded-md border-[0.5px] border-border bg-background text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
@@ -580,7 +592,7 @@
 						role="slider"
 						tabindex={disabled ? -1 : 0}
 						data-slot="color-picker-hue"
-						aria-label={`${label}：色相`}
+						aria-label={named(text("色相", "Hue"))}
 						aria-valuemin={0}
 						aria-valuemax={360}
 						aria-valuenow={Math.round(hue)}
@@ -622,7 +634,7 @@
 							role="slider"
 							tabindex={disabled ? -1 : 0}
 							data-slot="color-picker-alpha"
-							aria-label={`${label}：不透明度`}
+							aria-label={named(text("不透明度", "Opacity"))}
 							aria-valuemin={0}
 							aria-valuemax={100}
 							aria-valuenow={alphaPercent}
@@ -673,7 +685,7 @@
 				<div class="flex items-center justify-between gap-1.5">
 					<div
 						role="group"
-						aria-label={`${label}：色值格式`}
+						aria-label={named(text("色值格式", "Color format"))}
 						class="grid flex-1 grid-cols-4 rounded-md bg-muted/70 p-0.5"
 					>
 						{#each FORMATS as item (item.id)}
@@ -697,8 +709,8 @@
 					</div>
 					<button
 						type="button"
-						aria-label={copied ? "已复制色值" : "复制当前色值"}
-						title={copied ? "已复制" : `复制 ${formattedValue}`}
+						aria-label={copied ? text("已复制色值", "Color value copied") : text("复制当前色值", "Copy current color value")}
+						title={copied ? text("已复制", "Copied") : text(`复制 ${formattedValue}`, `Copy ${formattedValue}`)}
 						onclick={copyFormatted}
 						class="inline-flex size-6.5 shrink-0 items-center justify-center rounded-md border-[0.5px] border-border bg-background text-muted-foreground outline-none transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring"
 					>
@@ -737,7 +749,7 @@
 					<div class="flex items-center gap-1.5">
 						<input
 							type="text"
-							aria-label={`${label}：十六进制`}
+							aria-label={named(text("十六进制", "Hex color"))}
 							aria-invalid={hexInvalid || undefined}
 							aria-describedby={hexInvalid ? `${id}-error` : undefined}
 							spellcheck="false"
@@ -765,7 +777,7 @@
 									type="number"
 									min={0}
 									max={100}
-									aria-label={`${label}：不透明度百分比`}
+									aria-label={opacityName}
 									value={alphaPercent}
 									onchange={(event) => updateAlphaInput(event.currentTarget.value)}
 									class="h-7.5 w-full rounded-md border-[0.5px] border-[color:lch(86.5%_0_282)] bg-white pr-4.5 pl-1.5 text-center font-mono text-[11px] tabular-nums text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:border-[color:lch(30.833%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -798,7 +810,7 @@
 								<path d="M8 5.25v3" />
 								<path d="M8 10.75h.01" />
 							</svg>
-							<span>只能输入十六进制字符 0-9、a-f，如 #1e40af。</span>
+							<span>{text("只能输入十六进制字符 0-9、a-f，如 #1e40af。", "Use hexadecimal digits 0–9 and a–f, for example #1e40af.")}</span>
 						</p>
 					{/if}
 				{:else if activeFormat === "rgb"}
@@ -813,7 +825,7 @@
 									type="number"
 									min={0}
 									max={255}
-									aria-label={`${label}：${ch.label}`}
+									aria-label={named(ch.label)}
 									value={ch.value}
 									onchange={(event) => updateRgbChannel(ch.key, event.currentTarget.value)}
 									class="h-7.5 w-full min-w-0 rounded-md border-[0.5px] border-[color:lch(86.5%_0_282)] bg-white px-1 text-center font-mono text-[11px] tabular-nums text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:border-[color:lch(30.833%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -829,7 +841,7 @@
 									type="number"
 									min={0}
 									max={100}
-									aria-label={`${label}：不透明度百分比`}
+									aria-label={opacityName}
 									value={alphaPercent}
 									onchange={(event) => updateAlphaInput(event.currentTarget.value)}
 									class="h-7.5 w-full min-w-0 rounded-md border-[0.5px] border-[color:lch(86.5%_0_282)] bg-white px-1 text-center font-mono text-[11px] tabular-nums text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:border-[color:lch(30.833%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -850,7 +862,7 @@
 									type="number"
 									min={0}
 									max={ch.max}
-									aria-label={`${label}：${ch.label}`}
+									aria-label={named(ch.label)}
 									value={ch.value}
 									onchange={(event) => updateHslChannel(ch.key, event.currentTarget.value)}
 									class="h-7.5 w-full min-w-0 rounded-md border-[0.5px] border-[color:lch(86.5%_0_282)] bg-white px-1 text-center font-mono text-[11px] tabular-nums text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:border-[color:lch(30.833%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -866,7 +878,7 @@
 									type="number"
 									min={0}
 									max={100}
-									aria-label={`${label}：不透明度百分比`}
+									aria-label={opacityName}
 									value={alphaPercent}
 									onchange={(event) => updateAlphaInput(event.currentTarget.value)}
 									class="h-7.5 w-full min-w-0 rounded-md border-[0.5px] border-[color:lch(86.5%_0_282)] bg-white px-1 text-center font-mono text-[11px] tabular-nums text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:border-[color:lch(30.833%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -888,7 +900,7 @@
 									min={0}
 									max={ch.max}
 									step={ch.step}
-									aria-label={`${label}：OKLCH ${ch.label}`}
+									aria-label={named(`OKLCH ${ch.label}`)}
 									value={ch.value}
 									onchange={(event) => updateOklchChannel(ch.key, event.currentTarget.value)}
 									class="h-7.5 w-full min-w-0 rounded-md border-[0.5px] border-[color:lch(86.5%_0_282)] bg-white px-1 text-center font-mono text-[11px] tabular-nums text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:border-[color:lch(30.833%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -904,7 +916,7 @@
 									type="number"
 									min={0}
 									max={100}
-									aria-label={`${label}：不透明度百分比`}
+									aria-label={opacityName}
 									value={alphaPercent}
 									onchange={(event) => updateAlphaInput(event.currentTarget.value)}
 									class="h-7.5 w-full min-w-0 rounded-md border-[0.5px] border-[color:lch(86.5%_0_282)] bg-white px-1 text-center font-mono text-[11px] tabular-nums text-foreground outline-none transition-colors duration-150 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-solid focus-visible:outline-ring dark:border-[color:lch(30.833%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
@@ -932,7 +944,7 @@
 										: "text-muted-foreground hover:text-foreground"
 								)}
 							>
-								预设色
+								{presetsLabel}
 							</button>
 							<button
 								type="button"
@@ -945,20 +957,20 @@
 										: "text-muted-foreground hover:text-foreground"
 								)}
 							>
-								最近使用
+								{recentLabel}
 								<span class="font-mono text-[10px] tabular-nums text-muted-foreground"
 									>{renderedRecent.length}</span
 								>
 							</button>
 						{:else if normalizedPresets.length}
-							<span class="text-[11px] font-medium text-muted-foreground">预设色</span>
+							<span class="text-[11px] font-medium text-muted-foreground">{presetsLabel}</span>
 						{:else}
-							<span class="text-[11px] font-medium text-muted-foreground">最近使用</span>
+							<span class="text-[11px] font-medium text-muted-foreground">{recentLabel}</span>
 						{/if}
 					</div>
 					<div
 						role="group"
-						aria-label={effectiveSwatchTab === "presets" ? `${label}：预设` : `${label}：最近使用`}
+						aria-label={named(effectiveSwatchTab === "presets" ? text("预设", "Presets") : recentLabel)}
 						class="flex flex-wrap gap-1.5"
 					>
 						{#each activeSwatches as item (item.hex)}

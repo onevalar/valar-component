@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
 	import {
 		FlexRender,
@@ -30,6 +31,33 @@
 	import DataTableActions from "./data-table/data-table-actions.svelte";
 	import DataTableCheckbox from "./data-table/data-table-checkbox.svelte";
 	import DataTableEmailButton from "./data-table/data-table-email-button.svelte";
+
+	const defaultCopy = {
+		failed: "Failed",
+		success: "Success",
+		processing: "Processing",
+		pending: "Pending",
+		amount: "Amount",
+		email: "Email",
+		viewPaymentDetails: "View payment details",
+		viewCustomer: "View customer",
+		copyPaymentId: "Copy payment ID",
+		actions: "Actions",
+		openMenu: "Open menu",
+		filterByEmail: "Filter by email",
+		columns: "Columns",
+		noResults: "No results.",
+		of: "of",
+		rowSSelected: "row(s) selected.",
+		previous: "Previous",
+		next: "Next",
+		selectAll: "Select all",
+		selectRow: "Select row",
+		status: "Status",
+		sortByEmail: "Sort by Email",
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 
 	const filterId = $props.id();
 
@@ -90,91 +118,81 @@
 		},
 	];
 
-	const columns = columnHelper.columns([
-		columnHelper.display({
-			id: "select",
-			header: ({ table }) =>
-				renderComponent(DataTableCheckbox, {
-					checked: table.getIsAllPageRowsSelected(),
-					indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
-					onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(!!value),
-					"aria-label": "Select all",
-				}),
-			cell: ({ row }) =>
-				renderComponent(DataTableCheckbox, {
-					checked: row.getIsSelected(),
-					onCheckedChange: (value: boolean) => row.toggleSelected(!!value),
-					"aria-label": "Select row",
-				}),
-			enableSorting: false,
-			enableHiding: false,
-		}),
-		columnHelper.accessor("status", {
-			header: "Status",
-			cell: ({ row }) => {
-				const statusSnippet = createRawSnippet<[{ status: string }]>((getStatus) => {
-					const { status } = getStatus();
-					return {
-						render: () => `<div class="capitalize">${status}</div>`,
-					};
-				});
-				return renderSnippet(statusSnippet, {
-					status: row.original.status,
-				});
-			},
-		}),
-		columnHelper.accessor("email", {
-			header: ({ column }) =>
-				renderComponent(DataTableEmailButton, {
-					onclick: column.getToggleSortingHandler(),
-					"aria-label": "Sort by Email",
-				}),
-			cell: ({ row }) => {
-				const emailSnippet = createRawSnippet<[{ email: string }]>((getEmail) => {
-					const { email } = getEmail();
-					return {
-						render: () => `<div class="lowercase">${email}</div>`,
-					};
-				});
+	const columns = untrack(() =>
+		columnHelper.columns([
+			columnHelper.display({
+				id: "select",
+				header: ({ table }) =>
+					renderComponent(DataTableCheckbox, {
+						checked: table.getIsAllPageRowsSelected(),
+						indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
+						onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(!!value),
+						"aria-label": copy.selectAll,
+					}),
+				cell: ({ row }) =>
+					renderComponent(DataTableCheckbox, {
+						checked: row.getIsSelected(),
+						onCheckedChange: (value: boolean) => row.toggleSelected(!!value),
+						"aria-label": copy.selectRow,
+					}),
+				enableSorting: false,
+				enableHiding: false,
+			}),
+			columnHelper.accessor("status", {
+				header: copy.status,
+				cell: ({ row }) => {
+					return renderSnippet(statusCell, { status: row.original.status });
+				},
+			}),
+			columnHelper.accessor("email", {
+				header: ({ column }) =>
+					renderComponent(DataTableEmailButton, {
+						label: copy.email,
+						onclick: column.getToggleSortingHandler(),
+						"aria-label": copy.sortByEmail,
+					}),
+				cell: ({ row }) => {
+					const emailSnippet = createRawSnippet<[{ email: string }]>((getEmail) => {
+						const { email } = getEmail();
+						return {
+							render: () => `<div class="lowercase">${email}</div>`,
+						};
+					});
 
-				return renderSnippet(emailSnippet, {
-					email: row.original.email,
-				});
-			},
-		}),
-		columnHelper.accessor("amount", {
-			header: () => {
-				const amountHeaderSnippet = createRawSnippet(() => {
-					return {
-						render: () => `<div class="text-end">Amount</div>`,
-					};
-				});
-				return renderSnippet(amountHeaderSnippet);
-			},
-			cell: ({ row }) => {
-				const formatter = new Intl.NumberFormat("en-US", {
-					style: "currency",
-					currency: "USD",
-				});
+					return renderSnippet(emailSnippet, {
+						email: row.original.email,
+					});
+				},
+			}),
+			columnHelper.accessor("amount", {
+				header: () => {
+					return renderSnippet(amountHeader);
+				},
+				cell: ({ row }) => {
+					const formatter = new Intl.NumberFormat(copy.locale, {
+						style: "currency",
+						currency: "USD",
+					});
 
-				const amountCellSnippet = createRawSnippet<[{ amount: number }]>((getAmount) => {
-					const { amount } = getAmount();
-					const formatted = formatter.format(amount);
-					return {
-						render: () => `<div class="text-end font-medium">${formatted}</div>`,
-					};
-				});
-				return renderSnippet(amountCellSnippet, {
-					amount: row.original.amount,
-				});
-			},
-		}),
-		columnHelper.display({
-			id: "actions",
-			enableHiding: false,
-			cell: ({ row }) => renderComponent(DataTableActions, { id: row.original.id }),
-		}),
-	]);
+					const amountCellSnippet = createRawSnippet<[{ amount: number }]>((getAmount) => {
+						const { amount } = getAmount();
+						const formatted = formatter.format(amount);
+						return {
+							render: () => `<div class="text-end font-medium">${formatted}</div>`,
+						};
+					});
+					return renderSnippet(amountCellSnippet, {
+						amount: row.original.amount,
+					});
+				},
+			}),
+			columnHelper.display({
+				id: "actions",
+				enableHiding: false,
+				cell: ({ row }) => renderComponent(DataTableActions, { id: row.original.id, copy }),
+			}),
+		])
+	);
 
 	// Keep row selection outside the table so the rest of the app can read or update it.
 	const [rowSelection, setRowSelection] = createTableState<RowSelectionState>({});
@@ -200,9 +218,17 @@
 	);
 </script>
 
+{#snippet statusCell({ status }: { status: Payment["status"] })}
+	<div class="capitalize">{copy[status]}</div>
+{/snippet}
+
+{#snippet amountHeader()}
+	<div class="text-end">{copy.amount}</div>
+{/snippet}
+
 <div class="w-full">
 	<div class="flex items-center gap-2 py-3">
-		<Label for={filterId} class="shrink-0">Filter by email</Label>
+		<Label for={filterId} class="shrink-0">{copy.filterByEmail}</Label>
 		<Input
 			id={filterId}
 			placeholder="name@example.com"
@@ -217,7 +243,8 @@
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
 					<Button {...props} variant="outline" size="sm" class="ms-auto">
-						Columns <ChevronDownIcon />
+						{copy.columns}
+						<ChevronDownIcon />
 					</Button>
 				{/snippet}
 			</DropdownMenu.Trigger>
@@ -228,7 +255,7 @@
 							class="capitalize"
 							bind:checked={() => column.getIsVisible(), (v) => column.toggleVisibility(!!v)}
 						>
-							{column.id}
+							{copy[column.id as "status" | "email" | "amount"]}
 						</DropdownMenu.CheckboxItem>
 					{/each}
 				</DropdownMenu.Group>
@@ -261,7 +288,9 @@
 					</Table.Row>
 				{:else}
 					<Table.Row>
-						<Table.Cell colspan={columns.length} class="h-24 text-center">No results.</Table.Cell>
+						<Table.Cell colspan={columns.length} class="h-24 text-center"
+							>{copy.noResults}</Table.Cell
+						>
 					</Table.Row>
 				{/each}
 			</Table.Body>
@@ -269,8 +298,10 @@
 	</div>
 	<div class="flex items-center justify-end gap-2 py-3">
 		<div class="flex-1 text-xs text-muted-foreground tabular-nums">
-			{table.getFilteredSelectedRowModel().rows.length} of
-			{table.getFilteredRowModel().rows.length} row(s) selected.
+			{table.getFilteredSelectedRowModel().rows.length}
+			{copy.of}
+			{table.getFilteredRowModel().rows.length}
+			{copy.rowSSelected}
 		</div>
 		<div class="flex items-center gap-1.5">
 			<Button
@@ -279,7 +310,7 @@
 				onclick={() => table.previousPage()}
 				disabled={!table.getCanPreviousPage()}
 			>
-				Previous
+				{copy.previous}
 			</Button>
 			<Button
 				variant="outline"
@@ -287,7 +318,7 @@
 				onclick={() => table.nextPage()}
 				disabled={!table.getCanNextPage()}
 			>
-				Next
+				{copy.next}
 			</Button>
 		</div>
 	</div>

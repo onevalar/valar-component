@@ -3,6 +3,15 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
+	let {
+		name = "Name",
+		email = "Email",
+		reset = "Reset",
+		submit = "Submit",
+		receivesWorkspaceUpdates = "Receives workspace updates.",
+		previewSubmitted = "Preview submitted.",
+	} = $props();
+
 	const id = $props.id();
 	let submitted = $state(false);
 </script>
@@ -17,11 +26,11 @@
 >
 	<Field.Group>
 		<Field.Field>
-			<Field.Label for={`${id}-name`}>Name</Field.Label>
+			<Field.Label for={`${id}-name`}>{name}</Field.Label>
 			<Input id={`${id}-name`} name="name" placeholder="Jordan Lee" required />
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for={`${id}-email`}>Email</Field.Label>
+			<Field.Label for={`${id}-email`}>{email}</Field.Label>
 			<Input
 				id={`${id}-email`}
 				name="email"
@@ -30,15 +39,15 @@
 				aria-describedby={`${id}-email-description`}
 			/>
 			<Field.Description id={`${id}-email-description`}
-				>Receives workspace updates.</Field.Description
+				>{receivesWorkspaceUpdates}</Field.Description
 			>
 		</Field.Field>
 		<Field.Field orientation="horizontal">
-			<Button type="reset" variant="outline">Reset</Button>
-			<Button type="submit">Submit</Button>
+			<Button type="reset" variant="outline">{reset}</Button>
+			<Button type="submit">{submit}</Button>
 		</Field.Field>
-		{#if submitted}<p role="status" class="text-muted-foreground text-xs">
-				Preview submitted.
+		{#if submitted}<p role="status" class="text-xs text-muted-foreground">
+				{previewSubmitted}
 			</p>{/if}
 	</Field.Group>
 </form>

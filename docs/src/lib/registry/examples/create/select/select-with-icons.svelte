@@ -2,11 +2,12 @@
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const items = $derived([
-		{ label: "Line", value: "line", icon: chartLineIcon },
-		{ label: "Bar", value: "bar", icon: chartBarIcon },
-		{ label: "Pie", value: "pie", icon: chartPieIcon },
+		{ label: previewCopy("Line", "折线图"), value: "line", icon: chartLineIcon },
+		{ label: previewCopy("Bar", "条形图"), value: "bar", icon: chartBarIcon },
+		{ label: previewCopy("Pie", "饼图"), value: "pie", icon: chartPieIcon },
 	]);
 
 	let selectedValueSm = $state<string | undefined>(undefined);
@@ -22,7 +23,7 @@
 				{#if selectedItemSm}
 					{@render selectedItemSm.icon()}
 				{/if}
-				{selectedItemSm?.label ?? "Chart Type"}
+				{selectedItemSm?.label ?? previewCopy("Chart Type", "图表类型")}
 			</Select.Trigger>
 			<Select.Content>
 				<Select.Group>
@@ -40,7 +41,7 @@
 				{#if selectedItemDefault}
 					{@render selectedItemDefault.icon()}
 				{/if}
-				{selectedItemDefault?.label ?? "Chart Type"}
+				{selectedItemDefault?.label ?? previewCopy("Chart Type", "图表类型")}
 			</Select.Trigger>
 			<Select.Content>
 				<Select.Group>

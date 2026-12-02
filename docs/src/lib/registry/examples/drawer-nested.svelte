@@ -3,6 +3,23 @@
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		openDrawer: "Open Drawer",
+		drawer: "Drawer",
+		openAnotherDrawerFromTheSame: "Open another drawer from the same direction.",
+		openNestedDrawer: "Open Nested Drawer",
+		nestedDrawer: "Nested Drawer",
+		theParentDrawerStaysMountedBehind: "The parent drawer stays mounted behind this one.",
+		openThirdDrawer: "Open Third Drawer",
+		thirdDrawer: "Third Drawer",
+		twoDrawersAreStackedBehindThis: "Two drawers are stacked behind this one.",
+		openFourthDrawer: "Open Fourth Drawer",
+		fourthDrawer: "Fourth Drawer",
+		thisIsTheFrontmostDrawerIn: "This is the frontmost drawer in the stack.",
+		close: "Close",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const isMobile = new IsMobile();
 	const direction = $derived(isMobile.current ? "bottom" : "right");
 </script>
@@ -16,66 +33,69 @@
 {/snippet}
 
 <Drawer.Root {direction}>
-	<Drawer.Trigger class={buttonVariants({ variant: "secondary" })}>Open Drawer</Drawer.Trigger>
+	<Drawer.Trigger class={buttonVariants({ variant: "secondary" })}>{copy.openDrawer}</Drawer.Trigger
+	>
 	<Drawer.Content>
 		<Drawer.Header>
-			<Drawer.Title>Drawer</Drawer.Title>
-			<Drawer.Description>Open another drawer from the same direction.</Drawer.Description>
+			<Drawer.Title>{copy.drawer}</Drawer.Title>
+			<Drawer.Description>{copy.openAnotherDrawerFromTheSame}</Drawer.Description>
 		</Drawer.Header>
 		{@render placeholder()}
 		<Drawer.Footer>
 			<Drawer.NestedRoot {direction}>
 				<Drawer.Trigger class={buttonVariants({ variant: "outline" })}>
-					Open Nested Drawer
+					{copy.openNestedDrawer}
 				</Drawer.Trigger>
 				<Drawer.Content>
 					<Drawer.Header>
-						<Drawer.Title>Nested Drawer</Drawer.Title>
+						<Drawer.Title>{copy.nestedDrawer}</Drawer.Title>
 						<Drawer.Description>
-							The parent drawer stays mounted behind this one.
+							{copy.theParentDrawerStaysMountedBehind}
 						</Drawer.Description>
 					</Drawer.Header>
 					{@render placeholder()}
 					<Drawer.Footer>
 						<Drawer.NestedRoot {direction}>
 							<Drawer.Trigger class={buttonVariants({ variant: "outline" })}>
-								Open Third Drawer
+								{copy.openThirdDrawer}
 							</Drawer.Trigger>
 							<Drawer.Content>
 								<Drawer.Header>
-									<Drawer.Title>Third Drawer</Drawer.Title>
-									<Drawer.Description>Two drawers are stacked behind this one.</Drawer.Description>
+									<Drawer.Title>{copy.thirdDrawer}</Drawer.Title>
+									<Drawer.Description>{copy.twoDrawersAreStackedBehindThis}</Drawer.Description>
 								</Drawer.Header>
 								{@render placeholder()}
 								<Drawer.Footer>
 									<Drawer.NestedRoot {direction}>
 										<Drawer.Trigger class={buttonVariants({ variant: "outline" })}>
-											Open Fourth Drawer
+											{copy.openFourthDrawer}
 										</Drawer.Trigger>
 										<Drawer.Content>
 											<Drawer.Header>
-												<Drawer.Title>Fourth Drawer</Drawer.Title>
+												<Drawer.Title>{copy.fourthDrawer}</Drawer.Title>
 												<Drawer.Description>
-													This is the frontmost drawer in the stack.
+													{copy.thisIsTheFrontmostDrawerIn}
 												</Drawer.Description>
 											</Drawer.Header>
 											{@render placeholder()}
 											<Drawer.Footer>
 												<Drawer.Close class={buttonVariants({ variant: "outline" })}>
-													Close
+													{copy.close}
 												</Drawer.Close>
 											</Drawer.Footer>
 										</Drawer.Content>
 									</Drawer.NestedRoot>
-									<Drawer.Close class={buttonVariants({ variant: "outline" })}>Close</Drawer.Close>
+									<Drawer.Close class={buttonVariants({ variant: "outline" })}
+										>{copy.close}</Drawer.Close
+									>
 								</Drawer.Footer>
 							</Drawer.Content>
 						</Drawer.NestedRoot>
-						<Drawer.Close class={buttonVariants({ variant: "outline" })}>Close</Drawer.Close>
+						<Drawer.Close class={buttonVariants({ variant: "outline" })}>{copy.close}</Drawer.Close>
 					</Drawer.Footer>
 				</Drawer.Content>
 			</Drawer.NestedRoot>
-			<Drawer.Close class={buttonVariants({ variant: "outline" })}>Close</Drawer.Close>
+			<Drawer.Close class={buttonVariants({ variant: "outline" })}>{copy.close}</Drawer.Close>
 		</Drawer.Footer>
 	</Drawer.Content>
 </Drawer.Root>

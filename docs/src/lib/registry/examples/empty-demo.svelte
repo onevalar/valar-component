@@ -3,6 +3,16 @@
 	import FolderCodeIcon from "@tabler/icons-svelte/icons/folder-code";
 	import * as Empty from "$lib/registry/ui/empty/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	const defaultCopy = {
+		noProjectsYet: "No Projects Yet",
+		youHavenTCreatedAnyProjects:
+			"You haven't created any projects yet. Get started by creating your first project.",
+		createProject: "Create Project",
+		importProject: "Import Project",
+		learnMore: "Learn More",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <Empty.Root>
@@ -10,16 +20,17 @@
 		<Empty.Media variant="icon">
 			<FolderCodeIcon />
 		</Empty.Media>
-		<Empty.Title>No Projects Yet</Empty.Title>
+		<Empty.Title>{copy.noProjectsYet}</Empty.Title>
 		<Empty.Description>
-			You haven't created any projects yet. Get started by creating your first project.
+			{copy.youHavenTCreatedAnyProjects}
 		</Empty.Description>
 	</Empty.Header>
 	<Empty.Content class="flex-row justify-center gap-2">
-		<Button>Create Project</Button>
-		<Button variant="outline">Import Project</Button>
+		<Button>{copy.createProject}</Button>
+		<Button variant="outline">{copy.importProject}</Button>
 	</Empty.Content>
 	<Button variant="link" href="##" class="text-muted-foreground" size="sm">
-		Learn More <ArrowUpRightIcon />
+		{copy.learnMore}
+		<ArrowUpRightIcon />
 	</Button>
 </Empty.Root>

@@ -1,60 +1,77 @@
 <script lang="ts">
 	import * as Table from "$lib/registry/ui/table/index.js";
 
-	const invoices = [
+	let {
+		invoiceColumns = "Invoice columns",
+		aListOfYourRecent = "A list of your recent invoices.",
+		invoiceLabel = "Invoice",
+		status = "Status",
+		method = "Method",
+		amount = "Amount",
+		total = "Total",
+		paid = "Paid",
+		creditCard = "Credit Card",
+		pending = "Pending",
+		unpaid = "Unpaid",
+		bankTransfer = "Bank Transfer",
+		locale = "en-US",
+	} = $props();
+
+	const invoices = $derived([
 		{
 			invoice: "INV001",
-			paymentStatus: "Paid",
-			totalAmount: "$250.00",
-			paymentMethod: "Credit Card",
+			paymentStatus: paid,
+			totalAmount: 250,
+			paymentMethod: creditCard,
 		},
 		{
 			invoice: "INV002",
-			paymentStatus: "Pending",
-			totalAmount: "$150.00",
+			paymentStatus: pending,
+			totalAmount: 150,
 			paymentMethod: "PayPal",
 		},
 		{
 			invoice: "INV003",
-			paymentStatus: "Unpaid",
-			totalAmount: "$350.00",
-			paymentMethod: "Bank Transfer",
+			paymentStatus: unpaid,
+			totalAmount: 350,
+			paymentMethod: bankTransfer,
 		},
 		{
 			invoice: "INV004",
-			paymentStatus: "Paid",
-			totalAmount: "$450.00",
-			paymentMethod: "Credit Card",
+			paymentStatus: paid,
+			totalAmount: 450,
+			paymentMethod: creditCard,
 		},
 		{
 			invoice: "INV005",
-			paymentStatus: "Paid",
-			totalAmount: "$550.00",
+			paymentStatus: paid,
+			totalAmount: 550,
 			paymentMethod: "PayPal",
 		},
 		{
 			invoice: "INV006",
-			paymentStatus: "Pending",
-			totalAmount: "$200.00",
-			paymentMethod: "Bank Transfer",
+			paymentStatus: pending,
+			totalAmount: 200,
+			paymentMethod: bankTransfer,
 		},
 		{
 			invoice: "INV007",
-			paymentStatus: "Unpaid",
-			totalAmount: "$300.00",
-			paymentMethod: "Credit Card",
+			paymentStatus: unpaid,
+			totalAmount: 300,
+			paymentMethod: creditCard,
 		},
-	];
+	]);
+	const currency = $derived(new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }));
 </script>
 
-<Table.Root scrollLabel="Invoice columns">
-	<Table.Caption>A list of your recent invoices.</Table.Caption>
+<Table.Root scrollLabel={invoiceColumns}>
+	<Table.Caption>{aListOfYourRecent}</Table.Caption>
 	<Table.Header>
 		<Table.Row>
-			<Table.Head class="w-[100px]">Invoice</Table.Head>
-			<Table.Head>Status</Table.Head>
-			<Table.Head>Method</Table.Head>
-			<Table.Head class="text-end">Amount</Table.Head>
+			<Table.Head class="w-[100px]">{invoiceLabel}</Table.Head>
+			<Table.Head>{status}</Table.Head>
+			<Table.Head>{method}</Table.Head>
+			<Table.Head class="text-end">{amount}</Table.Head>
 		</Table.Row>
 	</Table.Header>
 	<Table.Body>
@@ -63,14 +80,14 @@
 				<Table.Cell class="font-medium">{invoice.invoice}</Table.Cell>
 				<Table.Cell>{invoice.paymentStatus}</Table.Cell>
 				<Table.Cell>{invoice.paymentMethod}</Table.Cell>
-				<Table.Cell class="text-end">{invoice.totalAmount}</Table.Cell>
+				<Table.Cell class="text-end">{currency.format(invoice.totalAmount)}</Table.Cell>
 			</Table.Row>
 		{/each}
 	</Table.Body>
 	<Table.Footer>
 		<Table.Row>
-			<Table.Cell colspan={3}>Total</Table.Cell>
-			<Table.Cell class="text-end">$2,500.00</Table.Cell>
+			<Table.Cell colspan={3}>{total}</Table.Cell>
+			<Table.Cell class="text-end">{currency.format(2500)}</Table.Cell>
 		</Table.Row>
 	</Table.Footer>
 </Table.Root>

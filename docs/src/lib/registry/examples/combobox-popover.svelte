@@ -11,39 +11,52 @@
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 
+	const defaultCopy = {
+		status: "Status",
+		setStatus: "+ Set status",
+		changeStatus: "Change status...",
+		noResultsFound: "No results found.",
+		backlog: "Backlog",
+		todo: "Todo",
+		inProgress: "In Progress",
+		done: "Done",
+		canceled: "Canceled",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	type Status = {
 		value: string;
 		label: string;
 		icon: Component;
 	};
 
-	const statuses: Status[] = [
+	const statuses: Status[] = $derived([
 		{
 			value: "backlog",
-			label: "Backlog",
+			label: copy.backlog,
 			icon: CircleHelpIcon,
 		},
 		{
 			value: "todo",
-			label: "Todo",
+			label: copy.todo,
 			icon: CircleIcon,
 		},
 		{
 			value: "in progress",
-			label: "In Progress",
+			label: copy.inProgress,
 			icon: CircleArrowUpIcon,
 		},
 		{
 			value: "done",
-			label: "Done",
+			label: copy.done,
 			icon: CircleCheckIcon,
 		},
 		{
 			value: "canceled",
-			label: "Canceled",
+			label: copy.canceled,
 			icon: CircleXIcon,
 		},
-	];
+	]);
 
 	let open = $state(false);
 	let value = $state("");
@@ -63,7 +76,7 @@
 </script>
 
 <div class="flex items-center space-x-4">
-	<p class="text-sm text-muted-foreground">Status</p>
+	<p class="text-sm text-muted-foreground">{copy.status}</p>
 	<Popover.Root bind:open>
 		<Popover.Trigger
 			id={triggerId}
@@ -78,18 +91,19 @@
 				<Icon class="me-2 size-4 shrink-0" />
 				{selectedStatus.label}
 			{:else}
-				+ Set status
+				{copy.setStatus}
 			{/if}
 		</Popover.Trigger>
 		<Popover.Content class="w-[200px] p-0" side="right" align="start">
 			<Command.Root>
-				<Command.Input placeholder="Change status..." />
+				<Command.Input placeholder={copy.changeStatus} />
 				<Command.List>
-					<Command.Empty>No results found.</Command.Empty>
+					<Command.Empty>{copy.noResultsFound}</Command.Empty>
 					<Command.Group>
 						{#each statuses as status (status.value)}
 							<Command.Item
 								value={status.value}
+								keywords={[status.label]}
 								onSelect={() => {
 									value = status.value;
 									closeAndFocusTrigger(triggerId);

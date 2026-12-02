@@ -5,6 +5,15 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		notifications: "Notifications",
+		notificationPreferences: "Notification Preferences",
+		emailNotifications: "Email notifications",
+		smsNotifications: "SMS notifications",
+		pushNotifications: "Push notifications",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let notifications = $state({
 		email: true,
 		sms: false,
@@ -14,22 +23,22 @@
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}>
-		Notifications
+		{copy.notifications}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content class="w-48">
 		<DropdownMenu.Group>
-			<DropdownMenu.Label>Notification Preferences</DropdownMenu.Label>
+			<DropdownMenu.Label>{copy.notificationPreferences}</DropdownMenu.Label>
 			<DropdownMenu.CheckboxItem bind:checked={notifications.email}>
 				<MailIcon />
-				Email notifications
+				{copy.emailNotifications}
 			</DropdownMenu.CheckboxItem>
 			<DropdownMenu.CheckboxItem bind:checked={notifications.sms}>
 				<MessageSquareIcon />
-				SMS notifications
+				{copy.smsNotifications}
 			</DropdownMenu.CheckboxItem>
 			<DropdownMenu.CheckboxItem bind:checked={notifications.push}>
 				<BellIcon />
-				Push notifications
+				{copy.pushNotifications}
 			</DropdownMenu.CheckboxItem>
 		</DropdownMenu.Group>
 	</DropdownMenu.Content>

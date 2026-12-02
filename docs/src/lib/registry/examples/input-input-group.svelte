@@ -2,10 +2,12 @@
 	import InfoIcon from "@lucide/svelte/icons/info";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
+
+	let { websiteURL = "Website URL" } = $props();
 </script>
 
 <Field.Field>
-	<Field.Label for="input-group-url">Website URL</Field.Label>
+	<Field.Label for="input-group-url">{websiteURL}</Field.Label>
 	<InputGroup.Root>
 		<InputGroup.Input id="input-group-url" placeholder="example.com" />
 		<InputGroup.Addon>

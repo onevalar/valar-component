@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -56,7 +57,11 @@ export function Chat() {
 		<CodeBlock.Header>
 			<CodeBlock.Title>components/chat.tsx</CodeBlock.Title>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={chat} />
+				<CodeBlock.CopyButton
+					copyLabel={previewCopy("Copy", "复制")}
+					copiedLabel={previewCopy("Copied", "已复制")}
+					value={chat}
+				/>
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content
@@ -84,7 +89,7 @@ export function Chat() {
 					remixicon="RiArrowDownSLine"
 					class="transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180"
 				/>
-				{expanded ? "Show less" : "Show more"}
+				{expanded ? previewCopy("Show less", "收起") : previewCopy("Show more", "展开")}
 			</Button>
 		</CodeBlock.Footer>
 	</CodeBlock.Root>

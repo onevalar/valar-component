@@ -5,6 +5,7 @@
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { buttonVariants } from "$lib/registry/ui/button/button.svelte";
 	import { cn } from "$lib/utils.js";
 
@@ -17,40 +18,56 @@
 		teams: [
 			{
 				name: "Acme Inc",
-				plan: "Enterprise",
+				get plan() {
+					return previewCopy("Enterprise", "企业版");
+				},
 			},
 			{
 				name: "Acme Corp.",
-				plan: "Startup",
+				get plan() {
+					return previewCopy("Startup", "创业团队版");
+				},
 			},
 			{
 				name: "Evil Corp.",
-				plan: "Free",
+				get plan() {
+					return previewCopy("Free", "免费版");
+				},
 			},
 		],
 		navMain: [
 			{
-				title: "Playground",
+				get title() {
+					return previewCopy("Playground", "试验场");
+				},
 				url: "#",
 				icon: iconPlayground,
 				isActive: true,
 				items: [
 					{
-						title: "History",
+						get title() {
+							return previewCopy("History", "历史记录");
+						},
 						url: "#",
 					},
 					{
-						title: "Starred",
+						get title() {
+							return previewCopy("Starred", "已加星标");
+						},
 						url: "#",
 					},
 					{
-						title: "Settings",
+						get title() {
+							return previewCopy("Settings", "设置");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Models",
+				get title() {
+					return previewCopy("Models", "模型");
+				},
 				url: "#",
 				icon: iconModels,
 				items: [
@@ -69,47 +86,67 @@
 				],
 			},
 			{
-				title: "Documentation",
+				get title() {
+					return previewCopy("Documentation", "文档");
+				},
 				url: "#",
 				icon: iconDocumentation,
 				items: [
 					{
-						title: "Introduction",
+						get title() {
+							return previewCopy("Introduction", "简介");
+						},
 						url: "#",
 					},
 					{
-						title: "Get Started",
+						get title() {
+							return previewCopy("Get Started", "开始使用");
+						},
 						url: "#",
 					},
 					{
-						title: "Tutorials",
+						get title() {
+							return previewCopy("Tutorials", "教程");
+						},
 						url: "#",
 					},
 					{
-						title: "Changelog",
+						get title() {
+							return previewCopy("Changelog", "更新日志");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Settings",
+				get title() {
+					return previewCopy("Settings", "设置");
+				},
 				url: "#",
 				icon: iconSettings,
 				items: [
 					{
-						title: "General",
+						get title() {
+							return previewCopy("General", "通用");
+						},
 						url: "#",
 					},
 					{
-						title: "Team",
+						get title() {
+							return previewCopy("Team", "团队");
+						},
 						url: "#",
 					},
 					{
-						title: "Billing",
+						get title() {
+							return previewCopy("Billing", "账单");
+						},
 						url: "#",
 					},
 					{
-						title: "Limits",
+						get title() {
+							return previewCopy("Limits", "限额");
+						},
 						url: "#",
 					},
 				],
@@ -117,17 +154,23 @@
 		],
 		projects: [
 			{
-				name: "Design Engineering",
+				get name() {
+					return previewCopy("Design Engineering", "设计工程");
+				},
 				url: "#",
 				icon: iconDesignEngineering,
 			},
 			{
-				name: "Sales & Marketing",
+				get name() {
+					return previewCopy("Sales & Marketing", "销售与营销");
+				},
 				url: "#",
 				icon: iconSalesMarketing,
 			},
 			{
-				name: "Travel",
+				get name() {
+					return previewCopy("Travel", "旅行");
+				},
 				url: "#",
 				icon: iconTravel,
 			},
@@ -138,7 +181,13 @@
 </script>
 
 <Sidebar.Provider>
-	<Sidebar.Root collapsible="icon" class="absolute">
+	<Sidebar.Root
+		mobileTitle={previewCopy("Sidebar", "侧边栏")}
+		mobileDescription={previewCopy("Mobile sidebar navigation", "移动端侧边栏导航")}
+		mobileCloseLabel={previewCopy("Close", "关闭")}
+		collapsible="icon"
+		class="absolute"
+	>
 		<Sidebar.Header>
 			<Sidebar.Menu>
 				<Sidebar.MenuItem>
@@ -193,10 +242,10 @@
 						</DropdownMenu.Trigger>
 						<DropdownMenu.Content>
 							<DropdownMenu.Group>
-								<DropdownMenu.Label>Teams</DropdownMenu.Label>
+								<DropdownMenu.Label>{previewCopy("Teams", "团队")}</DropdownMenu.Label>
 							</DropdownMenu.Group>
 							<DropdownMenu.Group>
-								{#each data.teams as team (team.name)}
+								{#each data.teams as team (team)}
 									<DropdownMenu.Item onclick={() => (activeTeam = team)}>
 										{team.name}
 									</DropdownMenu.Item>
@@ -209,9 +258,9 @@
 		</Sidebar.Header>
 		<Sidebar.Content>
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{previewCopy("Platform", "平台")}</Sidebar.GroupLabel>
 				<Sidebar.Menu>
-					{#each data.navMain as item (item.title)}
+					{#each data.navMain as item (item)}
 						<Collapsible.Root open={item.isActive} class="group/collapsible">
 							{#snippet child({ props })}
 								<Sidebar.MenuItem {...props}>
@@ -233,7 +282,7 @@
 									</Collapsible.Trigger>
 									<Collapsible.Content>
 										<Sidebar.MenuSub>
-											{#each item.items ?? [] as subItem (subItem.title)}
+											{#each item.items ?? [] as subItem (subItem)}
 												<Sidebar.MenuSubItem>
 													<Sidebar.MenuSubButton>
 														{#snippet child({ props })}
@@ -251,9 +300,9 @@
 				</Sidebar.Menu>
 			</Sidebar.Group>
 			<Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{previewCopy("Projects", "项目")}</Sidebar.GroupLabel>
 				<Sidebar.Menu>
-					{#each data.projects as item (item.name)}
+					{#each data.projects as item (item)}
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton>
 								{#snippet child({ props })}
@@ -316,27 +365,30 @@
 							</DropdownMenu.Group>
 							<DropdownMenu.Separator />
 							<DropdownMenu.Group>
-								<DropdownMenu.Item>Account</DropdownMenu.Item>
-								<DropdownMenu.Item>Billing</DropdownMenu.Item>
-								<DropdownMenu.Item>Settings</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Account", "账户")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Billing", "账单")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Settings", "设置")}</DropdownMenu.Item>
 							</DropdownMenu.Group>
 							<DropdownMenu.Separator />
 							<DropdownMenu.Group>
-								<DropdownMenu.Item>Log out</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Log out", "退出登录")}</DropdownMenu.Item>
 							</DropdownMenu.Group>
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
 				</Sidebar.MenuItem>
 			</Sidebar.Menu>
 		</Sidebar.Footer>
-		<Sidebar.Rail />
+		<Sidebar.Rail
+			aria-label={previewCopy("Toggle sidebar", "切换侧边栏")}
+			title={previewCopy("Toggle sidebar", "切换侧边栏")}
+		/>
 	</Sidebar.Root>
 	<Sidebar.Inset>
 		<header
 			class="flex h-16 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
 		>
 			<div class="flex items-center gap-2 px-4">
-				<Sidebar.Trigger class="-ml-1" />
+				<Sidebar.Trigger label={previewCopy("Toggle sidebar", "切换侧边栏")} class="-ml-1" />
 			</div>
 		</header>
 		<div class="flex flex-1 flex-col gap-4 p-4 pt-0">

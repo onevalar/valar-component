@@ -6,22 +6,32 @@
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	let {
+		copyText = "Copy",
+		like = "Like",
+		retry = "Retry",
+		dislike = "Dislike",
+		failedToSend = "Failed to send",
+		okayDropMeALinkTaking = "Okay drop me a link. Taking a look...",
+		theInstallFailureIsComingFrom = "The install failure is coming from the workspace package.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-8 py-12">
 	<Message.Root>
 		<Message.Content>
 			<Bubble.Root variant="muted">
-				<Bubble.Content>The install failure is coming from the workspace package.</Bubble.Content>
+				<Bubble.Content>{theInstallFailureIsComingFrom}</Bubble.Content>
 			</Bubble.Root>
 			<Message.Footer>
-				<Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
+				<Button variant="ghost" size="icon" aria-label={copyText} title={copyText}>
 					<CopyIcon />
 				</Button>
-				<Button variant="ghost" size="icon" aria-label="Like" title="Like">
+				<Button variant="ghost" size="icon" aria-label={like} title={like}>
 					<ThumbsUpIcon />
 				</Button>
-				<Button variant="ghost" size="icon" aria-label="Dislike" title="Dislike">
+				<Button variant="ghost" size="icon" aria-label={dislike} title={dislike}>
 					<ThumbsDownIcon />
 				</Button>
 			</Message.Footer>
@@ -30,11 +40,11 @@
 	<Message.Root align="end">
 		<Message.Content>
 			<Bubble.Root>
-				<Bubble.Content>Okay drop me a link. Taking a look...</Bubble.Content>
+				<Bubble.Content>{okayDropMeALinkTaking}</Bubble.Content>
 			</Bubble.Root>
 			<Message.Footer class="gap-2">
-				<span class="font-normal text-destructive">Failed to send</span>
-				<Button variant="ghost" size="icon-xs" title="Retry" aria-label="Retry">
+				<span class="font-normal text-destructive">{failedToSend}</span>
+				<Button variant="ghost" size="icon-xs" title={retry} aria-label={retry}>
 					<RefreshCcwIcon />
 				</Button>
 			</Message.Footer>

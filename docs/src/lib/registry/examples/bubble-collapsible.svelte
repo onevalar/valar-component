@@ -4,24 +4,27 @@
 	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const text = `The accessibility review found two focus states that were visually too subtle in dark mode.
+	const defaultCopy = {
+		review:
+			"The accessibility review found two focus states that were visually too subtle in dark mode.\n\nI checked the dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface.\n\nThe dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.\n\nI also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.",
+		howCanIHelpYouToday: "How can I help you today?",
+		showLess: "Show less",
+		showMore: "Show more",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 
-I checked the dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface.
-
-The dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.
-
-I also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.`;
+	const text = $derived(copy.review);
 
 	const previewLength = 180;
-	const isLong = text.length > previewLength;
-	const preview = `${text.slice(0, previewLength)}...`;
+	const isLong = $derived(text.length > previewLength);
+	const preview = $derived(`${text.slice(0, previewLength)}...`);
 
 	let open = $state(false);
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-8 py-12">
 	<Bubble.Root variant="muted">
-		<Bubble.Content>How can I help you today?</Bubble.Content>
+		<Bubble.Content>{copy.howCanIHelpYouToday}</Bubble.Content>
 	</Bubble.Root>
 
 	<Bubble.Root variant="muted" align="end">
@@ -32,7 +35,7 @@ I also recommend keeping the change in the style file instead of the primitive s
 					<Collapsible.Trigger>
 						{#snippet child({ props })}
 							<Button variant="link" class="gap-1 p-0 text-muted-foreground" {...props}>
-								{open ? "Show less" : "Show more"}
+								{open ? copy.showLess : copy.showMore}
 								<ChevronDownIcon data-icon="inline-end" class="group-data-open/button:rotate-180" />
 							</Button>
 						{/snippet}

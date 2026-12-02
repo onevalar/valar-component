@@ -5,40 +5,43 @@
 	import MapIcon from "@lucide/svelte/icons/map";
 	import SendIcon from "@lucide/svelte/icons/send";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	const projects = [
+
+	let { chinese = false }: { chinese?: boolean } = $props();
+
+	const projects = $derived([
 		{
-			name: "Design Engineering",
+			name: chinese ? "设计工程" : "Design Engineering",
 			url: "#",
 			icon: FrameIcon,
 		},
 		{
-			name: "Sales & Marketing",
+			name: chinese ? "销售与市场" : "Sales & Marketing",
 			url: "#",
 			icon: ChartPieIcon,
 		},
 		{
-			name: "Travel",
+			name: chinese ? "旅行" : "Travel",
 			url: "#",
 			icon: MapIcon,
 		},
 		{
-			name: "Support",
+			name: chinese ? "支持" : "Support",
 			url: "#",
 			icon: LifeBuoyIcon,
 		},
 		{
-			name: "Feedback",
+			name: chinese ? "反馈" : "Feedback",
 			url: "#",
 			icon: SendIcon,
 		},
-	];
+	]);
 </script>
 
 <Sidebar.Provider>
 	<Sidebar.Root>
 		<Sidebar.Content>
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{chinese ? "项目" : "Projects"}</Sidebar.GroupLabel>
 				<Sidebar.GroupContent>
 					<Sidebar.Menu>
 						{#each projects as project (project.name)}

@@ -7,13 +7,16 @@
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import type { Icon } from "@tabler/icons-svelte";
 
-	let { items }: { items: { name: string; url: string; icon: Icon }[] } = $props();
+	let {
+		chinese = false,
+		items,
+	}: { items: { name: string; url: string; icon: Icon }[] } & { chinese?: boolean } = $props();
 
 	const sidebar = Sidebar.useSidebar();
 </script>
 
 <Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-	<Sidebar.GroupLabel>Documents</Sidebar.GroupLabel>
+	<Sidebar.GroupLabel>{chinese ? "文档" : "Documents"}</Sidebar.GroupLabel>
 	<Sidebar.Menu>
 		{#each items as item (item.name)}
 			<Sidebar.MenuItem>
@@ -34,7 +37,7 @@
 								class="rounded-sm data-[state=open]:bg-accent"
 							>
 								<DotsIcon />
-								<span class="sr-only">More</span>
+								<span class="sr-only">{chinese ? "更多" : "More"}</span>
 							</Sidebar.MenuAction>
 						{/snippet}
 					</DropdownMenu.Trigger>
@@ -45,16 +48,16 @@
 					>
 						<DropdownMenu.Item>
 							<FolderIcon />
-							<span>Open</span>
+							<span>{chinese ? "打开" : "Open"}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<Share3Icon />
-							<span>Share</span>
+							<span>{chinese ? "分享" : "Share"}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Item variant="destructive">
 							<TrashIcon />
-							<span>Delete</span>
+							<span>{chinese ? "删除" : "Delete"}</span>
 						</DropdownMenu.Item>
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>
@@ -63,7 +66,7 @@
 		<Sidebar.MenuItem>
 			<Sidebar.MenuButton class="text-sidebar-foreground/70">
 				<DotsIcon class="text-sidebar-foreground/70" />
-				<span>More</span>
+				<span>{chinese ? "更多" : "More"}</span>
 			</Sidebar.MenuButton>
 		</Sidebar.MenuItem>
 	</Sidebar.Menu>

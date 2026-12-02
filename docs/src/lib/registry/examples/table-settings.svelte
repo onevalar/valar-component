@@ -15,15 +15,34 @@
 	import { Checkbox } from "$lib/registry/ui/checkbox/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
-	const labels = [
-		{ name: "Bug", description: "An unexpected behavior", color: "#eb5757" },
-		{ name: "Feature", description: "A new capability", color: "#8a7bdf" },
+	let {
+		filterLabels = "Filter labels",
+		filterByName = "Filter by name…",
+		labelColumns = "Label columns",
+		issueLabels = "Issue labels",
+		selectAllLabels = "Select all labels",
+		nameLabel = "Name",
+		descriptionLabel = "Description",
+		noMatchingLabels = "No matching labels",
+		bug = "Bug",
+		anUnexpectedBehavior = "An unexpected behavior",
+		feature = "Feature",
+		aNewCapability = "A new capability",
+		improvement = "Improvement",
+		aChangeToExistingBehavior = "A change to existing behavior",
+		selectRow = "Select {name}",
+	} = $props();
+
+	const labels = $derived([
+		{ id: "Bug", name: bug, description: anUnexpectedBehavior, color: "#eb5757" },
+		{ id: "Feature", name: feature, description: aNewCapability, color: "#8a7bdf" },
 		{
-			name: "Improvement",
-			description: "A change to existing behavior",
+			id: "Improvement",
+			name: improvement,
+			description: aChangeToExistingBehavior,
 			color: "#3b9f70",
 		},
-	];
+	]);
 	let query = $state("");
 	const matchingLabels = $derived(
 		labels.filter((label) => label.name.toLowerCase().includes(query.trim().toLowerCase()))
@@ -42,7 +61,7 @@
 		get data() {
 			return matchingLabels;
 		},
-		getRowId: (label) => label.name,
+		getRowId: (label) => label.id,
 		initialState: { sorting: [{ id: "name", desc: false }] },
 	});
 	const nameColumn = $derived(table.getColumn("name")!);
@@ -50,14 +69,9 @@
 </script>
 
 <div class="grid w-full min-w-0 gap-3">
-	<Input
-		type="search"
-		aria-label="Filter labels"
-		placeholder="Filter by name…"
-		bind:value={query}
-	/>
-	<Table.Root appearance="settings" scrollLabel="Label columns" class="min-w-[28rem]">
-		<Table.Caption class="sr-only">Issue labels</Table.Caption>
+	<Input type="search" aria-label={filterLabels} placeholder={filterByName} bind:value={query} />
+	<Table.Root appearance="settings" scrollLabel={labelColumns} class="min-w-[28rem]">
+		<Table.Caption class="sr-only">{issueLabels}</Table.Caption>
 		<Table.Header>
 			<Table.Row>
 				<Table.Head scope="col" class="w-10">
@@ -65,7 +79,7 @@
 						checked={table.getIsAllRowsSelected()}
 						indeterminate={table.getIsSomeRowsSelected()}
 						onCheckedChange={(checked) => table.toggleAllRowsSelected(checked)}
-						aria-label="Select all labels"
+						aria-label={selectAllLabels}
 					/>
 				</Table.Head>
 				<Table.Head scope="col" aria-sort={descending ? "descending" : "ascending"}>
@@ -74,7 +88,7 @@
 						class="inline-flex h-6 items-center gap-0.5 rounded-full px-1.5 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
 						onclick={() => nameColumn.toggleSorting(!descending)}
 					>
-						Name
+						{nameLabel}
 						{#if descending}
 							<ArrowDownIcon class="size-3" aria-hidden="true" />
 						{:else}
@@ -82,7 +96,7 @@
 						{/if}
 					</button>
 				</Table.Head>
-				<Table.Head scope="col">Description</Table.Head>
+				<Table.Head scope="col">{descriptionLabel}</Table.Head>
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
@@ -92,7 +106,7 @@
 						<Checkbox
 							checked={row.getIsSelected()}
 							onCheckedChange={(checked) => row.toggleSelected(checked)}
-							aria-label={`Select ${row.original.name}`}
+							aria-label={selectRow.replace("{name}", () => row.original.name)}
 						/>
 					</Table.Cell>
 					<Table.Cell class="font-medium">
@@ -111,7 +125,7 @@
 				<Table.Row>
 					<Table.Cell colspan={3} class="whitespace-normal">
 						<Empty.Root class="min-h-20 items-start p-3 text-start">
-							<Empty.Title>No matching labels</Empty.Title>
+							<Empty.Title>{noMatchingLabels}</Empty.Title>
 						</Empty.Root>
 					</Table.Cell>
 				</Table.Row>

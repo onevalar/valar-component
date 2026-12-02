@@ -2,6 +2,7 @@
 	import * as ContextMenu from "$lib/registry/ui/context-menu/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -10,19 +11,24 @@
 
 <Example title="In Dialog">
 	<Dialog.Root bind:open>
-		<Dialog.Trigger class={buttonVariants({ variant: "outline" })}>Open Dialog</Dialog.Trigger>
-		<Dialog.Content>
+		<Dialog.Trigger class={buttonVariants({ variant: "outline" })}
+			>{previewCopy("Open Dialog", "打开对话框")}</Dialog.Trigger
+		>
+		<Dialog.Content closeLabel={previewCopy("Close", "关闭")}>
 			<Dialog.Header>
-				<Dialog.Title>Context Menu Example</Dialog.Title>
+				<Dialog.Title>{previewCopy("Context Menu Example", "右键菜单示例")}</Dialog.Title>
 				<Dialog.Description>
-					Right click on the area below to see the context menu.
+					{previewCopy(
+						"Right click on the area below to see the context menu.",
+						"在下方区域点击右键，查看右键菜单。"
+					)}
 				</Dialog.Description>
 			</Dialog.Header>
 			<ContextMenu.Root>
 				<ContextMenu.Trigger
 					class="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
 				>
-					Right click here
+					{previewCopy("Right click here", "在此处点击右键")}
 				</ContextMenu.Trigger>
 				<ContextMenu.Content>
 					<ContextMenu.Group>
@@ -34,7 +40,7 @@
 								phosphor="CopyIcon"
 								remixicon="RiFileCopyLine"
 							/>
-							Copy
+							{previewCopy("Copy", "复制")}
 						</ContextMenu.Item>
 						<ContextMenu.Item>
 							<IconPlaceholder
@@ -44,7 +50,7 @@
 								phosphor="ScissorsIcon"
 								remixicon="RiScissorsLine"
 							/>
-							Cut
+							{previewCopy("Cut", "剪切")}
 						</ContextMenu.Item>
 						<ContextMenu.Item>
 							<IconPlaceholder
@@ -54,21 +60,25 @@
 								phosphor="ClipboardIcon"
 								remixicon="RiClipboardLine"
 							/>
-							Paste
+							{previewCopy("Paste", "粘贴")}
 						</ContextMenu.Item>
 					</ContextMenu.Group>
 					<ContextMenu.Separator />
 					<ContextMenu.Sub>
-						<ContextMenu.SubTrigger>More Options</ContextMenu.SubTrigger>
+						<ContextMenu.SubTrigger
+							>{previewCopy("More Options", "更多选项")}</ContextMenu.SubTrigger
+						>
 						<ContextMenu.SubContent>
 							<ContextMenu.Group>
-								<ContextMenu.Item>Save Page...</ContextMenu.Item>
-								<ContextMenu.Item>Create Shortcut...</ContextMenu.Item>
-								<ContextMenu.Item>Name Window...</ContextMenu.Item>
+								<ContextMenu.Item>{previewCopy("Save Page...", "保存网页…")}</ContextMenu.Item>
+								<ContextMenu.Item
+									>{previewCopy("Create Shortcut...", "创建快捷方式…")}</ContextMenu.Item
+								>
+								<ContextMenu.Item>{previewCopy("Name Window...", "为窗口命名…")}</ContextMenu.Item>
 							</ContextMenu.Group>
 							<ContextMenu.Separator />
 							<ContextMenu.Group>
-								<ContextMenu.Item>Developer Tools</ContextMenu.Item>
+								<ContextMenu.Item>{previewCopy("Developer Tools", "开发者工具")}</ContextMenu.Item>
 							</ContextMenu.Group>
 						</ContextMenu.SubContent>
 					</ContextMenu.Sub>
@@ -82,7 +92,7 @@
 								phosphor="TrashIcon"
 								remixicon="RiDeleteBinLine"
 							/>
-							Delete
+							{previewCopy("Delete", "删除")}
 						</ContextMenu.Item>
 					</ContextMenu.Group>
 				</ContextMenu.Content>

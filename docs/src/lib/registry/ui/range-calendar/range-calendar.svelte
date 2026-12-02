@@ -27,7 +27,7 @@
 		class: className,
 		buttonVariant = "ghost",
 		captionLayout = "label",
-		locale = "zh-CN",
+		locale: suppliedLocale,
 		months: monthsProp,
 		years,
 		monthFormat: monthFormatProp,
@@ -45,6 +45,8 @@
 		day?: Snippet<[{ day: DateValue; outsideMonth: boolean }]>;
 	} = $props();
 
+	const locale = $derived(suppliedLocale ?? "zh-CN");
+	const chineseNavigation = $derived(/^zh(?:-|$)/i.test(suppliedLocale ?? ""));
 	const hasCaptionSelect = $derived(captionLayout !== "label");
 	const monthFormat = $derived.by(() => {
 		if (monthFormatProp) return monthFormatProp;
@@ -73,13 +75,19 @@
 	{#snippet children({ months, weekdays })}
 		<RangeCalendarMonths>
 			<RangeCalendarNav>
-				<RangeCalendarPrevButton variant={buttonVariant} />
-				<RangeCalendarNextButton variant={buttonVariant} />
+				<RangeCalendarPrevButton
+					variant={buttonVariant}
+					aria-label={chineseNavigation ? "上个月" : undefined}
+				/>
+				<RangeCalendarNextButton
+					variant={buttonVariant}
+					aria-label={chineseNavigation ? "下个月" : undefined}
+				/>
 			</RangeCalendarNav>
 			{#each months as month, monthIndex (month)}
 				<RangeCalendarMonth
 					class={hasCaptionSelect
-						? "@container w-[calc(var(--cell-size)*7)] min-w-0 max-w-full"
+						? "@container w-[calc(var(--cell-size)*7)] max-w-full min-w-0"
 						: undefined}
 				>
 					{#if hasCaptionSelect}

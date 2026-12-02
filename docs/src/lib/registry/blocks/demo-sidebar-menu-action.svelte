@@ -8,40 +8,42 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 
-	const projects = [
+	let { chinese = false }: { chinese?: boolean } = $props();
+
+	const projects = $derived([
 		{
-			name: "Design Engineering",
+			name: chinese ? "设计工程" : "Design Engineering",
 			url: "#",
 			icon: FrameIcon,
 		},
 		{
-			name: "Sales & Marketing",
+			name: chinese ? "销售与市场" : "Sales & Marketing",
 			url: "#",
 			icon: ChartPieIcon,
 		},
 		{
-			name: "Travel",
+			name: chinese ? "旅行" : "Travel",
 			url: "#",
 			icon: MapIcon,
 		},
 		{
-			name: "Support",
+			name: chinese ? "支持" : "Support",
 			url: "#",
 			icon: LifeBuoyIcon,
 		},
 		{
-			name: "Feedback",
+			name: chinese ? "反馈" : "Feedback",
 			url: "#",
 			icon: SendIcon,
 		},
-	];
+	]);
 </script>
 
 <Sidebar.Provider>
 	<Sidebar.Root>
 		<Sidebar.Content>
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{chinese ? "项目" : "Projects"}</Sidebar.GroupLabel>
 				<Sidebar.GroupContent>
 					<Sidebar.Menu>
 						{#each projects as project (project.name)}
@@ -61,16 +63,16 @@
 										{#snippet child({ props })}
 											<Sidebar.MenuAction {...props}>
 												<EllipsisIcon />
-												<span class="sr-only">More</span>
+												<span class="sr-only">{chinese ? "更多" : "More"}</span>
 											</Sidebar.MenuAction>
 										{/snippet}
 									</DropdownMenu.Trigger>
 									<DropdownMenu.Content side="right" align="start">
 										<DropdownMenu.Item>
-											<span>Edit Project</span>
+											<span>{chinese ? "编辑项目" : "Edit Project"}</span>
 										</DropdownMenu.Item>
 										<DropdownMenu.Item>
-											<span>Delete Project</span>
+											<span>{chinese ? "删除项目" : "Delete Project"}</span>
 										</DropdownMenu.Item>
 									</DropdownMenu.Content>
 								</DropdownMenu.Root>

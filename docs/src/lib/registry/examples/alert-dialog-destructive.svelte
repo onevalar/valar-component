@@ -4,6 +4,20 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 
+	const defaultCopy = {
+		deleteExampleIssue: "Delete example issue",
+		deleteThisIssue: "Delete this issue?",
+		deletedIssuesAreAvailableInRecently:
+			"Deleted issues are available in Recently deleted for 30 days.",
+		couldNotDeleteTheExampleIssue: "Could not delete the example issue. Try again.",
+		cancel: "Cancel",
+		deleting: "Deleting…",
+		retryDeletion: "Retry deletion",
+		delete: "Delete",
+		exampleIssueDeleted: "Example issue deleted.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let open = $state(false);
 	let pending = $state(false);
 	let failed = $state(false);
@@ -38,7 +52,7 @@
 	>
 		<AlertDialog.Trigger>
 			{#snippet child({ props })}
-				<Button {...props} variant="outline">Delete example issue</Button>
+				<Button {...props} variant="outline">{copy.deleteExampleIssue}</Button>
 			{/snippet}
 		</AlertDialog.Trigger>
 		<AlertDialog.Content
@@ -50,24 +64,24 @@
 			}}
 		>
 			<AlertDialog.Header>
-				<AlertDialog.Title>Delete this issue?</AlertDialog.Title>
+				<AlertDialog.Title>{copy.deleteThisIssue}</AlertDialog.Title>
 				<AlertDialog.Description>
-					Deleted issues are available in Recently deleted for 30 days.
+					{copy.deletedIssuesAreAvailableInRecently}
 				</AlertDialog.Description>
 				{#if failed && !pending}<p role="alert" class="text-sm text-destructive">
-						Could not delete the example issue. Try again.
+						{copy.couldNotDeleteTheExampleIssue}
 					</p>{/if}
 			</AlertDialog.Header>
 			<AlertDialog.Footer>
-				<AlertDialog.Cancel disabled={pending}>Cancel</AlertDialog.Cancel>
+				<AlertDialog.Cancel disabled={pending}>{copy.cancel}</AlertDialog.Cancel>
 				<AlertDialog.Action variant="destructive" loading={pending} onclick={remove}>
 					{#if pending}<Spinner aria-hidden="true" />{/if}
-					{pending ? "Deleting…" : failed ? "Retry deletion" : "Delete"}
+					{pending ? copy.deleting : failed ? copy.retryDeletion : copy.delete}
 				</AlertDialog.Action>
 			</AlertDialog.Footer>
 		</AlertDialog.Content>
 	</AlertDialog.Root>
 	<p role="status" class="text-sm text-muted-foreground">
-		{removed ? "Example issue deleted." : ""}
+		{removed ? copy.exampleIssueDeleted : ""}
 	</p>
 </div>

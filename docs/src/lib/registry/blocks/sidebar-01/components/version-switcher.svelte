@@ -5,7 +5,11 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 
-	let { versions, defaultVersion }: { versions: string[]; defaultVersion: string } = $props();
+	let {
+		chinese = false,
+		versions,
+		defaultVersion,
+	}: { versions: string[]; defaultVersion: string } & { chinese?: boolean } = $props();
 
 	// svelte-ignore state_referenced_locally
 	let selectedVersion = $state(defaultVersion);
@@ -27,7 +31,7 @@
 							<GalleryVerticalEndIcon class="size-4" />
 						</div>
 						<div class="flex flex-col gap-0.5 leading-none">
-							<span class="font-semibold">Documentation</span>
+							<span class="font-semibold">{chinese ? "文档" : "Documentation"}</span>
 							<span class="">v{selectedVersion}</span>
 						</div>
 						<ChevronsUpDownIcon class="ms-auto" />

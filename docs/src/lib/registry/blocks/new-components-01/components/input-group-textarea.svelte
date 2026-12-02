@@ -3,6 +3,8 @@
 	import CornerDownLeftIcon from "@lucide/svelte/icons/corner-down-left";
 	import RefreshCwIcon from "@lucide/svelte/icons/refresh-cw";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <div class="grid w-full max-w-md gap-4">
@@ -28,18 +30,19 @@
 				</svg>
 				script.js
 			</InputGroup.Text>
-			<InputGroup.Button aria-label="Refresh" class="ms-auto" size="icon-xs">
+			<InputGroup.Button aria-label={chinese ? "刷新" : "Refresh"} class="ms-auto" size="icon-xs">
 				<RefreshCwIcon />
 			</InputGroup.Button>
-			<InputGroup.Button aria-label="Copy" variant="ghost" size="icon-xs">
+			<InputGroup.Button aria-label={chinese ? "复制" : "Copy"} variant="ghost" size="icon-xs">
 				<CopyIcon />
 			</InputGroup.Button>
 		</InputGroup.Addon>
 		<InputGroup.Textarea placeholder="console.log('Hello, world!');" class="min-h-[200px]" />
 		<InputGroup.Addon align="block-end" class="border-t">
-			<InputGroup.Text>Line 1, Column 1</InputGroup.Text>
+			<InputGroup.Text>{chinese ? "第 1 行，第 1 列" : "Line 1, Column 1"}</InputGroup.Text>
 			<InputGroup.Button size="sm" class="ms-auto" variant="default">
-				Run <CornerDownLeftIcon />
+				{chinese ? "运行" : "Run"}
+				<CornerDownLeftIcon />
 			</InputGroup.Button>
 		</InputGroup.Addon>
 	</InputGroup.Root>

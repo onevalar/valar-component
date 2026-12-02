@@ -4,6 +4,8 @@
 	export type SliderFieldProps = Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
 		/** Visible label; also names the slider and the number input. */
 		label: string;
+		decrementLabel?: string;
+		incrementLabel?: string;
 		value?: number;
 		min?: number;
 		max?: number;
@@ -24,6 +26,8 @@
 
 	let {
 		label,
+		decrementLabel,
+		incrementLabel,
 		value = $bindable(0),
 		min = 0,
 		max = 100,
@@ -81,8 +85,8 @@
 			{step}
 			{disabled}
 			class={cn("w-32", "cn-slider-field-value")}
-			decrementLabel={`减小${label}`}
-			incrementLabel={`增大${label}`}
+			decrementLabel={decrementLabel ?? `减小${label}`}
+			incrementLabel={incrementLabel ?? `增大${label}`}
 		/>
 		{#if unit}<span class="text-xs text-muted-foreground tabular-nums">{unit}</span>{/if}
 	</div>

@@ -2,13 +2,18 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
 
+	let {
+		verificationCode = "Verification code",
+		thisCodeHasExpiredRequestA = "This code has expired. Request a new one.",
+	} = $props();
+
 	const errorId = $props.id();
 	let value = $state("000000");
 </script>
 
 <Field.Field class="w-fit">
 	<InputOTP.Root
-		aria-label="Verification code"
+		aria-label={verificationCode}
 		aria-invalid="true"
 		aria-describedby={errorId}
 		maxlength={6}
@@ -34,5 +39,5 @@
 			</InputOTP.Group>
 		{/snippet}
 	</InputOTP.Root>
-	<Field.Error id={errorId}>This code has expired. Request a new one.</Field.Error>
+	<Field.Error id={errorId}>{thisCodeHasExpiredRequestA}</Field.Error>
 </Field.Field>

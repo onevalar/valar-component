@@ -4,27 +4,29 @@
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import AppSidebar from "./components/app-sidebar.svelte";
 	import NavActions from "./components/nav-actions.svelte";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Provider>
-	<AppSidebar />
+	<AppSidebar {chinese} />
 	<Sidebar.Inset>
 		<header class="flex h-14 shrink-0 items-center gap-2">
 			<div class="flex flex-1 items-center gap-2 px-3">
-				<Sidebar.Trigger />
+				<Sidebar.Trigger label={chinese ? "切换侧边栏" : "Toggle sidebar"} />
 				<Separator orientation="vertical" class="me-2 data-vertical:h-4 data-vertical:self-auto" />
 				<Breadcrumb.Root>
 					<Breadcrumb.List>
 						<Breadcrumb.Item>
 							<Breadcrumb.Page class="line-clamp-1">
-								Project Management & Task Tracking
+								{chinese ? "项目管理与任务跟踪" : "Project Management & Task Tracking"}
 							</Breadcrumb.Page>
 						</Breadcrumb.Item>
 					</Breadcrumb.List>
 				</Breadcrumb.Root>
 			</div>
 			<div class="ms-auto px-3">
-				<NavActions />
+				<NavActions {chinese} />
 			</div>
 		</header>
 		<div class="flex flex-1 flex-col gap-4 px-4 py-10">

@@ -3,6 +3,16 @@
 	import * as Carousel from "$lib/registry/ui/carousel/index.js";
 	import type { CarouselAPI } from "$lib/registry/ui/carousel/context.js";
 
+	const defaultCopy = {
+		carousel: "Carousel",
+		emblaApiExample: "Embla API example",
+		slide: "Slide",
+		previousSlide: "Previous slide",
+		nextSlide: "Next slide",
+		of: "of",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let api = $state<CarouselAPI>();
 
 	const count = $derived(api ? api.scrollSnapList().length : 0);
@@ -19,10 +29,15 @@
 </script>
 
 <div class="mx-auto max-w-[10rem] sm:max-w-xs">
-	<Carousel.Root aria-label="Embla API example" setApi={(emblaApi) => (api = emblaApi)} class="w-full max-w-xs">
+	<Carousel.Root
+		aria-roledescription={copy.carousel}
+		aria-label={copy.emblaApiExample}
+		setApi={(emblaApi) => (api = emblaApi)}
+		class="w-full max-w-xs"
+	>
 		<Carousel.Content>
 			{#each Array(5) as _, i (i)}
-				<Carousel.Item>
+				<Carousel.Item aria-roledescription={copy.slide}>
 					<Card.Root class="m-px">
 						<Card.Content class="flex aspect-square items-center justify-center p-6">
 							<span class="text-4xl font-semibold">{i + 1}</span>
@@ -31,10 +46,13 @@
 				</Carousel.Item>
 			{/each}
 		</Carousel.Content>
-		<Carousel.Previous />
-		<Carousel.Next />
+		<Carousel.Previous label={copy.previousSlide} />
+		<Carousel.Next label={copy.nextSlide} />
 	</Carousel.Root>
 	<div class="py-2 text-center text-sm text-muted-foreground">
-		Slide {current} of {count}
+		{copy.slide}
+		{current}
+		{copy.of}
+		{count}
 	</div>
 </div>

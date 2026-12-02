@@ -2,6 +2,8 @@
 	import { getLocalTimeZone, today } from "@internationalized/date";
 	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
 
+	let { locale = "en-US" } = $props();
+
 	const start = today(getLocalTimeZone());
 	const end = start.add({ days: 7 });
 
@@ -11,4 +13,4 @@
 	});
 </script>
 
-<RangeCalendar bind:value class="rounded-md border" />
+<RangeCalendar {locale} bind:value class="rounded-md border" />

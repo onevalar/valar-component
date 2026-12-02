@@ -4,6 +4,14 @@
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
+
+	let {
+		downloadText = "Download",
+		workspace = "Workspace",
+		thanksLooksGood = "Thanks. Looks good.",
+		doneHereSThePDFWith = "Done. Here's the PDF with the image added as the cover page.",
+		hereSTheImageCanYou = "Here's the image. Can you add it to the PDF? Use it for the cover page.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-8 py-12">
@@ -13,13 +21,13 @@
 				<Attachment.Media variant="image">
 					<img
 						src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
-						alt="Workspace"
+						alt={workspace}
 					/>
 				</Attachment.Media>
 			</Attachment.Root>
 			<Bubble.Root>
 				<Bubble.Content>
-					Here's the image. Can you add it to the PDF? Use it for the cover page.
+					{hereSTheImageCanYou}
 				</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
@@ -28,7 +36,7 @@
 		<Message.Content>
 			<Bubble.Root variant="muted">
 				<Bubble.Content>
-					Done. Here's the PDF with the image added as the cover page.
+					{doneHereSThePDFWith}
 				</Bubble.Content>
 			</Bubble.Root>
 			<Attachment.Root>
@@ -42,8 +50,8 @@
 				<Attachment.Actions>
 					<Attachment.Action
 						type="button"
-						title="Download"
-						aria-label="Download"
+						title={downloadText}
+						aria-label={downloadText}
 						size="icon-sm"
 						variant="secondary"
 					>
@@ -56,7 +64,7 @@
 	<Message.Root align="end">
 		<Message.Content>
 			<Bubble.Root>
-				<Bubble.Content>Thanks. Looks good.</Bubble.Content>
+				<Bubble.Content>{thanksLooksGood}</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
 	</Message.Root>

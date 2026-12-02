@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as ScrollArea from "$lib/registry/ui/scroll-area/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const works = [
@@ -19,24 +20,22 @@
 </script>
 
 <Example title="Horizontal">
-	<ScrollArea.Root
-		orientation="horizontal"
-		class="mx-auto w-full max-w-96 rounded-md border p-4"
-	>
+	<ScrollArea.Root orientation="horizontal" class="mx-auto w-full max-w-96 rounded-md border p-4">
 		<div class="flex gap-4">
 			{#each works as artwork (artwork.artist)}
 				<figure class="shrink-0">
 					<div class="overflow-hidden rounded-md">
 						<img
 							src={artwork.art}
-							alt="by {artwork.artist}"
+							alt="{previewCopy('by', '作者：')} {artwork.artist}"
 							class="aspect-[3/4] h-fit w-fit object-cover"
 							width={300}
 							height={400}
 						/>
 					</div>
 					<figcaption class="pt-2 text-xs text-muted-foreground">
-						Photo by <span class="font-semibold text-foreground">{artwork.artist}</span>
+						{previewCopy("Photo by", "摄影：")}
+						<span class="font-semibold text-foreground">{artwork.artist}</span>
 					</figcaption>
 				</figure>
 			{/each}

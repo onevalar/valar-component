@@ -1,14 +1,20 @@
 <script lang="ts">
 	import * as Kbd from "$lib/registry/ui/kbd/index.js";
+
+	let {
+		press = "Press",
+		shiftAndTab = "Shift and Tab",
+		toMoveToThePreviousControl = "to move to the previous control.",
+	} = $props();
 </script>
 
 <div class="flex flex-col items-center gap-4">
 	<p class="text-sm text-muted-foreground">
-		Press
-		<Kbd.Group aria-label="Shift and Tab">
+		{press}
+		<Kbd.Group aria-label={shiftAndTab}>
 			<Kbd.Root>⇧</Kbd.Root>
 			<Kbd.Root>Tab</Kbd.Root>
 		</Kbd.Group>
-		to move to the previous control.
+		{toMoveToThePreviousControl}
 	</p>
 </div>

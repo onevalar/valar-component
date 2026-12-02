@@ -7,12 +7,20 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 
+	const defaultCopy = {
+		subscriptionDate: "Subscription Date",
+		june012025: "June 01, 2025",
+		selectDate: "Select date",
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	function formatDate(date: DateValue | undefined) {
 		if (!date) return "";
 
-		return date.toDate(getLocalTimeZone()).toLocaleDateString("en-US", {
+		return date.toDate(getLocalTimeZone()).toLocaleDateString(copy.locale, {
 			day: "2-digit",
-			month: "long",
+			month: copy.locale.startsWith("zh") ? "2-digit" : "long",
 			year: "numeric",
 		});
 	}
@@ -29,11 +37,11 @@
 </script>
 
 <Field.Field class="mx-auto w-48">
-	<Field.Label for="date-required">Subscription Date</Field.Label>
+	<Field.Label for="date-required">{copy.subscriptionDate}</Field.Label>
 	<InputGroup.Root>
 		<InputGroup.Input
 			id="date-required"
-			placeholder="June 01, 2025"
+			placeholder={copy.june012025}
 			bind:value={
 				() => inputValue,
 				(v) => {
@@ -56,9 +64,14 @@
 			<Popover.Root bind:open>
 				<Popover.Trigger id="date-picker">
 					{#snippet child({ props })}
-						<InputGroup.Button {...props} variant="ghost" size="icon-xs" aria-label="Select date">
+						<InputGroup.Button
+							{...props}
+							variant="ghost"
+							size="icon-xs"
+							aria-label={copy.selectDate}
+						>
 							<CalendarIcon />
-							<span class="sr-only">Select date</span>
+							<span class="sr-only">{copy.selectDate}</span>
 						</InputGroup.Button>
 					{/snippet}
 				</Popover.Trigger>
@@ -69,6 +82,7 @@
 					sideOffset={10}
 				>
 					<Calendar
+						locale={copy.locale}
 						type="single"
 						bind:value
 						bind:placeholder={month}

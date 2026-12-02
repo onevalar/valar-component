@@ -25,134 +25,171 @@
 	import * as Command from "$lib/registry/ui/command/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		openMenu: "Open Menu",
+		searchForACommandToRun: "Search for a command to run",
+		commandMenu: "Command menu",
+		typeACommandOrSearch: "Type a command or search...",
+		noResultsFound: "No results found.",
+		navigation: "Navigation",
+		home: "Home",
+		inbox: "Inbox",
+		documents: "Documents",
+		folders: "Folders",
+		actions: "Actions",
+		newFile: "New File",
+		newFolder: "New Folder",
+		copy: "Copy",
+		cut: "Cut",
+		paste: "Paste",
+		delete: "Delete",
+		view: "View",
+		gridView: "Grid View",
+		listView: "List View",
+		zoomIn: "Zoom In",
+		zoomOut: "Zoom Out",
+		account: "Account",
+		profile: "Profile",
+		billing: "Billing",
+		settings: "Settings",
+		notifications: "Notifications",
+		helpSupport: "Help & Support",
+		tools: "Tools",
+		calculator: "Calculator",
+		calendar: "Calendar",
+		imageEditor: "Image Editor",
+		codeEditor: "Code Editor",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let open = $state(false);
 </script>
 
 <div class="flex flex-col gap-4">
-	<Button onclick={() => (open = true)} variant="outline" class="w-fit">Open Menu</Button>
-	<Command.Dialog bind:open>
-		<Command.Input placeholder="Type a command or search..." />
+	<Button onclick={() => (open = true)} variant="outline" class="w-fit">{copy.openMenu}</Button>
+	<Command.Dialog description={copy.searchForACommandToRun} title={copy.commandMenu} bind:open>
+		<Command.Input placeholder={copy.typeACommandOrSearch} />
 		<Command.List>
-			<Command.Empty>No results found.</Command.Empty>
-			<Command.Group heading="Navigation">
+			<Command.Empty>{copy.noResultsFound}</Command.Empty>
+			<Command.Group heading={copy.navigation}>
 				<Command.Item>
 					<HouseIcon />
-					<span>Home</span>
+					<span>{copy.home}</span>
 					<Command.Shortcut>⌘H</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<InboxIcon />
-					<span>Inbox</span>
+					<span>{copy.inbox}</span>
 					<Command.Shortcut>⌘I</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<FileTextIcon />
-					<span>Documents</span>
+					<span>{copy.documents}</span>
 					<Command.Shortcut>⌘D</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<FolderIcon />
-					<span>Folders</span>
+					<span>{copy.folders}</span>
 					<Command.Shortcut>⌘F</Command.Shortcut>
 				</Command.Item>
 			</Command.Group>
 			<Command.Separator />
-			<Command.Group heading="Actions">
+			<Command.Group heading={copy.actions}>
 				<Command.Item>
 					<PlusIcon />
-					<span>New File</span>
+					<span>{copy.newFile}</span>
 					<Command.Shortcut>⌘N</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<FolderPlusIcon />
-					<span>New Folder</span>
+					<span>{copy.newFolder}</span>
 					<Command.Shortcut>⇧⌘N</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<CopyIcon />
-					<span>Copy</span>
+					<span>{copy.copy}</span>
 					<Command.Shortcut>⌘C</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<ScissorsIcon />
-					<span>Cut</span>
+					<span>{copy.cut}</span>
 					<Command.Shortcut>⌘X</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<ClipboardPasteIcon />
-					<span>Paste</span>
+					<span>{copy.paste}</span>
 					<Command.Shortcut>⌘V</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<TrashIcon />
-					<span>Delete</span>
+					<span>{copy.delete}</span>
 					<Command.Shortcut>⌫</Command.Shortcut>
 				</Command.Item>
 			</Command.Group>
 			<Command.Separator />
-			<Command.Group heading="View">
+			<Command.Group heading={copy.view}>
 				<Command.Item>
 					<LayoutGridIcon />
-					<span>Grid View</span>
+					<span>{copy.gridView}</span>
 				</Command.Item>
 				<Command.Item>
 					<ListIcon />
-					<span>List View</span>
+					<span>{copy.listView}</span>
 				</Command.Item>
 				<Command.Item>
 					<ZoomInIcon />
-					<span>Zoom In</span>
+					<span>{copy.zoomIn}</span>
 					<Command.Shortcut>⌘+</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<ZoomOutIcon />
-					<span>Zoom Out</span>
+					<span>{copy.zoomOut}</span>
 					<Command.Shortcut>⌘-</Command.Shortcut>
 				</Command.Item>
 			</Command.Group>
 			<Command.Separator />
-			<Command.Group heading="Account">
+			<Command.Group heading={copy.account}>
 				<Command.Item>
 					<UserIcon />
-					<span>Profile</span>
+					<span>{copy.profile}</span>
 					<Command.Shortcut>⌘P</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<CreditCardIcon />
-					<span>Billing</span>
+					<span>{copy.billing}</span>
 					<Command.Shortcut>⌘B</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<SettingsIcon />
-					<span>Settings</span>
+					<span>{copy.settings}</span>
 					<Command.Shortcut>⌘S</Command.Shortcut>
 				</Command.Item>
 				<Command.Item>
 					<BellIcon />
-					<span>Notifications</span>
+					<span>{copy.notifications}</span>
 				</Command.Item>
 				<Command.Item>
 					<CircleQuestionMarkIcon />
-					<span>Help & Support</span>
+					<span>{copy.helpSupport}</span>
 				</Command.Item>
 			</Command.Group>
 			<Command.Separator />
-			<Command.Group heading="Tools">
+			<Command.Group heading={copy.tools}>
 				<Command.Item>
 					<CalculatorIcon />
-					<span>Calculator</span>
+					<span>{copy.calculator}</span>
 				</Command.Item>
 				<Command.Item>
 					<CalendarIcon />
-					<span>Calendar</span>
+					<span>{copy.calendar}</span>
 				</Command.Item>
 				<Command.Item>
 					<ImageIcon />
-					<span>Image Editor</span>
+					<span>{copy.imageEditor}</span>
 				</Command.Item>
 				<Command.Item>
 					<CodeIcon />
-					<span>Code Editor</span>
+					<span>{copy.codeEditor}</span>
 				</Command.Item>
 			</Command.Group>
 		</Command.List>

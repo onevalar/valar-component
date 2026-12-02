@@ -3,10 +3,16 @@
 	import RangeCalendar from "$lib/registry/ui/range-calendar/range-calendar.svelte";
 	import type { DateRange } from "bits-ui";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let value = $state<DateRange>({
 		start: new CalendarDate(2025, 6, 9),
 		end: new CalendarDate(2025, 6, 26),
 	});
 </script>
 
-<RangeCalendar bind:value class="rounded-lg border shadow-sm" />
+<RangeCalendar
+	locale={chinese ? "zh-CN" : "en-US"}
+	bind:value
+	class="rounded-lg border shadow-sm"
+/>

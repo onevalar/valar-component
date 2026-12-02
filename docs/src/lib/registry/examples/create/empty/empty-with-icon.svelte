@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Empty from "$lib/registry/ui/empty/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -17,9 +18,13 @@
 					remixicon="RiFolderLine"
 				/>
 			</Empty.Media>
-			<Empty.Title>Nothing to see here</Empty.Title>
+			<Empty.Title>{previewCopy("Nothing to see here", "暂无内容")}</Empty.Title>
 			<Empty.Description>
-				No posts have been created yet. Get started by <a href="#/">creating your first post</a>.
+				{previewCopy("No posts have been created yet. Get started by", "暂时没有帖子。你可以")}
+				<a href="#/">{previewCopy("creating your first post", "发布第一篇帖子")}</a>{previewCopy(
+					".",
+					"。"
+				)}
 			</Empty.Description>
 		</Empty.Header>
 		<Empty.Content>
@@ -32,7 +37,7 @@
 					remixicon="RiAddLine"
 					data-icon="inline-start"
 				/>
-				New Post
+				{previewCopy("New Post", "发布帖子")}
 			</Button>
 		</Empty.Content>
 	</Empty.Root>

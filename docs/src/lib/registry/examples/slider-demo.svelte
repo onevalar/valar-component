@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { Slider } from "$lib/registry/ui/slider/index.js";
 
+	let { volume = "Volume" } = $props();
+
 	let value = $state(75);
 </script>
 
 <Slider
 	type="single"
-	aria-label="Volume"
+	aria-label={volume}
 	bind:value
 	max={100}
 	step={1}

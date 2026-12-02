@@ -8,6 +8,26 @@
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let {
+		messagesLabel = "Messages",
+		reset = "Reset",
+		groupChat = "Group Chat",
+		addRocky = "Add Rocky",
+		pingRocky = "ping @rocky",
+		maryAgent = "Mary (Agent)",
+		resetConversation = "Reset conversation",
+		sendMessageAsRocky = "Send Message as Rocky",
+		rockyHasJoinedTheChat = "Rocky has joined the chat",
+		nowSendRockySReplyInto = "Now send Rocky's reply into the conversation",
+		thisWillCreateAMarkerAnd = "This will create a marker and make it the anchor",
+		maryTheAstrophageLineKeepsMatching = "@mary, the astrophage line keeps matching Venus energy output. Can you check my math?",
+		aGroupChatWithSeveralParticipants = "A group chat with several participants and an assistant. The Marker is marked as a turn.",
+		whenAUserJoinsAMarker = "When a user joins, a marker is created. scrollAnchor on the marker marks it as the next turn",
+		amazeAstrophageEatsLightMakesHeat = "Amaze. Astrophage eats light, makes heat, goes to carbon dioxide. Rocky has fuel model. Grace is smart.",
+		yesConfirmedTheCurvePointsTo = "Yes. Confirmed. The curve points to a microorganism harvesting stellar energy and breeding near carbon dioxide. If @rocky agrees, this is the clue we need.",
+		scrollToBottom = "Scroll to bottom",
+	} = $props();
+
 	const currentUser = "Grace";
 
 	type GroupChatItem =
@@ -26,45 +46,45 @@
 				scrollAnchor?: boolean;
 		  };
 
-	const initialItems: GroupChatItem[] = [
+	const initialItems: GroupChatItem[] = $derived([
 		{
 			id: "group-1",
 			type: "message",
 			sender: "Grace",
 			role: "participant",
-			text: "@mary, the astrophage line keeps matching Venus energy output. Can you check my math?",
+			text: maryTheAstrophageLineKeepsMatching,
 		},
 		{
 			id: "group-2",
 			type: "message",
-			sender: "Mary (Agent)",
+			sender: maryAgent,
 			role: "assistant",
-			text: "Yes. Confirmed. The curve points to a microorganism harvesting stellar energy and breeding near carbon dioxide. If @rocky agrees, this is the clue we need.",
+			text: yesConfirmedTheCurvePointsTo,
 		},
 		{
 			id: "group-3",
 			type: "message",
 			sender: "Grace",
 			role: "participant",
-			text: "ping @rocky",
+			text: pingRocky,
 			scrollAnchor: true,
 		},
-	];
+	]);
 
-	const rockyMarker: GroupChatItem = {
+	const rockyMarker: GroupChatItem = $derived({
 		id: "group-4",
 		type: "event",
-		text: "Rocky has joined the chat",
+		text: rockyHasJoinedTheChat,
 		scrollAnchor: true,
-	};
+	});
 
-	const rockyMessage: GroupChatItem = {
+	const rockyMessage: GroupChatItem = $derived({
 		id: "group-5",
 		type: "message",
 		sender: "Rocky",
 		role: "participant",
-		text: "Amaze. Astrophage eats light, makes heat, goes to carbon dioxide. Rocky has fuel model. Grace is smart.",
-	};
+		text: amazeAstrophageEatsLightMakesHeat,
+	});
 
 	let demoKey = $state(0);
 	let rockyTurn = $state<"idle" | "marker" | "message">("idle");
@@ -75,7 +95,7 @@
 				? [...initialItems, rockyMarker]
 				: initialItems
 	);
-	const buttonLabel = $derived(rockyTurn === "idle" ? "Add Rocky" : "Send Message as Rocky");
+	const buttonLabel = $derived(rockyTurn === "idle" ? addRocky : sendMessageAsRocky);
 	const isComplete = $derived(rockyTurn === "message");
 </script>
 
@@ -83,9 +103,9 @@
 	<div class="relative flex flex-col gap-4">
 		<Card.Root class="mx-auto h-140 w-full max-w-sm gap-0">
 			<Card.Header class="gap-1 border-b">
-				<Card.Title>Group Chat</Card.Title>
+				<Card.Title>{groupChat}</Card.Title>
 				<Card.Description>
-					A group chat with several participants and an assistant. The Marker is marked as a turn.
+					{aGroupChatWithSeveralParticipants}
 				</Card.Description>
 				<Card.Action>
 					<Tooltip.Root>
@@ -96,7 +116,7 @@
 									type="button"
 									variant="outline"
 									size="icon"
-									aria-label="Reset conversation"
+									aria-label={resetConversation}
 									disabled={rockyTurn === "idle"}
 									onclick={() => {
 										rockyTurn = "idle";
@@ -108,7 +128,7 @@
 							{/snippet}
 						</Tooltip.Trigger>
 						<Tooltip.Content>
-							<p>Reset</p>
+							<p>{reset}</p>
 						</Tooltip.Content>
 					</Tooltip.Root>
 				</Card.Action>
@@ -116,7 +136,7 @@
 			<Card.Content class="min-h-0 flex-1 p-0">
 				{#key demoKey}
 					<MessageScroller.Root>
-						<MessageScroller.Viewport>
+						<MessageScroller.Viewport aria-label={messagesLabel}>
 							<MessageScroller.Content class="p-(--card-spacing)">
 								{#each items as item (item.id)}
 									{#if item.type === "message"}
@@ -148,7 +168,7 @@
 								{/each}
 							</MessageScroller.Content>
 						</MessageScroller.Viewport>
-						<MessageScroller.Button />
+						<MessageScroller.Button label={scrollToBottom} />
 					</MessageScroller.Root>
 				{/key}
 			</Card.Content>
@@ -163,14 +183,12 @@
 					{buttonLabel}
 				</Button>
 				<p class="text-xs text-muted-foreground">
-					{rockyTurn === "idle"
-						? "This will create a marker and make it the anchor"
-						: "Now send Rocky's reply into the conversation"}
+					{rockyTurn === "idle" ? thisWillCreateAMarkerAnd : nowSendRockySReplyInto}
 				</p>
 			</Card.Footer>
 		</Card.Root>
 		<div class="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
-			When a user joins, a marker is created. scrollAnchor on the marker marks it as the next turn
+			{whenAUserJoinsAMarker}
 		</div>
 	</div>
 </MessageScroller.Provider>

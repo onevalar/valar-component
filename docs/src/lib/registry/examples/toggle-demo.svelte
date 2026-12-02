@@ -1,9 +1,11 @@
 <script lang="ts">
 	import BookmarkIcon from "@lucide/svelte/icons/bookmark";
 	import { Toggle } from "$lib/registry/ui/toggle/index.js";
+
+	let { toggleBookmark = "Toggle bookmark", bookmark = "Bookmark" } = $props();
 </script>
 
-<Toggle aria-label="Toggle bookmark" size="sm" variant="outline">
+<Toggle aria-label={toggleBookmark} size="sm" variant="outline">
 	<BookmarkIcon class="group-aria-pressed/toggle:fill-foreground" />
-	Bookmark
+	{bookmark}
 </Toggle>

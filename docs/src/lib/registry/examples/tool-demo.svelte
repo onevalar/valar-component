@@ -10,6 +10,15 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 
+	let {
+		failedToRun = "Failed to run",
+		ran = "Ran",
+		running = "Running",
+		replay = "Replay",
+		whichPackageManagersAreInstalled = "Which package managers are installed?",
+		node24AndNpm11 = "Node 24 and npm 11 are installed. pnpm is not.",
+	} = $props();
+
 	type ChatMessage = UIMessage<
 		unknown,
 		UIDataTypes,
@@ -24,7 +33,7 @@
 	type ToolPart = Extract<ChatMessage["parts"][number], { type: "tool-runCommand" }>;
 
 	const script = createChat<ChatMessage>()
-		.user("Which package managers are installed?")
+		.user(untrack(() => whichPackageManagersAreInstalled))
 		.assistant(({ writer }) => {
 			writer
 				.tool("runCommand", { input: { command: "node --version" } })
@@ -38,7 +47,7 @@
 				.tool("runCommand", { input: { command: "pnpm --version" } })
 				.sleep(900)
 				.error("command not found: pnpm");
-			writer.text("Node 24 and npm 11 are installed. pnpm is not.");
+			writer.text(node24AndNpm11);
 		});
 
 	const transcript = script.get();
@@ -60,7 +69,7 @@
 						<TerminalIcon />
 					</Trace.Icon>
 					<Trace.Title>
-						{failed ? "Failed to run" : "Ran"}
+						{failed ? failedToRun : ran}
 						{command}
 					</Trace.Title>
 				</Trace.Line>
@@ -81,7 +90,7 @@
 				<TerminalIcon />
 			</Trace.Icon>
 			<Trace.Title>
-				{streaming ? "Running" : "Failed to run"}
+				{streaming ? running : failedToRun}
 				{command}
 			</Trace.Title>
 		</Trace.Line>
@@ -133,7 +142,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

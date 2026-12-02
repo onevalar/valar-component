@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -16,14 +17,14 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" class="w-fit" {...props}>Complex Menu</Button>
+				<Button variant="outline" class="w-fit" {...props}
+					>{previewCopy("Complex Menu", "多级菜单")}</Button
+				>
 			{/snippet}
 		</DropdownMenu.Trigger>
-		<DropdownMenu.Content
-			class="style-valar:w-48"
-		>
+		<DropdownMenu.Content class="style-valar:w-48">
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>File</DropdownMenu.Label>
+				<DropdownMenu.Label>{previewCopy("File", "文件")}</DropdownMenu.Label>
 				<DropdownMenu.Item>
 					<IconPlaceholder
 						lucide="FileIcon"
@@ -32,7 +33,7 @@
 						phosphor="FileIcon"
 						remixicon="RiFileLine"
 					/>
-					New File
+					{previewCopy("New File", "新建文件")}
 					<DropdownMenu.Shortcut>⌘N</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
@@ -43,7 +44,7 @@
 						phosphor="FolderIcon"
 						remixicon="RiFolderLine"
 					/>
-					New Folder
+					{previewCopy("New Folder", "新建文件夹")}
 					<DropdownMenu.Shortcut>⇧⌘N</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 				<DropdownMenu.Sub>
@@ -55,12 +56,14 @@
 							phosphor="FolderOpenIcon"
 							remixicon="RiFolderOpenLine"
 						/>
-						Open Recent
+						{previewCopy("Open Recent", "打开最近使用的项目")}
 					</DropdownMenu.SubTrigger>
 					<DropdownMenu.Portal>
 						<DropdownMenu.SubContent>
 							<DropdownMenu.Group>
-								<DropdownMenu.Label>Recent Projects</DropdownMenu.Label>
+								<DropdownMenu.Label
+									>{previewCopy("Recent Projects", "最近使用的项目")}</DropdownMenu.Label
+								>
 								<DropdownMenu.Item>
 									<IconPlaceholder
 										lucide="FileCodeIcon"
@@ -69,7 +72,7 @@
 										phosphor="CodeIcon"
 										remixicon="RiFileCodeLine"
 									/>
-									Project Alpha
+									{previewCopy("Project Alpha", "项目 Alpha")}
 								</DropdownMenu.Item>
 								<DropdownMenu.Item>
 									<IconPlaceholder
@@ -79,7 +82,7 @@
 										phosphor="CodeIcon"
 										remixicon="RiFileCodeLine"
 									/>
-									Project Beta
+									{previewCopy("Project Beta", "项目 Beta")}
 								</DropdownMenu.Item>
 								<DropdownMenu.Sub>
 									<DropdownMenu.SubTrigger>
@@ -90,7 +93,7 @@
 											phosphor="DotsThreeOutlineIcon"
 											remixicon="RiMoreLine"
 										/>
-										More Projects
+										{previewCopy("More Projects", "更多项目")}
 									</DropdownMenu.SubTrigger>
 									<DropdownMenu.Portal>
 										<DropdownMenu.SubContent>
@@ -102,7 +105,7 @@
 													phosphor="FileCodeIcon"
 													remixicon="RiFileCodeLine"
 												/>
-												Project Gamma
+												{previewCopy("Project Gamma", "项目 Gamma")}
 											</DropdownMenu.Item>
 											<DropdownMenu.Item>
 												<IconPlaceholder
@@ -112,7 +115,7 @@
 													phosphor="FileCodeIcon"
 													remixicon="RiFileCodeLine"
 												/>
-												Project Delta
+												{previewCopy("Project Delta", "项目 Delta")}
 											</DropdownMenu.Item>
 										</DropdownMenu.SubContent>
 									</DropdownMenu.Portal>
@@ -128,7 +131,7 @@
 										phosphor="MagnifyingGlassIcon"
 										remixicon="RiSearchLine"
 									/>
-									Browse...
+									{previewCopy("Browse...", "浏览…")}
 								</DropdownMenu.Item>
 							</DropdownMenu.Group>
 						</DropdownMenu.SubContent>
@@ -143,7 +146,7 @@
 						phosphor="FloppyDiskIcon"
 						remixicon="RiSaveLine"
 					/>
-					Save
+					{previewCopy("Save", "保存")}
 					<DropdownMenu.Shortcut>⌘S</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
@@ -154,13 +157,13 @@
 						phosphor="DownloadIcon"
 						remixicon="RiDownloadLine"
 					/>
-					Export
+					{previewCopy("Export", "导出")}
 					<DropdownMenu.Shortcut>⇧⌘E</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 			</DropdownMenu.Group>
 			<DropdownMenu.Separator />
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>View</DropdownMenu.Label>
+				<DropdownMenu.Label>{previewCopy("View", "视图")}</DropdownMenu.Label>
 				<DropdownMenu.CheckboxItem
 					checked={notifications.email}
 					onCheckedChange={(checked) =>
@@ -173,7 +176,7 @@
 						phosphor="EyeIcon"
 						remixicon="RiEyeLine"
 					/>
-					Show Sidebar
+					{previewCopy("Show Sidebar", "显示侧边栏")}
 				</DropdownMenu.CheckboxItem>
 				<DropdownMenu.CheckboxItem
 					checked={notifications.sms}
@@ -187,7 +190,7 @@
 						phosphor="LayoutIcon"
 						remixicon="RiLayoutLine"
 					/>
-					Show Status Bar
+					{previewCopy("Show Status Bar", "显示状态栏")}
 				</DropdownMenu.CheckboxItem>
 				<DropdownMenu.Sub>
 					<DropdownMenu.SubTrigger>
@@ -198,12 +201,12 @@
 							phosphor="PaletteIcon"
 							remixicon="RiPaletteLine"
 						/>
-						Theme
+						{previewCopy("Theme", "主题")}
 					</DropdownMenu.SubTrigger>
 					<DropdownMenu.Portal>
 						<DropdownMenu.SubContent>
 							<DropdownMenu.Group>
-								<DropdownMenu.Label>Appearance</DropdownMenu.Label>
+								<DropdownMenu.Label>{previewCopy("Appearance", "外观")}</DropdownMenu.Label>
 								<DropdownMenu.RadioGroup bind:value={theme}>
 									<DropdownMenu.RadioItem value="light">
 										<IconPlaceholder
@@ -213,7 +216,7 @@
 											phosphor="SunIcon"
 											remixicon="RiSunLine"
 										/>
-										Light
+										{previewCopy("Light", "浅色")}
 									</DropdownMenu.RadioItem>
 									<DropdownMenu.RadioItem value="dark">
 										<IconPlaceholder
@@ -223,7 +226,7 @@
 											phosphor="MoonIcon"
 											remixicon="RiMoonLine"
 										/>
-										Dark
+										{previewCopy("Dark", "深色")}
 									</DropdownMenu.RadioItem>
 									<DropdownMenu.RadioItem value="system">
 										<IconPlaceholder
@@ -233,7 +236,7 @@
 											phosphor="MonitorIcon"
 											remixicon="RiComputerLine"
 										/>
-										System
+										{previewCopy("System", "跟随系统")}
 									</DropdownMenu.RadioItem>
 								</DropdownMenu.RadioGroup>
 							</DropdownMenu.Group>
@@ -243,7 +246,7 @@
 			</DropdownMenu.Group>
 			<DropdownMenu.Separator />
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>Account</DropdownMenu.Label>
+				<DropdownMenu.Label>{previewCopy("Account", "账户")}</DropdownMenu.Label>
 				<DropdownMenu.Item>
 					<IconPlaceholder
 						lucide="UserIcon"
@@ -252,7 +255,7 @@
 						phosphor="UserIcon"
 						remixicon="RiUserLine"
 					/>
-					Profile
+					{previewCopy("Profile", "个人资料")}
 					<DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
@@ -263,7 +266,7 @@
 						phosphor="CreditCardIcon"
 						remixicon="RiBankCardLine"
 					/>
-					Billing
+					{previewCopy("Billing", "账单")}
 				</DropdownMenu.Item>
 				<DropdownMenu.Sub>
 					<DropdownMenu.SubTrigger>
@@ -274,12 +277,12 @@
 							phosphor="GearIcon"
 							remixicon="RiSettingsLine"
 						/>
-						Settings
+						{previewCopy("Settings", "设置")}
 					</DropdownMenu.SubTrigger>
 					<DropdownMenu.Portal>
 						<DropdownMenu.SubContent>
 							<DropdownMenu.Group>
-								<DropdownMenu.Label>Preferences</DropdownMenu.Label>
+								<DropdownMenu.Label>{previewCopy("Preferences", "偏好设置")}</DropdownMenu.Label>
 								<DropdownMenu.Item>
 									<IconPlaceholder
 										lucide="KeyboardIcon"
@@ -288,7 +291,7 @@
 										phosphor="KeyboardIcon"
 										remixicon="RiKeyboardLine"
 									/>
-									Keyboard Shortcuts
+									{previewCopy("Keyboard Shortcuts", "键盘快捷键")}
 								</DropdownMenu.Item>
 								<DropdownMenu.Item>
 									<IconPlaceholder
@@ -298,7 +301,7 @@
 										phosphor="TranslateIcon"
 										remixicon="RiTranslate"
 									/>
-									Language
+									{previewCopy("Language", "语言")}
 								</DropdownMenu.Item>
 								<DropdownMenu.Sub>
 									<DropdownMenu.SubTrigger>
@@ -309,12 +312,14 @@
 											phosphor="BellIcon"
 											remixicon="RiNotificationLine"
 										/>
-										Notifications
+										{previewCopy("Notifications", "通知")}
 									</DropdownMenu.SubTrigger>
 									<DropdownMenu.Portal>
 										<DropdownMenu.SubContent>
 											<DropdownMenu.Group>
-												<DropdownMenu.Label>Notification Types</DropdownMenu.Label>
+												<DropdownMenu.Label
+													>{previewCopy("Notification Types", "通知类型")}</DropdownMenu.Label
+												>
 												<DropdownMenu.CheckboxItem
 													checked={notifications.push}
 													onCheckedChange={(checked) =>
@@ -330,7 +335,7 @@
 														phosphor="BellIcon"
 														remixicon="RiNotificationLine"
 													/>
-													Push Notifications
+													{previewCopy("Push Notifications", "推送通知")}
 												</DropdownMenu.CheckboxItem>
 												<DropdownMenu.CheckboxItem
 													checked={notifications.email}
@@ -347,7 +352,7 @@
 														phosphor="EnvelopeIcon"
 														remixicon="RiMailLine"
 													/>
-													Email Notifications
+													{previewCopy("Email Notifications", "邮件通知")}
 												</DropdownMenu.CheckboxItem>
 											</DropdownMenu.Group>
 										</DropdownMenu.SubContent>
@@ -364,7 +369,7 @@
 										phosphor="ShieldIcon"
 										remixicon="RiShieldLine"
 									/>
-									Privacy & Security
+									{previewCopy("Privacy & Security", "隐私与安全")}
 								</DropdownMenu.Item>
 							</DropdownMenu.Group>
 						</DropdownMenu.SubContent>
@@ -381,7 +386,7 @@
 						phosphor="QuestionIcon"
 						remixicon="RiQuestionLine"
 					/>
-					Help & Support
+					{previewCopy("Help & Support", "帮助与支持")}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
 					<IconPlaceholder
@@ -391,7 +396,7 @@
 						phosphor="FileTextIcon"
 						remixicon="RiFileTextLine"
 					/>
-					Documentation
+					{previewCopy("Documentation", "文档")}
 				</DropdownMenu.Item>
 			</DropdownMenu.Group>
 			<DropdownMenu.Separator />
@@ -404,7 +409,7 @@
 						phosphor="SignOutIcon"
 						remixicon="RiLogoutBoxLine"
 					/>
-					Sign Out
+					{previewCopy("Sign Out", "退出登录")}
 					<DropdownMenu.Shortcut>⇧⌘Q</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 			</DropdownMenu.Group>

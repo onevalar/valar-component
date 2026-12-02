@@ -3,6 +3,8 @@
 	import RangeCalendar from "$lib/registry/ui/range-calendar/range-calendar.svelte";
 	import type { DateRange } from "bits-ui";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let value = $state<DateRange>({
 		start: new CalendarDate(2025, 6, 17),
 		end: new CalendarDate(2025, 6, 20),
@@ -11,6 +13,7 @@
 
 <div class="flex min-w-0 flex-col gap-2">
 	<RangeCalendar
+		locale={chinese ? "zh-CN" : "en-US"}
 		bind:value
 		numberOfMonths={2}
 		isDateDisabled={(date) => isWeekend(date, "en-US")}
@@ -18,6 +21,6 @@
 		excludeDisabled
 	/>
 	<div class="text-center text-xs text-muted-foreground">
-		Your stay cannot extend through the weekend
+		{chinese ? "住宿日期不能跨越周末" : "Your stay cannot extend through the weekend"}
 	</div>
 </div>

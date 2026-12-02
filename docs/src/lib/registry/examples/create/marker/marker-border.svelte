@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Marker from "$lib/registry/ui/marker/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -15,7 +16,9 @@
 				remixicon="RiGitBranchLine"
 			/>
 		</Marker.Icon>
-		<Marker.Content>Switched to release-candidate</Marker.Content>
+		<Marker.Content
+			>{previewCopy("Switched to release-candidate", "已切换至 release-candidate")}</Marker.Content
+		>
 	</Marker.Root>
 	<Marker.Root variant="border">
 		<Marker.Icon>
@@ -27,7 +30,8 @@
 				remixicon="RiSearchLine"
 			/>
 		</Marker.Icon>
-		<Marker.Content>Reviewed 8 related files</Marker.Content>
+		<Marker.Content>{previewCopy("Reviewed 8 related files", "已审阅 8 个相关文件")}</Marker.Content
+		>
 	</Marker.Root>
 	<Marker.Root variant="border">
 		<Marker.Icon>
@@ -39,6 +43,6 @@
 				remixicon="RiFileTextLine"
 			/>
 		</Marker.Icon>
-		<Marker.Content>Opened implementation notes</Marker.Content>
+		<Marker.Content>{previewCopy("Opened implementation notes", "已打开实现说明")}</Marker.Content>
 	</Marker.Root>
 </Example>

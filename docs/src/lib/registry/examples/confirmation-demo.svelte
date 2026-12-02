@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
 	import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
@@ -15,6 +16,26 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		thinking: "Thinking",
+		thought: "Thought",
+		run: "Run",
+		theCommandRunsInThisProject: "The command runs in this project.",
+		deny: "Deny",
+		approve: "Approve",
+		denied: "Denied",
+		ran: "Ran",
+		running: "Running",
+		sendMessage: "Send message",
+		reset: "Reset",
+		cleanUpTheBuildFolder: "Clean up the build folder.",
+		theBuildOutputLivesInDist:
+			"The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command.",
+		removedTheDistFolder: "Removed the dist folder.",
+		okayILeftTheDistFolder: "Okay, I left the dist folder in place.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	type ChatMessage = UIMessage<
 		unknown,
 		UIDataTypes,
@@ -26,26 +47,24 @@
 		}
 	>;
 
-	const script = createChat<ChatMessage>()
-		.user("Clean up the build folder.")
-		.sleep(600)
-		.assistant(({ writer }) => {
-			writer.reasoning(
-				"The build output lives in dist. Deleting it cannot be undone, so I should ask before I run the command."
-			);
-			writer.sleep(400);
-			writer.tool("runCommand", {
-				input: { command: "rm -rf dist" },
-				needsApproval: true,
-				output: { stdout: "" },
-			});
-		})
-		.assistant(({ writer, toolCall }) => {
-			writer.sleep(600);
-			writer.text(
-				toolCall?.approved ? "Removed the dist folder." : "Okay, I left the dist folder in place."
-			);
-		});
+	const script = untrack(() =>
+		createChat<ChatMessage>()
+			.user(copy.cleanUpTheBuildFolder)
+			.sleep(600)
+			.assistant(({ writer }) => {
+				writer.reasoning(copy.theBuildOutputLivesInDist);
+				writer.sleep(400);
+				writer.tool("runCommand", {
+					input: { command: "rm -rf dist" },
+					needsApproval: true,
+					output: { stdout: "" },
+				});
+			})
+			.assistant(({ writer, toolCall }) => {
+				writer.sleep(600);
+				writer.text(toolCall?.approved ? copy.removedTheDistFolder : copy.okayILeftTheDistFolder);
+			})
+	);
 
 	const initialMessages = script.get(0);
 	const transport = script.transport({ delayMs: 20 });
@@ -76,7 +95,7 @@
 						<CircleCheckIcon />
 					{/if}
 				</Trace.Icon>
-				<Trace.Title>{running ? "Thinking" : "Thought"}</Trace.Title>
+				<Trace.Title>{running ? copy.thinking : copy.thought}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent class="whitespace-pre-wrap">{text}</Trace.CollapsibleContent>
@@ -116,8 +135,8 @@
 										<TerminalIcon />
 									</Item.Media>
 									<Item.Content>
-										<Item.Title>Run {part.input.command}?</Item.Title>
-										<Item.Description>The command runs in this project.</Item.Description>
+										<Item.Title>{copy.run} {part.input.command}?</Item.Title>
+										<Item.Description>{copy.theCommandRunsInThisProject}</Item.Description>
 									</Item.Content>
 									<Item.Actions>
 										<Button
@@ -126,14 +145,14 @@
 											onclick={() =>
 												chat.addToolApprovalResponse({ id: approvalId, approved: false })}
 										>
-											Deny
+											{copy.deny}
 										</Button>
 										<Button
 											size="sm"
 											onclick={() =>
 												chat.addToolApprovalResponse({ id: approvalId, approved: true })}
 										>
-											Approve
+											{copy.approve}
 										</Button>
 									</Item.Actions>
 								</Item.Root>
@@ -149,7 +168,11 @@
 											<TerminalIcon />
 										</Trace.Icon>
 										<Trace.Title>
-											{denied ? "Denied" : part.state === "output-available" ? "Ran" : "Running"}
+											{denied
+												? copy.denied
+												: part.state === "output-available"
+													? copy.ran
+													: copy.running}
 											{part.input?.command}
 										</Trace.Title>
 									</Trace.Line>
@@ -175,7 +198,7 @@
 				}
 			}}
 		>
-			{nextMessage ? "Send message" : "Reset"}
+			{nextMessage ? copy.sendMessage : copy.reset}
 		</Button>
 	{/if}
 </div>

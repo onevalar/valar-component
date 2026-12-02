@@ -4,15 +4,16 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
 <Card.Root>
 	<Card.Header class="flex flex-col gap-3">
-		<Breadcrumb.Root>
+		<Breadcrumb.Root aria-label={previewCopy("Breadcrumb", "面包屑导航")}>
 			<Breadcrumb.List>
 				<Breadcrumb.Item>
-					<Breadcrumb.Link href="#/">Home</Breadcrumb.Link>
+					<Breadcrumb.Link href="#/">{previewCopy("Home", "首页")}</Breadcrumb.Link>
 				</Breadcrumb.Item>
 				<Breadcrumb.Separator />
 				<Breadcrumb.Item>
@@ -27,22 +28,22 @@
 										phosphor="DotsThreeIcon"
 										remixicon="RiMoreLine"
 									/>
-									<span class="sr-only">Account options</span>
+									<span class="sr-only">{previewCopy("Account options", "账户选项")}</span>
 								</Button>
 							{/snippet}
 						</DropdownMenu.Trigger>
 						<DropdownMenu.Content align="start">
 							<DropdownMenu.Group>
-								<DropdownMenu.Item>Profile</DropdownMenu.Item>
-								<DropdownMenu.Item>Statements</DropdownMenu.Item>
-								<DropdownMenu.Item>Documents</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Profile", "个人资料")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Statements", "对账单")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Documents", "文档")}</DropdownMenu.Item>
 							</DropdownMenu.Group>
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
 				</Breadcrumb.Item>
 				<Breadcrumb.Separator />
 				<Breadcrumb.Item>
-					<Breadcrumb.Page>Payments</Breadcrumb.Page>
+					<Breadcrumb.Page>{previewCopy("Payments", "付款")}</Breadcrumb.Page>
 				</Breadcrumb.Item>
 			</Breadcrumb.List>
 		</Breadcrumb.Root>
@@ -62,8 +63,13 @@
 							/>
 						</Item.Media>
 						<Item.Content>
-							<Item.Title>Change transfer limit</Item.Title>
-							<Item.Description>Adjust how much you can send from your balance.</Item.Description>
+							<Item.Title>{previewCopy("Change transfer limit", "修改转账限额")}</Item.Title>
+							<Item.Description
+								>{previewCopy(
+									"Adjust how much you can send from your balance.",
+									"调整可从余额转出的金额。"
+								)}</Item.Description
+							>
 						</Item.Content>
 						<IconPlaceholder
 							lucide="ChevronRightIcon"
@@ -89,8 +95,13 @@
 							/>
 						</Item.Media>
 						<Item.Content>
-							<Item.Title>Scheduled transfers</Item.Title>
-							<Item.Description>Set up a transfer to send at a later date.</Item.Description>
+							<Item.Title>{previewCopy("Scheduled transfers", "预约转账")}</Item.Title>
+							<Item.Description
+								>{previewCopy(
+									"Set up a transfer to send at a later date.",
+									"设置未来某天执行的转账。"
+								)}</Item.Description
+							>
 						</Item.Content>
 						<IconPlaceholder
 							lucide="ChevronRightIcon"
@@ -116,8 +127,13 @@
 							/>
 						</Item.Media>
 						<Item.Content>
-							<Item.Title>Direct Debits</Item.Title>
-							<Item.Description>Set up and manage regular payments.</Item.Description>
+							<Item.Title>{previewCopy("Direct Debits", "直接扣款")}</Item.Title>
+							<Item.Description
+								>{previewCopy(
+									"Set up and manage regular payments.",
+									"设置和管理定期付款。"
+								)}</Item.Description
+							>
 						</Item.Content>
 						<IconPlaceholder
 							lucide="ChevronRightIcon"
@@ -143,8 +159,13 @@
 							/>
 						</Item.Media>
 						<Item.Content>
-							<Item.Title>Recurring card payments</Item.Title>
-							<Item.Description>Manage your repeated card transactions.</Item.Description>
+							<Item.Title>{previewCopy("Recurring card payments", "银行卡定期付款")}</Item.Title>
+							<Item.Description
+								>{previewCopy(
+									"Manage your repeated card transactions.",
+									"管理银行卡的周期性交易。"
+								)}</Item.Description
+							>
 						</Item.Content>
 						<IconPlaceholder
 							lucide="ChevronRightIcon"

@@ -4,6 +4,9 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "径向图 · 标签" : "Radial Chart - Label");
+
 	const chartData = [
 		{ browser: "other", visitors: 90, color: "var(--color-other)" },
 		{ browser: "edge", visitors: 173, color: "var(--color-edge)" },
@@ -12,23 +15,32 @@
 		{ browser: "chrome", visitors: 275, color: "var(--color-chrome)" },
 	];
 
-	const chartConfig = {
-		visitors: { label: "Visitors" },
+	const chartConfig = $derived({
+		visitors: { label: chinese ? "访客数" : "Visitors" },
 		chrome: { label: "Chrome", color: "var(--chart-1)" },
 		safari: { label: "Safari", color: "var(--chart-2)" },
 		firefox: { label: "Firefox", color: "var(--chart-3)" },
 		edge: { label: "Edge", color: "var(--chart-4)" },
-		other: { label: "Other", color: "var(--chart-5)" },
-	} satisfies Chart.ChartConfig;
+		other: { label: chinese ? "其他" : "Other", color: "var(--chart-5)" },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root>
 	<Card.Header class="items-center">
-		<Card.Title>Radial Chart - Label</Card.Title>
-		<Card.Description>Showing total visitors for the last 6 months</Card.Description>
+		<Card.Title>{title}</Card.Title>
+		<Card.Description
+			>{chinese
+				? "最近 6 个月的访客总数"
+				: "Showing total visitors for the last 6 months"}</Card.Description
+		>
 	</Card.Header>
 	<Card.Content class="flex-1">
-		<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-[250px]">
+		<Chart.Container
+			role="group"
+			aria-label={title}
+			config={chartConfig}
+			class="mx-auto aspect-square max-h-[250px]"
+		>
 			<ArcChart
 				label="browser"
 				value="visitors"
@@ -41,7 +53,7 @@
 					key: d.browser,
 					color: d.color,
 					data: [d],
-					label: d.browser,
+					label: chartConfig[d.browser as keyof typeof chartConfig].label,
 				}))}
 				props={{
 					arc: { track: { fill: "var(--muted)" }, motion: "tween" },
@@ -68,10 +80,11 @@
 	</Card.Content>
 	<Card.Footer class="flex-col gap-2 text-sm">
 		<div class="flex items-center gap-2 leading-none font-medium">
-			Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
+			{chinese ? "本月增长 5.2%" : "Trending up by 5.2% this month"}
+			<TrendingUpIcon class="size-4" />
 		</div>
 		<div class="flex items-center gap-2 leading-none text-muted-foreground">
-			January - June 2024
+			{chinese ? "2024 年 1 月至 6 月" : "January - June 2024"}
 		</div>
 	</Card.Footer>
 </Card.Root>

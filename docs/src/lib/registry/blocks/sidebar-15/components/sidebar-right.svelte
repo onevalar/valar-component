@@ -6,8 +6,14 @@
 	import NavUser from "./nav-user.svelte";
 	import type { ComponentProps } from "svelte";
 
+	let {
+		chinese = false,
+		ref = $bindable(null),
+		...restProps
+	}: ComponentProps<typeof Sidebar.Root> & { chinese?: boolean } = $props();
+
 	// This is sample data.
-	const data = {
+	const data = $derived({
 		user: {
 			name: "Valar",
 			email: "m@example.com",
@@ -15,21 +21,27 @@
 		},
 		calendars: [
 			{
-				name: "My Calendars",
-				items: ["Personal", "Work", "Family"],
+				name: chinese ? "我的日历" : "My Calendars",
+				items: [
+					chinese ? "个人" : "Personal",
+					chinese ? "工作" : "Work",
+					chinese ? "家庭" : "Family",
+				],
 			},
 			{
-				name: "Favorites",
-				items: ["Holidays", "Birthdays"],
+				name: chinese ? "收藏夹" : "Favorites",
+				items: [chinese ? "节假日" : "Holidays", chinese ? "生日" : "Birthdays"],
 			},
 			{
-				name: "Other",
-				items: ["Travel", "Reminders", "Deadlines"],
+				name: chinese ? "其他" : "Other",
+				items: [
+					chinese ? "旅行" : "Travel",
+					chinese ? "提醒事项" : "Reminders",
+					chinese ? "截止日期" : "Deadlines",
+				],
 			},
 		],
-	};
-
-	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
+	});
 </script>
 
 <Sidebar.Root
@@ -39,10 +51,10 @@
 	{...restProps}
 >
 	<Sidebar.Header class="h-16 border-b border-sidebar-border">
-		<NavUser user={data.user} />
+		<NavUser {chinese} user={data.user} />
 	</Sidebar.Header>
 	<Sidebar.Content>
-		<DatePicker />
+		<DatePicker {chinese} />
 		<Sidebar.Separator class="mx-0" />
 		<Calendars calendars={data.calendars} />
 	</Sidebar.Content>
@@ -51,7 +63,7 @@
 			<Sidebar.MenuItem>
 				<Sidebar.MenuButton>
 					<PlusIcon />
-					<span>New Calendar</span>
+					<span>{chinese ? "新建日历" : "New Calendar"}</span>
 				</Sidebar.MenuButton>
 			</Sidebar.MenuItem>
 		</Sidebar.Menu>

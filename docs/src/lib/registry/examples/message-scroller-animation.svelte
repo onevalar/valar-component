@@ -12,46 +12,77 @@
 	import { MESSAGE_ANIMATIONS, type MessageAnimationId } from "$lib/message-animations.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const script = createChat()
-		.user("Can user messages pop in like iMessage without breaking anchoring?")
-		.sleep(1000)
-		.assistant(
-			"Yes. Animate the user row with transform and opacity, and let the assistant response stream normally below it.\n\nThat keeps the row measurement predictable while still giving the newly sent bubble a more tactile entrance."
-		)
-		.user("What makes the animation feel more like iMessage?")
-		.sleep(1000)
-		.assistant(
-			"Use a quick spring from the trailing edge: a little scale, a small upward move, and no layout animation.\n\nThe bubble feels tactile, but the measured row stays predictable, so anchoring and auto-scroll do not have to fight a changing layout."
-		)
-		.user("Can I switch between presets while testing the same thread?")
-		.sleep(1000)
-		.assistant(
-			"Yes. Keep the conversation in place while you change the preset, then send the next message to compare the new entrance against the same context.\n\nThat makes it easier to judge the difference between a subtle fade, a snappy pop, and a more dramatic 3D tilt without rebuilding the scenario each time."
-		);
+	let {
+		messagesLabel = "Messages",
+		animationText = "Animation",
+		sendMessage = "Send Message",
+		noMessagesYet = "No Messages Yet",
+		animationPreset = "Animation preset",
+		resetAnimatedMessages = "Reset animated messages",
+		clickTheButtonBelowToSend = "Click the button below to send the first message.",
+		whatMakesTheAnimationFeelMore = "What makes the animation feel more like iMessage?",
+		selectAnAnimationThenClickSend = "Select an animation then click send to see it in action.",
+		canISwitchBetweenPresetsWhile = "Can I switch between presets while testing the same thread?",
+		canUserMessagesPopInLike = "Can user messages pop in like iMessage without breaking anchoring?",
+		chooseHowUserMessagesAreAnimated = "Choose how user messages are animated when they are added to the conversation.",
+		yesAnimateTheUserRowWith = "Yes. Animate the user row with transform and opacity, and let the assistant response stream normally below it.\n\nThat keeps the row measurement predictable while still giving the newly sent bubble a more tactile entrance.",
+		useAQuickSpringFromThe = "Use a quick spring from the trailing edge: a little scale, a small upward move, and no layout animation.\n\nThe bubble feels tactile, but the measured row stays predictable, so anchoring and auto-scroll do not have to fight a changing layout.",
+		yesKeepTheConversationInPlace = "Yes. Keep the conversation in place while you change the preset, then send the next message to compare the new entrance against the same context.\n\nThat makes it easier to judge the difference between a subtle fade, a snappy pop, and a more dramatic 3D tilt without rebuilding the scenario each time.",
+		scrollToBottom = "Scroll to bottom",
+		fadeLabel = "Fade",
+		slideUpLabel = "Slide Up",
+		slideSideLabel = "Slide Side",
+		popLabel = "Pop",
+		springBounceLabel = "Spring Bounce",
+		blurFadeLabel = "Blur Fade",
+		scaleFadeLabel = "Scale Fade",
+	} = $props();
 
-	const initialMessages = script.get(0);
-	const transport = script.transport({ delayMs: 15 });
-	const chat = new Chat({ messages: initialMessages, transport });
+	const script = $derived(
+		createChat()
+			.user(canUserMessagesPopInLike)
+			.sleep(1000)
+			.assistant(yesAnimateTheUserRowWith)
+			.user(whatMakesTheAnimationFeelMore)
+			.sleep(1000)
+			.assistant(useAQuickSpringFromThe)
+			.user(canISwitchBetweenPresetsWhile)
+			.sleep(1000)
+			.assistant(yesKeepTheConversationInPlace)
+	);
+
+	const initialMessages = $derived(script.get(0));
+	const transport = $derived(script.transport({ delayMs: 15 }));
+	const chat = $derived(new Chat({ messages: initialMessages, transport }));
 	const nextMessage = $derived(script.next(chat.messages));
 	const isBusy = $derived(chat.status === "submitted" || chat.status === "streaming");
 
 	let presetId = $state<MessageAnimationId>("fade");
+	const animationLabels = $derived({
+		fade: fadeLabel,
+		"slide-up": slideUpLabel,
+		"slide-side": slideSideLabel,
+		pop: popLabel,
+		"spring-bounce": springBounceLabel,
+		"blur-fade": blurFadeLabel,
+		"scale-fade": scaleFadeLabel,
+	});
 	const preset = $derived(MESSAGE_ANIMATIONS[presetId]);
 </script>
 
 <div class="relative flex flex-col gap-4">
 	<Card.Root class="mx-auto h-140 w-full max-w-sm gap-0">
 		<Card.Header class="border-b">
-			<Card.Title>Animation</Card.Title>
+			<Card.Title>{animationText}</Card.Title>
 			<Card.Description>
-				Choose how user messages are animated when they are added to the conversation.
+				{chooseHowUserMessagesAreAnimated}
 			</Card.Description>
 			<Card.Action class="flex items-center gap-2">
 				<Button
 					type="button"
 					variant="outline"
 					size="icon"
-					aria-label="Reset animated messages"
+					aria-label={resetAnimatedMessages}
 					disabled={chat.messages.length === 0 || isBusy}
 					onclick={() => (chat.messages = initialMessages)}
 				>
@@ -66,14 +97,14 @@
 						<Empty.Media variant="icon">
 							<MessageCircleDashedIcon />
 						</Empty.Media>
-						<Empty.Title>No Messages Yet</Empty.Title>
-						<Empty.Description>Click the button below to send the first message.</Empty.Description>
+						<Empty.Title>{noMessagesYet}</Empty.Title>
+						<Empty.Description>{clickTheButtonBelowToSend}</Empty.Description>
 					</Empty.Header>
 				</Empty.Root>
 			{:else}
 				<MessageScroller.Provider>
 					<MessageScroller.Root>
-						<MessageScroller.Viewport>
+						<MessageScroller.Viewport aria-label={messagesLabel}>
 							<MessageScroller.Content aria-busy={isBusy} class="p-(--card-spacing)">
 								{#each chat.messages as message (message.id)}
 									<MessageAnimated
@@ -85,25 +116,26 @@
 								{/each}
 							</MessageScroller.Content>
 						</MessageScroller.Viewport>
-						<MessageScroller.Button />
+						<MessageScroller.Button label={scrollToBottom} />
 					</MessageScroller.Root>
 				</MessageScroller.Provider>
 			{/if}
 		</Card.Content>
 		<Card.Footer class="border-t">
 			<Select.Root type="single" bind:value={presetId}>
-				<Select.Trigger aria-label="Animation preset">{preset.name}</Select.Trigger>
+				<Select.Trigger aria-label={animationPreset}>{animationLabels[presetId]}</Select.Trigger>
 				<Select.Content align="start" side="top">
 					<Select.Group>
 						{#each Object.values(MESSAGE_ANIMATIONS) as animation (animation.id)}
-							<Select.Item value={animation.id} label={animation.name}>{animation.name}</Select.Item
+							<Select.Item value={animation.id} label={animationLabels[animation.id]}
+								>{animationLabels[animation.id]}</Select.Item
 							>
 						{/each}
 					</Select.Group>
 				</Select.Content>
 			</Select.Root>
 			<Button
-				aria-label="Send Message"
+				aria-label={sendMessage}
 				type="button"
 				size="icon"
 				class="ml-auto"
@@ -120,6 +152,6 @@
 		</Card.Footer>
 	</Card.Root>
 	<div class="mx-auto max-w-sm px-0.5 text-center text-xs text-balance text-muted-foreground">
-		Select an animation then click send to see it in action.
+		{selectAnAnimationThenClickSend}
 	</div>
 </div>

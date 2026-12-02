@@ -6,6 +6,7 @@
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 
 	let {
+		chinese = false,
 		workspaces,
 	}: {
 		workspaces: {
@@ -16,11 +17,11 @@
 				emoji: string;
 			}[];
 		}[];
-	} = $props();
+	} & { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Group>
-	<Sidebar.GroupLabel>Workspaces</Sidebar.GroupLabel>
+	<Sidebar.GroupLabel>{chinese ? "工作区" : "Workspaces"}</Sidebar.GroupLabel>
 	<Sidebar.GroupContent>
 		<Sidebar.Menu>
 			{#each workspaces as workspace (workspace.name)}
@@ -70,7 +71,7 @@
 			<Sidebar.MenuItem>
 				<Sidebar.MenuButton class="text-sidebar-foreground/70">
 					<EllipsisIcon />
-					<span>More</span>
+					<span>{chinese ? "更多" : "More"}</span>
 				</Sidebar.MenuButton>
 			</Sidebar.MenuItem>
 		</Sidebar.Menu>

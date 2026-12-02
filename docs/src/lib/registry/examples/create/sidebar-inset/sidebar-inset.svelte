@@ -3,11 +3,14 @@
 	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 
 	const data = {
 		navMain: [
 			{
-				title: "Dashboard",
+				get title() {
+					return previewCopy("Dashboard", "仪表盘");
+				},
 				url: "#",
 				lucide: "HomeIcon",
 				tabler: "IconHome",
@@ -17,17 +20,23 @@
 				isActive: true,
 				items: [
 					{
-						title: "Overview",
+						get title() {
+							return previewCopy("Overview", "概览");
+						},
 						url: "#",
 					},
 					{
-						title: "Analytics",
+						get title() {
+							return previewCopy("Analytics", "分析");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Analytics",
+				get title() {
+					return previewCopy("Analytics", "分析");
+				},
 				url: "#",
 				lucide: "ChartLineIcon",
 				tabler: "IconChartLine",
@@ -36,17 +45,23 @@
 				remixicon: "RiLineChartLine",
 				items: [
 					{
-						title: "Reports",
+						get title() {
+							return previewCopy("Reports", "报告");
+						},
 						url: "#",
 					},
 					{
-						title: "Metrics",
+						get title() {
+							return previewCopy("Metrics", "指标");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Orders",
+				get title() {
+					return previewCopy("Orders", "订单");
+				},
 				url: "#",
 				lucide: "ShoppingBagIcon",
 				tabler: "IconShoppingBag",
@@ -55,21 +70,29 @@
 				remixicon: "RiShoppingBagLine",
 				items: [
 					{
-						title: "All Orders",
+						get title() {
+							return previewCopy("All Orders", "所有订单");
+						},
 						url: "#",
 					},
 					{
-						title: "Pending",
+						get title() {
+							return previewCopy("Pending", "待处理");
+						},
 						url: "#",
 					},
 					{
-						title: "Completed",
+						get title() {
+							return previewCopy("Completed", "已完成");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Products",
+				get title() {
+					return previewCopy("Products", "产品");
+				},
 				url: "#",
 				lucide: "ShoppingCartIcon",
 				tabler: "IconShoppingCart",
@@ -78,17 +101,23 @@
 				remixicon: "RiShoppingCartLine",
 				items: [
 					{
-						title: "All Products",
+						get title() {
+							return previewCopy("All Products", "所有产品");
+						},
 						url: "#",
 					},
 					{
-						title: "Categories",
+						get title() {
+							return previewCopy("Categories", "分类");
+						},
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Invoices",
+				get title() {
+					return previewCopy("Invoices", "发票");
+				},
 				url: "#",
 				lucide: "FileIcon",
 				tabler: "IconFile",
@@ -97,7 +126,9 @@
 				remixicon: "RiFileLine",
 			},
 			{
-				title: "Customers",
+				get title() {
+					return previewCopy("Customers", "客户");
+				},
 				url: "#",
 				lucide: "UserIcon",
 				tabler: "IconUser",
@@ -106,7 +137,9 @@
 				remixicon: "RiUserLine",
 			},
 			{
-				title: "Settings",
+				get title() {
+					return previewCopy("Settings", "设置");
+				},
 				url: "#",
 				lucide: "Settings2Icon",
 				tabler: "IconSettings",
@@ -117,7 +150,9 @@
 		],
 		navSecondary: [
 			{
-				title: "Support",
+				get title() {
+					return previewCopy("Support", "支持");
+				},
 				url: "#",
 				lucide: "LifeBuoy",
 				tabler: "IconLifebuoy",
@@ -126,7 +161,9 @@
 				remixicon: "RiLifebuoyLine",
 			},
 			{
-				title: "Feedback",
+				get title() {
+					return previewCopy("Feedback", "反馈");
+				},
 				url: "#",
 				lucide: "Send",
 				tabler: "IconSend",
@@ -139,12 +176,18 @@
 </script>
 
 <Sidebar.Provider>
-	<Sidebar.Root variant="inset" class="absolute">
+	<Sidebar.Root
+		mobileTitle={previewCopy("Sidebar", "侧边栏")}
+		mobileDescription={previewCopy("Mobile sidebar navigation", "移动端侧边栏导航")}
+		mobileCloseLabel={previewCopy("Close", "关闭")}
+		variant="inset"
+		class="absolute"
+	>
 		<Sidebar.Content>
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>Dashboard</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{previewCopy("Dashboard", "仪表盘")}</Sidebar.GroupLabel>
 				<Sidebar.Menu>
-					{#each data.navMain as item (item.title)}
+					{#each data.navMain as item (item)}
 						<Collapsible.Root open={item.isActive}>
 							{#snippet child({ props })}
 								<Sidebar.MenuItem {...props}>
@@ -173,13 +216,13 @@
 														phosphor="CaretRightIcon"
 														remixicon="RiArrowRightSLine"
 													/>
-													<span class="sr-only">Toggle</span>
+													<span class="sr-only">{previewCopy("Toggle", "展开或收起")}</span>
 												</Sidebar.MenuAction>
 											{/snippet}
 										</Collapsible.Trigger>
 										<Collapsible.Content>
 											<Sidebar.MenuSub>
-												{#each item.items as subItem (subItem.title)}
+												{#each item.items as subItem (subItem)}
 													<Sidebar.MenuSubItem>
 														<Sidebar.MenuSubButton>
 															{#snippet child({ props })}
@@ -200,7 +243,7 @@
 			<Sidebar.Group class="mt-auto">
 				<Sidebar.GroupContent>
 					<Sidebar.Menu>
-						{#each data.navSecondary as item (item.title)}
+						{#each data.navSecondary as item (item)}
 							<Sidebar.MenuItem>
 								<Sidebar.MenuButton size="sm">
 									{#snippet child({ props })}
@@ -222,11 +265,14 @@
 				</Sidebar.GroupContent>
 			</Sidebar.Group>
 		</Sidebar.Content>
-		<Sidebar.Rail />
+		<Sidebar.Rail
+			aria-label={previewCopy("Toggle sidebar", "切换侧边栏")}
+			title={previewCopy("Toggle sidebar", "切换侧边栏")}
+		/>
 	</Sidebar.Root>
 	<Sidebar.Inset>
 		<header class="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-			<Sidebar.Trigger class="-ml-1" />
+			<Sidebar.Trigger label={previewCopy("Toggle sidebar", "切换侧边栏")} class="-ml-1" />
 		</header>
 		<div class="flex flex-1 flex-col gap-4 p-4">
 			<div class="grid auto-rows-min gap-4 md:grid-cols-3">

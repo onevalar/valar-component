@@ -4,12 +4,23 @@
 	import RouteIcon from "@lucide/svelte/icons/route";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
-	const steps = [
-		"Add a dark variant to the theme tokens",
-		"Read the theme from a cookie on the server",
-		"Add a toggle to the settings page",
-		"Check contrast on the charts",
-	];
+	let {
+		label1Of = "1 of",
+		done = "done",
+		planAddDarkMode = "Plan: add dark mode",
+		checkContrastOnTheCharts = "Check contrast on the charts",
+		addAToggleToTheSettings = "Add a toggle to the settings page",
+		addADarkVariantToThe = "Add a dark variant to the theme tokens",
+		readTheThemeFromACookie = "Read the theme from a cookie on the server",
+		storeTheThemeInACookie = "Store the theme in a cookie so the server renders the right one and the page does not flash on load.",
+	} = $props();
+
+	const steps = $derived([
+		addADarkVariantToThe,
+		readTheThemeFromACookie,
+		addAToggleToTheSettings,
+		checkContrastOnTheCharts,
+	]);
 </script>
 
 <Trace.Root class="max-w-sm">
@@ -19,14 +30,13 @@
 				<Trace.Icon>
 					<RouteIcon />
 				</Trace.Icon>
-				<Trace.Title>Plan: add dark mode</Trace.Title>
-				<Trace.Description>1 of {steps.length} done</Trace.Description>
+				<Trace.Title>{planAddDarkMode}</Trace.Title>
+				<Trace.Description>{label1Of} {steps.length} {done}</Trace.Description>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent class="flex flex-col gap-3">
 			<p>
-				Store the theme in a cookie so the server renders the right one and the page does not flash
-				on load.
+				{storeTheThemeInACookie}
 			</p>
 			<Trace.Root>
 				{#each steps as step, index (index)}

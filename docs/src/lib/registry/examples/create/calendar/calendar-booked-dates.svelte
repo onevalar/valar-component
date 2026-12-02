@@ -3,6 +3,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const currentDate = today(getLocalTimeZone());
 	const bookedDates = Array.from(
@@ -15,6 +16,7 @@
 	<Card.Root class="mx-auto w-fit p-0">
 		<Card.Content class="p-0">
 			<Calendar
+				locale={previewCopy("en-US", "zh-CN")}
 				type="single"
 				isDateUnavailable={(d) => bookedDates.some((bd) => bd.compare(d) === 0)}
 			/>

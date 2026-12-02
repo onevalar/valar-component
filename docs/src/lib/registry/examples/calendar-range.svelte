@@ -4,6 +4,11 @@
 	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
 	import type { DateRange } from "bits-ui";
 
+	const defaultCopy = {
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const start = new CalendarDate(today(getLocalTimeZone()).year, 1, 12);
 
 	let value = $state<DateRange | undefined>({
@@ -15,6 +20,7 @@
 <Card.Root class="mx-auto w-fit p-0">
 	<Card.Content class="p-0">
 		<RangeCalendar
+			locale={copy.locale}
 			bind:value
 			numberOfMonths={2}
 			minValue={new CalendarDate(1900, 1, 1)}

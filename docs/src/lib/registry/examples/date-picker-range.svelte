@@ -7,9 +7,18 @@
 	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
 	import type { DateRange } from "bits-ui";
 
-	const df = new DateFormatter("en-US", {
-		dateStyle: "medium",
-	});
+	const defaultCopy = {
+		datePickerRange: "Date Picker Range",
+		pickADate: "Pick a date",
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const df = $derived(
+		new DateFormatter(copy.locale, {
+			dateStyle: "medium",
+		})
+	);
 
 	const year = today(getLocalTimeZone()).year;
 
@@ -20,7 +29,7 @@
 </script>
 
 <Field.Field class="mx-auto w-60">
-	<Field.Label for="date-picker-range">Date Picker Range</Field.Label>
+	<Field.Label for="date-picker-range">{copy.datePickerRange}</Field.Label>
 	<Popover.Root>
 		<Popover.Trigger id="date-picker-range">
 			{#snippet child({ props })}
@@ -35,13 +44,13 @@
 							{df.format(value.start.toDate(getLocalTimeZone()))}
 						{/if}
 					{:else}
-						<span>Pick a date</span>
+						<span>{copy.pickADate}</span>
 					{/if}
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
 		<Popover.Content class="w-auto p-0" align="start">
-			<RangeCalendar bind:value numberOfMonths={2} />
+			<RangeCalendar locale={copy.locale} bind:value numberOfMonths={2} />
 		</Popover.Content>
 	</Popover.Root>
 </Field.Field>

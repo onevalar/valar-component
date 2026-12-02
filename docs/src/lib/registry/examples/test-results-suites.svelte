@@ -7,41 +7,58 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	let {
+		ran = "Ran",
+		logsInWithValidCredentials = "logs in with valid credentials",
+		rejectsAnInvalidPassword = "rejects an invalid password",
+		refreshesAnExpiredToken = "refreshes an expired token",
+		createsAUser = "creates a user",
+		updatesAUserProfile = "updates a user profile",
+		deletesAUser = "deletes a user",
+		connectsToTheDatabase = "connects to the database",
+		timesOutASlowQuery = "times out a slow query",
+		testCount = "{count} tests",
+		failedCount = "{count} failed",
+		skippedCount = "{count} skipped",
+		skippedTest = "Skipped {name}",
+		listSeparator = ", ",
+	} = $props();
+
 	type Test = {
 		name: string;
 		status: "passed" | "failed" | "skipped";
 		error?: string;
 	};
 
-	const suites: { name: string; tests: Test[] }[] = [
+	const suites: { name: string; tests: Test[] }[] = $derived([
 		{
 			name: "auth.test.ts",
 			tests: [
-				{ name: "logs in with valid credentials", status: "passed" },
-				{ name: "rejects an invalid password", status: "passed" },
-				{ name: "refreshes an expired token", status: "passed" },
+				{ name: logsInWithValidCredentials, status: "passed" },
+				{ name: rejectsAnInvalidPassword, status: "passed" },
+				{ name: refreshesAnExpiredToken, status: "passed" },
 			],
 		},
 		{
 			name: "user-api.test.ts",
 			tests: [
-				{ name: "creates a user", status: "passed" },
+				{ name: createsAUser, status: "passed" },
 				{
-					name: "updates a user profile",
+					name: updatesAUserProfile,
 					status: "failed",
 					error: `Expected status 200, received 500
 
   at Object.<anonymous> (src/user-api.test.ts:45:12)`,
 				},
-				{ name: "deletes a user", status: "skipped" },
+				{ name: deletesAUser, status: "skipped" },
 			],
 		},
 		{
 			name: "db.test.ts",
 			tests: [
-				{ name: "connects to the database", status: "passed" },
+				{ name: connectsToTheDatabase, status: "passed" },
 				{
-					name: "times out a slow query",
+					name: timesOutASlowQuery,
 					status: "failed",
 					error: `Exceeded timeout of 5000 ms for a test.
 
@@ -49,7 +66,7 @@
 				},
 			],
 		},
-	];
+	]);
 
 	function countTests(tests: Test[]) {
 		return {
@@ -60,12 +77,16 @@
 	}
 
 	function formatCounts({ total, failed, skipped }: ReturnType<typeof countTests>) {
-		return [`${total} tests`, failed > 0 && `${failed} failed`, skipped > 0 && `${skipped} skipped`]
+		return [
+			testCount.replace("{count}", () => String(total)),
+			failed > 0 && failedCount.replace("{count}", () => String(failed)),
+			skipped > 0 && skippedCount.replace("{count}", () => String(skipped)),
+		]
 			.filter(Boolean)
-			.join(", ");
+			.join(listSeparator);
 	}
 
-	const summary = countTests(suites.flatMap((suite) => suite.tests));
+	const summary = $derived(countTests(suites.flatMap((suite) => suite.tests)));
 </script>
 
 {#snippet testRow(test: Test)}
@@ -95,7 +116,7 @@
 				{/if}
 			</Trace.Icon>
 			<Trace.Title>
-				{test.status === "skipped" ? `Skipped ${test.name}` : test.name}
+				{test.status === "skipped" ? skippedTest.replace("{name}", () => test.name) : test.name}
 			</Trace.Title>
 		</Trace.Line>
 	{/if}
@@ -108,7 +129,7 @@
 				<Trace.Icon>
 					<FlaskConicalIcon />
 				</Trace.Icon>
-				<Trace.Title>Ran {formatCounts(summary)}</Trace.Title>
+				<Trace.Title>{ran} {formatCounts(summary)}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>

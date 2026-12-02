@@ -1,15 +1,23 @@
 <script lang="ts">
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as RadioGroup from "$lib/registry/ui/radio-group/index.js";
+
+	let {
+		plan = "Plan",
+		enterprise = "Enterprise",
+		forGrowingBusinesses = "For growing businesses.",
+		forIndividualsAndSmallTeams = "For individuals and small teams.",
+		forLargeTeamsAndEnterprises = "For large teams and enterprises.",
+	} = $props();
 </script>
 
-<RadioGroup.Root defaultValue="plus" aria-label="Plan" class="max-w-sm">
+<RadioGroup.Root defaultValue="plus" aria-label={plan} class="max-w-sm">
 	<Field.Label for="plus-plan">
 		<Field.Field orientation="horizontal">
 			<Field.Content>
 				<Field.Title id="plus-plan-title">Plus</Field.Title>
 				<Field.Description id="plus-plan-description"
-					>For individuals and small teams.</Field.Description
+					>{forIndividualsAndSmallTeams}</Field.Description
 				>
 			</Field.Content>
 			<RadioGroup.Item
@@ -24,7 +32,7 @@
 		<Field.Field orientation="horizontal">
 			<Field.Content>
 				<Field.Title id="pro-plan-title">Pro</Field.Title>
-				<Field.Description id="pro-plan-description">For growing businesses.</Field.Description>
+				<Field.Description id="pro-plan-description">{forGrowingBusinesses}</Field.Description>
 			</Field.Content>
 			<RadioGroup.Item
 				value="pro"
@@ -37,9 +45,9 @@
 	<Field.Label for="enterprise-plan">
 		<Field.Field orientation="horizontal">
 			<Field.Content>
-				<Field.Title id="enterprise-plan-title">Enterprise</Field.Title>
+				<Field.Title id="enterprise-plan-title">{enterprise}</Field.Title>
 				<Field.Description id="enterprise-plan-description"
-					>For large teams and enterprises.</Field.Description
+					>{forLargeTeamsAndEnterprises}</Field.Description
 				>
 			</Field.Content>
 			<RadioGroup.Item

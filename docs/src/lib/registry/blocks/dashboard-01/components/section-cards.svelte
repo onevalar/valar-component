@@ -3,6 +3,8 @@
 	import TrendingUpIcon from "@tabler/icons-svelte/icons/trending-up";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <div
@@ -10,7 +12,7 @@
 >
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>Total Revenue</Card.Description>
+			<Card.Description>{chinese ? "总收入" : "Total Revenue"}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
 				$1,250.00
 			</Card.Title>
@@ -23,14 +25,17 @@
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Trending up this month <TrendingUpIcon class="size-4" />
+				{chinese ? "本月呈上升趋势" : "Trending up this month"}
+				<TrendingUpIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Visitors for the last 6 months</div>
+			<div class="text-muted-foreground">
+				{chinese ? "最近六个月的访客" : "Visitors for the last 6 months"}
+			</div>
 		</Card.Footer>
 	</Card.Root>
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>New Customers</Card.Description>
+			<Card.Description>{chinese ? "新客户" : "New Customers"}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
 				1,234
 			</Card.Title>
@@ -43,14 +48,17 @@
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Down 20% this period <TrendingDownIcon class="size-4" />
+				{chinese ? "本期下降 20%" : "Down 20% this period"}
+				<TrendingDownIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Acquisition needs attention</div>
+			<div class="text-muted-foreground">
+				{chinese ? "需要关注获客情况" : "Acquisition needs attention"}
+			</div>
 		</Card.Footer>
 	</Card.Root>
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>Active Accounts</Card.Description>
+			<Card.Description>{chinese ? "活跃账户" : "Active Accounts"}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
 				45,678
 			</Card.Title>
@@ -63,14 +71,17 @@
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Strong user retention <TrendingUpIcon class="size-4" />
+				{chinese ? "用户留存良好" : "Strong user retention"}
+				<TrendingUpIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Engagement exceed targets</div>
+			<div class="text-muted-foreground">
+				{chinese ? "参与度超过目标" : "Engagement exceed targets"}
+			</div>
 		</Card.Footer>
 	</Card.Root>
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>Growth Rate</Card.Description>
+			<Card.Description>{chinese ? "增长率" : "Growth Rate"}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
 				4.5%
 			</Card.Title>
@@ -83,9 +94,12 @@
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Steady performance increase <TrendingUpIcon class="size-4" />
+				{chinese ? "业绩稳步增长" : "Steady performance increase"}
+				<TrendingUpIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Meets growth projections</div>
+			<div class="text-muted-foreground">
+				{chinese ? "达到预期增长" : "Meets growth projections"}
+			</div>
 		</Card.Footer>
 	</Card.Root>
 </div>

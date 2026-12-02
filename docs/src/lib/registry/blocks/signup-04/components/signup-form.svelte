@@ -6,7 +6,11 @@
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	let { class: className, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();
+	let {
+		chinese = false,
+		class: className,
+		...restProps
+	}: HTMLAttributes<HTMLDivElement> & { chinese?: boolean } = $props();
 </script>
 
 <div class={cn("flex flex-col gap-6", className)} {...restProps}>
@@ -15,36 +19,44 @@
 			<form class="p-6 md:p-8">
 				<Field.Group>
 					<div class="flex flex-col items-center gap-2 text-center">
-						<h1 class="text-2xl font-bold">Create your account</h1>
+						<h1 class="text-2xl font-bold">{chinese ? "创建账户" : "Create your account"}</h1>
 						<p class="text-sm text-balance text-muted-foreground">
-							Enter your email below to create your account
+							{chinese ? "输入邮箱以创建账户" : "Enter your email below to create your account"}
 						</p>
 					</div>
 					<Field.Field>
-						<Field.Label for="email">Email</Field.Label>
+						<Field.Label for="email">{chinese ? "邮箱" : "Email"}</Field.Label>
 						<Input id="email" type="email" placeholder="m@example.com" required />
 						<Field.Description>
-							We'll use this to contact you. We will not share your email with anyone else.
+							{chinese
+								? "我们将通过此邮箱与你联系，不会向他人透露你的邮箱。"
+								: "We'll use this to contact you. We will not share your email with anyone else."}
 						</Field.Description>
 					</Field.Field>
 					<Field.Field>
 						<Field.Field class="grid grid-cols-2 gap-4">
 							<Field.Field>
-								<Field.Label for="password">Password</Field.Label>
+								<Field.Label for="password">{chinese ? "密码" : "Password"}</Field.Label>
 								<Input id="password" type="password" required />
 							</Field.Field>
 							<Field.Field>
-								<Field.Label for="confirm-password">Confirm Password</Field.Label>
+								<Field.Label for="confirm-password"
+									>{chinese ? "确认密码" : "Confirm Password"}</Field.Label
+								>
 								<Input id="confirm-password" type="password" required />
 							</Field.Field>
 						</Field.Field>
-						<Field.Description>Must be at least 8 characters long.</Field.Description>
+						<Field.Description
+							>{chinese
+								? "至少需要 8 个字符。"
+								: "Must be at least 8 characters long."}</Field.Description
+						>
 					</Field.Field>
 					<Field.Field>
-						<Button type="submit">Create Account</Button>
+						<Button type="submit">{chinese ? "创建账户" : "Create Account"}</Button>
 					</Field.Field>
 					<Field.Separator class="*:data-[slot=field-separator-content]:bg-card">
-						Or continue with
+						{chinese ? "或使用以下方式继续" : "Or continue with"}
 					</Field.Separator>
 					<Field.Field class="grid grid-cols-3 gap-4">
 						<Button variant="outline" type="button">
@@ -54,7 +66,7 @@
 									fill="currentColor"
 								/>
 							</svg>
-							<span class="sr-only">Sign up with Apple</span>
+							<span class="sr-only">{chinese ? "使用 Apple 注册" : "Sign up with Apple"}</span>
 						</Button>
 						<Button variant="outline" type="button">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -63,7 +75,7 @@
 									fill="currentColor"
 								/>
 							</svg>
-							<span class="sr-only">Sign up with Google</span>
+							<span class="sr-only">{chinese ? "使用 Google 注册" : "Sign up with Google"}</span>
 						</Button>
 						<Button variant="outline" type="button">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -72,11 +84,12 @@
 									fill="currentColor"
 								/>
 							</svg>
-							<span class="sr-only">Sign up with Meta</span>
+							<span class="sr-only">{chinese ? "使用 Meta 注册" : "Sign up with Meta"}</span>
 						</Button>
 					</Field.Field>
 					<Field.Description class="text-center">
-						Already have an account? <a href="#/">Sign in</a>
+						{chinese ? "已有账户？" : "Already have an account?"}
+						<a href="#/">{chinese ? "登录" : "Sign in"}</a>
 					</Field.Description>
 				</Field.Group>
 			</form>
@@ -90,7 +103,8 @@
 		</Card.Content>
 	</Card.Root>
 	<Field.Description class="px-6 text-center">
-		By clicking continue, you agree to our <a href="#/">Terms of Service</a>
-		and <a href="#/">Privacy Policy</a>.
+		{chinese ? "点击继续即表示你同意我们的" : "By clicking continue, you agree to our"}
+		<a href="#/">{chinese ? "服务条款" : "Terms of Service"}</a>
+		{chinese ? "和" : "and"} <a href="#/">{chinese ? "隐私政策" : "Privacy Policy"}</a>.
 	</Field.Description>
 </div>

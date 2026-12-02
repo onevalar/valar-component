@@ -11,6 +11,7 @@
 	import { useSidebar } from "$lib/registry/ui/sidebar/index.js";
 
 	let {
+		chinese = false,
 		user,
 	}: {
 		user: {
@@ -18,7 +19,7 @@
 			email: string;
 			avatar: string;
 		};
-	} = $props();
+	} & { chinese?: boolean } = $props();
 
 	const sidebar = useSidebar();
 </script>
@@ -67,28 +68,28 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<SparklesIcon />
-						Upgrade to Pro
+						{chinese ? "升级到专业版" : "Upgrade to Pro"}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<BadgeCheckIcon />
-						Account
+						{chinese ? "账户" : "Account"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<CreditCardIcon />
-						Billing
+						{chinese ? "账单" : "Billing"}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<BellIcon />
-						Notifications
+						{chinese ? "通知" : "Notifications"}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Item>
 					<LogOutIcon />
-					Log out
+					{chinese ? "退出登录" : "Log out"}
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>

@@ -14,6 +14,7 @@
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 	import type { Snippet } from "svelte";
@@ -73,11 +74,14 @@ app/api/chat/route.ts streams responses through the AI Gateway.
 Set AI_GATEWAY_API_KEY in .env.local.`;
 
 	const script = createChat<ChatbotMessage>()
-		.user("What's the weather in Lisbon and Tokyo?")
+		.user(previewCopy("What's the weather in Lisbon and Tokyo?", "里斯本和东京的天气怎么样？"))
 		.sleep(800)
 		.assistant(({ writer }) => {
 			writer.reasoning(
-				"The user wants the weather in two cities. I'll look both up at once, then compare them in a sentence."
+				previewCopy(
+					"The user wants the weather in two cities. I'll look both up at once, then compare them in a sentence.",
+					"用户想了解两座城市的天气。我会同时查询，再用一句话作比较。"
+				)
 			);
 			writer
 				.tool("getWeather", { input: { city: "Lisbon" } })
@@ -95,13 +99,26 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 					temperature: 26,
 					condition: "Clear sky",
 				});
-			writer.text("Lisbon is 18°C and mainly clear. Tokyo is warmer at 26°C under a clear sky.");
+			writer.text(
+				previewCopy(
+					"Lisbon is 18°C and mainly clear. Tokyo is warmer at 26°C under a clear sky.",
+					"里斯本 18°C，大致晴朗。东京更暖和，26°C，晴天。"
+				)
+			);
 		})
-		.user("Search Wikipedia for the Voyager probes and summarise with sources.")
+		.user(
+			previewCopy(
+				"Search Wikipedia for the Voyager probes and summarise with sources.",
+				"请在维基百科搜索旅行者号探测器，附上来源并总结。"
+			)
+		)
 		.sleep(800)
 		.assistant(({ writer }) => {
 			writer.reasoning(
-				"Start with a Wikipedia search. The Voyager 1 article should say where the probe is now."
+				previewCopy(
+					"Start with a Wikipedia search. The Voyager 1 article should say where the probe is now.",
+					"先搜索维基百科。旅行者 1 号的条目应该能说明探测器目前的位置。"
+				)
 			);
 			writer
 				.tool("searchWikipedia", { input: { query: "Voyager probes" } })
@@ -109,15 +126,15 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 				.output({
 					results: [
 						{
-							title: "Voyager program",
+							title: previewCopy("Voyager program", "旅行者计划"),
 							url: "https://en.wikipedia.org/wiki/Voyager_program",
 						},
 						{
-							title: "Voyager 1",
+							title: previewCopy("Voyager 1", "旅行者 1 号"),
 							url: "https://en.wikipedia.org/wiki/Voyager_1",
 						},
 						{
-							title: "Voyager 2",
+							title: previewCopy("Voyager 2", "旅行者 2 号"),
 							url: "https://en.wikipedia.org/wiki/Voyager_2",
 						},
 					],
@@ -134,21 +151,34 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 						"Voyager 1 is a space probe launched by NASA on September 5, 1977. It is the most distant human-made object from Earth.",
 				});
 			writer.text(
-				"NASA launched both Voyager probes in 1977 to study the outer planets. Both have since reached interstellar space, and Voyager 1 is the most distant human-made object from Earth."
+				previewCopy(
+					"NASA launched both Voyager probes in 1977 to study the outer planets. Both have since reached interstellar space, and Voyager 1 is the most distant human-made object from Earth.",
+					"NASA 于 1977 年发射了两艘旅行者号探测器，用于研究外行星。两者现已进入星际空间，其中旅行者 1 号是距离地球最远的人造物体。"
+				)
 			);
 			writer.sourceUrl({
 				url: "https://en.wikipedia.org/wiki/Voyager_program",
-				title: "Voyager program",
+				title: previewCopy("Voyager program", "旅行者计划"),
 			});
 			writer.sourceUrl({
 				url: "https://en.wikipedia.org/wiki/Voyager_1",
-				title: "Voyager 1",
+				title: previewCopy("Voyager 1", "旅行者 1 号"),
 			});
 		})
-		.user("Read the README and the changelog, then check the Node version.")
+		.user(
+			previewCopy(
+				"Read the README and the changelog, then check the Node version.",
+				"请阅读 README 和变更日志，然后检查 Node 版本。"
+			)
+		)
 		.sleep(800)
 		.assistant(({ writer }) => {
-			writer.reasoning("Read both files first. Running a command needs the user's approval.");
+			writer.reasoning(
+				previewCopy(
+					"Read both files first. Running a command needs the user's approval.",
+					"先阅读这两个文件。运行命令需要用户批准。"
+				)
+			);
 			writer
 				.tool("readFile", { input: { path: "README.md" } })
 				.sleep(700)
@@ -166,8 +196,14 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 		.assistant(({ writer, toolCall }) => {
 			writer.text(
 				toolCall?.approved
-					? "The README covers setup and the chat route. There is no changelog. The project runs on Node v24.18.0."
-					: "The README covers setup and the chat route. There is no changelog. I didn't run the command."
+					? previewCopy(
+							"The README covers setup and the chat route. There is no changelog. The project runs on Node v24.18.0.",
+							"README 介绍了安装步骤和对话路由。没有找到变更日志。项目使用 Node v24.18.0。"
+						)
+					: previewCopy(
+							"The README covers setup and the chat route. There is no changelog. I didn't run the command.",
+							"README 介绍了安装步骤和对话路由。没有找到变更日志，也没有运行命令。"
+						)
 			);
 		});
 
@@ -365,7 +401,7 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 		{@render activityRow(
 			running ? "running" : undefined,
 			brainGlyph,
-			running ? "Thinking" : "Thought"
+			running ? previewCopy("Thinking", "正在思考") : previewCopy("Thought", "思考完毕")
 		)}
 	{:else}
 		<Trace.Collapsible
@@ -375,7 +411,11 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 			<Trace.CollapsibleTrigger>
 				<Trace.Line status={running ? "running" : undefined}>
 					<Trace.Icon>{@render brainGlyph()}</Trace.Icon>
-					<Trace.Title>{running ? "Thinking" : "Thought"}</Trace.Title>
+					<Trace.Title
+						>{running
+							? previewCopy("Thinking", "正在思考")
+							: previewCopy("Thought", "思考完毕")}</Trace.Title
+					>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent class="whitespace-pre-wrap">
@@ -394,7 +434,8 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 	children?: Snippet
 )}
 	{@const running = isStreaming ? "running" : undefined}
-	{@const denied = title.denied ?? `Denied: ${title.running}`}
+	{@const denied =
+		title.denied ?? previewCopy(`Denied: ${title.running}`, `已拒绝：${title.running}`)}
 	{#if part.state === "input-streaming" || part.state === "input-available"}
 		{@render activityRow(running, icon, title.running)}
 	{:else if part.state === "approval-requested"}
@@ -422,7 +463,12 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 
 {#snippet toolActivity(part: ToolPart, isStreaming: boolean)}
 	{#if part.type === "tool-getWeather"}
-		{@const city = part.input?.city}
+		{@const city =
+			part.input?.city === "Lisbon"
+				? previewCopy("Lisbon", "里斯本")
+				: part.input?.city === "Tokyo"
+					? previewCopy("Tokyo", "东京")
+					: part.input?.city}
 		{#snippet weather()}
 			{#if part.type === "tool-getWeather" && part.state === "output-available"}
 				{@render toolInputOutput(
@@ -436,14 +482,17 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 			isStreaming,
 			sunGlyph,
 			{
-				running: `Getting weather for ${city}`,
-				done: `Got weather for ${city}`,
-				failed: `Couldn't get weather for ${city}`,
+				running: previewCopy(`Getting weather for ${city}`, `正在查询${city}的天气`),
+				done: previewCopy(`Got weather for ${city}`, `已获取${city}的天气`),
+				failed: previewCopy(`Couldn't get weather for ${city}`, `未能获取${city}的天气`),
 			},
 			weather
 		)}
 	{:else if part.type === "tool-searchWikipedia"}
-		{@const query = part.input?.query}
+		{@const query =
+			part.input?.query === "Voyager probes"
+				? previewCopy("Voyager probes", "旅行者号探测器")
+				: part.input?.query}
 		{#snippet results()}
 			{#if part.type === "tool-searchWikipedia" && part.state === "output-available"}
 				<Trace.Root>
@@ -458,9 +507,12 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 			isStreaming,
 			bookGlyph,
 			{
-				running: `Searching Wikipedia for “${query}”`,
-				done: `Searched Wikipedia for “${query}”`,
-				failed: `Couldn't search Wikipedia for “${query}”`,
+				running: previewCopy(`Searching Wikipedia for “${query}”`, `正在维基百科搜索「${query}」`),
+				done: previewCopy(`Searched Wikipedia for “${query}”`, `已在维基百科搜索「${query}」`),
+				failed: previewCopy(
+					`Couldn't search Wikipedia for “${query}”`,
+					`未能在维基百科搜索「${query}」`
+				),
 			},
 			results
 		)}
@@ -479,9 +531,9 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 			isStreaming,
 			globeGlyph,
 			{
-				running: `Fetching ${url}`,
-				done: `Fetched ${url}`,
-				failed: `Couldn't fetch ${url}`,
+				running: previewCopy(`Fetching ${url}`, `正在获取 ${url}`),
+				done: previewCopy(`Fetched ${url}`, `已获取 ${url}`),
+				failed: previewCopy(`Couldn't fetch ${url}`, `未能获取 ${url}`),
 			},
 			page
 		)}
@@ -491,9 +543,9 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 		{:else}
 			{@const path = part.input?.path}
 			{@render toolRow(part, isStreaming, fileGlyph, {
-				running: `Reading ${path}`,
-				done: `Read ${path}`,
-				failed: `Couldn't read ${path}`,
+				running: previewCopy(`Reading ${path}`, `正在读取 ${path}`),
+				done: previewCopy(`Read ${path}`, `已读取 ${path}`),
+				failed: previewCopy(`Couldn't read ${path}`, `未能读取 ${path}`),
 			})}
 		{/if}
 	{:else if part.type === "tool-runCommand"}
@@ -510,10 +562,10 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 			isStreaming,
 			terminalGlyph,
 			{
-				running: `Running ${command}`,
-				done: `Ran ${command}`,
-				failed: `Couldn't run ${command}`,
-				denied: `Denied ${command}`,
+				running: previewCopy(`Running ${command}`, `正在运行 ${command}`),
+				done: previewCopy(`Ran ${command}`, `已运行 ${command}`),
+				failed: previewCopy(`Couldn't run ${command}`, `未能运行 ${command}`),
+				denied: previewCopy(`Denied ${command}`, `已拒绝 ${command}`),
 			},
 			stdout
 		)}
@@ -527,8 +579,13 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 		<Item.Root variant="outline" size="sm">
 			<Item.Media variant="icon">{@render terminalGlyph()}</Item.Media>
 			<Item.Content>
-				<Item.Title>Run {part.input.command}?</Item.Title>
-				<Item.Description>The command runs in this project.</Item.Description>
+				<Item.Title>{previewCopy("Run", "运行")} {part.input.command}?</Item.Title>
+				<Item.Description
+					>{previewCopy(
+						"The command runs in this project.",
+						"此命令将在当前项目中运行。"
+					)}</Item.Description
+				>
 			</Item.Content>
 			<Item.Actions>
 				<Button
@@ -536,10 +593,10 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 					variant="outline"
 					onclick={() => void chat.addToolApprovalResponse({ id, approved: false })}
 				>
-					Deny
+					{previewCopy("Deny", "拒绝")}
 				</Button>
 				<Button size="sm" onclick={() => void chat.addToolApprovalResponse({ id, approved: true })}>
-					Approve
+					{previewCopy("Approve", "批准")}
 				</Button>
 			</Item.Actions>
 		</Item.Root>
@@ -552,7 +609,7 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 			<Trace.Icon>{@render globeGlyph()}</Trace.Icon>
 			<Trace.Title>
 				{title}
-				<span class="sr-only"> (opens in a new tab)</span>
+				<span class="sr-only"> {previewCopy("(opens in a new tab)", "（在新标签页中打开）")}</span>
 			</Trace.Title>
 			<Trace.Icon>{@render arrowUpRightGlyph()}</Trace.Icon>
 		</Trace.Line>
@@ -564,14 +621,16 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 		<Sheet.Trigger>
 			<Trace.Line>
 				<Trace.Icon>{@render fileGlyph()}</Trace.Icon>
-				<Trace.Title>Read {path}</Trace.Title>
+				<Trace.Title>{previewCopy("Read", "已读取")} {path}</Trace.Title>
 				<Trace.Icon>{@render chevronRightGlyph()}</Trace.Icon>
 			</Trace.Line>
 		</Sheet.Trigger>
-		<Sheet.Content>
+		<Sheet.Content closeLabel={previewCopy("Close", "关闭")}>
 			<Sheet.Header>
 				<Sheet.Title class="font-mono">{path}</Sheet.Title>
-				<Sheet.Description>{content.split("\n").length} lines</Sheet.Description>
+				<Sheet.Description
+					>{content.split("\n").length} {previewCopy("lines", "行")}</Sheet.Description
+				>
 			</Sheet.Header>
 			<CodeBlock.Root class="mx-4 mb-4 min-h-0 w-auto flex-1">
 				<CodeBlock.Content wrap code={content} />
@@ -584,13 +643,13 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 	<div class="flex flex-col gap-2">
 		<CodeBlock.Root size="sm">
 			<CodeBlock.Header>
-				<CodeBlock.Title>Input</CodeBlock.Title>
+				<CodeBlock.Title>{previewCopy("Input", "输入")}</CodeBlock.Title>
 			</CodeBlock.Header>
 			<CodeBlock.Content wrap class="max-h-64" code={JSON.stringify(input)} />
 		</CodeBlock.Root>
 		<CodeBlock.Root size="sm">
 			<CodeBlock.Header>
-				<CodeBlock.Title>Output</CodeBlock.Title>
+				<CodeBlock.Title>{previewCopy("Output", "输出")}</CodeBlock.Title>
 			</CodeBlock.Header>
 			<CodeBlock.Content wrap class="max-h-64" code={output} />
 		</CodeBlock.Root>
@@ -643,7 +702,7 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 						{@render activityRow(
 							undefined,
 							linkGlyph,
-							`Used ${sources.length} sources`,
+							previewCopy(`Used ${sources.length} sources`, `引用了 ${sources.length} 个来源`),
 							sourceLinks
 						)}
 					</Trace.Root>
@@ -660,7 +719,7 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 		{/each}
 		{#if chat.status === "submitted"}
 			<Trace.Root>
-				{@render activityRow("running", brainGlyph, "Thinking")}
+				{@render activityRow("running", brainGlyph, previewCopy("Thinking", "正在思考"))}
 			</Trace.Root>
 		{/if}
 		<Button
@@ -670,7 +729,7 @@ Set AI_GATEWAY_API_KEY in .env.local.`;
 			disabled={busy}
 			onclick={handleClick}
 		>
-			{nextMessage ? "Send message" : "Reset"}
+			{nextMessage ? previewCopy("Send message", "发送消息") : previewCopy("Reset", "重置")}
 		</Button>
 	</div>
 </Example>

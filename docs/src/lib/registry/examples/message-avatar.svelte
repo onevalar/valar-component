@@ -2,6 +2,13 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
+
+	let {
+		canYouShareTheExactError = "Can you share the exact error?",
+		hereSTheErrorFromThe = "Here's the error from the logs",
+		theBuildFailedDuringDependencyInstallation = "The build failed during dependency installation.",
+		somethingWentWrongWithTheBuild = "Something went wrong with the build. The libraries are not installed correctly. Try running the build again.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-sm flex-col gap-6 py-12">
@@ -14,7 +21,7 @@
 		</Message.Avatar>
 		<Message.Content>
 			<Bubble.Root variant="muted">
-				<Bubble.Content>The build failed during dependency installation.</Bubble.Content>
+				<Bubble.Content>{theBuildFailedDuringDependencyInstallation}</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
 	</Message.Root>
@@ -27,7 +34,7 @@
 		</Message.Avatar>
 		<Message.Content>
 			<Bubble.Root>
-				<Bubble.Content>Can you share the exact error?</Bubble.Content>
+				<Bubble.Content>{canYouShareTheExactError}</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
 	</Message.Root>
@@ -41,12 +48,11 @@
 		<Message.Content>
 			<Bubble.Group>
 				<Bubble.Root variant="muted">
-					<Bubble.Content>Here's the error from the logs</Bubble.Content>
+					<Bubble.Content>{hereSTheErrorFromThe}</Bubble.Content>
 				</Bubble.Root>
 				<Bubble.Root variant="muted">
 					<Bubble.Content>
-						Something went wrong with the build. The libraries are not installed correctly. Try
-						running the build again.
+						{somethingWentWrongWithTheBuild}
 					</Bubble.Content>
 				</Bubble.Root>
 			</Bubble.Group>

@@ -2,6 +2,13 @@
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import ExternalLinkIcon from "@lucide/svelte/icons/external-link";
 	import * as Item from "$lib/registry/ui/item/index.js";
+
+	let {
+		externalResource = "External resource",
+		visitOurDocumentation = "Visit our documentation",
+		opensInANewTabWith = "Opens in a new tab with security attributes.",
+		learnHowToGetStartedWith = "Learn how to get started with our components.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-md flex-col gap-4">
@@ -9,8 +16,8 @@
 		{#snippet child({ props })}
 			<a href="##" {...props}>
 				<Item.Content>
-					<Item.Title>Visit our documentation</Item.Title>
-					<Item.Description>Learn how to get started with our components.</Item.Description>
+					<Item.Title>{visitOurDocumentation}</Item.Title>
+					<Item.Description>{learnHowToGetStartedWith}</Item.Description>
 				</Item.Content>
 				<Item.Actions>
 					<ChevronRightIcon class="size-4" />
@@ -22,8 +29,8 @@
 		{#snippet child({ props })}
 			<a href="##" target="_blank" rel="noopener noreferrer" {...props}>
 				<Item.Content>
-					<Item.Title>External resource</Item.Title>
-					<Item.Description>Opens in a new tab with security attributes.</Item.Description>
+					<Item.Title>{externalResource}</Item.Title>
+					<Item.Description>{opensInANewTabWith}</Item.Description>
 				</Item.Content>
 				<Item.Actions>
 					<ExternalLinkIcon class="size-4" />

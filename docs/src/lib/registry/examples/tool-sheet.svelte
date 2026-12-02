@@ -2,6 +2,7 @@
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import FileTextIcon from "@lucide/svelte/icons/file-text";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
@@ -10,6 +11,18 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
+
+	let {
+		reading = "Reading",
+		failedToRead = "Failed to read",
+		read = "Read",
+		lines = "lines",
+		sendMessage = "Send message",
+		reset = "Reset",
+		whichAiSdkVersionDoes = "Which AI SDK version does this app use?",
+		itUsesAi7With = "It uses ai 7 with @ai-sdk/react 4.",
+		closeLabel = "Close",
+	} = $props();
 
 	type ChatMessage = UIMessage<
 		unknown,
@@ -33,13 +46,13 @@
 }`;
 
 	const script = createChat<ChatMessage>()
-		.user("Which AI SDK version does this app use?")
+		.user(untrack(() => whichAiSdkVersionDoes))
 		.assistant(({ writer }) => {
 			writer
 				.tool("readFile", { input: { path: "package.json" } })
 				.sleep(900)
 				.output({ path: "package.json", content: PACKAGE_JSON });
-			writer.text("It uses ai 7 with @ai-sdk/react 4.");
+			writer.text(itUsesAi7With);
 		});
 
 	const initialMessages = script.get(0);
@@ -78,7 +91,7 @@
 											<FileTextIcon />
 										</Trace.Icon>
 										<Trace.Title>
-											{running ? "Reading" : "Failed to read"}
+											{running ? reading : failedToRead}
 											{part.input?.path}
 										</Trace.Title>
 									</Trace.Line>
@@ -91,17 +104,18 @@
 												<Trace.Icon>
 													<FileTextIcon />
 												</Trace.Icon>
-												<Trace.Title>Read {part.output.path}</Trace.Title>
+												<Trace.Title>{read} {part.output.path}</Trace.Title>
 												<Trace.Icon>
 													<ChevronRightIcon />
 												</Trace.Icon>
 											</Trace.Line>
 										</Sheet.Trigger>
-										<Sheet.Content>
+										<Sheet.Content {closeLabel}>
 											<Sheet.Header>
 												<Sheet.Title class="font-mono">{part.output.path}</Sheet.Title>
 												<Sheet.Description>
-													{part.output.content.split("\n").length} lines
+													{part.output.content.split("\n").length}
+													{lines}
 												</Sheet.Description>
 											</Sheet.Header>
 											<CodeBlock.Root class="mx-6 mb-6 w-auto">
@@ -125,7 +139,7 @@
 			onclick={() =>
 				nextMessage ? void chat.sendMessage(nextMessage) : (chat.messages = initialMessages)}
 		>
-			{nextMessage ? "Send message" : "Reset"}
+			{nextMessage ? sendMessage : reset}
 		</Button>
 	{/if}
 </div>

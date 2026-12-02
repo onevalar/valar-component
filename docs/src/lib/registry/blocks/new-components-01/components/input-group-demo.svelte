@@ -8,15 +8,17 @@
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <div class="grid w-full max-w-sm gap-6">
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Search..." />
+		<InputGroup.Input placeholder={chinese ? "搜索…" : "Search..."} />
 		<InputGroup.Addon>
 			<SearchIcon />
 		</InputGroup.Addon>
-		<InputGroup.Addon align="inline-end">12 results</InputGroup.Addon>
+		<InputGroup.Addon align="inline-end">{chinese ? "12 条结果" : "12 results"}</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
 		<InputGroup.Input placeholder="example.com" class="!ps-1" />
@@ -32,31 +34,40 @@
 						</InputGroup.Button>
 					{/snippet}
 				</Tooltip.Trigger>
-				<Tooltip.Content>This is content in a tooltip.</Tooltip.Content>
+				<Tooltip.Content
+					>{chinese ? "这是工具提示的内容。" : "This is content in a tooltip."}</Tooltip.Content
+				>
 			</Tooltip.Root>
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Textarea placeholder="Ask, Search or Chat..." />
+		<InputGroup.Textarea placeholder={chinese ? "提问、搜索或聊天…" : "Ask, Search or Chat..."} />
 		<InputGroup.Addon align="block-end">
-			<InputGroup.Button aria-label="Add" variant="outline" size="icon-xs">
+			<InputGroup.Button aria-label={chinese ? "添加" : "Add"} variant="outline" size="icon-xs">
 				<PlusIcon />
 			</InputGroup.Button>
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger>
 					{#snippet child({ props })}
-						<InputGroup.Button {...props} variant="ghost">Auto</InputGroup.Button>
+						<InputGroup.Button {...props} variant="ghost"
+							>{chinese ? "自动" : "Auto"}</InputGroup.Button
+						>
 					{/snippet}
 				</DropdownMenu.Trigger>
 				<DropdownMenu.Content side="top" align="start" class="[--radius:0.95rem]">
-					<DropdownMenu.Item>Auto</DropdownMenu.Item>
-					<DropdownMenu.Item>Agent</DropdownMenu.Item>
-					<DropdownMenu.Item>Manual</DropdownMenu.Item>
+					<DropdownMenu.Item>{chinese ? "自动" : "Auto"}</DropdownMenu.Item>
+					<DropdownMenu.Item>{chinese ? "智能体" : "Agent"}</DropdownMenu.Item>
+					<DropdownMenu.Item>{chinese ? "手动" : "Manual"}</DropdownMenu.Item>
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
-			<InputGroup.Text class="ms-auto">52% used</InputGroup.Text>
+			<InputGroup.Text class="ms-auto">{chinese ? "已使用 52%" : "52% used"}</InputGroup.Text>
 			<Separator orientation="vertical" class="data-vertical:h-4 data-vertical:self-auto" />
-			<InputGroup.Button aria-label="Send" variant="default" size="icon-xs" disabled>
+			<InputGroup.Button
+				aria-label={chinese ? "发送" : "Send"}
+				variant="default"
+				size="icon-xs"
+				disabled
+			>
 				<ArrowUpIcon />
 			</InputGroup.Button>
 		</InputGroup.Addon>

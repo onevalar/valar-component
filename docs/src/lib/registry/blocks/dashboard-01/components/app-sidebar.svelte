@@ -21,7 +21,12 @@
 	import NavUser from "./nav-user.svelte";
 	import type { ComponentProps } from "svelte";
 
-	const data = {
+	let {
+		chinese = false,
+		...restProps
+	}: ComponentProps<typeof Sidebar.Root> & { chinese?: boolean } = $props();
+
+	const data = $derived({
 		user: {
 			name: "Valar",
 			email: "m@example.com",
@@ -29,74 +34,74 @@
 		},
 		navMain: [
 			{
-				title: "Dashboard",
+				title: chinese ? "概览" : "Dashboard",
 				url: "#",
 				icon: DashboardIcon,
 			},
 			{
-				title: "Lifecycle",
+				title: chinese ? "生命周期" : "Lifecycle",
 				url: "#",
 				icon: ListDetailsIcon,
 			},
 			{
-				title: "Analytics",
+				title: chinese ? "分析" : "Analytics",
 				url: "#",
 				icon: ChartBarIcon,
 			},
 			{
-				title: "Projects",
+				title: chinese ? "项目" : "Projects",
 				url: "#",
 				icon: FolderIcon,
 			},
 			{
-				title: "Team",
+				title: chinese ? "团队" : "Team",
 				url: "#",
 				icon: UsersIcon,
 			},
 		],
 		navClouds: [
 			{
-				title: "Capture",
+				title: chinese ? "采集" : "Capture",
 				icon: CameraIcon,
 				isActive: true,
 				url: "#",
 				items: [
 					{
-						title: "Active Proposals",
+						title: chinese ? "进行中的提案" : "Active Proposals",
 						url: "#",
 					},
 					{
-						title: "Archived",
+						title: chinese ? "已归档" : "Archived",
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Proposal",
+				title: chinese ? "提案" : "Proposal",
 				icon: FileDescriptionIcon,
 				url: "#",
 				items: [
 					{
-						title: "Active Proposals",
+						title: chinese ? "进行中的提案" : "Active Proposals",
 						url: "#",
 					},
 					{
-						title: "Archived",
+						title: chinese ? "已归档" : "Archived",
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Prompts",
+				title: chinese ? "提示词" : "Prompts",
 				icon: FileAiIcon,
 				url: "#",
 				items: [
 					{
-						title: "Active Proposals",
+						title: chinese ? "进行中的提案" : "Active Proposals",
 						url: "#",
 					},
 					{
-						title: "Archived",
+						title: chinese ? "已归档" : "Archived",
 						url: "#",
 					},
 				],
@@ -104,41 +109,39 @@
 		],
 		navSecondary: [
 			{
-				title: "Settings",
+				title: chinese ? "设置" : "Settings",
 				url: "#",
 				icon: SettingsIcon,
 			},
 			{
-				title: "Get Help",
+				title: chinese ? "获取帮助" : "Get Help",
 				url: "#",
 				icon: HelpIcon,
 			},
 			{
-				title: "Search",
+				title: chinese ? "搜索" : "Search",
 				url: "#",
 				icon: SearchIcon,
 			},
 		],
 		documents: [
 			{
-				name: "Data Library",
+				name: chinese ? "资料库" : "Data Library",
 				url: "#",
 				icon: DatabaseIcon,
 			},
 			{
-				name: "Reports",
+				name: chinese ? "报告" : "Reports",
 				url: "#",
 				icon: ReportIcon,
 			},
 			{
-				name: "Word Assistant",
+				name: chinese ? "写作助手" : "Word Assistant",
 				url: "#",
 				icon: FileWordIcon,
 			},
 		],
-	};
-
-	let { ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
+	});
 </script>
 
 <Sidebar.Root collapsible="offcanvas" {...restProps}>
@@ -157,11 +160,11 @@
 		</Sidebar.Menu>
 	</Sidebar.Header>
 	<Sidebar.Content>
-		<NavMain items={data.navMain} />
-		<NavDocuments items={data.documents} />
+		<NavMain {chinese} items={data.navMain} />
+		<NavDocuments {chinese} items={data.documents} />
 		<NavSecondary items={data.navSecondary} class="mt-auto" />
 	</Sidebar.Content>
 	<Sidebar.Footer>
-		<NavUser user={data.user} />
+		<NavUser {chinese} user={data.user} />
 	</Sidebar.Footer>
 </Sidebar.Root>

@@ -1,18 +1,33 @@
 <script lang="ts">
-	const tags = [
-		"Design",
-		"Engineering",
-		"Marketing",
-		"Product",
-		"Research",
-		"Sales",
-		"Support",
-		"Operations",
-		"Finance",
-		"Legal",
-		"People",
-		"Security",
-	];
+	let {
+		design = "Design",
+		engineering = "Engineering",
+		marketing = "Marketing",
+		product = "Product",
+		research = "Research",
+		sales = "Sales",
+		support = "Support",
+		operations = "Operations",
+		finance = "Finance",
+		legal = "Legal",
+		people = "People",
+		security = "Security",
+	} = $props();
+
+	const tags = $derived([
+		design,
+		engineering,
+		marketing,
+		product,
+		research,
+		sales,
+		support,
+		operations,
+		finance,
+		legal,
+		people,
+		security,
+	]);
 </script>
 
 <div class="mx-auto w-full max-w-xs overflow-hidden rounded-2xl border">

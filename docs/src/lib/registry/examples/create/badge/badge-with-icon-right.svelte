@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -7,7 +8,7 @@
 <Example title="Icon Right" class="max-w-fit">
 	<div class="flex flex-wrap gap-2">
 		<Badge>
-			Default
+			{previewCopy("Default", "默认")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -18,7 +19,7 @@
 			/>
 		</Badge>
 		<Badge variant="secondary">
-			Secondary
+			{previewCopy("Secondary", "次要")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -29,7 +30,7 @@
 			/>
 		</Badge>
 		<Badge variant="destructive">
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -40,7 +41,7 @@
 			/>
 		</Badge>
 		<Badge variant="outline">
-			Outline
+			{previewCopy("Outline", "描边")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -51,7 +52,7 @@
 			/>
 		</Badge>
 		<Badge variant="ghost">
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -62,7 +63,7 @@
 			/>
 		</Badge>
 		<Badge variant="link">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"

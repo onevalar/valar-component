@@ -5,17 +5,18 @@
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="With Time">
 	<Card.Root size="sm" class="mx-auto w-fit">
 		<Card.Content>
-			<Calendar type="single" class="p-0" />
+			<Calendar locale={previewCopy("en-US", "zh-CN")} type="single" class="p-0" />
 		</Card.Content>
 		<Card.Footer class="border-t bg-card">
 			<Field.Group>
 				<Field.Field>
-					<Field.Label for="time-from">Start Time</Field.Label>
+					<Field.Label for="time-from">{previewCopy("Start Time", "开始时间")}</Field.Label>
 					<InputGroup.Root>
 						<InputGroup.Input
 							id="time-from"
@@ -37,7 +38,7 @@
 					</InputGroup.Root>
 				</Field.Field>
 				<Field.Field>
-					<Field.Label for="time-to">End Time</Field.Label>
+					<Field.Label for="time-to">{previewCopy("End Time", "结束时间")}</Field.Label>
 					<InputGroup.Root>
 						<InputGroup.Input
 							id="time-to"

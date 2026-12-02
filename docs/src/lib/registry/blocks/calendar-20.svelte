@@ -4,6 +4,8 @@
 	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let value = $state<CalendarDate | undefined>(new CalendarDate(2025, 6, 12));
 	let selectedTime = $state<string | null>("10:00");
 
@@ -20,6 +22,7 @@
 	<Card.Content class="relative p-0 md:pe-48">
 		<div class="p-6">
 			<Calendar
+				locale={chinese ? "zh-CN" : "en-US"}
 				type="single"
 				bind:value
 				isDateUnavailable={(date) => bookedDates.some((d) => d.compare(date) === 0)}
@@ -46,17 +49,17 @@
 	<Card.Footer class="flex flex-col gap-4 border-t px-6 !py-5 md:flex-row">
 		<div class="text-sm">
 			{#if value && selectedTime}
-				Your meeting is booked for
+				{chinese ? "会议已预约在" : "Your meeting is booked for"}
 				<span class="font-medium">
-					{value.toDate(getLocalTimeZone()).toLocaleDateString("en-US", {
+					{value.toDate(getLocalTimeZone()).toLocaleDateString(chinese ? "zh-CN" : "en-US", {
 						weekday: "long",
 						day: "numeric",
 						month: "short",
 					})}
 				</span>
-				at <span class="font-medium">{selectedTime}</span>.
+				{chinese ? "，" : "at"} <span class="font-medium">{selectedTime}</span>.
 			{:else}
-				Select a date and time for your meeting.
+				{chinese ? "选择会议日期和时间。" : "Select a date and time for your meeting."}
 			{/if}
 		</div>
 		<Button
@@ -64,7 +67,7 @@
 			class="w-full md:ms-auto md:w-auto"
 			variant="outline"
 		>
-			Continue
+			{chinese ? "继续" : "Continue"}
 		</Button>
 	</Card.Footer>
 </Card.Root>

@@ -2,23 +2,34 @@
 	import { Chat } from "@ai-sdk/svelte";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import { createChat } from "$lib/ai-sdk.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 	import type { UIMessage } from "ai";
 
-	const REASONING = `The user wants to know why the checkout deploy is slow, so I should start from the build log instead of guessing.
+	const REASONING = previewCopy(
+		`The user wants to know why the checkout deploy is slow, so I should start from the build log instead of guessing.
 
 The install and compile steps finish in under a minute. Image optimization takes almost four, and it runs on every deploy because the cache key includes the commit hash.
 
-Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.`;
+Keying the cache on the lockfile and the image directory should let most deploys skip that step entirely.`,
+		`用户想知道为什么结账服务部署这么慢。先检查构建日志，不凭感觉猜测。
+
+安装和编译不到一分钟就完成了，图片优化却要近四分钟。缓存键包含提交哈希，导致每次部署都要重新优化。
+
+改用锁文件和图片目录生成缓存键，大多数部署就能跳过这一步。`
+	);
 
 	const script = createChat()
-		.user("Why is the checkout deploy so slow?")
+		.user(previewCopy("Why is the checkout deploy so slow?", "为什么结账流程的部署这么慢？"))
 		.assistant(({ writer }) => {
 			writer.reasoning(REASONING, { delayMs: 60 });
 			writer.sleep(400);
 			writer.text(
-				"Image optimization is the bottleneck. It reruns on every deploy because the cache key includes the commit hash. Key it on the lockfile and the image directory instead."
+				previewCopy(
+					"Image optimization is the bottleneck. It reruns on every deploy because the cache key includes the commit hash. Key it on the lockfile and the image directory instead.",
+					"瓶颈在于图片优化。缓存键包含提交哈希，因此每次部署都会重新优化。建议改用锁文件和图片目录生成缓存键。"
+				)
 			);
 		});
 
@@ -74,7 +85,11 @@ Keying the cache on the lockfile and the image directory should let most deploys
 	>
 		<Trace.CollapsibleTrigger>
 			<Trace.Line status={running ? "running" : undefined}>
-				<Trace.Title>{running ? "Thinking" : "Thought"}</Trace.Title>
+				<Trace.Title
+					>{running
+						? previewCopy("Thinking", "正在思考")
+						: previewCopy("Thought", "思考完毕")}</Trace.Title
+				>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent class="whitespace-pre-wrap">
@@ -88,7 +103,7 @@ Keying the cache on the lockfile and the image directory should let most deploys
 		<Trace.Collapsible>
 			<Trace.CollapsibleTrigger>
 				<Trace.Line>
-					<Trace.Title>Thought for 12 seconds</Trace.Title>
+					<Trace.Title>{previewCopy("Thought for 12 seconds", "已思考 12 秒")}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent class="whitespace-pre-wrap">
@@ -133,7 +148,7 @@ Keying the cache on the lockfile and the image directory should let most deploys
 				disabled={busy}
 				onclick={handleClick}
 			>
-				{nextMessage ? "Send message" : "Reset"}
+				{nextMessage ? previewCopy("Send message", "发送消息") : previewCopy("Reset", "重置")}
 			</Button>
 		</div>
 	</div>

@@ -12,6 +12,19 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 
+	let {
+		toDo = "to do",
+		completedText = "completed",
+		replay = "Replay",
+		updatedTheTodoList = "Updated the todo list.",
+		readTheThemeFromACookie = "Read the theme from a cookie",
+		checkContrastOnTheCharts = "Check contrast on the charts",
+		addAToggleToTheSettings = "Add a toggle to the settings page",
+		addDarkModeToTheSettings = "Add dark mode to the settings page.",
+		addADarkVariantToThe = "Add a dark variant to the theme tokens",
+		darkModeIsInTheToggle = "Dark mode is in. The toggle is under Settings, Appearance.",
+	} = $props();
+
 	type ChatMessage = UIMessage<
 		unknown,
 		UIDataTypes,
@@ -33,12 +46,12 @@
 		{ type: "tool-writeTodos"; state: "input-available" }
 	>["input"]["todos"][number];
 
-	const TODOS = [
-		"Add a dark variant to the theme tokens",
-		"Read the theme from a cookie",
-		"Add a toggle to the settings page",
-		"Check contrast on the charts",
-	];
+	const TODOS = $derived([
+		addADarkVariantToThe,
+		readTheThemeFromACookie,
+		addAToggleToTheSettings,
+		checkContrastOnTheCharts,
+	]);
 
 	function todosAt(current: number) {
 		return TODOS.map(
@@ -50,26 +63,28 @@
 		);
 	}
 
-	const script = createChat<ChatMessage>()
-		.user("Add dark mode to the settings page.")
-		.assistant(({ writer }) => {
-			TODOS.forEach((_, index) => {
+	const script = $derived(
+		createChat<ChatMessage>()
+			.user(addDarkModeToTheSettings)
+			.assistant(({ writer }) => {
+				TODOS.forEach((_, index) => {
+					writer
+						.tool("writeTodos", { input: { todos: todosAt(index) } })
+						.output(updatedTheTodoList);
+					writer.sleep(1400);
+				});
 				writer
-					.tool("writeTodos", { input: { todos: todosAt(index) } })
-					.output("Updated the todo list.");
-				writer.sleep(1400);
-			});
-			writer
-				.tool("writeTodos", { input: { todos: todosAt(TODOS.length) } })
-				.output("Updated the todo list.");
-			writer.text("Dark mode is in. The toggle is under Settings, Appearance.");
-		});
+					.tool("writeTodos", { input: { todos: todosAt(TODOS.length) } })
+					.output(updatedTheTodoList);
+				writer.text(darkModeIsInTheToggle);
+			})
+	);
 
-	const transcript = script.get();
-	const [question] = script.get(1);
-	const transport = script.transport({ delayMs: 20 });
+	const transcript = $derived(script.get());
+	const [question] = $derived(script.get(1));
+	const transport = $derived(script.transport({ delayMs: 20 }));
 
-	const chat = new Chat<ChatMessage>({ messages: transcript, transport });
+	const chat = $derived(new Chat<ChatMessage>({ messages: transcript, transport }));
 	const busy = $derived(chat.status === "submitted" || chat.status === "streaming");
 </script>
 
@@ -99,7 +114,7 @@
 						<Trace.Icon>
 							<ListTodoIcon />
 						</Trace.Icon>
-						<Trace.Title>{pending.length} to do</Trace.Title>
+						<Trace.Title>{pending.length} {toDo}</Trace.Title>
 					</Trace.Line>
 				</Trace.CollapsibleTrigger>
 				<Trace.CollapsibleContent>
@@ -118,7 +133,7 @@
 						<Trace.Icon>
 							<ListChecksIcon />
 						</Trace.Icon>
-						<Trace.Title>{completed.length} completed</Trace.Title>
+						<Trace.Title>{completed.length} {completedText}</Trace.Title>
 					</Trace.Line>
 				</Trace.CollapsibleTrigger>
 				<Trace.CollapsibleContent>
@@ -172,7 +187,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

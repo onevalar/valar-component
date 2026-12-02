@@ -6,6 +6,10 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "折线图 · 标签" : "Line Chart - Label");
+	const locale = $derived(chinese ? "zh-CN" : "en-US");
+
 	const chartData = [
 		{ date: new Date("2024-01-01"), desktop: 186 },
 		{ date: new Date("2024-02-01"), desktop: 305 },
@@ -15,18 +19,22 @@
 		{ date: new Date("2024-06-01"), desktop: 214 },
 	];
 
-	const chartConfig = {
-		desktop: { label: "Desktop", color: "var(--chart-1)" },
-	} satisfies Chart.ChartConfig;
+	const chartConfig = $derived({
+		desktop: { label: chinese ? "桌面端" : "Desktop", color: "var(--chart-1)" },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Line Chart - Label</Card.Title>
-		<Card.Description>Showing total visitors for the last 6 months</Card.Description>
+		<Card.Title>{title}</Card.Title>
+		<Card.Description
+			>{chinese
+				? "最近 6 个月的访客总数"
+				: "Showing total visitors for the last 6 months"}</Card.Description
+		>
 	</Card.Header>
 	<Card.Content>
-		<Chart.Container config={chartConfig}>
+		<Chart.Container role="group" aria-label={title} config={chartConfig}>
 			<LineChart
 				points={{ r: 4 }}
 				labels={{ offset: 12 }}
@@ -37,7 +45,7 @@
 				series={[
 					{
 						key: "desktop",
-						label: "Desktop",
+						label: chartConfig.desktop.label,
 						color: chartConfig.desktop.color,
 					},
 				]}
@@ -50,14 +58,15 @@
 						},
 					},
 					xAxis: {
-						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short" }),
+						format: (v: Date) => v.toLocaleDateString(locale, { timeZone: "UTC", month: "short" }),
 					},
 				}}
 			>
 				{#snippet tooltip()}
 					<Chart.Tooltip
 						labelFormatter={(v: Date) => {
-							return v.toLocaleDateString("en-US", {
+							return v.toLocaleDateString(locale, {
+								timeZone: "UTC",
 								month: "long",
 							});
 						}}
@@ -71,10 +80,11 @@
 		<div class="flex w-full items-start gap-2 text-sm">
 			<div class="grid gap-2">
 				<div class="flex items-center gap-2 leading-none font-medium">
-					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
+					{chinese ? "本月增长 5.2%" : "Trending up by 5.2% this month"}
+					<TrendingUpIcon class="size-4" />
 				</div>
 				<div class="flex items-center gap-2 leading-none text-muted-foreground">
-					January - June 2024
+					{chinese ? "2024 年 1 月至 6 月" : "January - June 2024"}
 				</div>
 			</div>
 		</div>

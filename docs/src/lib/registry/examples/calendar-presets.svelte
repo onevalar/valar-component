@@ -4,13 +4,23 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 
-	const presets = [
-		{ label: "Today", value: 0 },
-		{ label: "Tomorrow", value: 1 },
-		{ label: "In 3 days", value: 3 },
-		{ label: "In a week", value: 7 },
-		{ label: "In 2 weeks", value: 14 },
-	];
+	const defaultCopy = {
+		locale: "en-US",
+		today: "Today",
+		tomorrow: "Tomorrow",
+		in3Days: "In 3 days",
+		inAWeek: "In a week",
+		in2Weeks: "In 2 weeks",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const presets = $derived([
+		{ label: copy.today, value: 0 },
+		{ label: copy.tomorrow, value: 1 },
+		{ label: copy.in3Days, value: 3 },
+		{ label: copy.inAWeek, value: 7 },
+		{ label: copy.in2Weeks, value: 14 },
+	]);
 
 	let value = $state<CalendarDate | undefined>(
 		new CalendarDate(today(getLocalTimeZone()).year, 2, 12)
@@ -21,6 +31,7 @@
 <Card.Root class="mx-auto w-fit max-w-[300px]" size="sm">
 	<Card.Content>
 		<Calendar
+			locale={copy.locale}
 			type="single"
 			bind:value
 			bind:placeholder

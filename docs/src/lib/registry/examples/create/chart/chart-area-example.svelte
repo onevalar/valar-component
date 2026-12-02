@@ -5,6 +5,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { monthTick, previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const areaChartData = [
@@ -18,7 +19,9 @@
 
 	const areaChartConfig = {
 		desktop: {
-			label: "Desktop",
+			get label() {
+				return previewCopy("Desktop", "桌面端");
+			},
 			color: "var(--chart-1)",
 		},
 	} satisfies Chart.ChartConfig;
@@ -27,8 +30,13 @@
 <Example title="Area Chart">
 	<Card.Root class="w-full">
 		<Card.Header>
-			<Card.Title>Area Chart</Card.Title>
-			<Card.Description>Showing total visitors for the last 6 months</Card.Description>
+			<Card.Title>{previewCopy("Area Chart", "面积图")}</Card.Title>
+			<Card.Description
+				>{previewCopy(
+					"Showing total visitors for the last 6 months",
+					"显示过去六个月的访客总数"
+				)}</Card.Description
+			>
 		</Card.Header>
 		<Card.Content>
 			<Chart.Container config={areaChartConfig}>
@@ -40,7 +48,7 @@
 					series={[
 						{
 							key: "desktop",
-							label: "Desktop",
+							label: areaChartConfig.desktop.label,
 							color: areaChartConfig.desktop.color,
 						},
 					]}
@@ -51,13 +59,16 @@
 							motion: "tween",
 						},
 						xAxis: {
-							format: (d) => d.slice(0, 3),
+							format: (d) => monthTick(d),
 							tickLength: 0,
 						},
 					}}
 				>
 					{#snippet tooltip()}
-						<Chart.Tooltip indicator="line" />
+						<Chart.Tooltip
+							labelFormatter={(month) => previewCopy(month, monthTick(month))}
+							indicator="line"
+						/>
 					{/snippet}
 				</AreaChart>
 			</Chart.Container>
@@ -66,7 +77,7 @@
 			<div class="flex w-full items-start gap-2">
 				<div class="grid gap-2">
 					<div class="flex items-center gap-2 leading-none font-medium">
-						Trending up by 5.2% this month
+						{previewCopy("Trending up by 5.2% this month", "本月增长 5.2%")}
 						<IconPlaceholder
 							lucide="TrendingUpIcon"
 							tabler="IconTrendingUp"
@@ -77,7 +88,7 @@
 						/>
 					</div>
 					<div class="flex items-center gap-2 leading-none text-muted-foreground">
-						January - June 2024
+						{previewCopy("January - June 2024", "2024 年 1 月至 6 月")}
 					</div>
 				</div>
 			</div>

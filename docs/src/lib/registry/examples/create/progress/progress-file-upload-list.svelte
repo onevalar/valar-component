@@ -1,35 +1,36 @@
 <script lang="ts">
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Progress } from "$lib/registry/ui/progress/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
-	const files = [
+	const files = $derived([
 		{
 			id: "1",
 			name: "document.pdf",
 			progress: 45,
-			timeRemaining: "2m 30s",
+			timeRemaining: previewCopy("2m 30s", "2分30秒"),
 		},
 		{
 			id: "2",
 			name: "presentation.pptx",
 			progress: 78,
-			timeRemaining: "45s",
+			timeRemaining: previewCopy("45s", "45秒"),
 		},
 		{
 			id: "3",
 			name: "spreadsheet.xlsx",
 			progress: 12,
-			timeRemaining: "5m 12s",
+			timeRemaining: previewCopy("5m 12s", "5分12秒"),
 		},
 		{
 			id: "4",
 			name: "image.jpg",
 			progress: 100,
-			timeRemaining: "Complete",
+			timeRemaining: previewCopy("Complete", "已完成"),
 		},
-	];
+	]);
 </script>
 
 <Example title="File Upload List">
@@ -50,7 +51,7 @@
 					<Item.Title class="inline">{file.name}</Item.Title>
 				</Item.Content>
 				<Item.Content>
-					<Progress value={file.progress} class="w-32" />
+					<Progress aria-label={file.name} value={file.progress} class="w-32" />
 				</Item.Content>
 				<Item.Actions class="w-16 justify-end">
 					<span class="text-sm text-muted-foreground">{file.timeRemaining}</span>

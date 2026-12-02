@@ -2,10 +2,11 @@
 	import { onDestroy } from "svelte";
 	import { Streamdown } from "svelte-streamdown";
 	import MarkdownCodeBlock from "$lib/components/code-block/markdown-code-block.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
-	const answer = `Wrap the input in a \`useDebounce\` hook:
+	const answer = `${previewCopy("Wrap the input in a `useDebounce` hook:", "用 `useDebounce` 钩子包装输入值：")}
 
 \`\`\`tsx
 export function useDebounce<T>(value: T, delay = 300) {
@@ -20,7 +21,7 @@ export function useDebounce<T>(value: T, delay = 300) {
 }
 \`\`\`
 
-Then install it:
+${previewCopy("Then install it:", "然后安装：")}
 
 \`\`\`bash
 pnpm --filter @valar/svelte-cli start add use-debounce
@@ -71,7 +72,7 @@ pnpm --filter @valar/svelte-cli start add use-debounce
 			disabled={position < answer.length}
 			onclick={replay}
 		>
-			Replay
+			{previewCopy("Replay", "重播")}
 		</Button>
 	</div>
 </Example>

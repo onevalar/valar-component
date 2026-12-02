@@ -1,19 +1,26 @@
 <script lang="ts">
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const SOURCES = [
 		{
-			title: "Caching build outputs | example.com",
+			title: previewCopy("Caching build outputs | example.com", "缓存构建产物 | example.com"),
 			href: "https://example.com/docs/caching",
 		},
 		{
-			title: "Image optimization reference | example.com",
+			title: previewCopy(
+				"Image optimization reference | example.com",
+				"图片优化参考 | example.com"
+			),
 			href: "https://example.com/docs/images",
 		},
 		{
-			title: "Deploy hooks and cache keys | example.com",
+			title: previewCopy(
+				"Deploy hooks and cache keys | example.com",
+				"部署钩子与缓存键 | example.com"
+			),
 			href: "https://example.com/docs/deploy-hooks",
 		},
 	];
@@ -23,7 +30,11 @@
 	<Trace.Collapsible class="max-w-md" open>
 		<Trace.CollapsibleTrigger>
 			<Trace.Line>
-				<Trace.Title>Used {SOURCES.length} sources</Trace.Title>
+				<Trace.Title
+					>{previewCopy("Used", "已使用")}
+					{SOURCES.length}
+					{previewCopy("sources", "个来源")}</Trace.Title
+				>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -42,7 +53,9 @@
 							</Trace.Icon>
 							<Trace.Title>
 								{source.title}
-								<span class="sr-only"> (opens in a new tab)</span>
+								<span class="sr-only">
+									{previewCopy("(opens in a new tab)", "（在新标签页中打开）")}</span
+								>
 							</Trace.Title>
 							<Trace.Icon>
 								<IconPlaceholder

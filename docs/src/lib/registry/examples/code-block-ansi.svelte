@@ -3,6 +3,13 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 
+	const defaultCopy = {
+		terminal: "Terminal",
+		copied: "Copied",
+		copy: "Copy",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const output = `$ pnpm test
 \x1b[32m✓\x1b[39m src/format.test.ts \x1b[2m(4 tests)\x1b[22m
 \x1b[32m✓\x1b[39m src/parse.test.ts \x1b[2m(7 tests)\x1b[22m
@@ -26,10 +33,10 @@ Tests  \x1b[31m1 failed\x1b[39m | \x1b[32m13 passed\x1b[39m (14)`;
 		<CodeBlock.Header>
 			<CodeBlock.Title>
 				<TerminalIcon />
-				Terminal
+				{copy.terminal}
 			</CodeBlock.Title>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={plain} />
+				<CodeBlock.CopyButton copiedLabel={copy.copied} copyLabel={copy.copy} value={plain} />
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content wrap>

@@ -3,12 +3,13 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Toggle } from "$lib/registry/ui/toggle/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="With Button Icon">
 	<div class="flex flex-col gap-4">
 		<div class="flex items-center gap-2">
-			<Button aria-label="Bold" variant="outline" size="icon-sm">
+			<Button aria-label={previewCopy("Bold", "粗体")} variant="outline" size="icon-sm">
 				<IconPlaceholder
 					lucide="BoldIcon"
 					tabler="IconBold"
@@ -17,7 +18,11 @@
 					remixicon="RiBold"
 				/>
 			</Button>
-			<Toggle variant="outline" aria-label="Toggle sm icon" size="sm">
+			<Toggle
+				variant="outline"
+				aria-label={previewCopy("Toggle sm icon", "小号图标切换按钮")}
+				size="sm"
+			>
 				<IconPlaceholder
 					lucide="BoldIcon"
 					tabler="IconBold"
@@ -28,7 +33,7 @@
 			</Toggle>
 		</div>
 		<div class="flex items-center gap-2">
-			<Button aria-label="Italic" variant="outline" size="icon">
+			<Button aria-label={previewCopy("Italic", "斜体")} variant="outline" size="icon">
 				<IconPlaceholder
 					lucide="ItalicIcon"
 					tabler="IconItalic"
@@ -37,7 +42,11 @@
 					remixicon="RiItalic"
 				/>
 			</Button>
-			<Toggle variant="outline" aria-label="Toggle default icon" size="default">
+			<Toggle
+				variant="outline"
+				aria-label={previewCopy("Toggle default icon", "默认图标切换按钮")}
+				size="default"
+			>
 				<IconPlaceholder
 					lucide="ItalicIcon"
 					tabler="IconItalic"
@@ -48,7 +57,7 @@
 			</Toggle>
 		</div>
 		<div class="flex items-center gap-2">
-			<Button aria-label="Underline" variant="outline" size="icon-lg">
+			<Button aria-label={previewCopy("Underline", "下划线")} variant="outline" size="icon-lg">
 				<IconPlaceholder
 					lucide="UnderlineIcon"
 					tabler="IconUnderline"
@@ -57,7 +66,11 @@
 					remixicon="RiUnderline"
 				/>
 			</Button>
-			<Toggle variant="outline" aria-label="Toggle lg icon" size="lg">
+			<Toggle
+				variant="outline"
+				aria-label={previewCopy("Toggle lg icon", "大号图标切换按钮")}
+				size="lg"
+			>
 				<IconPlaceholder
 					lucide="UnderlineIcon"
 					tabler="IconUnderline"

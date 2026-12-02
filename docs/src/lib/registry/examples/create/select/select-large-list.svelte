@@ -1,17 +1,19 @@
 <script lang="ts">
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
-	const items = [
+	const items = $derived([
 		...Array.from({ length: 100 }).map((_, i) => ({
-			label: `Item ${i}`,
+			label: previewCopy(`Item ${i}`, `选项 ${i}`),
 			value: `item-${i}`,
 		})),
-	];
+	]);
 
 	let selectedValue = $state<string | undefined>(undefined);
 	const selectedLabel = $derived(
-		items.find((item) => item.value === selectedValue)?.label ?? "Select an item"
+		items.find((item) => item.value === selectedValue)?.label ??
+			previewCopy("Select an item", "选择一项")
 	);
 </script>
 

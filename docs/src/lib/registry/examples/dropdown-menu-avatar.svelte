@@ -6,12 +6,21 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	const defaultCopy = {
+		openMenu: "Open account menu",
+		account: "Account",
+		billing: "Billing",
+		notifications: "Notifications",
+		signOut: "Sign Out",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
-			<Button {...props} variant="ghost" size="icon">
+			<Button {...props} variant="ghost" size="icon" aria-label={copy.openMenu}>
 				<Avatar.Root>
 					<Avatar.Image src="/favicon.svg" alt="Valar" />
 					<Avatar.Fallback>LR</Avatar.Fallback>
@@ -23,21 +32,21 @@
 		<DropdownMenu.Group>
 			<DropdownMenu.Item>
 				<BadgeCheckIcon />
-				Account
+				{copy.account}
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
 				<CreditCardIcon />
-				Billing
+				{copy.billing}
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
 				<BellIcon />
-				Notifications
+				{copy.notifications}
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Item>
 			<LogOutIcon />
-			Sign Out
+			{copy.signOut}
 		</DropdownMenu.Item>
 	</DropdownMenu.Content>
 </DropdownMenu.Root>

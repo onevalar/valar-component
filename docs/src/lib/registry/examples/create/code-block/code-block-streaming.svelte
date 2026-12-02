@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from "svelte";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -134,6 +135,8 @@ export async function POST(request: Request) {
 							<CodeBlock.Title>{block.title}</CodeBlock.Title>
 							<CodeBlock.Actions>
 								<CodeBlock.CopyButton
+									copyLabel={previewCopy("Copy", "复制")}
+									copiedLabel={previewCopy("Copied", "已复制")}
 									value={stream.text}
 									disabled={stream.code.length < block.code.length}
 								/>
@@ -155,7 +158,7 @@ export async function POST(request: Request) {
 			disabled={position < streamedLength}
 			onclick={replay}
 		>
-			Replay
+			{previewCopy("Replay", "重播")}
 		</Button>
 	</div>
 </Example>

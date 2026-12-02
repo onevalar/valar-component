@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -7,7 +8,7 @@
 <Example title="As Link">
 	<div class="flex flex-wrap gap-2">
 		<Badge href="#/">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowUpRightIcon"
 				tabler="IconArrowUpRight"
@@ -18,7 +19,7 @@
 			/>
 		</Badge>
 		<Badge variant="secondary" href="#/">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowUpRightIcon"
 				tabler="IconArrowUpRight"
@@ -29,7 +30,7 @@
 			/>
 		</Badge>
 		<Badge variant="destructive" href="#/">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowUpRightIcon"
 				tabler="IconArrowUpRight"
@@ -40,7 +41,7 @@
 			/>
 		</Badge>
 		<Badge variant="outline" href="#/">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowUpRightIcon"
 				tabler="IconArrowUpRight"
@@ -51,7 +52,7 @@
 			/>
 		</Badge>
 		<Badge variant="ghost" href="#/">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowUpRightIcon"
 				tabler="IconArrowUpRight"
@@ -62,7 +63,7 @@
 			/>
 		</Badge>
 		<Badge variant="link" href="#/">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowUpRightIcon"
 				tabler="IconArrowUpRight"

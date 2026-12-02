@@ -3,13 +3,16 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const radialChartData = [{ browser: "safari", visitors: 1260, fill: "var(--color-safari)" }];
 
 	const radialChartConfig = {
 		visitors: {
-			label: "Visitors",
+			get label() {
+				return previewCopy("Visitors", "访客");
+			},
 		},
 		safari: {
 			label: "Safari",
@@ -21,8 +24,10 @@
 <Example title="Radial Chart">
 	<Card.Root class="w-full">
 		<Card.Header>
-			<Card.Title>Radial Chart - Shape</Card.Title>
-			<Card.Description>January - June 2024</Card.Description>
+			<Card.Title>{previewCopy("Radial Chart - Shape", "径向图 · 自定义形状")}</Card.Title>
+			<Card.Description
+				>{previewCopy("January - June 2024", "2024 年 1 月至 6 月")}</Card.Description
+			>
 		</Card.Header>
 		<Card.Content class="flex-1 pb-0">
 			<Chart.Container config={radialChartConfig} class="mx-auto aspect-square max-h-[210px]">
@@ -59,7 +64,7 @@
 							dy={3}
 						/>
 						<Text
-							value="Visitors"
+							value={radialChartConfig.visitors.label}
 							textAnchor="middle"
 							verticalAnchor="middle"
 							class="fill-muted-foreground!"
@@ -71,7 +76,7 @@
 		</Card.Content>
 		<Card.Footer class="flex-col gap-2">
 			<div class="flex items-center gap-2 leading-none font-medium">
-				Trending up by 5.2% this month
+				{previewCopy("Trending up by 5.2% this month", "本月增长 5.2%")}
 				<IconPlaceholder
 					lucide="TrendingUpIcon"
 					tabler="IconTrendingUp"
@@ -82,7 +87,7 @@
 				/>
 			</div>
 			<div class="leading-none text-muted-foreground">
-				Showing total visitors for the last 6 months
+				{previewCopy("Showing total visitors for the last 6 months", "显示过去六个月的访客总数")}
 			</div>
 		</Card.Footer>
 	</Card.Root>

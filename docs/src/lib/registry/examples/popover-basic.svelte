@@ -1,16 +1,22 @@
 <script lang="ts">
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+
+	let {
+		dimensions = "Dimensions",
+		openPopover = "Open Popover",
+		setTheDimensionsForTheLayer = "Set the dimensions for the layer.",
+	} = $props();
 </script>
 
 <Popover.Root>
 	<Popover.Trigger class={buttonVariants({ variant: "outline", class: "w-fit" })}
-		>Open Popover</Popover.Trigger
+		>{openPopover}</Popover.Trigger
 	>
 	<Popover.Content align="start">
 		<Popover.Header>
-			<Popover.Title>Dimensions</Popover.Title>
-			<Popover.Description>Set the dimensions for the layer.</Popover.Description>
+			<Popover.Title>{dimensions}</Popover.Title>
+			<Popover.Description>{setTheDimensionsForTheLayer}</Popover.Description>
 		</Popover.Header>
 	</Popover.Content>
 </Popover.Root>

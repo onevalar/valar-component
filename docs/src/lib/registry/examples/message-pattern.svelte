@@ -12,13 +12,18 @@
 	import Markdown from "$lib/components/markdown/markdown.svelte";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const reply = `Install Dialog, then open it from the gear button in \`site-header.tsx\`.
+	let {
+		copyText = "Copy",
+		edit = "Edit",
+		retry = "Retry",
+		copiedText = "Copied",
+		badResponse = "Bad response",
+		goodResponse = "Good response",
+		howDoIAddASettings = "How do I add a settings dialog? It should open from the gear icon in the header.",
+		installDialogThenOpenItFrom = "Install Dialog, then open it from the gear button in `site-header.tsx`.\n\n```bash\npnpm --filter @valar/svelte-cli start add dialog\n```\n\nWrap the button in a `DialogTrigger` and put the settings form in `DialogContent`. Focus moves into the dialog when it opens, and **Esc** closes it.",
+	} = $props();
 
-\`\`\`bash
-pnpm --filter @valar/svelte-cli start add dialog
-\`\`\`
-
-Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogContent\`. Focus moves into the dialog when it opens, and **Esc** closes it.`;
+	const reply = $derived(installDialogThenOpenItFrom);
 
 	let copied = $state(false);
 	let feedback = $state<"like" | "dislike" | null>(null);
@@ -90,12 +95,12 @@ Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogCont
 		<Message.Content class="gap-2">
 			<Bubble.Root align="end" variant="muted">
 				<Bubble.Content>
-					How do I add a settings dialog? It should open from the gear icon in the header.
+					{howDoIAddASettings}
 				</Bubble.Content>
 			</Bubble.Root>
 			<Message.Footer>
-				{@render messageAction("Copy", copyIcon)}
-				{@render messageAction("Edit", editIcon)}
+				{@render messageAction(copyText, copyIcon)}
+				{@render messageAction(edit, editIcon)}
 			</Message.Footer>
 		</Message.Content>
 	</Message.Root>
@@ -103,20 +108,20 @@ Wrap the button in a \`DialogTrigger\` and put the settings form in \`DialogCont
 		<Message.Content class="gap-2">
 			<Markdown content={reply} />
 			<Message.Footer class="px-0">
-				{@render messageAction(copied ? "Copied" : "Copy", copyStateIcon, copy)}
+				{@render messageAction(copied ? copiedText : copyText, copyStateIcon, copy)}
 				{@render messageAction(
-					"Good response",
+					goodResponse,
 					likeIcon,
 					() => (feedback = feedback === "like" ? null : "like"),
 					feedback === "like"
 				)}
 				{@render messageAction(
-					"Bad response",
+					badResponse,
 					dislikeIcon,
 					() => (feedback = feedback === "dislike" ? null : "dislike"),
 					feedback === "dislike"
 				)}
-				{@render messageAction("Retry", retryIcon)}
+				{@render messageAction(retry, retryIcon)}
 			</Message.Footer>
 		</Message.Content>
 	</Message.Root>

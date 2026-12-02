@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -8,19 +9,19 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" class="w-fit" {...props}>Open</Button>
+				<Button variant="outline" class="w-fit" {...props}>{previewCopy("Open", "打开")}</Button>
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content>
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>My Account</DropdownMenu.Label>
-				<DropdownMenu.Item>Profile</DropdownMenu.Item>
-				<DropdownMenu.Item>Billing</DropdownMenu.Item>
-				<DropdownMenu.Item>Settings</DropdownMenu.Item>
+				<DropdownMenu.Label>{previewCopy("My Account", "我的账户")}</DropdownMenu.Label>
+				<DropdownMenu.Item>{previewCopy("Profile", "个人资料")}</DropdownMenu.Item>
+				<DropdownMenu.Item>{previewCopy("Billing", "账单")}</DropdownMenu.Item>
+				<DropdownMenu.Item>{previewCopy("Settings", "设置")}</DropdownMenu.Item>
 			</DropdownMenu.Group>
 			<DropdownMenu.Separator />
 			<DropdownMenu.Item>GitHub</DropdownMenu.Item>
-			<DropdownMenu.Item>Support</DropdownMenu.Item>
+			<DropdownMenu.Item>{previewCopy("Support", "支持")}</DropdownMenu.Item>
 			<DropdownMenu.Item disabled>API</DropdownMenu.Item>
 		</DropdownMenu.Content>
 	</DropdownMenu.Root>

@@ -6,19 +6,27 @@
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let voiceEnabled = $state(false);
 </script>
 
 <ButtonGroup.Root class="[--radius:9999rem]">
 	<ButtonGroup.Root>
-		<Button aria-label="Add" variant="outline" size="icon">
+		<Button aria-label={chinese ? "添加" : "Add"} variant="outline" size="icon">
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>
 	<ButtonGroup.Root>
 		<InputGroup.Root>
 			<InputGroup.Input
-				placeholder={voiceEnabled ? "Record and send audio..." : "Send a message..."}
+				placeholder={voiceEnabled
+					? chinese
+						? "录制并发送音频…"
+						: "Record and send audio..."
+					: chinese
+						? "发送消息…"
+						: "Send a message..."}
 				disabled={voiceEnabled}
 			/>
 			<InputGroup.Addon align="inline-end">
@@ -37,7 +45,7 @@
 							</InputGroup.Button>
 						{/snippet}
 					</Tooltip.Trigger>
-					<Tooltip.Content>Voice Mode</Tooltip.Content>
+					<Tooltip.Content>{chinese ? "语音模式" : "Voice Mode"}</Tooltip.Content>
 				</Tooltip.Root>
 			</InputGroup.Addon>
 		</InputGroup.Root>

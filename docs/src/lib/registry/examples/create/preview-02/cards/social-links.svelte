@@ -3,17 +3,20 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Social Links</Card.Title>
+		<Card.Title>{previewCopy("Social Links", "社交链接")}</Card.Title>
 	</Card.Header>
 	<Card.Content>
 		<Field.Group>
 			<Field.Field>
-				<Field.Label for="spotify-url">Spotify Artist URL</Field.Label>
+				<Field.Label for="spotify-url"
+					>{previewCopy("Spotify Artist URL", "Spotify 艺术家主页链接")}</Field.Label
+				>
 				<InputGroup.Root>
 					<InputGroup.Addon>
 						<IconPlaceholder
@@ -28,7 +31,9 @@
 				</InputGroup.Root>
 			</Field.Field>
 			<Field.Field>
-				<Field.Label for="instagram-handle">Instagram Handle</Field.Label>
+				<Field.Label for="instagram-handle"
+					>{previewCopy("Instagram Handle", "Instagram 用户名")}</Field.Label
+				>
 				<InputGroup.Root>
 					<InputGroup.Addon>
 						<IconPlaceholder
@@ -43,7 +48,9 @@
 				</InputGroup.Root>
 			</Field.Field>
 			<Field.Field>
-				<Field.Label for="soundcloud-url">SoundCloud URL</Field.Label>
+				<Field.Label for="soundcloud-url"
+					>{previewCopy("SoundCloud URL", "SoundCloud 链接")}</Field.Label
+				>
 				<InputGroup.Root>
 					<InputGroup.Addon>
 						<IconPlaceholder
@@ -58,7 +65,7 @@
 				</InputGroup.Root>
 			</Field.Field>
 			<Field.Field>
-				<Field.Label for="website-url">Website</Field.Label>
+				<Field.Label for="website-url">{previewCopy("Website", "网站")}</Field.Label>
 				<InputGroup.Root>
 					<InputGroup.Addon>
 						<IconPlaceholder
@@ -75,7 +82,7 @@
 		</Field.Group>
 	</Card.Content>
 	<Card.Footer class="justify-end gap-2">
-		<Button variant="secondary">Discard</Button>
-		<Button>Save Changes</Button>
+		<Button variant="secondary">{previewCopy("Discard", "放弃更改")}</Button>
+		<Button>{previewCopy("Save Changes", "保存更改")}</Button>
 	</Card.Footer>
 </Card.Root>

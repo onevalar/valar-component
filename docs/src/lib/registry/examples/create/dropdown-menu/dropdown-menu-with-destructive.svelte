@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -9,7 +10,7 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" class="w-fit" {...props}>Actions</Button>
+				<Button variant="outline" class="w-fit" {...props}>{previewCopy("Actions", "操作")}</Button>
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content>
@@ -21,7 +22,7 @@
 					phosphor="PencilIcon"
 					remixicon="RiPencilLine"
 				/>
-				Edit
+				{previewCopy("Edit", "编辑")}
 			</DropdownMenu.Item>
 			<DropdownMenu.Item>
 				<IconPlaceholder
@@ -31,7 +32,7 @@
 					phosphor="ShareIcon"
 					remixicon="RiShareLine"
 				/>
-				Share
+				{previewCopy("Share", "分享")}
 			</DropdownMenu.Item>
 			<DropdownMenu.Separator />
 			<DropdownMenu.Item>
@@ -42,7 +43,7 @@
 					phosphor="ArchiveIcon"
 					remixicon="RiArchiveLine"
 				/>
-				Archive
+				{previewCopy("Archive", "归档")}
 			</DropdownMenu.Item>
 			<DropdownMenu.Item variant="destructive">
 				<IconPlaceholder
@@ -52,7 +53,7 @@
 					phosphor="TrashIcon"
 					remixicon="RiDeleteBinLine"
 				/>
-				Delete
+				{previewCopy("Delete", "删除")}
 			</DropdownMenu.Item>
 		</DropdownMenu.Content>
 	</DropdownMenu.Root>

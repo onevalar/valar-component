@@ -1,6 +1,7 @@
 <script lang="ts">
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
@@ -9,8 +10,19 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { DynamicToolUIPart, UIMessage } from "ai";
 
+	let {
+		failedToRun = "Failed to run",
+		ran = "Ran",
+		denied = "Denied",
+		running = "Running",
+		sendMessage = "Send message",
+		reset = "Reset",
+		whichPackageManagersAreInstalled = "Which package managers are installed?",
+		node24AndNpm11 = "Node 24 and npm 11 are installed. pnpm is not.",
+	} = $props();
+
 	const script = createChat()
-		.user("Which package managers are installed?")
+		.user(untrack(() => whichPackageManagersAreInstalled))
 		.assistant(({ writer }) => {
 			writer
 				.tool("runCommand", {
@@ -33,7 +45,7 @@
 				})
 				.sleep(900)
 				.error("command not found: pnpm");
-			writer.text("Node 24 and npm 11 are installed. pnpm is not.");
+			writer.text(node24AndNpm11);
 		});
 
 	const initialMessages = script.get(0);
@@ -77,7 +89,7 @@
 						<TerminalIcon />
 					</Trace.Icon>
 					<Trace.Title>
-						{failed ? "Failed to run" : "Ran"}
+						{failed ? failedToRun : ran}
 						{command}
 					</Trace.Title>
 				</Trace.Line>
@@ -97,7 +109,7 @@
 			<Trace.Icon>
 				<TerminalIcon />
 			</Trace.Icon>
-			<Trace.Title>Denied {command}</Trace.Title>
+			<Trace.Title>{denied} {command}</Trace.Title>
 		</Trace.Line>
 	{:else}
 		<Trace.Line status={live ? "running" : "error"}>
@@ -105,7 +117,7 @@
 				<TerminalIcon />
 			</Trace.Icon>
 			<Trace.Title>
-				{live ? "Running" : "Failed to run"}
+				{live ? running : failedToRun}
 				{command}
 			</Trace.Title>
 		</Trace.Line>
@@ -160,7 +172,7 @@
 				}
 			}}
 		>
-			{nextMessage ? "Send message" : "Reset"}
+			{nextMessage ? sendMessage : reset}
 		</Button>
 	{/if}
 </div>

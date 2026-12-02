@@ -1,6 +1,12 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 
+	const defaultCopy = {
+		copied: "Copied",
+		copy: "Copy",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const patch = ` export function Greeting({ name }: { name: string }) {
 -  return <p>Hello, {name}</p>
 +  return <p className="text-sm text-muted-foreground">
@@ -26,7 +32,7 @@
 		<CodeBlock.Header>
 			<CodeBlock.Title>components/greeting.tsx</CodeBlock.Title>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={patch} />
+				<CodeBlock.CopyButton copiedLabel={copy.copied} copyLabel={copy.copy} value={patch} />
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content>

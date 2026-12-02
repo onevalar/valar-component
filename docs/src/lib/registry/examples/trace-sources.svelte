@@ -3,9 +3,17 @@
 	import GlobeIcon from "@lucide/svelte/icons/globe";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
-	const sources = [
+	let {
+		used = "Used",
+		sourcesLabel = "sources",
+		opensInANewTab = "(opens in a new tab)",
+		installAstroDocsAstroBuild = "Install Astro | docs.astro.build",
+		settingsMinimumreleaseagePnpmIo = "Settings: minimumReleaseAge | pnpm.io",
+	} = $props();
+
+	const sources = $derived([
 		{
-			title: "Install Astro | docs.astro.build",
+			title: installAstroDocsAstroBuild,
 			href: "https://docs.astro.build/en/install-and-setup/",
 		},
 		{
@@ -13,10 +21,10 @@
 			href: "https://www.npmjs.com/package/create-astro",
 		},
 		{
-			title: "Settings: minimumReleaseAge | pnpm.io",
+			title: settingsMinimumreleaseagePnpmIo,
 			href: "https://pnpm.io/settings#minimumreleaseage",
 		},
-	];
+	]);
 </script>
 
 <div class="w-full max-w-sm">
@@ -26,7 +34,7 @@
 				<Trace.Icon>
 					<GlobeIcon />
 				</Trace.Icon>
-				<Trace.Title>Used {sources.length} sources</Trace.Title>
+				<Trace.Title>{used} {sources.length} {sourcesLabel}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -39,7 +47,7 @@
 							</Trace.Icon>
 							<Trace.Title>
 								{source.title}
-								<span class="sr-only"> (opens in a new tab)</span>
+								<span class="sr-only"> {opensInANewTab}</span>
 							</Trace.Title>
 							<Trace.Icon>
 								<ArrowUpRightIcon />

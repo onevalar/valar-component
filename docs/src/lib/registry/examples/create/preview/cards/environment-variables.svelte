@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
 	const envVars = [
@@ -11,8 +12,10 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Environment Variables</Card.Title>
-		<Card.Description>Production · 8 variables</Card.Description>
+		<Card.Title>{previewCopy("Environment Variables", "环境变量")}</Card.Title>
+		<Card.Description
+			>{previewCopy("Production · 8 variables", "生产环境 · 8 个变量")}</Card.Description
+		>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-2">
 		{#each envVars as env, index (index)}
@@ -27,7 +30,7 @@
 		{/each}
 	</Card.Content>
 	<Card.Footer>
-		<Button variant="outline">Edit</Button>
-		<Button class="ml-auto">Deploy</Button>
+		<Button variant="outline">{previewCopy("Edit", "编辑")}</Button>
+		<Button class="ml-auto">{previewCopy("Deploy", "部署")}</Button>
 	</Card.Footer>
 </Card.Root>

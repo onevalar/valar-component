@@ -3,6 +3,7 @@
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -12,10 +13,20 @@
 		<Message.Root align="end">
 			<Message.Content>
 				<Bubble.Root>
-					<Bubble.Content>What is the status of the deployment?</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"What is the status of the deployment?",
+							"部署进展如何？"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 				<Message.Footer>
-					<Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
+					<Button
+						variant="ghost"
+						size="icon"
+						aria-label={previewCopy("Copy", "复制")}
+						title={previewCopy("Copy", "复制")}
+					>
 						<IconPlaceholder
 							lucide="CopyIcon"
 							tabler="IconCopy"
@@ -24,7 +35,12 @@
 							remixicon="RiFileCopyLine"
 						/>
 					</Button>
-					<Button variant="ghost" size="icon" aria-label="Retry" title="Retry">
+					<Button
+						variant="ghost"
+						size="icon"
+						aria-label={previewCopy("Retry", "重试")}
+						title={previewCopy("Retry", "重试")}
+					>
 						<IconPlaceholder
 							lucide="RefreshCcwIcon"
 							tabler="IconRefresh"
@@ -46,12 +62,19 @@
 			<Message.Content>
 				<Bubble.Root variant="muted">
 					<Bubble.Content>
-						The install failure is coming from the workspace package. I can open the exact log line
-						or retry the deployment.
+						{previewCopy(
+							"The install failure is coming from the workspace package. I can open the exact log line or retry the deployment.",
+							"安装失败的问题出在工作区依赖包上。我可以打开对应的日志行，或重试部署。"
+						)}
 					</Bubble.Content>
 				</Bubble.Root>
 				<Message.Footer>
-					<Button variant="ghost" size="icon" aria-label="Copy" title="Copy">
+					<Button
+						variant="ghost"
+						size="icon"
+						aria-label={previewCopy("Copy", "复制")}
+						title={previewCopy("Copy", "复制")}
+					>
 						<IconPlaceholder
 							lucide="CopyIcon"
 							tabler="IconCopy"
@@ -60,7 +83,12 @@
 							remixicon="RiFileCopyLine"
 						/>
 					</Button>
-					<Button variant="ghost" size="icon" aria-label="Like: thumbs up" title="Like: thumbs up">
+					<Button
+						variant="ghost"
+						size="icon"
+						aria-label={previewCopy("Like: thumbs up", "赞同")}
+						title={previewCopy("Like: thumbs up", "赞同")}
+					>
 						<IconPlaceholder
 							lucide="ThumbsUpIcon"
 							tabler="IconThumbUp"
@@ -72,8 +100,8 @@
 					<Button
 						variant="ghost"
 						size="icon"
-						aria-label="Like: thumbs down"
-						title="Like: thumbs down"
+						aria-label={previewCopy("Like: thumbs down", "不赞同")}
+						title={previewCopy("Like: thumbs down", "不赞同")}
 					>
 						<IconPlaceholder
 							lucide="ThumbsDownIcon"
@@ -89,11 +117,18 @@
 		<Message.Root align="end">
 			<Message.Content>
 				<Bubble.Root>
-					<Bubble.Content>Okay drop me a link. I'll check it out.</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"Okay drop me a link. I'll check it out.",
+							"好，把链接发给我，我来看看。"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 				<Message.Footer class="gap-2">
-					<span class="font-normal text-destructive">Failed to send</span>
-					<Button variant="secondary" size="xs">Retry</Button>
+					<span class="font-normal text-destructive"
+						>{previewCopy("Failed to send", "发送失败")}</span
+					>
+					<Button variant="secondary" size="xs">{previewCopy("Retry", "重试")}</Button>
 				</Message.Footer>
 			</Message.Content>
 		</Message.Root>

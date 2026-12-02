@@ -18,101 +18,104 @@
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 
-	const SAMPLE_DATA = {
+	let { chinese = false }: { chinese?: boolean } = $props();
+
+	const SAMPLE_DATA = $derived({
 		mentionable: [
 			{
 				type: "page",
-				title: "Meeting Notes",
+				title: chinese ? "会议记录" : "Meeting Notes",
 				image: "📝",
 			},
 			{
 				type: "page",
-				title: "Project Dashboard",
+				title: chinese ? "项目概览" : "Project Dashboard",
 				image: "📊",
 			},
 			{
 				type: "page",
-				title: "Ideas & Brainstorming",
+				title: chinese ? "点子与头脑风暴" : "Ideas & Brainstorming",
 				image: "💡",
 			},
 			{
 				type: "page",
-				title: "Calendar & Events",
+				title: chinese ? "日历与活动" : "Calendar & Events",
 				image: "📅",
 			},
 			{
 				type: "page",
-				title: "Documentation",
+				title: chinese ? "文档" : "Documentation",
 				image: "📚",
 			},
 			{
 				type: "page",
-				title: "Goals & Objectives",
+				title: chinese ? "目标" : "Goals & Objectives",
 				image: "🎯",
 			},
 			{
 				type: "page",
-				title: "Budget Planning",
+				title: chinese ? "预算规划" : "Budget Planning",
 				image: "💰",
 			},
 			{
 				type: "page",
-				title: "Team Directory",
+				title: chinese ? "团队目录" : "Team Directory",
 				image: "👥",
 			},
 			{
 				type: "page",
-				title: "Technical Specs",
+				title: chinese ? "技术规范" : "Technical Specs",
 				image: "🔧",
 			},
 			{
 				type: "page",
-				title: "Analytics Report",
+				title: chinese ? "分析报告" : "Analytics Report",
 				image: "📈",
 			},
 			{
 				type: "user",
 				title: "Valar",
 				image: "/favicon.svg",
-				workspace: "Workspace",
+				workspace: chinese ? "工作区" : "Workspace",
 			},
 			{
 				type: "user",
 				title: "maxleiter",
 				image: "https://github.com/maxleiter.png",
-				workspace: "Workspace",
+				workspace: chinese ? "工作区" : "Workspace",
 			},
 			{
 				type: "user",
 				title: "evilrabbit",
 				image: "https://github.com/evilrabbit.png",
-				workspace: "Workspace",
+				workspace: chinese ? "工作区" : "Workspace",
 			},
 		],
 		models: [
 			{
-				name: "Auto",
+				name: chinese ? "自动" : "Auto",
 			},
 			{
-				name: "Agent Mode",
+				name: chinese ? "智能体模式" : "Agent Mode",
 				badge: "Beta",
 			},
 			{
-				name: "Plan Mode",
+				name: chinese ? "计划模式" : "Plan Mode",
 			},
 		],
-	};
+	});
 
-	let mentions = $state<string[]>([]);
+	let mentions = $state<number[]>([]);
 	let mentionPopoverOpen = $state(false);
 	let modelPopoverOpen = $state(false);
-	let selectedModel = $state(SAMPLE_DATA.models[0]);
+	let modelIndex = $state(0);
+	const selectedModel = $derived(SAMPLE_DATA.models[modelIndex]);
 	let scopeMenuOpen = $state(false);
 
-	const grouped = $derived(() => {
+	const grouped = $derived.by(() => {
 		return SAMPLE_DATA.mentionable.reduce(
-			(acc, item) => {
-				const isAvailable = !mentions.includes(item.title);
+			(acc, item, index) => {
+				const isAvailable = !mentions.includes(index);
 
 				if (isAvailable) {
 					if (!acc[item.type]) {
@@ -144,9 +147,12 @@
 
 <form class="[--radius:1.2rem]">
 	<Field.Group>
-		<Field.Label for="notion-prompt" class="sr-only">Prompt</Field.Label>
+		<Field.Label for="notion-prompt" class="sr-only">{chinese ? "提示词" : "Prompt"}</Field.Label>
 		<InputGroup.Root>
-			<InputGroup.Textarea id="notion-prompt" placeholder="Ask, search, or make anything..." />
+			<InputGroup.Textarea
+				id="notion-prompt"
+				placeholder={chinese ? "提问、搜索或创作…" : "Ask, search, or make anything..."}
+			/>
 			<InputGroup.Addon align="block-start">
 				<Popover.Root bind:open={mentionPopoverOpen}>
 					<Tooltip.Root>
@@ -161,26 +167,38 @@
 											class="transition-transform"
 										>
 											<AtIcon />
-											{!hasMentions && "Add context"}
+											{!hasMentions && (chinese ? "添加上下文" : "Add context")}
 										</InputGroup.Button>
 									{/snippet}
 								</Popover.Trigger>
 							{/snippet}
 						</Tooltip.Trigger>
-						<Tooltip.Content>Mention a person, page, or date</Tooltip.Content>
+						<Tooltip.Content
+							>{chinese
+								? "提及人员、页面或日期"
+								: "Mention a person, page, or date"}</Tooltip.Content
+						>
 					</Tooltip.Root>
 					<Popover.Content class="p-0 [--radius:1.2rem]" align="start">
 						<Command.Root>
-							<Command.Input placeholder="Search pages..." />
+							<Command.Input placeholder={chinese ? "搜索页面…" : "Search pages..."} />
 							<Command.List>
-								<Command.Empty>No pages found</Command.Empty>
+								<Command.Empty>{chinese ? "未找到页面" : "No pages found"}</Command.Empty>
 								{#each Object.entries(grouped) as [type, items] (type)}
-									<Command.Group heading={type === "page" ? "Pages" : "Users"}>
+									<Command.Group
+										heading={type === "page"
+											? chinese
+												? "页面"
+												: "Pages"
+											: chinese
+												? "用户"
+												: "Users"}
+									>
 										{#each items as item (item.title)}
 											<Command.Item
 												value={item.title}
 												onSelect={() => {
-													mentions = [...mentions, item];
+													mentions = [...mentions, SAMPLE_DATA.mentionable.indexOf(item)];
 													mentionPopoverOpen = false;
 												}}
 											>
@@ -196,7 +214,7 @@
 				</Popover.Root>
 				<div class="-m-1.5 no-scrollbar flex gap-1 overflow-y-auto p-1.5">
 					{#each mentions as mention (mention)}
-						{@const item = SAMPLE_DATA.mentionable.find((item) => item.title === mention)}
+						{@const item = SAMPLE_DATA.mentionable[mention]}
 						{#if item}
 							<InputGroup.Button
 								size="sm"
@@ -218,12 +236,16 @@
 				<Tooltip.Root>
 					<Tooltip.Trigger>
 						{#snippet child({ props })}
-							<InputGroup.Button {...props} size="icon-sm" aria-label="Attach file">
+							<InputGroup.Button
+								{...props}
+								size="icon-sm"
+								aria-label={chinese ? "添加附件" : "Attach file"}
+							>
 								<PaperclipIcon />
 							</InputGroup.Button>
 						{/snippet}
 					</Tooltip.Trigger>
-					<Tooltip.Content>Attach file</Tooltip.Content>
+					<Tooltip.Content>{chinese ? "添加附件" : "Attach file"}</Tooltip.Content>
 				</Tooltip.Root>
 				<DropdownMenu.Root bind:open={modelPopoverOpen}>
 					<Tooltip.Root>
@@ -238,19 +260,19 @@
 								</DropdownMenu.Trigger>
 							{/snippet}
 						</Tooltip.Trigger>
-						<Tooltip.Content>Select AI model</Tooltip.Content>
+						<Tooltip.Content>{chinese ? "选择 AI 模型" : "Select AI model"}</Tooltip.Content>
 					</Tooltip.Root>
 					<DropdownMenu.Content side="top" align="start" class="[--radius:1rem]">
 						<DropdownMenu.Group class="w-42">
 							<DropdownMenu.Label class="text-xs text-muted-foreground">
-								Select Agent Mode
+								{chinese ? "选择智能体模式" : "Select Agent Mode"}
 							</DropdownMenu.Label>
-							{#each SAMPLE_DATA.models as model (model.name)}
+							{#each SAMPLE_DATA.models as model, index (model.name)}
 								<DropdownMenu.CheckboxItem
 									checked={model.name === selectedModel.name}
 									onCheckedChange={(checked) => {
 										if (checked) {
-											selectedModel = model;
+											modelIndex = index;
 										}
 									}}
 									class="ps-2 *:[span:first-child]:start-auto *:[span:first-child]:end-2"
@@ -273,7 +295,8 @@
 					<DropdownMenu.Trigger>
 						{#snippet child({ props })}
 							<InputGroup.Button {...props} size="sm">
-								<GlobeIcon /> All Sources
+								<GlobeIcon />
+								{chinese ? "所有来源" : "All Sources"}
 							</InputGroup.Button>
 						{/snippet}
 					</DropdownMenu.Trigger>
@@ -282,7 +305,8 @@
 							<DropdownMenu.Item onSelect={(e) => e.preventDefault()}>
 								{#snippet child({ props })}
 									<label for="web-search" {...props}>
-										<GlobeIcon /> Web Search
+										<GlobeIcon />
+										{chinese ? "网页搜索" : "Web Search"}
 										<Switch id="web-search" class="ms-auto" checked />
 									</label>
 								{/snippet}
@@ -293,13 +317,15 @@
 							<DropdownMenu.Item onSelect={(e) => e.preventDefault()}>
 								{#snippet child({ props })}
 									<label for="apps" {...props}>
-										<AppsIcon /> Apps and Integrations
+										<AppsIcon />
+										{chinese ? "应用与集成" : "Apps and Integrations"}
 										<Switch id="apps" class="ms-auto" checked />
 									</label>
 								{/snippet}
 							</DropdownMenu.Item>
 							<DropdownMenu.Item>
-								<CirclePlusIcon /> All Sources I can access
+								<CirclePlusIcon />
+								{chinese ? "我有权访问的所有来源" : "All Sources I can access"}
 							</DropdownMenu.Item>
 							<DropdownMenu.Sub>
 								<DropdownMenu.SubTrigger>
@@ -311,9 +337,14 @@
 								</DropdownMenu.SubTrigger>
 								<DropdownMenu.SubContent class="w-72 p-0 [--radius:1rem]">
 									<Command.Root>
-										<Command.Input placeholder="Find or use knowledge in..." autofocus />
+										<Command.Input
+											placeholder={chinese ? "查找或使用知识来源…" : "Find or use knowledge in..."}
+											autofocus
+										/>
 										<Command.List>
-											<Command.Empty>No knowledge found</Command.Empty>
+											<Command.Empty
+												>{chinese ? "未找到知识条目" : "No knowledge found"}</Command.Empty
+											>
 											<Command.Group>
 												{#each SAMPLE_DATA.mentionable.filter((item) => item.type === "user") as user (user.title)}
 													<Command.Item
@@ -341,21 +372,30 @@
 								</DropdownMenu.SubContent>
 							</DropdownMenu.Sub>
 							<DropdownMenu.Item>
-								<BookIcon /> Help Center
+								<BookIcon />
+								{chinese ? "帮助中心" : "Help Center"}
 							</DropdownMenu.Item>
 						</DropdownMenu.Group>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Group>
 							<DropdownMenu.Item>
-								<PlusIcon /> Connect Apps
+								<PlusIcon />
+								{chinese ? "连接应用" : "Connect Apps"}
 							</DropdownMenu.Item>
 							<DropdownMenu.Label class="text-xs text-muted-foreground">
-								We'll only search in the sources selected here.
+								{chinese
+									? "仅在此处选择的来源中搜索。"
+									: "We'll only search in the sources selected here."}
 							</DropdownMenu.Label>
 						</DropdownMenu.Group>
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>
-				<InputGroup.Button aria-label="Send" class="ms-auto" variant="default" size="icon-sm">
+				<InputGroup.Button
+					aria-label={chinese ? "发送" : "Send"}
+					class="ms-auto"
+					variant="default"
+					size="icon-sm"
+				>
 					<ArrowUpIcon />
 				</InputGroup.Button>
 			</InputGroup.Addon>

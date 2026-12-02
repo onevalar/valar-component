@@ -7,6 +7,21 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
+
+	const defaultCopy = {
+		readyToUpload: "Ready to upload",
+		removeSelectedFilePdf: "Remove selected-file.pdf",
+		uploading64: "Uploading · 64%",
+		cancelUpload: "Cancel upload",
+		processingDocument: "Processing document",
+		removeMarketResearchPdf: "Remove market-research.pdf",
+		uploadFailedTryAgain: "Upload failed. Try again.",
+		retryUpload: "Retry upload",
+		removeFinancialModelXlsx: "Remove financial-model.xlsx",
+		uploaded18Mb: "Uploaded · 1.8 MB",
+		removeUploadedReportPdf: "Remove uploaded-report.pdf",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <div class="mx-auto flex w-full max-w-sm flex-col gap-2 py-12">
@@ -16,24 +31,24 @@
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title>selected-file.pdf</Attachment.Title>
-			<Attachment.Description>Ready to upload</Attachment.Description>
+			<Attachment.Description>{copy.readyToUpload}</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label="Remove selected-file.pdf">
+			<Attachment.Action aria-label={copy.removeSelectedFilePdf}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>
 	</Attachment.Root>
 	<Attachment.Root state="uploading" class="w-full">
 		<Attachment.Media>
-			<Spinner />
+			<Spinner aria-hidden="true" aria-label={null} />
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title>design-system.zip</Attachment.Title>
-			<Attachment.Description>Uploading · 64%</Attachment.Description>
+			<Attachment.Description>{copy.uploading64}</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label="Cancel upload">
+			<Attachment.Action aria-label={copy.cancelUpload}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>
@@ -44,10 +59,10 @@
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title>market-research.pdf</Attachment.Title>
-			<Attachment.Description>Processing document</Attachment.Description>
+			<Attachment.Description>{copy.processingDocument}</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label="Remove market-research.pdf">
+			<Attachment.Action aria-label={copy.removeMarketResearchPdf}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>
@@ -58,13 +73,13 @@
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title>financial-model.xlsx</Attachment.Title>
-			<Attachment.Description>Upload failed. Try again.</Attachment.Description>
+			<Attachment.Description>{copy.uploadFailedTryAgain}</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label="Retry upload">
+			<Attachment.Action aria-label={copy.retryUpload}>
 				<RefreshCwIcon />
 			</Attachment.Action>
-			<Attachment.Action aria-label="Remove financial-model.xlsx">
+			<Attachment.Action aria-label={copy.removeFinancialModelXlsx}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>
@@ -75,10 +90,10 @@
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title>uploaded-report.pdf</Attachment.Title>
-			<Attachment.Description>Uploaded · 1.8 MB</Attachment.Description>
+			<Attachment.Description>{copy.uploaded18Mb}</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label="Remove uploaded-report.pdf">
+			<Attachment.Action aria-label={copy.removeUploadedReportPdf}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>

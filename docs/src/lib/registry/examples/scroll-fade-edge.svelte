@@ -1,23 +1,40 @@
 <script lang="ts">
-	const items = [
-		"Inbox triage",
-		"Design review",
-		"API contract",
-		"QA pass",
-		"Launch notes",
-		"Metrics follow-up",
-	];
+	let {
+		inboxTriage = "Inbox triage",
+		designReview = "Design review",
+		apiContract = "API contract",
+		qaPass = "QA pass",
+		launchNotes = "Launch notes",
+		metricsFollowUp = "Metrics follow-up",
+		design = "Design",
+		engineering = "Engineering",
+		marketing = "Marketing",
+		product = "Product",
+		research = "Research",
+		sales = "Sales",
+		support = "Support",
+		operations = "Operations",
+	} = $props();
 
-	const tags = [
-		"Design",
-		"Engineering",
-		"Marketing",
-		"Product",
-		"Research",
-		"Sales",
-		"Support",
-		"Operations",
-	];
+	const items = $derived([
+		inboxTriage,
+		designReview,
+		apiContract,
+		qaPass,
+		launchNotes,
+		metricsFollowUp,
+	]);
+
+	const tags = $derived([
+		design,
+		engineering,
+		marketing,
+		product,
+		research,
+		sales,
+		support,
+		operations,
+	]);
 </script>
 
 {#snippet edgeItems()}

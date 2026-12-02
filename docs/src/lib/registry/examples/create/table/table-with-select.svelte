@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import * as Table from "$lib/registry/ui/table/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const people = [
@@ -12,19 +13,31 @@
 
 	const tasks = [
 		{
-			task: "Design homepage",
+			get task() {
+				return previewCopy("Design homepage", "设计首页");
+			},
 			assignee: "sarah",
-			status: "In Progress",
+			get status() {
+				return previewCopy("In Progress", "进行中");
+			},
 		},
 		{
-			task: "Implement API",
+			get task() {
+				return previewCopy("Implement API", "实现 API");
+			},
 			assignee: "marcus",
-			status: "Pending",
+			get status() {
+				return previewCopy("Pending", "待处理");
+			},
 		},
 		{
-			task: "Write tests",
+			get task() {
+				return previewCopy("Write tests", "编写测试");
+			},
 			assignee: "emily",
-			status: "Not Started",
+			get status() {
+				return previewCopy("Not Started", "未开始");
+			},
 		},
 	];
 </script>
@@ -33,13 +46,13 @@
 	<Table.Root>
 		<Table.Header>
 			<Table.Row>
-				<Table.Head>Task</Table.Head>
-				<Table.Head>Assignee</Table.Head>
-				<Table.Head>Status</Table.Head>
+				<Table.Head>{previewCopy("Task", "任务")}</Table.Head>
+				<Table.Head>{previewCopy("Assignee", "负责人")}</Table.Head>
+				<Table.Head>{previewCopy("Status", "状态")}</Table.Head>
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
-			{#each tasks as item (item.task)}
+			{#each tasks as item (item)}
 				{@const assigneePerson = people.find((person) => person.value === item.assignee)}
 				{@const assigneeLabel = assigneePerson?.label ?? ""}
 				<Table.Row>

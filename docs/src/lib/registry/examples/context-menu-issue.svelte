@@ -9,8 +9,45 @@
 	import * as ContextMenu from "$lib/registry/ui/context-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const statuses = ["Todo", "In progress", "Done"];
-	let status = $state("Todo");
+	const defaultCopy = {
+		issueDeleted: "Issue deleted",
+		restoreSample: "Restore sample",
+		issueVlr12: "Issue VLR-12",
+		reviewDesignTokens: "Review design tokens",
+		issueActions: "Issue actions",
+		status: "Status",
+		issueStatus: "Issue status",
+		filter: "Filter…",
+		filterStatuses: "Filter statuses",
+		issueStatuses: "Issue statuses",
+		noMatchingStatuses: "No matching statuses",
+		copy: "Copy",
+		copyIssueDetails: "Copy issue details",
+		issueId: "Issue ID",
+		issueTitle: "Issue title",
+		delete: "Delete…",
+		showIssueId: "Show issue ID",
+		showIssueTitle: "Show issue title",
+		deleteIssue: "Delete issue",
+		rightClickTheRowOrPress: "Right-click the row or press Shift+F10.",
+		deleteIssue2: "Delete issue?",
+		deleteTheSampleIssueVlr12: "Delete the sample issue VLR-12.",
+		cancel: "Cancel",
+		todo: "Todo",
+		inProgress: "In progress",
+		done: "Done",
+		issueIdVlr12: "Issue ID: VLR-12",
+		issueTitleReviewDesignTokens: "Issue title: Review design tokens",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const statuses = ["Todo", "In progress", "Done"] as const;
+	const statusLabels = $derived({
+		Todo: copy.todo,
+		"In progress": copy.inProgress,
+		Done: copy.done,
+	});
+	let status = $state<(typeof statuses)[number]>("Todo");
 	let feedback = $state("");
 	let menuOpen = $state(false);
 	let statusSearch = $state<HTMLInputElement | null>(null);
@@ -21,7 +58,7 @@
 	let reset = $state<HTMLButtonElement | null>(null);
 
 	function showDetail(value: "id" | "title") {
-		feedback = value === "id" ? "Issue ID: VLR-12" : "Issue title: Review design tokens";
+		feedback = value === "id" ? copy.issueIdVlr12 : copy.issueTitleReviewDesignTokens;
 	}
 
 	function requestDelete(origin: HTMLElement | null) {
@@ -32,7 +69,7 @@
 
 <div class="grid w-full max-w-sm gap-3">
 	{#if deleted}
-		<p role="status" class="text-sm text-muted-foreground">Issue deleted</p>
+		<p role="status" class="text-sm text-muted-foreground">{copy.issueDeleted}</p>
 		<Button
 			bind:ref={reset}
 			size="sm"
@@ -44,37 +81,37 @@
 				feedback = "";
 			}}
 		>
-			Restore sample
+			{copy.restoreSample}
 		</Button>
 	{:else}
 		<ContextMenu.Root bind:open={menuOpen}>
 			<ContextMenu.Trigger
 				bind:ref={trigger}
 				role="group"
-				aria-label="Issue VLR-12"
+				aria-label={copy.issueVlr12}
 				tabindex={0}
 				class="flex items-center justify-between gap-3 rounded-lg border p-3 text-sm focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
 			>
 				<span class="flex min-w-0 items-center gap-2">
 					<span class="shrink-0 text-xs text-muted-foreground">VLR-12</span>
-					<span class="truncate">Review design tokens</span>
+					<span class="truncate">{copy.reviewDesignTokens}</span>
 				</span>
-				<span class="shrink-0 text-xs text-muted-foreground">{status}</span>
+				<span class="shrink-0 text-xs text-muted-foreground">{statusLabels[status]}</span>
 			</ContextMenu.Trigger>
 			<ContextMenu.Content
-				aria-label="Issue actions"
+				aria-label={copy.issueActions}
 				onCloseAutoFocus={(event) => {
 					if (confirm) event.preventDefault();
 				}}
 			>
 				<ContextMenu.Sub>
 					<ContextMenu.SubTrigger aria-haspopup="dialog"
-						><CircleIcon />Status</ContextMenu.SubTrigger
+						><CircleIcon />{copy.status}</ContextMenu.SubTrigger
 					>
 					<ContextMenu.SubContent
 						elevated
 						role="dialog"
-						aria-label="Issue status"
+						aria-label={copy.issueStatus}
 						class="w-[175px] p-0"
 						onOpenAutoFocus={(event) => {
 							event.preventDefault();
@@ -90,14 +127,14 @@
 						>
 							<Command.Input
 								bind:ref={statusSearch}
-								placeholder="Filter…"
-								aria-label="Filter statuses"
+								placeholder={copy.filter}
+								aria-label={copy.filterStatuses}
 							/>
-							<Command.List aria-label="Issue statuses">
-								<Command.Empty>No matching statuses</Command.Empty>
+							<Command.List aria-label={copy.issueStatuses}>
+								<Command.Empty>{copy.noMatchingStatuses}</Command.Empty>
 								{#each statuses as option (option)}
 									<Command.Item
-										value={option}
+										value={statusLabels[option]}
 										data-checked={status === option}
 										aria-current={status === option ? "true" : undefined}
 										onSelect={() => {
@@ -115,47 +152,49 @@
 				</ContextMenu.Sub>
 				<ContextMenu.Separator />
 				<ContextMenu.Sub>
-					<ContextMenu.SubTrigger><CopyIcon />Copy</ContextMenu.SubTrigger>
-					<ContextMenu.SubContent aria-label="Copy issue details">
+					<ContextMenu.SubTrigger><CopyIcon />{copy.copy}</ContextMenu.SubTrigger>
+					<ContextMenu.SubContent aria-label={copy.copyIssueDetails}>
 						<ContextMenu.Item onSelect={() => showDetail("id")}>
-							<ClipboardIcon />Issue ID
+							<ClipboardIcon />{copy.issueId}
 						</ContextMenu.Item>
-						<ContextMenu.Item onSelect={() => showDetail("title")}>Issue title</ContextMenu.Item>
+						<ContextMenu.Item onSelect={() => showDetail("title")}
+							>{copy.issueTitle}</ContextMenu.Item
+						>
 					</ContextMenu.SubContent>
 				</ContextMenu.Sub>
 				<ContextMenu.Separator />
 				<ContextMenu.Item onSelect={() => requestDelete(trigger)}
-					><TrashIcon />Delete…</ContextMenu.Item
+					><TrashIcon />{copy.delete}</ContextMenu.Item
 				>
 			</ContextMenu.Content>
 		</ContextMenu.Root>
 
 		<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
 			<label class="flex items-center gap-2">
-				Status
+				{copy.status}
 				<select
 					bind:value={status}
 					class="rounded border bg-background px-1.5 py-1 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
 				>
 					{#each statuses as option (option)}
-						<option value={option}>{option}</option>
+						<option value={option}>{statusLabels[option]}</option>
 					{/each}
 				</select>
 			</label>
 			<Button variant="link" size="sm" class="h-auto p-0" onclick={() => showDetail("id")}>
-				Show issue ID
+				{copy.showIssueId}
 			</Button>
 			<Button variant="link" size="sm" class="h-auto p-0" onclick={() => showDetail("title")}>
-				Show issue title
+				{copy.showIssueTitle}
 			</Button>
 			<button
 				type="button"
 				class="rounded underline underline-offset-2 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
-				onclick={(event) => requestDelete(event.currentTarget)}>Delete issue</button
+				onclick={(event) => requestDelete(event.currentTarget)}>{copy.deleteIssue}</button
 			>
 		</div>
 		<p role="status" class="min-h-5 text-xs text-muted-foreground">
-			{feedback || "Right-click the row or press Shift+F10."}
+			{feedback || copy.rightClickTheRowOrPress}
 		</p>
 	{/if}
 </div>
@@ -170,17 +209,17 @@
 		}}
 	>
 		<AlertDialog.Header>
-			<AlertDialog.Title>Delete issue?</AlertDialog.Title>
-			<AlertDialog.Description>Delete the sample issue VLR-12.</AlertDialog.Description>
+			<AlertDialog.Title>{copy.deleteIssue2}</AlertDialog.Title>
+			<AlertDialog.Description>{copy.deleteTheSampleIssueVlr12}</AlertDialog.Description>
 		</AlertDialog.Header>
 		<AlertDialog.Footer>
-			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+			<AlertDialog.Cancel>{copy.cancel}</AlertDialog.Cancel>
 			<AlertDialog.Action
 				variant="destructive"
 				onclick={() => {
 					deleted = true;
 					confirm = false;
-				}}>Delete issue</AlertDialog.Action
+				}}>{copy.deleteIssue}</AlertDialog.Action
 			>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>

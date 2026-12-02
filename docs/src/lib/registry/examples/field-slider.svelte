@@ -2,14 +2,20 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Slider } from "$lib/registry/ui/slider/index.js";
 
+	const defaultCopy = {
+		priceRange: "Price Range",
+		setYourBudgetRange: "Set your budget range:",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let value = $state([200, 800]);
 </script>
 
 <Field.Field class="w-full max-w-xs">
-	<Field.Title>Price Range</Field.Title>
+	<Field.Title>{copy.priceRange}</Field.Title>
 	<Field.Description>
-		Set your budget range ($<span class="font-medium tabular-nums">{value[0]}</span> -
-		<span class="font-medium tabular-nums">{value[1]}</span>).
+		{copy.setYourBudgetRange} <span class="font-medium tabular-nums">${value[0]}</span> –
+		<span class="font-medium tabular-nums">${value[1]}</span>
 	</Field.Description>
 	<Slider
 		type="multiple"
@@ -18,6 +24,6 @@
 		min={0}
 		step={10}
 		class="mt-2 w-full"
-		aria-label="Price Range"
+		aria-label={copy.priceRange}
 	/>
 </Field.Field>

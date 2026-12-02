@@ -12,7 +12,11 @@
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	let { class: className, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();
+	let {
+		chinese = false,
+		class: className,
+		...restProps
+	}: HTMLAttributes<HTMLDivElement> & { chinese?: boolean } = $props();
 
 	const id = $props.id();
 </script>
@@ -20,8 +24,12 @@
 <div class={cn("flex flex-col gap-6", className)} {...restProps}>
 	<Card.Root>
 		<Card.Header class="text-center">
-			<Card.Title class="text-xl">Welcome back</Card.Title>
-			<Card.Description>Login with your Apple or Google account</Card.Description>
+			<Card.Title class="text-xl">{chinese ? "欢迎回来" : "Welcome back"}</Card.Title>
+			<Card.Description
+				>{chinese
+					? "使用 Apple 或 Google 账户登录"
+					: "Login with your Apple or Google account"}</Card.Description
+			>
 		</Card.Header>
 		<Card.Content>
 			<form>
@@ -34,7 +42,7 @@
 									fill="currentColor"
 								/>
 							</svg>
-							Login with Apple
+							{chinese ? "使用 Apple 登录" : "Login with Apple"}
 						</Button>
 						<Button variant="outline" type="button">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -43,29 +51,30 @@
 									fill="currentColor"
 								/>
 							</svg>
-							Login with Google
+							{chinese ? "使用 Google 登录" : "Login with Google"}
 						</Button>
 					</Field>
 					<FieldSeparator class="*:data-[slot=field-separator-content]:bg-card">
-						Or continue with
+						{chinese ? "或使用以下方式继续" : "Or continue with"}
 					</FieldSeparator>
 					<Field>
-						<FieldLabel for="email-{id}">Email</FieldLabel>
+						<FieldLabel for="email-{id}">{chinese ? "邮箱" : "Email"}</FieldLabel>
 						<Input id="email-{id}" type="email" placeholder="m@example.com" required />
 					</Field>
 					<Field>
 						<div class="flex items-center">
-							<FieldLabel for="password-{id}">Password</FieldLabel>
+							<FieldLabel for="password-{id}">{chinese ? "密码" : "Password"}</FieldLabel>
 							<a href="##" class="ms-auto text-sm underline-offset-4 hover:underline">
-								Forgot your password?
+								{chinese ? "忘记密码？" : "Forgot your password?"}
 							</a>
 						</div>
 						<Input id="password-{id}" type="password" required />
 					</Field>
 					<Field>
-						<Button type="submit">Login</Button>
+						<Button type="submit">{chinese ? "登录" : "Login"}</Button>
 						<FieldDescription class="text-center">
-							Don't have an account? <a href="##">Sign up</a>
+							{chinese ? "还没有账户？" : "Don't have an account?"}
+							<a href="##">{chinese ? "注册" : "Sign up"}</a>
 						</FieldDescription>
 					</Field>
 				</FieldGroup>
@@ -73,7 +82,8 @@
 		</Card.Content>
 	</Card.Root>
 	<FieldDescription class="px-6 text-center">
-		By clicking continue, you agree to our <a href="##">Terms of Service</a>
-		and <a href="##">Privacy Policy</a>.
+		{chinese ? "点击继续即表示你同意我们的" : "By clicking continue, you agree to our"}
+		<a href="##">{chinese ? "服务条款" : "Terms of Service"}</a>
+		{chinese ? "和" : "and"} <a href="##">{chinese ? "隐私政策" : "Privacy Policy"}</a>.
 	</FieldDescription>
 </div>

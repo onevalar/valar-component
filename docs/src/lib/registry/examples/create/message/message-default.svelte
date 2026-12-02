@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -9,21 +10,31 @@
 		<Message.Root align="end">
 			<Message.Content>
 				<Bubble.Root>
-					<Bubble.Content>Deploying to prod real quick.</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"Deploying to prod real quick.",
+							"我去快速部署到生产环境。"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 			</Message.Content>
 		</Message.Root>
 		<Message.Root>
 			<Message.Content>
 				<Bubble.Root variant="muted">
-					<Bubble.Content>It's 4:55 PM. On a Friday.</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"It's 4:55 PM. On a Friday.",
+							"今天可是周五，已经下午 4:55 了。"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 			</Message.Content>
 		</Message.Root>
 		<Message.Root align="end">
 			<Message.Content>
 				<Bubble.Root>
-					<Bubble.Content>It's a one-line change.</Bubble.Content>
+					<Bubble.Content>{previewCopy("It's a one-line change.", "就改一行。")}</Bubble.Content>
 				</Bubble.Root>
 			</Message.Content>
 		</Message.Root>
@@ -32,11 +43,14 @@
 				<Bubble.Group>
 					<Bubble.Root variant="muted">
 						<Bubble.Content>
-							It's always a one-line change 😭. Make sure to run the tests this time.
+							{previewCopy(
+								"It's always a one-line change 😭. Make sure to run the tests this time.",
+								"每次都说只改一行 😭。这次记得运行测试。"
+							)}
 						</Bubble.Content>
 					</Bubble.Root>
 					<Bubble.Root variant="muted">
-						<Bubble.Content>Alright, go for it.</Bubble.Content>
+						<Bubble.Content>{previewCopy("Alright, go for it.", "好，开始吧。")}</Bubble.Content>
 					</Bubble.Root>
 				</Bubble.Group>
 			</Message.Content>

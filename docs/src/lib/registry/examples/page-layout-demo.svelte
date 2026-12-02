@@ -1,10 +1,26 @@
 <script lang="ts">
 	import SearchIcon from "@lucide/svelte/icons/search";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import * as PageLayout from "$lib/registry/ui/page-layout/index.js";
+	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
+
+	let {
+		reset = "Reset",
+		saveChanges = "Save changes",
+		notificationPreferences = "Notification preferences",
+		emailNotifications = "Email notifications",
+		desktopNotifications = "Desktop notifications",
+		generalInformation = "General information",
+		members = "Members",
+		workspaceSettings = "Workspace settings",
+		filterSettings = "Filter settings",
+		notificationsPermissions = "Notifications, permissions",
+		label2Settings = "2 settings",
+		workspaceIdentifier = "Workspace identifier",
+		requiresBrowserPermission = "Requires browser permission",
+	} = $props();
 
 	let query = $state("");
 	let emailNotice = $state(true);
@@ -13,10 +29,10 @@
 
 <PageLayout.Root width="narrow" class="py-2">
 	<PageLayout.Header>
-		<PageLayout.Title>工作区设置</PageLayout.Title>
+		<PageLayout.Title>{workspaceSettings}</PageLayout.Title>
 		<PageLayout.Actions>
-			<Button variant="outline" size="sm">重置</Button>
-			<Button size="sm">保存更改</Button>
+			<Button variant="outline" size="sm">{reset}</Button>
+			<Button size="sm">{saveChanges}</Button>
 		</PageLayout.Actions>
 	</PageLayout.Header>
 
@@ -26,33 +42,38 @@
 				<SearchIcon />
 			</InputGroup.Addon>
 			<InputGroup.Input
-				aria-label="筛选配置项"
-				placeholder="通知、权限"
+				aria-label={filterSettings}
+				placeholder={notificationsPermissions}
 				bind:value={query}
 			/>
 		</InputGroup.Root>
-		<Badge variant="secondary">共 2 项</Badge>
+		<Badge variant="secondary">{label2Settings}</Badge>
 	</PageLayout.Toolbar>
 
 	<PageLayout.Section>
-		<PageLayout.SectionTitle>通知偏好</PageLayout.SectionTitle>
+		<PageLayout.SectionTitle>{notificationPreferences}</PageLayout.SectionTitle>
 		<PageLayout.Section surface="card">
 			<PageLayout.PropertyList layout="settings">
-				<PageLayout.PropertyRow label="邮件通知">
-					<Switch aria-label="邮件通知" bind:checked={emailNotice} />
+				<PageLayout.PropertyRow label={emailNotifications}>
+					<Switch aria-label={emailNotifications} bind:checked={emailNotice} />
 				</PageLayout.PropertyRow>
-				<PageLayout.PropertyRow label="桌面推送" description="仅在浏览器授权后生效">
-					<Switch aria-label="桌面推送" bind:checked={desktopPush} />
+				<PageLayout.PropertyRow
+					label={desktopNotifications}
+					description={requiresBrowserPermission}
+				>
+					<Switch aria-label={desktopNotifications} bind:checked={desktopPush} />
 				</PageLayout.PropertyRow>
 			</PageLayout.PropertyList>
 		</PageLayout.Section>
 	</PageLayout.Section>
 
 	<PageLayout.Section>
-		<PageLayout.SectionTitle>基本信息</PageLayout.SectionTitle>
+		<PageLayout.SectionTitle>{generalInformation}</PageLayout.SectionTitle>
 		<PageLayout.PropertyList layout="detail">
-			<PageLayout.PropertyRow layout="detail" label="工作区标识">valar-core</PageLayout.PropertyRow>
-			<PageLayout.PropertyRow layout="detail" label="成员数量">18</PageLayout.PropertyRow>
+			<PageLayout.PropertyRow layout="detail" label={workspaceIdentifier}
+				>valar-core</PageLayout.PropertyRow
+			>
+			<PageLayout.PropertyRow layout="detail" label={members}>18</PageLayout.PropertyRow>
 		</PageLayout.PropertyList>
 	</PageLayout.Section>
 </PageLayout.Root>

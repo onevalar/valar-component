@@ -3,6 +3,11 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	let {
+		ranPnpmInstall = "Ran pnpm install",
+		pnpmLintExitedWithCode = "pnpm lint exited with code 1",
+	} = $props();
+
 	const LINT_OUTPUT = `> acme-chat@0.1.0 lint
 > eslint .
 
@@ -22,7 +27,7 @@ components/chat.tsx
 		<Trace.Icon>
 			<TerminalIcon />
 		</Trace.Icon>
-		<Trace.Title>Ran pnpm install</Trace.Title>
+		<Trace.Title>{ranPnpmInstall}</Trace.Title>
 	</Trace.Line>
 	<Trace.Collapsible open>
 		<Trace.CollapsibleTrigger>
@@ -30,7 +35,7 @@ components/chat.tsx
 				<Trace.Icon>
 					<TerminalIcon />
 				</Trace.Icon>
-				<Trace.Title>pnpm lint exited with code 1</Trace.Title>
+				<Trace.Title>{pnpmLintExitedWithCode}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>

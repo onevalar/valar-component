@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { ButtonGroup } from "$lib/registry/ui/button-group/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -16,8 +17,8 @@
 				remixicon="RiHeartLine"
 				data-icon="inline-start"
 			/>
-			Like
+			{previewCopy("Like", "点赞")}
 		</Button>
-		<Button variant="outline">1.2K</Button>
+		<Button variant="outline">{previewCopy("1.2K", "1,200")}</Button>
 	</ButtonGroup>
 </Example>

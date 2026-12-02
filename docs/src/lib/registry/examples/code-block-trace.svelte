@@ -3,6 +3,12 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	const defaultCopy = {
+		ranNodeVersion: "Ran node --version",
+		failedToRunPnpmDev: "Failed to run pnpm dev",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const output = `$ node --version
 v24.18.0`;
 
@@ -19,7 +25,7 @@ Error: listen EADDRINUSE: address already in use :::3000
 					<Trace.Icon>
 						<TerminalIcon />
 					</Trace.Icon>
-					<Trace.Title>Ran node --version</Trace.Title>
+					<Trace.Title>{copy.ranNodeVersion}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -34,7 +40,7 @@ Error: listen EADDRINUSE: address already in use :::3000
 					<Trace.Icon>
 						<TerminalIcon />
 					</Trace.Icon>
-					<Trace.Title>Failed to run pnpm dev</Trace.Title>
+					<Trace.Title>{copy.failedToRunPnpmDev}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>

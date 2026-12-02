@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { ButtonGroup } from "$lib/registry/ui/button-group/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -8,7 +9,7 @@
 <Example title="With Icons">
 	<div class="flex flex-col gap-4">
 		<ButtonGroup>
-			<Button variant="outline">
+			<Button aria-label={previewCopy("Flip horizontal", "水平翻转")} variant="outline">
 				<IconPlaceholder
 					lucide="FlipHorizontalIcon"
 					tabler="IconFlipHorizontal"
@@ -17,7 +18,7 @@
 					remixicon="RiFlipHorizontalLine"
 				/>
 			</Button>
-			<Button variant="outline">
+			<Button aria-label={previewCopy("Flip vertical", "垂直翻转")} variant="outline">
 				<IconPlaceholder
 					lucide="FlipVerticalIcon"
 					tabler="IconFlipVertical"
@@ -26,7 +27,7 @@
 					remixicon="RiFlipVerticalLine"
 				/>
 			</Button>
-			<Button variant="outline">
+			<Button aria-label={previewCopy("Rotate", "旋转")} variant="outline">
 				<IconPlaceholder
 					lucide="RotateCwIcon"
 					tabler="IconRotateClockwise2"

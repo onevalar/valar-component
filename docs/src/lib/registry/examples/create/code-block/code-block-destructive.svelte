@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const error = `TypeError: Cannot read properties of undefined (reading 'map')
@@ -11,9 +12,13 @@
 <Example title="Destructive">
 	<CodeBlock.Root variant="destructive">
 		<CodeBlock.Header>
-			<CodeBlock.Title>Error</CodeBlock.Title>
+			<CodeBlock.Title>{previewCopy("Error", "错误")}</CodeBlock.Title>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={error} />
+				<CodeBlock.CopyButton
+					copyLabel={previewCopy("Copy", "复制")}
+					copiedLabel={previewCopy("Copied", "已复制")}
+					value={error}
+				/>
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content wrap code={error} />

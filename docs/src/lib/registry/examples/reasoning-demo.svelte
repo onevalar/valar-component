@@ -6,24 +6,30 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const script = createChat()
-		.user("Why is the checkout deploy so slow?")
-		.assistant(({ writer }) => {
-			writer.reasoning(
-				"The deploy log has three phases. Install takes 38s and next build takes 52s, both normal for this repo.\n\nImage optimization takes 3m 50s. It reruns on every deploy because its cache key includes the commit hash, so the cache never hits.",
-				{ delayMs: 40 }
-			);
-			writer.sleep(400);
-			writer.text(
-				"Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash, and the deploy should take under two minutes."
-			);
-		});
+	let {
+		thinking = "Thinking",
+		replay = "Replay",
+		thoughtFor5s = "Thought for 5s",
+		whyIsTheCheckoutDeploySo = "Why is the checkout deploy so slow?",
+		imageOptimizationIsTheBottleneckKey = "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash, and the deploy should take under two minutes.",
+		theDeployLogHasThreePhases = "The deploy log has three phases. Install takes 38s and next build takes 52s, both normal for this repo.\n\nImage optimization takes 3m 50s. It reruns on every deploy because its cache key includes the commit hash, so the cache never hits.",
+	} = $props();
 
-	const transcript = script.get();
-	const [question] = script.get(1);
-	const transport = script.transport({ delayMs: 20 });
+	const script = $derived(
+		createChat()
+			.user(whyIsTheCheckoutDeploySo)
+			.assistant(({ writer }) => {
+				writer.reasoning(theDeployLogHasThreePhases, { delayMs: 40 });
+				writer.sleep(400);
+				writer.text(imageOptimizationIsTheBottleneckKey);
+			})
+	);
 
-	const chat = new Chat({ messages: transcript, transport });
+	const transcript = $derived(script.get());
+	const [question] = $derived(script.get(1));
+	const transport = $derived(script.transport({ delayMs: 20 }));
+
+	const chat = $derived(new Chat({ messages: transcript, transport }));
 	const busy = $derived(chat.status === "submitted" || chat.status === "streaming");
 
 	// The reader's choice for each reasoning row. Until they click, it follows `running`.
@@ -44,7 +50,7 @@
 {#snippet reasoningRow(id: string, text: string, running: boolean)}
 	{#snippet line()}
 		<Trace.Line status={running ? "running" : undefined}>
-			<Trace.Title>{running ? "Thinking" : "Thought for 5s"}</Trace.Title>
+			<Trace.Title>{running ? thinking : thoughtFor5s}</Trace.Title>
 		</Trace.Line>
 	{/snippet}
 	{#if text.length === 0}
@@ -105,7 +111,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

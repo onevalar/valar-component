@@ -1,7 +1,9 @@
 <script lang="ts">
 	import * as Sheet from "$lib/registry/ui/sheet/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { scrollParagraph, sideLabel } from "../overlay-copy.js";
 </script>
 
 <Example title="Sides">
@@ -11,36 +13,36 @@
 				<Sheet.Trigger>
 					{#snippet child({ props })}
 						<Button variant="outline" class="capitalize" {...props}>
-							{side}
+							{sideLabel(side)}
 						</Button>
 					{/snippet}
 				</Sheet.Trigger>
-				<Sheet.Content {side} class="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]">
+				<Sheet.Content
+					closeLabel={previewCopy("Close", "关闭")}
+					{side}
+					class="data-[side=bottom]:max-h-[50vh] data-[side=top]:max-h-[50vh]"
+				>
 					<Sheet.Header>
-						<Sheet.Title>Edit profile</Sheet.Title>
+						<Sheet.Title>{previewCopy("Edit profile", "编辑个人资料")}</Sheet.Title>
 						<Sheet.Description>
-							Make changes to your profile here. Click save when you&apos;re done.
+							{previewCopy(
+								"Make changes to your profile here. Click save when you're done.",
+								"在此修改个人资料，修改完毕后点击保存。"
+							)}
 						</Sheet.Description>
 					</Sheet.Header>
-					<div
-						class="no-scrollbar overflow-y-auto style-valar:px-4"
-					>
+					<div class="no-scrollbar overflow-y-auto style-valar:px-4">
 						{#each Array.from({ length: 10 }) as _, index (index)}
 							<p class="mb-4 leading-normal">
-								Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-								incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-								exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute
-								irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-								pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-								deserunt mollit anim id est laborum.
+								{scrollParagraph()}
 							</p>
 						{/each}
 					</div>
 					<Sheet.Footer>
-						<Button type="submit">Save changes</Button>
+						<Button type="submit">{previewCopy("Save changes", "保存更改")}</Button>
 						<Sheet.Close>
 							{#snippet child({ props })}
-								<Button variant="outline" {...props}>Cancel</Button>
+								<Button variant="outline" {...props}>{previewCopy("Cancel", "取消")}</Button>
 							{/snippet}
 						</Sheet.Close>
 					</Sheet.Footer>

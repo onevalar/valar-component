@@ -4,6 +4,17 @@
 	import XIcon from "@lucide/svelte/icons/x";
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+
+	const defaultCopy = {
+		openPreviewDialog: "Open preview dialog",
+		copyLink: "Copy link",
+		removeResearchSummaryPdf: "Remove research-summary.pdf",
+		previewResearchSummaryPdf: "Preview research-summary.pdf",
+		close: "Close",
+		theAttachmentTriggerFillsTheCard:
+			"The attachment trigger fills the card and opens the dialog, while the actions stay independently clickable above it.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <div class="mx-auto w-full max-w-sm py-12">
@@ -14,28 +25,27 @@
 			</Attachment.Media>
 			<Attachment.Content>
 				<Attachment.Title>research-summary.pdf</Attachment.Title>
-				<Attachment.Description>Open preview dialog</Attachment.Description>
+				<Attachment.Description>{copy.openPreviewDialog}</Attachment.Description>
 			</Attachment.Content>
 			<Attachment.Actions>
-				<Attachment.Action aria-label="Copy link">
+				<Attachment.Action aria-label={copy.copyLink}>
 					<CopyIcon />
 				</Attachment.Action>
-				<Attachment.Action aria-label="Remove research-summary.pdf">
+				<Attachment.Action aria-label={copy.removeResearchSummaryPdf}>
 					<XIcon />
 				</Attachment.Action>
 			</Attachment.Actions>
 			<Dialog.Trigger>
 				{#snippet child({ props })}
-					<Attachment.Trigger {...props} aria-label="Preview research-summary.pdf" />
+					<Attachment.Trigger {...props} aria-label={copy.previewResearchSummaryPdf} />
 				{/snippet}
 			</Dialog.Trigger>
 		</Attachment.Root>
-		<Dialog.Content class="sm:max-w-md">
+		<Dialog.Content closeLabel={copy.close} class="sm:max-w-md">
 			<Dialog.Header>
 				<Dialog.Title>research-summary.pdf</Dialog.Title>
 				<Dialog.Description>
-					The attachment trigger fills the card and opens the dialog, while the actions stay
-					independently clickable above it.
+					{copy.theAttachmentTriggerFillsTheCard}
 				</Dialog.Description>
 			</Dialog.Header>
 		</Dialog.Content>

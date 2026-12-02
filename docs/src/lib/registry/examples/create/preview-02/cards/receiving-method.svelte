@@ -3,16 +3,22 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as RadioGroup from "$lib/registry/ui/radio-group/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Description>Payout Preferences</Card.Description>
-		<Card.Title>Receiving Method</Card.Title>
+		<Card.Description>{previewCopy("Payout Preferences", "收款偏好")}</Card.Description>
+		<Card.Title>{previewCopy("Receiving Method", "收款方式")}</Card.Title>
 		<Card.Action>
-			<Button aria-label="Close" variant="ghost" size="icon-sm" class="bg-muted">
+			<Button
+				aria-label={previewCopy("Close", "关闭")}
+				variant="ghost"
+				size="icon-sm"
+				class="bg-muted"
+			>
 				<IconPlaceholder
 					lucide="XIcon"
 					tabler="IconX"
@@ -26,18 +32,20 @@
 	<Card.Content>
 		<Field.Group>
 			<Field.Field>
-				<Field.Label for="account-holder">Account Holder Name</Field.Label>
+				<Field.Label for="account-holder"
+					>{previewCopy("Account Holder Name", "账户持有人姓名")}</Field.Label
+				>
 				<Input id="account-holder" value="Synthetic Horizons Music LLC" />
 			</Field.Field>
 			<Field.Set>
-				<Field.Legend variant="label">Receiving Method</Field.Legend>
+				<Field.Legend variant="label">{previewCopy("Receiving Method", "收款方式")}</Field.Legend>
 				<RadioGroup.Root value="bank" class="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
 					<Field.Label for="method-bank">
 						<Field.Field orientation="horizontal" class="pb-2.5">
 							<RadioGroup.Item value="bank" id="method-bank" />
 							<Field.Content>
 								<Field.Description class="font-medium text-foreground"
-									>Bank Transfer</Field.Description
+									>{previewCopy("Bank Transfer", "银行转账")}</Field.Description
 								>
 								<Field.Description>SWIFT / IBAN</Field.Description>
 							</Field.Content>
@@ -48,19 +56,21 @@
 							<RadioGroup.Item value="paypal" id="method-paypal" />
 							<Field.Content>
 								<Field.Description class="font-medium text-foreground">PayPal</Field.Description>
-								<Field.Description class="line-clamp-1">Instant Payout</Field.Description>
+								<Field.Description class="line-clamp-1"
+									>{previewCopy("Instant Payout", "即时到账")}</Field.Description
+								>
 							</Field.Content>
 						</Field.Field>
 					</Field.Label>
 				</RadioGroup.Root>
 			</Field.Set>
 			<Field.Field>
-				<Field.Label for="iban">IBAN / Account Number</Field.Label>
+				<Field.Label for="iban">{previewCopy("IBAN / Account Number", "IBAN / 账号")}</Field.Label>
 				<Input id="iban" placeholder="DE89 3704 0044 ...." />
 			</Field.Field>
 		</Field.Group>
 	</Card.Content>
 	<Card.Footer>
-		<Button class="w-full" disabled>Save Payout Settings</Button>
+		<Button class="w-full" disabled>{previewCopy("Save Payout Settings", "保存收款设置")}</Button>
 	</Card.Footer>
 </Card.Root>

@@ -6,6 +6,7 @@
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { cn } from "$lib/utils.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const;
 
@@ -41,14 +42,16 @@
 					<div
 						{...props}
 						role="combobox"
+						aria-label={previewCopy("Select frameworks", "选择框架")}
 						aria-expanded={open}
 						aria-invalid={true}
-						class="flex min-h-9 w-64 cursor-pointer flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2.5 py-1.5 text-sm shadow-xs transition-colors focus-within:ring-1 focus-within:ring-inset aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-inset aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+						class="flex min-h-9 w-64 cursor-pointer flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2.5 py-1.5 text-sm shadow-xs transition-colors focus-within:ring-1 focus-within:ring-inset aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 aria-invalid:ring-inset dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
 					>
 						{#each values as framework (framework)}
 							<Badge
 								variant="secondary"
 								class="gap-1 pr-0.5"
+								aria-label={previewCopy(`Remove ${framework}`, `移除 ${framework}`)}
 								onclick={(e) => removeValue(e, framework, "default")}
 							>
 								{framework}
@@ -67,9 +70,9 @@
 			</Popover.Trigger>
 			<Popover.Content class="w-64 p-0" align="start">
 				<Command.Root>
-					<Command.Input placeholder="Search framework..." />
+					<Command.Input placeholder={previewCopy("Search framework...", "搜索框架…")} />
 					<Command.List>
-						<Command.Empty>No items found.</Command.Empty>
+						<Command.Empty>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty>
 						<Command.Group value="frameworks">
 							{#each frameworks as framework (framework)}
 								<Command.Item value={framework} onSelect={() => toggleValue(framework, "default")}>
@@ -90,22 +93,24 @@
 			</Popover.Content>
 		</Popover.Root>
 		<Field.Field data-invalid>
-			<Field.Label for="combobox-multiple-invalid">Frameworks</Field.Label>
+			<Field.Label for="combobox-multiple-invalid">{previewCopy("Frameworks", "框架")}</Field.Label>
 			<Popover.Root bind:open={openInvalid}>
 				<Popover.Trigger>
 					{#snippet child({ props })}
 						<div
 							{...props}
 							role="combobox"
+							aria-label={previewCopy("Select frameworks", "选择框架")}
 							aria-expanded={openInvalid}
 							aria-invalid={true}
 							id="combobox-multiple-invalid"
-							class="flex min-h-9 w-64 cursor-pointer flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2.5 py-1.5 text-sm shadow-xs transition-colors focus-within:ring-1 focus-within:ring-inset aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-inset aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+							class="flex min-h-9 w-64 cursor-pointer flex-wrap items-center gap-1.5 rounded-md border border-input bg-background px-2.5 py-1.5 text-sm shadow-xs transition-colors focus-within:ring-1 focus-within:ring-inset aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 aria-invalid:ring-inset dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
 						>
 							{#each valuesInvalid as framework (framework)}
 								<Badge
 									variant="secondary"
 									class="gap-1 pr-0.5"
+									aria-label={previewCopy(`Remove ${framework}`, `移除 ${framework}`)}
 									onclick={(e) => removeValue(e, framework, "invalid")}
 								>
 									{framework}
@@ -124,9 +129,9 @@
 				</Popover.Trigger>
 				<Popover.Content class="w-64 p-0" align="start">
 					<Command.Root>
-						<Command.Input placeholder="Search framework..." />
+						<Command.Input placeholder={previewCopy("Search framework...", "搜索框架…")} />
 						<Command.List>
-							<Command.Empty>No items found.</Command.Empty>
+							<Command.Empty>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty>
 							<Command.Group value="frameworks">
 								{#each frameworks as framework (framework)}
 									<Command.Item
@@ -149,8 +154,15 @@
 					</Command.Root>
 				</Popover.Content>
 			</Popover.Root>
-			<Field.Description>Please select at least one framework.</Field.Description>
-			<Field.Error errors={[{ message: "This field is required." }]} />
+			<Field.Description
+				>{previewCopy(
+					"Please select at least one framework.",
+					"请至少选择一个框架。"
+				)}</Field.Description
+			>
+			<Field.Error
+				errors={[{ message: previewCopy("This field is required.", "此项为必填项。") }]}
+			/>
 		</Field.Field>
 	</div>
 </Example>

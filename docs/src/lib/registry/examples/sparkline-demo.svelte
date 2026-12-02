@@ -1,5 +1,10 @@
 <script lang="ts">
 	import { StaticSparkline } from "$lib/registry/ui/sparkline/index.js";
+
+	let {
+		sevenDayActivityTrend = "Seven-day activity trend",
+		count032Missing4 = "0 · 3 · 2 · missing · 4 · 8 · 6",
+	} = $props();
 </script>
 
 <div
@@ -7,7 +12,7 @@
 >
 	<StaticSparkline values={[0, 3, 2, null, 4, 8, 6]} width="112" height="56" />
 	<div class="grid gap-0.5">
-		<span class="text-[13px] font-medium text-foreground">七天活跃趋势</span>
-		<p class="text-xs text-muted-foreground tabular-nums">0 · 3 · 2 · 缺失 · 4 · 8 · 6</p>
+		<span class="text-[13px] font-medium text-foreground">{sevenDayActivityTrend}</span>
+		<p class="text-xs text-muted-foreground tabular-nums">{count032Missing4}</p>
 	</div>
 </div>

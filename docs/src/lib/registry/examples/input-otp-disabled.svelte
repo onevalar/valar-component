@@ -1,8 +1,10 @@
 <script lang="ts">
 	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
+
+	let { verificationCode = "Verification code" } = $props();
 </script>
 
-<InputOTP.Root aria-label="Verification code" maxlength={6} disabled value="123456">
+<InputOTP.Root aria-label={verificationCode} maxlength={6} disabled value="123456">
 	{#snippet children({ cells })}
 		<InputOTP.Group>
 			{#each cells.slice(0, 3) as cell (cell)}

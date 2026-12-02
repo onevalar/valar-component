@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -29,10 +30,13 @@ export async function POST(request: Request) {
 
 <Example title="Typeset">
 	<div class="typeset max-w-2xl">
-		<h3>Stream a response</h3>
+		<h3>{previewCopy("Stream a response", "流式返回响应")}</h3>
 		<p>
-			Create a route handler that calls <code>streamText</code> and returns the stream to the
-			client. The <code>useChat</code> hook reads it on the other side.
+			{previewCopy("Create a route handler that calls", "创建一个路由处理函数，调用")}
+			<code>streamText</code>
+			{previewCopy("and returns the stream to the client. The", "并将数据流返回客户端。客户端使用")}
+			<code>useChat</code>
+			{previewCopy("hook reads it on the other side.", "钩子读取数据流。")}
 		</p>
 		<CodeBlock.Root>
 			<CodeBlock.Header>
@@ -47,7 +51,11 @@ export async function POST(request: Request) {
 					app/api/chat/route.ts
 				</CodeBlock.Title>
 				<CodeBlock.Actions>
-					<CodeBlock.CopyButton value={source} />
+					<CodeBlock.CopyButton
+						copyLabel={previewCopy("Copy", "复制")}
+						copiedLabel={previewCopy("Copied", "已复制")}
+						value={source}
+					/>
 				</CodeBlock.Actions>
 			</CodeBlock.Header>
 			<CodeBlock.Content lineNumbers>
@@ -56,7 +64,7 @@ export async function POST(request: Request) {
 				{/each}
 			</CodeBlock.Content>
 		</CodeBlock.Root>
-		<p>Then install the packages the route uses.</p>
+		<p>{previewCopy("Then install the packages the route uses.", "然后安装路由所需的依赖。")}</p>
 		<CodeBlock.Root>
 			<CodeBlock.Content>
 				{#each command.current as line, index (index)}
@@ -64,6 +72,11 @@ export async function POST(request: Request) {
 				{/each}
 			</CodeBlock.Content>
 		</CodeBlock.Root>
-		<p>The model streams text parts as they arrive, so the answer renders while it is written.</p>
+		<p>
+			{previewCopy(
+				"The model streams text parts as they arrive, so the answer renders while it is written.",
+				"模型逐段返回文本，因此回答可以边生成边显示。"
+			)}
+		</p>
 	</div>
 </Example>

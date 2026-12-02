@@ -5,6 +5,11 @@
 	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
 	import type { DateRange } from "bits-ui";
 
+	const defaultCopy = {
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const start = new CalendarDate(today(getLocalTimeZone()).year, 12, 8);
 
 	let value = $state<DateRange | undefined>({
@@ -13,9 +18,12 @@
 	});
 </script>
 
-<Card.Root class="mx-auto w-full max-w-[calc(var(--cell-size)*7+1.5rem)] max-[400px]:max-w-[17rem] p-0 [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]">
+<Card.Root
+	class="mx-auto w-full max-w-[calc(var(--cell-size)*7+1.5rem)] max-[400px]:max-w-[17rem] p-0 [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
+>
 	<Card.Content class="p-0">
 		<RangeCalendar
+			locale={copy.locale}
 			bind:value
 			captionLayout="dropdown"
 			monthFormat="long"
@@ -25,7 +33,7 @@
 				<RangeCalendarDay>
 					{day.day}
 					{#if !outsideMonth}
-						<span>{isWeekend(day, "en-US") ? "$120" : "$100"}</span>
+						<span>{isWeekend(day, copy.locale) ? "$120" : "$100"}</span>
 					{/if}
 				</RangeCalendarDay>
 			{/snippet}

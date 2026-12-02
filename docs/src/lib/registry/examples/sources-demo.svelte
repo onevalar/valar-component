@@ -2,6 +2,7 @@
 	import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
 	import GlobeIcon from "@lucide/svelte/icons/globe";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
@@ -9,15 +10,23 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIMessage } from "ai";
 
+	let {
+		used = "Used",
+		sourcesLabel = "sources",
+		opensInANewTab = "(opens in a new tab)",
+		replay = "Replay",
+		howDoIStartAn = "How do I start an Astro project with pnpm?",
+		runPnpmCreateAstroLatest = "Run pnpm create astro@latest and follow the prompts. It scaffolds the project and installs the dependencies.",
+		installAstroDocsAstroBuild = "Install Astro | docs.astro.build",
+	} = $props();
+
 	const script = createChat()
-		.user("How do I start an Astro project with pnpm?")
+		.user(untrack(() => howDoIStartAn))
 		.assistant(({ writer }) => {
-			writer.text(
-				"Run pnpm create astro@latest and follow the prompts. It scaffolds the project and installs the dependencies."
-			);
+			writer.text(runPnpmCreateAstroLatest);
 			writer.sourceUrl({
 				url: "https://docs.astro.build/en/install-and-setup/",
-				title: "Install Astro | docs.astro.build",
+				title: installAstroDocsAstroBuild,
 			});
 			writer.sourceUrl({
 				url: "https://www.npmjs.com/package/create-astro",
@@ -25,7 +34,7 @@
 			});
 			writer.sourceUrl({
 				url: "https://docs.astro.build/en/install-and-setup/",
-				title: "Install Astro | docs.astro.build",
+				title: installAstroDocsAstroBuild,
 			});
 			writer.sourceUrl({
 				url: "https://pnpm.io/cli/create",
@@ -51,7 +60,7 @@
 					<Trace.Icon>
 						<GlobeIcon />
 					</Trace.Icon>
-					<Trace.Title>Used {sources.length} sources</Trace.Title>
+					<Trace.Title>{used} {sources.length} {sourcesLabel}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -61,7 +70,7 @@
 							<Trace.Line>
 								<Trace.Title>
 									{source.title ?? new URL(source.url).hostname}
-									<span class="sr-only"> (opens in a new tab)</span>
+									<span class="sr-only"> {opensInANewTab}</span>
 								</Trace.Title>
 								<Trace.Icon>
 									<ArrowUpRightIcon />
@@ -112,7 +121,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

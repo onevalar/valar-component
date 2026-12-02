@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import AttachmentRemove from "./attachment-remove.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -41,7 +42,9 @@
 			meta: "PNG · 820 KB",
 			kind: "image",
 			src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
-			alt: "Workspace",
+			get alt() {
+				return previewCopy("Workspace", "工作区");
+			},
 		},
 		{ name: "customers.csv", meta: "CSV · 18 KB", kind: "table" },
 		{ name: "renderer.tsx", meta: "TSX · 12 KB", kind: "code" },
@@ -53,7 +56,9 @@
 			meta: "JPG",
 			kind: "image",
 			src: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80",
-			alt: "Desk",
+			get alt() {
+				return previewCopy("Desk", "书桌");
+			},
 		},
 		{ name: "assets.zip", meta: "ZIP", kind: "archive" },
 		{
@@ -61,7 +66,9 @@
 			meta: "JPG",
 			kind: "image",
 			src: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80",
-			alt: "Office",
+			get alt() {
+				return previewCopy("Office", "办公室");
+			},
 		},
 		{ name: "notes.pdf", meta: "PDF", kind: "file" },
 	] as const;
@@ -80,7 +87,11 @@
 					<Attachment.Title>{item.name}</Attachment.Title>
 					<Attachment.Description>{item.meta}</Attachment.Description>
 				</Attachment.Content>
-				<Attachment.Actions><AttachmentRemove label={`Remove ${item.name}`} /></Attachment.Actions>
+				<Attachment.Actions
+					><AttachmentRemove
+						label={previewCopy(`Remove ${item.name}`, `移除 ${item.name}`)}
+					/></Attachment.Actions
+				>
 			</Attachment.Root>
 		{/each}
 	</Attachment.Group>
@@ -98,7 +109,11 @@
 					<Attachment.Title>{item.name}</Attachment.Title>
 					<Attachment.Description>{item.meta}</Attachment.Description>
 				</Attachment.Content>
-				<Attachment.Actions><AttachmentRemove label={`Remove ${item.name}`} /></Attachment.Actions>
+				<Attachment.Actions
+					><AttachmentRemove
+						label={previewCopy(`Remove ${item.name}`, `移除 ${item.name}`)}
+					/></Attachment.Actions
+				>
 			</Attachment.Root>
 		{/each}
 	</Attachment.Group>

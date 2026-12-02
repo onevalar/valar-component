@@ -2,11 +2,16 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
+	let {
+		managedEmail = "Managed email",
+		yourWorkspaceManagesThisEmailAddress = "Your workspace manages this email address.",
+	} = $props();
+
 	const id = $props.id();
 </script>
 
 <Field.Field data-disabled class="max-w-xs">
-	<Field.Label for={id}>Managed email</Field.Label>
+	<Field.Label for={id}>{managedEmail}</Field.Label>
 	<Input
 		{id}
 		type="email"
@@ -15,6 +20,6 @@
 		disabled
 	/>
 	<Field.Description id={`${id}-description`}
-		>Your workspace manages this email address.</Field.Description
+		>{yourWorkspaceManagesThisEmailAddress}</Field.Description
 	>
 </Field.Field>

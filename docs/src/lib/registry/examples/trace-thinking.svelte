@@ -1,6 +1,7 @@
 <script lang="ts">
 	import BrainIcon from "@lucide/svelte/icons/brain";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
@@ -8,17 +9,22 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIMessage } from "ai";
 
+	let {
+		thinking = "Thinking",
+		thought = "Thought",
+		sendMessage = "Send message",
+		reset = "Reset",
+		whyIsTheCheckoutDeploy = "Why is the checkout deploy so slow?",
+		theBuildLogShowsInstall = "The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash.",
+		imageOptimizationIsTheBottleneck = "Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash.",
+	} = $props();
+
 	const script = createChat()
-		.user("Why is the checkout deploy so slow?")
+		.user(untrack(() => whyIsTheCheckoutDeploy))
 		.assistant(({ writer }) => {
-			writer.reasoning(
-				"The build log shows install and compile finish in under a minute. Image optimization takes almost four, and it reruns on every deploy because the cache key includes the commit hash.",
-				{ delayMs: 60 }
-			);
+			writer.reasoning(theBuildLogShowsInstall, { delayMs: 60 });
 			writer.sleep(400);
-			writer.text(
-				"Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash."
-			);
+			writer.text(imageOptimizationIsTheBottleneck);
 		});
 
 	const initialMessages = script.get(0);
@@ -59,7 +65,7 @@
 		<Trace.Icon>
 			<BrainIcon />
 		</Trace.Icon>
-		<Trace.Title>{running ? "Thinking" : "Thought"}</Trace.Title>
+		<Trace.Title>{running ? thinking : thought}</Trace.Title>
 	</Trace.Line>
 {/snippet}
 
@@ -132,7 +138,7 @@
 				}
 			}}
 		>
-			{nextMessage ? "Send message" : "Reset"}
+			{nextMessage ? sendMessage : reset}
 		</Button>
 	{/if}
 </div>

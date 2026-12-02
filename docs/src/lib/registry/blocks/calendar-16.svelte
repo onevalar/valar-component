@@ -6,16 +6,23 @@
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let value = $state<CalendarDate | undefined>(new CalendarDate(2025, 6, 12));
 </script>
 
 <Card.Root class="w-fit py-4">
 	<Card.Content class="px-4">
-		<Calendar type="single" bind:value class="bg-transparent p-0" />
+		<Calendar
+			locale={chinese ? "zh-CN" : "en-US"}
+			type="single"
+			bind:value
+			class="bg-transparent p-0"
+		/>
 	</Card.Content>
 	<Card.Footer class="flex flex-col gap-6 border-t px-4 !pt-4">
 		<div class="flex w-full flex-col gap-3">
-			<Label for="time-from">Start Time</Label>
+			<Label for="time-from">{chinese ? "开始时间" : "Start Time"}</Label>
 			<div class="relative flex w-full items-center gap-2">
 				<Clock2Icon
 					class="pointer-events-none absolute start-2.5 size-4 text-muted-foreground select-none"
@@ -30,7 +37,7 @@
 			</div>
 		</div>
 		<div class="flex w-full flex-col gap-3">
-			<Label for="time-to">End Time</Label>
+			<Label for="time-to">{chinese ? "结束时间" : "End Time"}</Label>
 			<div class="relative flex w-full items-center gap-2">
 				<Clock2Icon
 					class="pointer-events-none absolute start-2.5 size-4 text-muted-foreground select-none"

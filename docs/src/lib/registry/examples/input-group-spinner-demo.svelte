@@ -4,6 +4,16 @@
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 
+	let {
+		workspaceURL = "Workspace URL",
+		checkText = "Check",
+		managedWorkspaceURL = "Managed workspace URL",
+		checkingAvailability = "Checking availability…",
+		thisURLIsAvailable = "This URL is available.",
+		thisWorkspaceURLIsAlreadyTaken = "This workspace URL is already taken.",
+		tryDesignToSeeTheUnavailable = "Try “design” to see the unavailable state.",
+	} = $props();
+
 	const id = $props.id();
 	let slug = $state("");
 	let result = $state<"idle" | "checking" | "unavailable" | "available">("idle");
@@ -29,7 +39,7 @@
 
 <form class="grid w-full max-w-sm gap-4" onsubmit={check}>
 	<Field.Field data-invalid={result === "unavailable" ? true : undefined}>
-		<Field.Label for={id}>Workspace URL</Field.Label>
+		<Field.Label for={id}>{workspaceURL}</Field.Label>
 		<InputGroup.Root aria-busy={result === "checking"}>
 			<InputGroup.Input
 				{id}
@@ -48,23 +58,29 @@
 					class={result === "checking" ? "motion-reduce:animate-none" : "invisible animate-none"}
 				/>
 				<InputGroup.Button type="submit" disabled={!slug.trim() || result === "checking"}>
-					Check
+					{checkText}
 				</InputGroup.Button>
 			</InputGroup.Addon>
 		</InputGroup.Root>
-		<Field.Description id={`${id}-hint`}>Try “design” to see the unavailable state.</Field.Description>
+		<Field.Description id={`${id}-hint`}>{tryDesignToSeeTheUnavailable}</Field.Description>
 		{#if result === "unavailable"}
-			<Field.Error id={`${id}-error`}>This workspace URL is already taken.</Field.Error>
+			<Field.Error id={`${id}-error`}>{thisWorkspaceURLIsAlreadyTaken}</Field.Error>
 		{/if}
 		<p role="status" class="text-sm">
-			{result === "checking" ? "Checking availability…" : result === "available" ? "This URL is available." : ""}
+			{result === "checking"
+				? checkingAvailability
+				: result === "available"
+					? thisURLIsAvailable
+					: ""}
 		</p>
 	</Field.Field>
 	<Field.Field data-disabled>
-		<Field.Label for={`${id}-disabled`}>Managed workspace URL</Field.Label>
+		<Field.Label for={`${id}-disabled`}>{managedWorkspaceURL}</Field.Label>
 		<InputGroup.Root>
 			<InputGroup.Input id={`${id}-disabled`} value="engineering" disabled />
-			<InputGroup.Addon aria-hidden="true"><InputGroup.Text>valar.test/</InputGroup.Text></InputGroup.Addon>
+			<InputGroup.Addon aria-hidden="true"
+				><InputGroup.Text>valar.test/</InputGroup.Text></InputGroup.Addon
+			>
 		</InputGroup.Root>
 	</Field.Field>
 </form>

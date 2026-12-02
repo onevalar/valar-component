@@ -1,1 +1,5 @@
-<div class="text-[15px] font-medium">Are you absolutely sure?</div>
+<script lang="ts">
+	let { areYouAbsolutelySure = "Are you absolutely sure?" } = $props();
+</script>
+
+<div class="text-[15px] font-medium">{areYouAbsolutelySure}</div>

@@ -3,6 +3,12 @@
 	import FolderSearchIcon from "@lucide/svelte/icons/folder-search";
 	import * as Sheet from "$lib/registry/ui/sheet/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
+
+	let {
+		explored4Files = "Explored 4 files",
+		filesReadWhilePreparingThe = "Files read while preparing the response.",
+		closeLabel = "Close",
+	} = $props();
 </script>
 
 <Trace.Root class="max-w-sm">
@@ -12,16 +18,16 @@
 				<Trace.Icon>
 					<FolderSearchIcon />
 				</Trace.Icon>
-				<Trace.Title>Explored 4 files</Trace.Title>
+				<Trace.Title>{explored4Files}</Trace.Title>
 				<Trace.Icon>
 					<ChevronRightIcon />
 				</Trace.Icon>
 			</Trace.Line>
 		</Sheet.Trigger>
-		<Sheet.Content>
+		<Sheet.Content {closeLabel}>
 			<Sheet.Header>
-				<Sheet.Title>Explored 4 files</Sheet.Title>
-				<Sheet.Description>Files read while preparing the response.</Sheet.Description>
+				<Sheet.Title>{explored4Files}</Sheet.Title>
+				<Sheet.Description>{filesReadWhilePreparingThe}</Sheet.Description>
 			</Sheet.Header>
 			<ul class="flex flex-col gap-2 px-6 font-mono text-xs">
 				<li>apps/v4/lib/docs.ts</li>

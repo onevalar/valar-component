@@ -3,6 +3,7 @@
 	import LayersIcon from "@lucide/svelte/icons/layers";
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
@@ -10,6 +11,18 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
+
+	let {
+		failed = "Failed:",
+		inLabel = "in",
+		frameworkFrames = "framework frames",
+		ranLabel = "Ran",
+		running = "Running",
+		failedToRun = "Failed to run",
+		replay = "Replay",
+		resetTheDatabaseAndSeed = "Reset the database and seed it.",
+		theMigrationsRanButThe = "The migrations ran, but the seed failed in seedUsers. One fixture has no profile, so profile.email is undefined.",
+	} = $props();
 
 	type ChatMessage = UIMessage<
 		unknown,
@@ -33,7 +46,7 @@
     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)`;
 
 	const script = createChat<ChatMessage>()
-		.user("Reset the database and seed it.")
+		.user(untrack(() => resetTheDatabaseAndSeed))
 		.assistant(({ writer }) => {
 			writer
 				.tool("runCommand", {
@@ -53,9 +66,7 @@ migrations/
 				.tool("runCommand", { input: { command: "pnpm prisma db seed" } })
 				.sleep(1200)
 				.error(STACK);
-			writer.text(
-				"The migrations ran, but the seed failed in seedUsers. One fixture has no profile, so profile.email is undefined."
-			);
+			writer.text(theMigrationsRanButThe);
 		});
 
 	const transcript = script.get();
@@ -97,7 +108,7 @@ migrations/
 				<Trace.Icon>
 					<TerminalIcon />
 				</Trace.Icon>
-				<Trace.Title>Failed: {error}</Trace.Title>
+				<Trace.Title>{failed} {error}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent class="flex flex-col gap-2">
@@ -110,7 +121,9 @@ migrations/
 								<FileCodeIcon />
 							</Trace.Icon>
 							<Trace.Title>
-								{frame.name} in {frame.file}:{frame.lineNumber}
+								{frame.name}
+								{inLabel}
+								{frame.file}:{frame.lineNumber}
 							</Trace.Title>
 						</Trace.Line>
 					</a>
@@ -122,7 +135,8 @@ migrations/
 								<LayersIcon />
 							</Trace.Icon>
 							<Trace.Title>
-								{internalFrames.length} framework frames
+								{internalFrames.length}
+								{frameworkFrames}
 							</Trace.Title>
 						</Trace.Line>
 					</Trace.CollapsibleTrigger>
@@ -154,7 +168,7 @@ migrations/
 					<Trace.Icon>
 						<TerminalIcon />
 					</Trace.Icon>
-					<Trace.Title>Ran {command}</Trace.Title>
+					<Trace.Title>{ranLabel} {command}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -169,7 +183,7 @@ migrations/
 				<TerminalIcon />
 			</Trace.Icon>
 			<Trace.Title>
-				{streaming ? "Running" : "Failed to run"}
+				{streaming ? running : failedToRun}
 				{command}
 			</Trace.Title>
 		</Trace.Line>
@@ -216,7 +230,7 @@ migrations/
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

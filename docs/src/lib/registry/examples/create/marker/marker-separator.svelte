@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Marker from "$lib/registry/ui/marker/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -8,16 +9,18 @@
 
 <Example title="Separator" class="gap-8">
 	<Marker.Root variant="separator">
-		<Marker.Content>Worked for 42s</Marker.Content>
+		<Marker.Content>{previewCopy("Worked for 42s", "用时 42 秒")}</Marker.Content>
 	</Marker.Root>
 	<Marker.Root variant="separator" role="status">
 		<Marker.Icon>
 			<Spinner />
 		</Marker.Icon>
-		<Marker.Content>Compacting conversation</Marker.Content>
+		<Marker.Content>{previewCopy("Compacting conversation", "正在压缩对话")}</Marker.Content>
 	</Marker.Root>
 	<Marker.Root variant="separator" role="status">
-		<Marker.Content class="shimmer">Reading 4 files</Marker.Content>
+		<Marker.Content class="shimmer"
+			>{previewCopy("Reading 4 files", "正在读取 4 个文件")}</Marker.Content
+		>
 	</Marker.Root>
 	<Marker.Root variant="separator">
 		<Marker.Icon>
@@ -29,11 +32,12 @@
 				remixicon="RiCheckLine"
 			/>
 		</Marker.Icon>
-		<Marker.Content>Conversation compacted</Marker.Content>
+		<Marker.Content>{previewCopy("Conversation compacted", "已压缩对话")}</Marker.Content>
 	</Marker.Root>
 	<Marker.Root variant="separator">
 		<Marker.Content>
-			With a <a href="#/">link to learn more</a>
+			{previewCopy("With a", "附有")}
+			<a href="#/">{previewCopy("link to learn more", "了解详情的链接")}</a>
 		</Marker.Content>
 	</Marker.Root>
 	<Marker.Root variant="separator">
@@ -46,7 +50,7 @@
 					phosphor="GitBranchIcon"
 					remixicon="RiGitBranchLine"
 				/>
-				Button
+				{previewCopy("Button", "按钮")}
 			</Button>
 		</Marker.Content>
 	</Marker.Root>

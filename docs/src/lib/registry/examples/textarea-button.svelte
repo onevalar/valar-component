@@ -1,7 +1,14 @@
 <script lang="ts">
-	import { Button } from "$lib/registry/ui/button/index.js";
 	import * as Field from "$lib/registry/ui/field/index.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Textarea } from "$lib/registry/ui/textarea/index.js";
+
+	let {
+		message = "Message",
+		typeYourMessageHere = "Type your message here.",
+		sendMessage = "Send message",
+		messageSentInThisPreview = "Message sent in this preview.",
+	} = $props();
 
 	const id = $props.id();
 	let draft = $state("");
@@ -18,17 +25,17 @@
 	}}
 >
 	<Field.Field>
-		<Field.Label for={id}>Message</Field.Label>
+		<Field.Label for={id}>{message}</Field.Label>
 		<Textarea
 			{id}
 			bind:value={draft}
-			placeholder="Type your message here."
+			placeholder={typeYourMessageHere}
 			oninput={() => (sent = false)}
 			required
 		/>
 	</Field.Field>
-	<Button type="submit" class="justify-self-end">Send message</Button>
+	<Button type="submit" class="justify-self-end">{sendMessage}</Button>
 	{#if sent}
-		<p role="status" class="text-sm text-muted-foreground">Message sent in this preview.</p>
+		<p role="status" class="text-sm text-muted-foreground">{messageSentInThisPreview}</p>
 	{/if}
 </form>

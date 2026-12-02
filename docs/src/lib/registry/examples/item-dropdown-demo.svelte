@@ -5,6 +5,8 @@
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let { select = "Select" } = $props();
+
 	const people = [
 		{
 			username: "Valar",
@@ -28,7 +30,8 @@
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
 			<Button {...props} variant="outline">
-				Select <ChevronDown />
+				{select}
+				<ChevronDown />
 			</Button>
 		{/snippet}
 	</DropdownMenu.Trigger>

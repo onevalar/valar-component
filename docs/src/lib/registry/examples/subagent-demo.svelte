@@ -3,6 +3,7 @@
 	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
 	import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
@@ -10,6 +11,18 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { ChatTransport, UIDataTypes, UIMessage, UIMessageChunk } from "ai";
+
+	let {
+		ran = "Ran",
+		runningLabel = "Running",
+		failedToRun = "Failed to run",
+		theResearchSubagent = "the research subagent",
+		replay = "Replay",
+		whyDoesImageOptimizationRerun = "Why does image optimization rerun on every deploy?",
+		findOutWhyImageOptimization = "Find out why image optimization reruns on every deploy.",
+		theCacheIsKeyedOn = "The cache is keyed on the commit SHA, so every deploy misses it and optimizes all 1,240 images again.",
+		imageOptimizationRerunsBecauseIts = "Image optimization reruns because its cache is keyed on the commit SHA, which changes on every deploy. Key the cache on a hash of public/images instead, and unchanged images will be skipped.",
+	} = $props();
 
 	type SubagentMessage = UIMessage<
 		unknown,
@@ -90,29 +103,20 @@
 	}
 
 	const script = createChat<ChatMessage>()
-		.user("Why does image optimization rerun on every deploy?")
+		.user(untrack(() => whyDoesImageOptimizationRerun))
 		.assistant(({ writer }) => {
 			const subagent = writer
 				.tool("researchAgent", {
 					input: {
-						task: "Find out why image optimization reruns on every deploy.",
+						task: findOutWhyImageOptimization,
 					},
 				})
 				.sleep(600);
 			steps.forEach((_, index) => {
 				subagent.output(getSubagentMessage(index, undefined, true)).sleep(1000);
 			});
-			subagent
-				.output(
-					getSubagentMessage(
-						steps.length,
-						"The cache is keyed on the commit SHA, so every deploy misses it and optimizes all 1,240 images again."
-					)
-				)
-				.sleep(400);
-			writer.text(
-				"Image optimization reruns because its cache is keyed on the commit SHA, which changes on every deploy. Key the cache on a hash of public/images instead, and unchanged images will be skipped."
-			);
+			subagent.output(getSubagentMessage(steps.length, theCacheIsKeyedOn)).sleep(400);
+			writer.text(imageOptimizationRerunsBecauseIts);
 		});
 
 	const transcript = script.get();
@@ -162,7 +166,7 @@
 					<Trace.Icon>
 						<CircleCheckIcon />
 					</Trace.Icon>
-					<Trace.Title>Ran {command}</Trace.Title>
+					<Trace.Title>{ran} {command}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -181,7 +185,7 @@
 				{/if}
 			</Trace.Icon>
 			<Trace.Title>
-				{running ? "Running" : "Failed to run"}
+				{running ? runningLabel : failedToRun}
 				{command}
 			</Trace.Title>
 		</Trace.Line>
@@ -200,7 +204,8 @@
 			{/if}
 		</Trace.Icon>
 		<Trace.Title>
-			{done ? "Ran" : running ? "Running" : "Failed to run"} the research subagent
+			{done ? ran : running ? runningLabel : failedToRun}
+			{theResearchSubagent}
 		</Trace.Title>
 	</Trace.Line>
 {/snippet}
@@ -273,7 +278,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

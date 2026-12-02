@@ -1,6 +1,7 @@
 <script lang="ts">
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
 	import { Chat } from "@ai-sdk/svelte";
+	import { untrack } from "svelte";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
@@ -8,6 +9,16 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIMessage } from "ai";
+
+	let {
+		replay = "Replay",
+		runTheChecksThenBuild = "Run the checks, then build the app.",
+		lintAndTestsPassAnd = "Lint and tests pass, and the build compiled both routes.",
+		ranCommand = "Ran {command}",
+		commandExit = "{command} exited with code {code}",
+		runningCommand = "Running {command}",
+		failedCommand = "Failed to run {command}",
+	} = $props();
 
 	type ChatMessage = UIMessage<
 		unknown,
@@ -64,7 +75,7 @@
 	];
 
 	const script = createChat<ChatMessage>()
-		.user("Run the checks, then build the app.")
+		.user(untrack(() => runTheChecksThenBuild))
 		.assistant(({ writer }) => {
 			for (const { id, command, output } of COMMANDS) {
 				const tool = writer.tool("runCommand", {
@@ -86,7 +97,7 @@
 				tool.output({ exitCode: 0 });
 			}
 
-			writer.text("Lint and tests pass, and the build compiled both routes.");
+			writer.text(lintAndTestsPassAnd);
 		});
 
 	const transcript = script.get();
@@ -106,15 +117,19 @@
 	);
 
 	function getTitle(part: ToolPart, running: boolean) {
-		const command = part.input?.command;
+		const command = part.input?.command ?? "";
 
 		if (part.state === "output-available") {
 			return part.output.exitCode === 0
-				? `Ran ${command}`
-				: `${command} exited with code ${part.output.exitCode}`;
+				? ranCommand.replace("{command}", () => command)
+				: commandExit
+						.replace("{command}", () => command)
+						.replace("{code}", () => String(part.output.exitCode));
 		}
 
-		return running ? `Running ${command}` : `Failed to run ${command}`;
+		return running
+			? runningCommand.replace("{command}", () => command)
+			: failedCommand.replace("{command}", () => command);
 	}
 
 	function getOutput(message: ChatMessage, toolCallId: string) {
@@ -197,7 +212,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

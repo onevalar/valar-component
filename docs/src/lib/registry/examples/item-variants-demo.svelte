@@ -1,6 +1,15 @@
 <script lang="ts">
 	import InboxIcon from "@lucide/svelte/icons/inbox";
 	import * as Item from "$lib/registry/ui/item/index.js";
+
+	let {
+		mutedVariant = "Muted Variant",
+		defaultVariant = "Default Variant",
+		outlineVariant = "Outline Variant",
+		outlinedStyleWithAVisibleBorder = "Outlined style with a visible border.",
+		transparentBackgroundWithNoBorder = "Transparent background with no border.",
+		mutedBackgroundForSecondaryContent = "Muted background for secondary content.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-md flex-col gap-6">
@@ -9,8 +18,8 @@
 			<InboxIcon />
 		</Item.Media>
 		<Item.Content>
-			<Item.Title>Default Variant</Item.Title>
-			<Item.Description>Transparent background with no border.</Item.Description>
+			<Item.Title>{defaultVariant}</Item.Title>
+			<Item.Description>{transparentBackgroundWithNoBorder}</Item.Description>
 		</Item.Content>
 	</Item.Root>
 	<Item.Root variant="outline">
@@ -18,8 +27,8 @@
 			<InboxIcon />
 		</Item.Media>
 		<Item.Content>
-			<Item.Title>Outline Variant</Item.Title>
-			<Item.Description>Outlined style with a visible border.</Item.Description>
+			<Item.Title>{outlineVariant}</Item.Title>
+			<Item.Description>{outlinedStyleWithAVisibleBorder}</Item.Description>
 		</Item.Content>
 	</Item.Root>
 	<Item.Root variant="muted">
@@ -27,8 +36,8 @@
 			<InboxIcon />
 		</Item.Media>
 		<Item.Content>
-			<Item.Title>Muted Variant</Item.Title>
-			<Item.Description>Muted background for secondary content.</Item.Description>
+			<Item.Title>{mutedVariant}</Item.Title>
+			<Item.Description>{mutedBackgroundForSecondaryContent}</Item.Description>
 		</Item.Content>
 	</Item.Root>
 </div>

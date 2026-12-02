@@ -2,6 +2,11 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 
+	const defaultCopy = {
+		getweatherOutput: "getWeather output",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const code = `{
   "location": "San Francisco",
   "temperature": 18,
@@ -18,7 +23,7 @@
 <div class="w-full max-w-md">
 	<CodeBlock.Root>
 		<CodeBlock.Header>
-			<CodeBlock.Title>getWeather output</CodeBlock.Title>
+			<CodeBlock.Title>{copy.getweatherOutput}</CodeBlock.Title>
 		</CodeBlock.Header>
 		<CodeBlock.Content>
 			{#each lines.current as line, index (index)}

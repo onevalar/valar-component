@@ -1,5 +1,10 @@
 <script lang="ts">
 	import { WaffleChart } from "$lib/registry/ui/waffle-chart/index.js";
+
+	let {
+		count100CellsRepresentTheTotal = "100 cells represent the total; exact values are listed in the legend.",
+	} = $props();
+
 	const data = [
 		{ key: "a", value: 65, color: "var(--chart-1)" },
 		{ key: "b", value: 35, color: "var(--chart-2)" },
@@ -9,7 +14,7 @@
 <figure
 	class="grid w-52 gap-3 rounded-[10px] border-[0.5px] border-border bg-card p-3.5 shadow-[0_1px_2px_rgb(0_0_0_/_0.03)]"
 >
-	<WaffleChart {data} label="100 个格子代表总量；精确值在图例中" />
+	<WaffleChart {data} label={count100CellsRepresentTheTotal} />
 	<figcaption class="flex items-center gap-3 text-xs text-muted-foreground tabular-nums">
 		<span class="inline-flex items-center gap-1.5">
 			<span class="size-2 rounded-[2px] bg-[var(--chart-1)]" aria-hidden="true"></span>

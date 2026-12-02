@@ -7,6 +7,8 @@
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	const chartData = [
 		{ date: new Date("2024-04-01"), desktop: 222, mobile: 150 },
 		{ date: new Date("2024-04-02"), desktop: 97, mobile: 180 },
@@ -103,18 +105,21 @@
 
 	let timeRange = $state("90d");
 
-	const selectedLabel = $derived.by(() => {
-		switch (timeRange) {
-			case "90d":
-				return "Last 3 months";
-			case "30d":
-				return "Last 30 days";
-			case "7d":
-				return "Last 7 days";
-			default:
-				return "Last 3 months";
-		}
-	});
+	const ranges = $derived([
+		{ value: "90d", label: chinese ? "最近 3 个月" : "Last 3 months" },
+		{ value: "30d", label: chinese ? "最近 30 天" : "Last 30 days" },
+		{ value: "7d", label: chinese ? "最近 7 天" : "Last 7 days" },
+	]);
+	const selectedLabel = $derived(
+		(ranges.find((range) => range.value === timeRange) ?? ranges[0]).label
+	);
+	const dates = $derived(
+		new Intl.DateTimeFormat(chinese ? "zh-CN" : "en-US", {
+			month: "short",
+			day: "numeric",
+			timeZone: "UTC",
+		})
+	);
 
 	const filteredData = $derived(
 		chartData.filter((item) => {
@@ -132,18 +137,22 @@
 		})
 	);
 
-	const chartConfig = {
-		desktop: { label: "Desktop", color: "var(--primary)" },
-		mobile: { label: "Mobile", color: "var(--primary)" },
-	} satisfies Chart.ChartConfig;
+	const chartConfig = $derived({
+		desktop: { label: chinese ? "桌面端" : "Desktop", color: "var(--primary)" },
+		mobile: { label: chinese ? "移动端" : "Mobile", color: "var(--primary)" },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root class="@container/card">
 	<Card.Header>
-		<Card.Title>Total Visitors</Card.Title>
+		<Card.Title>{chinese ? "访客总数" : "Total Visitors"}</Card.Title>
 		<Card.Description>
-			<span class="hidden @[540px]/card:block"> Total for the last 3 months </span>
-			<span class="@[540px]/card:hidden">Last 3 months</span>
+			<span class="hidden @[540px]/card:block"
+				>{chinese
+					? `${selectedLabel}的访客总数`
+					: `Total for the ${selectedLabel.toLowerCase()}`}</span
+			>
+			<span class="@[540px]/card:hidden">{selectedLabel}</span>
 		</Card.Description>
 		<Card.Action>
 			<ToggleGroup.Root
@@ -152,24 +161,24 @@
 				variant="outline"
 				class="hidden *:data-[slot=toggle-group-item]:!px-4 @[767px]/card:flex"
 			>
-				<ToggleGroup.Item value="90d">Last 3 months</ToggleGroup.Item>
-				<ToggleGroup.Item value="30d">Last 30 days</ToggleGroup.Item>
-				<ToggleGroup.Item value="7d">Last 7 days</ToggleGroup.Item>
+				{#each ranges as range (range.value)}
+					<ToggleGroup.Item value={range.value}>{range.label}</ToggleGroup.Item>
+				{/each}
 			</ToggleGroup.Root>
 			<Select.Root type="single" bind:value={timeRange}>
 				<Select.Trigger
 					size="sm"
 					class="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
-					aria-label="Select a value"
+					aria-label={chinese ? "选择时间范围" : "Select time range"}
 				>
 					<span data-slot="select-value">
 						{selectedLabel}
 					</span>
 				</Select.Trigger>
 				<Select.Content class="rounded-xl">
-					<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
-					<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
-					<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+					{#each ranges as range (range.value)}
+						<Select.Item value={range.value} class="rounded-lg">{range.label}</Select.Item>
+					{/each}
 				</Select.Content>
 			</Select.Root>
 		</Card.Action>
@@ -184,12 +193,12 @@
 				series={[
 					{
 						key: "mobile",
-						label: "Mobile",
+						label: chartConfig.mobile.label,
 						color: chartConfig.mobile.color,
 					},
 					{
 						key: "desktop",
-						label: "Desktop",
+						label: chartConfig.desktop.label,
 						color: chartConfig.desktop.color,
 					},
 				]}
@@ -197,12 +206,7 @@
 				props={{
 					xAxis: {
 						ticks: timeRange === "7d" ? 7 : undefined,
-						format: (v) => {
-							return v.toLocaleDateString("en-US", {
-								month: "short",
-								day: "numeric",
-							});
-						},
+						format: (v) => dates.format(v),
 					},
 					yAxis: { format: () => "" },
 				}}
@@ -231,15 +235,7 @@
 					{/each}
 				{/snippet}
 				{#snippet tooltip()}
-					<Chart.Tooltip
-						labelFormatter={(v: Date) => {
-							return v.toLocaleDateString("en-US", {
-								month: "short",
-								day: "numeric",
-							});
-						}}
-						indicator="line"
-					/>
+					<Chart.Tooltip labelFormatter={(v: Date) => dates.format(v)} indicator="line" />
 				{/snippet}
 			</AreaChart>
 		</Chart.Container>

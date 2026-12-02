@@ -6,6 +6,7 @@
 	import type { Component } from "svelte";
 
 	let {
+		chinese = false,
 		teams,
 	}: {
 		teams: {
@@ -13,10 +14,10 @@
 			logo: Component;
 			plan: string;
 		}[];
-	} = $props();
+	} & { chinese?: boolean } = $props();
 
-	// svelte-ignore state_referenced_locally
-	let activeTeam = $state(teams[0]);
+	let teamIndex = $state(0);
+	const activeTeam = $derived(teams[teamIndex]);
 </script>
 
 <Sidebar.Menu>
@@ -36,9 +37,11 @@
 				{/snippet}
 			</DropdownMenu.Trigger>
 			<DropdownMenu.Content class="w-64 rounded-lg" align="start" side="bottom" sideOffset={4}>
-				<DropdownMenu.Label class="text-xs text-muted-foreground">Teams</DropdownMenu.Label>
+				<DropdownMenu.Label class="text-xs text-muted-foreground"
+					>{chinese ? "团队" : "Teams"}</DropdownMenu.Label
+				>
 				{#each teams as team, index (team.name)}
-					<DropdownMenu.Item onSelect={() => (activeTeam = team)} class="gap-2 p-2">
+					<DropdownMenu.Item onSelect={() => (teamIndex = index)} class="gap-2 p-2">
 						<div class="flex size-6 items-center justify-center rounded-xs border">
 							<team.logo class="size-4 shrink-0" />
 						</div>
@@ -51,7 +54,7 @@
 					<div class="flex size-6 items-center justify-center rounded-md border bg-background">
 						<PlusIcon class="size-4" />
 					</div>
-					<div class="font-medium text-muted-foreground">Add team</div>
+					<div class="font-medium text-muted-foreground">{chinese ? "添加团队" : "Add team"}</div>
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>

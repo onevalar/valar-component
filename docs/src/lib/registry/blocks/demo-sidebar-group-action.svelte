@@ -6,6 +6,8 @@
 	import { toast } from "svelte-sonner";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import { Toaster } from "$lib/registry/ui/sonner/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Provider>
@@ -18,12 +20,12 @@
 	<Sidebar.Root>
 		<Sidebar.Content>
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{chinese ? "项目" : "Projects"}</Sidebar.GroupLabel>
 				<Sidebar.GroupAction
-					title="Add Project"
-					onclick={() => toast("You clicked the group action!")}
+					title={chinese ? "添加项目" : "Add Project"}
+					onclick={() => toast(chinese ? "你点击了分组操作！" : "You clicked the group action!")}
 				>
-					<PlusIcon /> <span class="sr-only">Add Project</span>
+					<PlusIcon /> <span class="sr-only">{chinese ? "添加项目" : "Add Project"}</span>
 				</Sidebar.GroupAction>
 				<Sidebar.GroupContent>
 					<Sidebar.Menu>
@@ -32,7 +34,7 @@
 								{#snippet child({ props })}
 									<a href="##" {...props}>
 										<FrameIcon />
-										<span>Design Engineering</span>
+										<span>{chinese ? "设计工程" : "Design Engineering"}</span>
 									</a>
 								{/snippet}
 							</Sidebar.MenuButton>
@@ -42,7 +44,7 @@
 								{#snippet child({ props })}
 									<a href="##" {...props}>
 										<ChartPieIcon />
-										<span>Sales & Marketing</span>
+										<span>{chinese ? "销售与市场" : "Sales & Marketing"}</span>
 									</a>
 								{/snippet}
 							</Sidebar.MenuButton>
@@ -52,7 +54,7 @@
 								{#snippet child({ props })}
 									<a href="##" {...props}>
 										<MapIcon />
-										<span>Travel</span>
+										<span>{chinese ? "旅行" : "Travel"}</span>
 									</a>
 								{/snippet}
 							</Sidebar.MenuButton>

@@ -2,13 +2,15 @@
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import AppSidebar from "./components/app-sidebar.svelte";
 	import SiteHeader from "./components/site-header.svelte";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <div class="[--header-height:calc(--spacing(14))]">
 	<Sidebar.Provider class="flex flex-col">
-		<SiteHeader />
+		<SiteHeader {chinese} />
 		<div class="flex flex-1">
-			<AppSidebar />
+			<AppSidebar {chinese} />
 			<Sidebar.Inset>
 				<div class="flex flex-1 flex-col gap-4 p-4">
 					<div class="grid auto-rows-min gap-4 md:grid-cols-3">

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -11,12 +12,16 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" class="w-fit" {...props}>Payment Method</Button>
+				<Button variant="outline" class="w-fit" {...props}
+					>{previewCopy("Payment Method", "付款方式")}</Button
+				>
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content class="min-w-56">
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>Select Payment Method</DropdownMenu.Label>
+				<DropdownMenu.Label
+					>{previewCopy("Select Payment Method", "选择付款方式")}</DropdownMenu.Label
+				>
 				<DropdownMenu.RadioGroup bind:value={paymentMethod}>
 					<DropdownMenu.RadioItem value="card">
 						<IconPlaceholder
@@ -26,7 +31,7 @@
 							phosphor="CreditCardIcon"
 							remixicon="RiBankCardLine"
 						/>
-						Credit Card
+						{previewCopy("Credit Card", "信用卡")}
 					</DropdownMenu.RadioItem>
 					<DropdownMenu.RadioItem value="paypal">
 						<IconPlaceholder
@@ -46,7 +51,7 @@
 							phosphor="BankIcon"
 							remixicon="RiBankLine"
 						/>
-						Bank Transfer
+						{previewCopy("Bank Transfer", "银行转账")}
 					</DropdownMenu.RadioItem>
 				</DropdownMenu.RadioGroup>
 			</DropdownMenu.Group>

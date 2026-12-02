@@ -6,6 +6,11 @@
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import type { Component } from "svelte";
 
+	const defaultCopy = {
+		removeValue: "Remove {value}",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	type Item = {
 		name: string;
 		meta: string;
@@ -44,7 +49,9 @@
 					<Attachment.Description>{item.meta}</Attachment.Description>
 				</Attachment.Content>
 				<Attachment.Actions>
-					<Attachment.Action aria-label="Remove {item.name}">
+					<Attachment.Action
+						aria-label={copy.removeValue.replace("{value}", () => String(item.name))}
+					>
 						<XIcon />
 					</Attachment.Action>
 				</Attachment.Actions>

@@ -5,30 +5,43 @@
 	import ListTodoIcon from "@lucide/svelte/icons/list-todo";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	let {
+		toDo = "to do",
+		completedText = "completed",
+		addAChangeset = "Add a changeset",
+		writeTheMigrationGuide = "Write the migration guide",
+		addTestsForTheCombobox = "Add tests for the combobox",
+		updateTheRegistrySnapshots = "Update the registry snapshots",
+		fixTheFocusRingOnThe = "Fix the focus ring on the select trigger",
+		typingClearingAndKeyboardSelection = "Typing, clearing and keyboard selection.",
+		itIsClippedByOverflowHidden = "It is clipped by overflow-hidden on the field.",
+		coverTheRenamedPropsAndThe = "Cover the renamed props and the new data attributes.",
+	} = $props();
+
 	type Todo = { title: string; description?: string; done: boolean };
 
-	const todos: Todo[] = [
+	const todos: Todo[] = $derived([
 		{
-			title: "Write the migration guide",
-			description: "Cover the renamed props and the new data attributes.",
+			title: writeTheMigrationGuide,
+			description: coverTheRenamedPropsAndThe,
 			done: true,
 		},
-		{ title: "Add a changeset", done: true },
+		{ title: addAChangeset, done: true },
 		{
-			title: "Fix the focus ring on the select trigger",
-			description: "It is clipped by overflow-hidden on the field.",
+			title: fixTheFocusRingOnThe,
+			description: itIsClippedByOverflowHidden,
 			done: false,
 		},
-		{ title: "Update the registry snapshots", done: false },
+		{ title: updateTheRegistrySnapshots, done: false },
 		{
-			title: "Add tests for the combobox",
-			description: "Typing, clearing and keyboard selection.",
+			title: addTestsForTheCombobox,
+			description: typingClearingAndKeyboardSelection,
 			done: false,
 		},
-	];
+	]);
 
-	const pending = todos.filter((todo) => !todo.done);
-	const completed = todos.filter((todo) => todo.done);
+	const pending = $derived(todos.filter((todo) => !todo.done));
+	const completed = $derived(todos.filter((todo) => todo.done));
 </script>
 
 {#snippet todoRow(todo: Todo)}
@@ -61,7 +74,7 @@
 				<Trace.Icon>
 					<ListTodoIcon />
 				</Trace.Icon>
-				<Trace.Title>{pending.length} to do</Trace.Title>
+				<Trace.Title>{pending.length} {toDo}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -78,7 +91,7 @@
 				<Trace.Icon>
 					<ListChecksIcon />
 				</Trace.Icon>
-				<Trace.Title>{completed.length} completed</Trace.Title>
+				<Trace.Title>{completed.length} {completedText}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>

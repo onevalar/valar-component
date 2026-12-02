@@ -2,13 +2,14 @@
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="With Icons">
 	<ToggleGroup.Root type="multiple" variant="outline" spacing={2} size="sm">
 		<ToggleGroup.Item
 			value="star"
-			aria-label="Toggle star"
+			aria-label={previewCopy("Toggle star", "切换星标")}
 			class="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-foreground data-[state=on]:*:[svg]:stroke-foreground"
 		>
 			<IconPlaceholder
@@ -18,11 +19,11 @@
 				phosphor="StarIcon"
 				remixicon="RiStarLine"
 			/>
-			Star
+			{previewCopy("Star", "星标")}
 		</ToggleGroup.Item>
 		<ToggleGroup.Item
 			value="heart"
-			aria-label="Toggle heart"
+			aria-label={previewCopy("Toggle heart", "切换爱心")}
 			class="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-foreground data-[state=on]:*:[svg]:stroke-foreground"
 		>
 			<IconPlaceholder
@@ -32,11 +33,11 @@
 				phosphor="HeartIcon"
 				remixicon="RiHeartLine"
 			/>
-			Heart
+			{previewCopy("Heart", "爱心")}
 		</ToggleGroup.Item>
 		<ToggleGroup.Item
 			value="bookmark"
-			aria-label="Toggle bookmark"
+			aria-label={previewCopy("Toggle bookmark", "切换书签")}
 			class="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-foreground data-[state=on]:*:[svg]:stroke-foreground"
 		>
 			<IconPlaceholder
@@ -46,7 +47,7 @@
 				phosphor="BookmarkIcon"
 				remixicon="RiBookmarkLine"
 			/>
-			Bookmark
+			{previewCopy("Bookmark", "书签")}
 		</ToggleGroup.Item>
 	</ToggleGroup.Root>
 </Example>

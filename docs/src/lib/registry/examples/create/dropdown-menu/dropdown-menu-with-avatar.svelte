@@ -2,6 +2,7 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -41,7 +42,7 @@
 							phosphor="CheckCircleIcon"
 							remixicon="RiCheckboxCircleLine"
 						/>
-						Account
+						{previewCopy("Account", "账户")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<IconPlaceholder
@@ -51,7 +52,7 @@
 							phosphor="CreditCardIcon"
 							remixicon="RiBankCardLine"
 						/>
-						Billing
+						{previewCopy("Billing", "账单")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<IconPlaceholder
@@ -61,7 +62,7 @@
 							phosphor="BellIcon"
 							remixicon="RiNotificationLine"
 						/>
-						Notifications
+						{previewCopy("Notifications", "通知")}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
@@ -73,7 +74,7 @@
 						phosphor="SignOutIcon"
 						remixicon="RiLogoutBoxLine"
 					/>
-					Sign Out
+					{previewCopy("Sign Out", "退出登录")}
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>
@@ -98,7 +99,7 @@
 							phosphor="CheckCircleIcon"
 							remixicon="RiCheckboxCircleLine"
 						/>
-						Account
+						{previewCopy("Account", "账户")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<IconPlaceholder
@@ -108,7 +109,7 @@
 							phosphor="CreditCardIcon"
 							remixicon="RiBankCardLine"
 						/>
-						Billing
+						{previewCopy("Billing", "账单")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<IconPlaceholder
@@ -118,7 +119,7 @@
 							phosphor="BellIcon"
 							remixicon="RiNotificationLine"
 						/>
-						Notifications
+						{previewCopy("Notifications", "通知")}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
@@ -130,7 +131,7 @@
 						phosphor="SignOutIcon"
 						remixicon="RiLogoutBoxLine"
 					/>
-					Sign Out
+					{previewCopy("Sign Out", "退出登录")}
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>

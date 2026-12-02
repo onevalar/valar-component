@@ -2,18 +2,21 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Command from "$lib/registry/ui/command/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Inline">
 	<Card.Root class="w-full p-0">
 		<Card.Content class="p-0">
-			<Command.Root>
-				<Command.Input placeholder="Type a command or search..." />
-				<Command.List>
-					<Command.Empty>No results found.</Command.Empty>
-					<Command.Group heading="Suggestions">
-						<Command.Item>
+			<Command.Root label={previewCopy("Commands", "命令")}>
+				<Command.Input
+					placeholder={previewCopy("Type a command or search...", "输入命令或搜索…")}
+				/>
+				<Command.List aria-label={previewCopy("Suggestions", "建议")}>
+					<Command.Empty>{previewCopy("No results found.", "未找到结果。")}</Command.Empty>
+					<Command.Group value="suggestions" heading={previewCopy("Suggestions", "建议")}>
+						<Command.Item value="Calendar" keywords={[previewCopy("Calendar", "日历")]}>
 							<IconPlaceholder
 								lucide="CalendarIcon"
 								tabler="IconCalendar"
@@ -21,9 +24,12 @@
 								phosphor="CalendarBlankIcon"
 								remixicon="RiCalendarLine"
 							/>
-							<span>Calendar</span>
+							<span>{previewCopy("Calendar", "日历")}</span>
 						</Command.Item>
-						<Command.Item>
+						<Command.Item
+							value="Search Emoji"
+							keywords={[previewCopy("Search Emoji", "搜索表情符号")]}
+						>
 							<IconPlaceholder
 								lucide="SmileIcon"
 								tabler="IconMoodSmile"
@@ -31,9 +37,9 @@
 								phosphor="SmileyIcon"
 								remixicon="RiEmotionLine"
 							/>
-							<span>Search Emoji</span>
+							<span>{previewCopy("Search Emoji", "搜索表情符号")}</span>
 						</Command.Item>
-						<Command.Item>
+						<Command.Item value="Calculator" keywords={[previewCopy("Calculator", "计算器")]}>
 							<IconPlaceholder
 								lucide="CalculatorIcon"
 								tabler="IconCalculator"
@@ -41,12 +47,12 @@
 								phosphor="CalculatorIcon"
 								remixicon="RiCalculatorLine"
 							/>
-							<span>Calculator</span>
+							<span>{previewCopy("Calculator", "计算器")}</span>
 						</Command.Item>
 					</Command.Group>
 					<Command.Separator />
-					<Command.Group heading="Settings">
-						<Command.Item>
+					<Command.Group value="settings" heading={previewCopy("Settings", "设置")}>
+						<Command.Item value="Profile ⌘P" keywords={[previewCopy("Profile", "个人资料")]}>
 							<IconPlaceholder
 								lucide="UserIcon"
 								tabler="IconUser"
@@ -54,10 +60,10 @@
 								phosphor="UserIcon"
 								remixicon="RiUserLine"
 							/>
-							<span>Profile</span>
+							<span>{previewCopy("Profile", "个人资料")}</span>
 							<Command.Shortcut>⌘P</Command.Shortcut>
 						</Command.Item>
-						<Command.Item>
+						<Command.Item value="Billing ⌘B" keywords={[previewCopy("Billing", "账单")]}>
 							<IconPlaceholder
 								lucide="CreditCardIcon"
 								tabler="IconCreditCard"
@@ -65,10 +71,10 @@
 								phosphor="CreditCardIcon"
 								remixicon="RiBankCardLine"
 							/>
-							<span>Billing</span>
+							<span>{previewCopy("Billing", "账单")}</span>
 							<Command.Shortcut>⌘B</Command.Shortcut>
 						</Command.Item>
-						<Command.Item>
+						<Command.Item value="Settings ⌘S" keywords={[previewCopy("Settings", "设置")]}>
 							<IconPlaceholder
 								lucide="SettingsIcon"
 								tabler="IconSettings"
@@ -76,7 +82,7 @@
 								phosphor="GearIcon"
 								remixicon="RiSettingsLine"
 							/>
-							<span>Settings</span>
+							<span>{previewCopy("Settings", "设置")}</span>
 							<Command.Shortcut>⌘S</Command.Shortcut>
 						</Command.Item>
 					</Command.Group>

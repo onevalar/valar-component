@@ -1,5 +1,11 @@
 <script lang="ts">
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
+
+	let {
+		enterYourMessage = "Enter your message",
+		enterYourUsername = "Enter your username",
+		label120CharactersLeft = "120 characters left",
+	} = $props();
 </script>
 
 <div class="grid w-full max-w-sm gap-6">
@@ -22,15 +28,17 @@
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Enter your username" />
+		<InputGroup.Input placeholder={enterYourUsername} />
 		<InputGroup.Addon align="inline-end">
 			<InputGroup.Text>@company.com</InputGroup.Text>
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Textarea placeholder="Enter your message" />
+		<InputGroup.Textarea placeholder={enterYourMessage} />
 		<InputGroup.Addon align="block-end">
-			<InputGroup.Text class="text-xs text-muted-foreground">120 characters left</InputGroup.Text>
+			<InputGroup.Text class="text-xs text-muted-foreground"
+				>{label120CharactersLeft}</InputGroup.Text
+			>
 		</InputGroup.Addon>
 	</InputGroup.Root>
 </div>

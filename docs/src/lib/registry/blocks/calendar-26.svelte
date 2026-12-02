@@ -8,6 +8,8 @@
 	import { Label } from "$lib/registry/ui/label/index.js";
 	import type { CalendarDate } from "@internationalized/date";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	const id = $props.id();
 
 	let openFrom = $state(false);
@@ -19,24 +21,29 @@
 <div class="flex flex-col gap-6">
 	<div class="flex gap-4">
 		<div class="flex flex-1 flex-col gap-3">
-			<Label for="{id}-date-from" class="px-1">Check-in</Label>
+			<Label for="{id}-date-from" class="px-1">{chinese ? "入住" : "Check-in"}</Label>
 			<Popover.Root bind:open={openFrom}>
 				<Popover.Trigger id="{id}-date-from">
 					{#snippet child({ props })}
 						<Button {...props} variant="outline" class="w-full justify-between font-normal">
 							{valueFrom
-								? valueFrom.toDate(getLocalTimeZone()).toLocaleDateString("en-US", {
-										day: "2-digit",
-										month: "short",
-										year: "numeric",
-									})
-								: "Select date"}
+								? valueFrom
+										.toDate(getLocalTimeZone())
+										.toLocaleDateString(chinese ? "zh-CN" : "en-US", {
+											day: "2-digit",
+											month: "short",
+											year: "numeric",
+										})
+								: chinese
+									? "选择日期"
+									: "Select date"}
 							<ChevronDownIcon />
 						</Button>
 					{/snippet}
 				</Popover.Trigger>
 				<Popover.Content class="w-auto overflow-hidden p-0" align="start">
 					<Calendar
+						locale={chinese ? "zh-CN" : "en-US"}
 						type="single"
 						bind:value={valueFrom}
 						captionLayout="dropdown"
@@ -48,7 +55,7 @@
 			</Popover.Root>
 		</div>
 		<div class="flex flex-col gap-3">
-			<Label for="{id}-time-from" class="invisible px-1">From</Label>
+			<Label for="{id}-time-from" class="invisible px-1">{chinese ? "开始" : "From"}</Label>
 			<Input
 				type="time"
 				id="{id}-time-from"
@@ -60,24 +67,29 @@
 	</div>
 	<div class="flex gap-4">
 		<div class="flex flex-1 flex-col gap-3">
-			<Label for="{id}-date-to" class="px-1">Check-out</Label>
+			<Label for="{id}-date-to" class="px-1">{chinese ? "退房" : "Check-out"}</Label>
 			<Popover.Root bind:open={openTo}>
 				<Popover.Trigger id="{id}-date-to">
 					{#snippet child({ props })}
 						<Button {...props} variant="outline" class="w-full justify-between font-normal">
 							{valueTo
-								? valueTo.toDate(getLocalTimeZone()).toLocaleDateString("en-US", {
-										day: "2-digit",
-										month: "short",
-										year: "numeric",
-									})
-								: "Select date"}
+								? valueTo
+										.toDate(getLocalTimeZone())
+										.toLocaleDateString(chinese ? "zh-CN" : "en-US", {
+											day: "2-digit",
+											month: "short",
+											year: "numeric",
+										})
+								: chinese
+									? "选择日期"
+									: "Select date"}
 							<ChevronDownIcon />
 						</Button>
 					{/snippet}
 				</Popover.Trigger>
 				<Popover.Content class="w-auto overflow-hidden p-0" align="start">
 					<Calendar
+						locale={chinese ? "zh-CN" : "en-US"}
 						type="single"
 						bind:value={valueTo}
 						captionLayout="dropdown"
@@ -92,7 +104,7 @@
 			</Popover.Root>
 		</div>
 		<div class="flex flex-col gap-3">
-			<Label for="{id}-time-to" class="invisible px-1">To</Label>
+			<Label for="{id}-time-to" class="invisible px-1">{chinese ? "结束" : "To"}</Label>
 			<Input
 				type="time"
 				id="{id}-time-to"

@@ -1,6 +1,9 @@
 <script lang="ts">
-	import { Button } from "$lib/registry/ui/button/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
+
+	let { showDisplayOptions = "Show display options", displayOptions = "Display options" } =
+		$props();
 
 	let expanded = $state(false);
 
@@ -9,7 +12,7 @@
 	}
 </script>
 
-<Tooltip.Hint label="Show display options" keys={["⇧", "V"]}>
+<Tooltip.Hint label={showDisplayOptions} keys={["⇧", "V"]}>
 	{#snippet trigger({ props })}
 		<Button
 			variant="outline"
@@ -24,7 +27,7 @@
 				}
 			}}
 		>
-			Display options
+			{displayOptions}
 		</Button>
 	{/snippet}
 </Tooltip.Hint>

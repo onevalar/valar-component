@@ -6,36 +6,39 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
-	const chartData = [
-		{ month: "January", desktop: 186, mobile: 80 },
-		{ month: "February", desktop: 305, mobile: 200 },
-		{ month: "March", desktop: 237, mobile: 120 },
-		{ month: "April", desktop: 73, mobile: 190 },
-		{ month: "May", desktop: 209, mobile: 130 },
-		{ month: "June", desktop: 214, mobile: 140 },
-	];
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "条形图 · 多系列" : "Bar Chart - Multiple");
 
-	const chartConfig = {
-		desktop: { label: "Desktop", color: "var(--chart-1)" },
-		mobile: { label: "Mobile", color: "var(--chart-2)" },
-	} satisfies Chart.ChartConfig;
+	const chartData = $derived([
+		{ month: chinese ? "1月" : "January", desktop: 186, mobile: 80 },
+		{ month: chinese ? "2月" : "February", desktop: 305, mobile: 200 },
+		{ month: chinese ? "3月" : "March", desktop: 237, mobile: 120 },
+		{ month: chinese ? "4月" : "April", desktop: 73, mobile: 190 },
+		{ month: chinese ? "5月" : "May", desktop: 209, mobile: 130 },
+		{ month: chinese ? "6月" : "June", desktop: 214, mobile: 140 },
+	]);
+
+	const chartConfig = $derived({
+		desktop: { label: chinese ? "桌面端" : "Desktop", color: "var(--chart-1)" },
+		mobile: { label: chinese ? "移动端" : "Mobile", color: "var(--chart-2)" },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Bar Chart - Multiple</Card.Title>
-		<Card.Description>January - June 2024</Card.Description>
+		<Card.Title>{title}</Card.Title>
+		<Card.Description>{chinese ? "2024 年 1 月至 6 月" : "January - June 2024"}</Card.Description>
 	</Card.Header>
 	<Card.Content>
-		<Chart.Container config={chartConfig}>
+		<Chart.Container role="group" aria-label={title} config={chartConfig}>
 			<BarChart
 				data={chartData}
 				xScale={scaleBand().padding(0.25)}
 				x="month"
 				axis="x"
 				series={[
-					{ key: "desktop", label: "Desktop", color: chartConfig.desktop.color },
-					{ key: "mobile", label: "Mobile", color: chartConfig.mobile.color },
+					{ key: "desktop", label: chartConfig.desktop.label, color: chartConfig.desktop.color },
+					{ key: "mobile", label: chartConfig.mobile.label, color: chartConfig.mobile.color },
 				]}
 				x1Scale={scaleBand().paddingInner(0.2)}
 				seriesLayout="group"
@@ -61,10 +64,11 @@
 		<div class="flex w-full items-start gap-2 text-sm">
 			<div class="grid gap-2">
 				<div class="flex items-center gap-2 leading-none font-medium">
-					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
+					{chinese ? "本月增长 5.2%" : "Trending up by 5.2% this month"}
+					<TrendingUpIcon class="size-4" />
 				</div>
 				<div class="flex items-center gap-2 leading-none text-muted-foreground">
-					Showing total visitors for the last 6 months
+					{chinese ? "最近 6 个月的访客总数" : "Showing total visitors for the last 6 months"}
 				</div>
 			</div>
 		</div>

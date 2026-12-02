@@ -4,6 +4,27 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Questionnaire from "$lib/registry/ui/questionnaire/index.js";
 
+	let {
+		next = "Next",
+		validateAnswers = "Validate answers",
+		myTeam = "My team",
+		whoWillReadTheAnswer = "Who will read the answer?",
+		chooseTheResponseDepth = "Choose the response depth.",
+		agentResponseConfigured = "Agent response configured",
+		conciseSummary = "Concise summary",
+		completeAnswer = "Complete answer",
+		publicAudience = "Public audience",
+		publicAnswersRequireCompleteContext = "Public answers require complete context.",
+		howMuchDetailShouldTheAnswer = "How much detail should the answer include?",
+		publicAnswersNeedEnoughContextChoose = "Public answers need enough context. Choose a complete answer.",
+		detail0Audience1 = "Detail: {0} · Audience: {1}",
+		previousLabel = "Previous",
+		progressLabel = "Questionnaire progress",
+		progressFormat = "Question {current} of {total}",
+		requiredError = "Choose an answer to continue.",
+		optionalError = "Choose an answer or skip this question.",
+	} = $props();
+
 	const items = [
 		{ name: "detail", required: true },
 		{ name: "audience", required: true },
@@ -18,7 +39,7 @@
 			if (answers.audience === "public" && answers.detail === "summary") {
 				context.addIssue({
 					code: "custom",
-					message: "Public answers need enough context. Choose a complete answer.",
+					message: publicAnswersNeedEnoughContextChoose,
 					path: ["detail"],
 				});
 			}
@@ -37,6 +58,18 @@
 		errors = nextErrors;
 	}
 
+	const answerLabels: Record<string, string> = $derived({
+		summary: conciseSummary,
+		complete: completeAnswer,
+		team: myTeam,
+		public: publicAudience,
+	});
+
+	function answerLabel(value: unknown) {
+		const text = String(value);
+		return Object.hasOwn(answerLabels, text) ? answerLabels[text] : text;
+	}
+
 	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		const result = questionnaireSchema.safeParse(
@@ -45,8 +78,10 @@
 
 		if (result.success) {
 			errors = {};
-			toast("Agent response configured", {
-				description: `Detail: ${result.data.detail} · Audience: ${result.data.audience}`,
+			toast(agentResponseConfigured, {
+				description: detail0Audience1
+					.replace("{0}", () => answerLabel(result.data.detail))
+					.replace("{1}", () => answerLabel(result.data.audience)),
 			});
 			return;
 		}
@@ -67,12 +102,24 @@
 	}
 </script>
 
-<Questionnaire.Root class="mx-auto max-w-md" bind:item {items} onSubmit={handleSubmit}>
+<Questionnaire.Root
+	messages={{
+		progressLabel,
+		requiredError,
+		optionalError,
+		progress: (current, total) =>
+			progressFormat.replace("{current}", String(current)).replace("{total}", String(total)),
+	}}
+	class="mx-auto max-w-md"
+	bind:item
+	{items}
+	onSubmit={handleSubmit}
+>
 	<Card.Root class="w-full">
 		<Questionnaire.Item invalid={Boolean(errors.detail)} name="detail" required>
 			<Card.Header>
-				<Questionnaire.Title>How much detail should the answer include?</Questionnaire.Title>
-				<Questionnaire.Description>Choose the response depth.</Questionnaire.Description>
+				<Questionnaire.Title>{howMuchDetailShouldTheAnswer}</Questionnaire.Title>
+				<Questionnaire.Description>{chooseTheResponseDepth}</Questionnaire.Description>
 				<Card.Action>
 					<Questionnaire.Progress class="min-w-0">
 						{#snippet child({ props, current, total })}
@@ -84,10 +131,10 @@
 			<Card.Content>
 				<Questionnaire.Choices>
 					<Questionnaire.Choice value="summary" onChange={() => clearError("detail")}>
-						Concise summary
+						{conciseSummary}
 					</Questionnaire.Choice>
 					<Questionnaire.Choice value="complete" onChange={() => clearError("detail")}>
-						Complete answer
+						{completeAnswer}
 					</Questionnaire.Choice>
 				</Questionnaire.Choices>
 				<Questionnaire.Error>{errors.detail}</Questionnaire.Error>
@@ -96,10 +143,8 @@
 
 		<Questionnaire.Item invalid={Boolean(errors.audience)} name="audience" required>
 			<Card.Header>
-				<Questionnaire.Title>Who will read the answer?</Questionnaire.Title>
-				<Questionnaire.Description
-					>Public answers require complete context.</Questionnaire.Description
-				>
+				<Questionnaire.Title>{whoWillReadTheAnswer}</Questionnaire.Title>
+				<Questionnaire.Description>{publicAnswersRequireCompleteContext}</Questionnaire.Description>
 				<Card.Action>
 					<Questionnaire.Progress class="min-w-0">
 						{#snippet child({ props, current, total })}
@@ -111,10 +156,10 @@
 			<Card.Content>
 				<Questionnaire.Choices>
 					<Questionnaire.Choice value="team" onChange={() => clearError("audience")}>
-						My team
+						{myTeam}
 					</Questionnaire.Choice>
 					<Questionnaire.Choice value="public" onChange={() => clearError("audience")}>
-						Public audience
+						{publicAudience}
 					</Questionnaire.Choice>
 				</Questionnaire.Choices>
 				<Questionnaire.Error>{errors.audience}</Questionnaire.Error>
@@ -123,9 +168,9 @@
 
 		<Card.Footer>
 			<Questionnaire.Actions>
-				<Questionnaire.Previous />
-				<Questionnaire.Next>Next</Questionnaire.Next>
-				<Questionnaire.Submit>Validate answers</Questionnaire.Submit>
+				<Questionnaire.Previous>{previousLabel}</Questionnaire.Previous>
+				<Questionnaire.Next>{next}</Questionnaire.Next>
+				<Questionnaire.Submit>{validateAnswers}</Questionnaire.Submit>
 			</Questionnaire.Actions>
 		</Card.Footer>
 	</Card.Root>

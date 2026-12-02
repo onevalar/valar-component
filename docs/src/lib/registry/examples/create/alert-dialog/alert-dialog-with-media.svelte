@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as AlertDialog from "$lib/registry/ui/alert-dialog/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -11,7 +12,9 @@
 	<AlertDialog.Root bind:open>
 		<AlertDialog.Trigger>
 			{#snippet child({ props })}
-				<Button {...props} variant="outline">Default (Media)</Button>
+				<Button {...props} variant="outline"
+					>{previewCopy("Default (Media)", "默认尺寸（含媒体）")}</Button
+				>
 			{/snippet}
 		</AlertDialog.Trigger>
 		<AlertDialog.Content>
@@ -25,14 +28,21 @@
 						remixicon="RiBluetoothLine"
 					/>
 				</AlertDialog.Media>
-				<AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
+				<AlertDialog.Title
+					>{previewCopy("Are you absolutely sure?", "确定要继续吗？")}</AlertDialog.Title
+				>
 				<AlertDialog.Description>
-					This will permanently delete your account and remove your data from our servers.
+					{previewCopy(
+						"This will permanently delete your account and remove your data from our servers.",
+						"此操作会永久删除你的账户和服务器上的数据。"
+					)}
 				</AlertDialog.Description>
 			</AlertDialog.Header>
 			<AlertDialog.Footer>
-				<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-				<AlertDialog.Action onclick={() => (open = false)}>Continue</AlertDialog.Action>
+				<AlertDialog.Cancel>{previewCopy("Cancel", "取消")}</AlertDialog.Cancel>
+				<AlertDialog.Action onclick={() => (open = false)}
+					>{previewCopy("Continue", "继续")}</AlertDialog.Action
+				>
 			</AlertDialog.Footer>
 		</AlertDialog.Content>
 	</AlertDialog.Root>

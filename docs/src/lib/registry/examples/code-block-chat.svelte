@@ -4,6 +4,15 @@
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 
+	const defaultCopy = {
+		howDoIStreamAResponse: "How do I stream a response?",
+		createARouteHandlerThatReturns: "Create a route handler that returns the stream:",
+		copied: "Copied",
+		copy: "Copy",
+		theClientReadsItWithUsechat: "The client reads it with useChat.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const code = `import { streamText } from "ai"
 
 export async function POST(request: Request) {
@@ -27,18 +36,18 @@ export async function POST(request: Request) {
 	<Message.Root align="end">
 		<Message.Content>
 			<Bubble.Root variant="muted">
-				<Bubble.Content>How do I stream a response?</Bubble.Content>
+				<Bubble.Content>{copy.howDoIStreamAResponse}</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
 	</Message.Root>
 	<Message.Root>
 		<Message.Content class="gap-3">
-			<p>Create a route handler that returns the stream:</p>
+			<p>{copy.createARouteHandlerThatReturns}</p>
 			<CodeBlock.Root>
 				<CodeBlock.Header>
 					<CodeBlock.Title>app/api/chat/route.ts</CodeBlock.Title>
 					<CodeBlock.Actions>
-						<CodeBlock.CopyButton value={code} />
+						<CodeBlock.CopyButton copiedLabel={copy.copied} copyLabel={copy.copy} value={code} />
 					</CodeBlock.Actions>
 				</CodeBlock.Header>
 				<CodeBlock.Content>
@@ -47,7 +56,7 @@ export async function POST(request: Request) {
 					{/each}
 				</CodeBlock.Content>
 			</CodeBlock.Root>
-			<p>The client reads it with useChat.</p>
+			<p>{copy.theClientReadsItWithUsechat}</p>
 		</Message.Content>
 	</Message.Root>
 </div>

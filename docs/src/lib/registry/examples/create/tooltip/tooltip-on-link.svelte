@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -13,12 +14,12 @@
 					onclick={(e) => e.preventDefault()}
 					{...props}
 				>
-					Learn more
+					{previewCopy("Learn more", "了解更多")}
 				</a>
 			{/snippet}
 		</Tooltip.Trigger>
 		<Tooltip.Content>
-			<p>Click to read the documentation</p>
+			<p>{previewCopy("Click to read the documentation", "点击阅读文档")}</p>
 		</Tooltip.Content>
 	</Tooltip.Root>
 </Example>

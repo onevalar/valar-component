@@ -2,25 +2,27 @@
 	import LifeBuoyIcon from "@lucide/svelte/icons/life-buoy";
 	import SendIcon from "@lucide/svelte/icons/send";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Provider>
 	<Sidebar.Root>
 		<Sidebar.Content>
 			<Sidebar.Group>
-				<Sidebar.GroupLabel>Help</Sidebar.GroupLabel>
+				<Sidebar.GroupLabel>{chinese ? "帮助" : "Help"}</Sidebar.GroupLabel>
 				<Sidebar.GroupContent>
 					<Sidebar.Menu>
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton>
 								<LifeBuoyIcon />
-								Support
+								{chinese ? "支持" : "Support"}
 							</Sidebar.MenuButton>
 						</Sidebar.MenuItem>
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton>
 								<SendIcon />
-								Feedback
+								{chinese ? "反馈" : "Feedback"}
 							</Sidebar.MenuButton>
 						</Sidebar.MenuItem>
 					</Sidebar.Menu>

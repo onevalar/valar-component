@@ -3,24 +3,35 @@
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 	import { Combobox } from "$lib/registry/ui/combobox/index.js";
 
-	const assignees = [
-		{ id: "", label: "Unassigned" },
-		{ id: "ada", label: "Ada Chen", group: "Members" },
-		{ id: "morgan", label: "Morgan Lee", group: "Members" },
-		{ id: "priya", label: "Priya Shah", group: "Members" },
-	];
+	const defaultCopy = {
+		chooseAnAssignee: "Choose an assignee",
+		assignTo: "Assign to…",
+		noMatchingAssignees: "No matching assignees.",
+		assigneeValue: "Assignee: {value}",
+		currentAssignee: "Current assignee:",
+		unassigned: "Unassigned",
+		members: "Members",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const assignees = $derived([
+		{ id: "", label: copy.unassigned },
+		{ id: "ada", label: "Ada Chen", group: copy.members },
+		{ id: "morgan", label: "Morgan Lee", group: copy.members },
+		{ id: "priya", label: "Priya Shah", group: copy.members },
+	]);
 	let value = $state<readonly string[]>([""]);
 	const assignee = $derived(assignees.find((option) => option.id === value[0])?.label);
 </script>
 
 <div class="flex flex-col items-center gap-2">
 	<Combobox
-		label="Choose an assignee"
-		placeholder="Assign to…"
-		empty="No matching assignees."
+		label={copy.chooseAnAssignee}
+		placeholder={copy.assignTo}
+		empty={copy.noMatchingAssignees}
 		options={assignees}
 		bind:value
-		triggerProps={{ "aria-label": `Assignee: ${assignee}` }}
+		triggerProps={{ "aria-label": copy.assigneeValue.replace("{value}", () => String(assignee)) }}
 		class={buttonVariants({
 			variant: "outline",
 			shape: "pill",
@@ -45,5 +56,5 @@
 			<span class="min-w-0 flex-1 wrap-anywhere">{item.label}</span>
 		{/snippet}
 	</Combobox>
-	<p role="status" class="text-xs text-muted-foreground">Current assignee: {assignee}</p>
+	<p role="status" class="text-xs text-muted-foreground">{copy.currentAssignee} {assignee}</p>
 </div>

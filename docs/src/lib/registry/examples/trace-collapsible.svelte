@@ -3,6 +3,8 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
+	let { ranNodeVersion = "Ran node --version" } = $props();
+
 	const output = "$ node --version\nv24.18.0";
 </script>
 
@@ -13,7 +15,7 @@
 				<Trace.Icon>
 					<TerminalIcon />
 				</Trace.Icon>
-				<Trace.Title>Ran node --version</Trace.Title>
+				<Trace.Title>{ranNodeVersion}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>

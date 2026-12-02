@@ -1,6 +1,15 @@
 <script lang="ts">
 	import InboxIcon from "@lucide/svelte/icons/inbox";
 	import * as Item from "$lib/registry/ui/item/index.js";
+
+	let {
+		smallSize = "Small Size",
+		defaultSize = "Default Size",
+		extraSmallSize = "Extra Small Size",
+		theMostCompactSizeAvailable = "The most compact size available.",
+		aCompactSizeForDenseLayouts = "A compact size for dense layouts.",
+		theStandardSizeForMostUse = "The standard size for most use cases.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-md flex-col gap-6">
@@ -9,8 +18,8 @@
 			<InboxIcon />
 		</Item.Media>
 		<Item.Content>
-			<Item.Title>Default Size</Item.Title>
-			<Item.Description>The standard size for most use cases.</Item.Description>
+			<Item.Title>{defaultSize}</Item.Title>
+			<Item.Description>{theStandardSizeForMostUse}</Item.Description>
 		</Item.Content>
 	</Item.Root>
 	<Item.Root variant="outline" size="sm">
@@ -18,8 +27,8 @@
 			<InboxIcon />
 		</Item.Media>
 		<Item.Content>
-			<Item.Title>Small Size</Item.Title>
-			<Item.Description>A compact size for dense layouts.</Item.Description>
+			<Item.Title>{smallSize}</Item.Title>
+			<Item.Description>{aCompactSizeForDenseLayouts}</Item.Description>
 		</Item.Content>
 	</Item.Root>
 	<Item.Root variant="outline" size="xs">
@@ -27,8 +36,8 @@
 			<InboxIcon />
 		</Item.Media>
 		<Item.Content>
-			<Item.Title>Extra Small Size</Item.Title>
-			<Item.Description>The most compact size available.</Item.Description>
+			<Item.Title>{extraSmallSize}</Item.Title>
+			<Item.Description>{theMostCompactSizeAvailable}</Item.Description>
 		</Item.Content>
 	</Item.Root>
 </div>

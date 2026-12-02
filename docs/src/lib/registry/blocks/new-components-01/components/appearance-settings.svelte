@@ -10,38 +10,46 @@
 	import { Label } from "$lib/registry/ui/label/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 
-	const accents = [
+	let { chinese = false }: { chinese?: boolean } = $props();
+
+	const accents = $derived([
 		{
-			name: "Accent 1",
+			name: chinese ? "强调色 1" : "Accent 1",
 			value: "chart-2",
 		},
 		{
-			name: "Accent 2",
+			name: chinese ? "强调色 2" : "Accent 2",
 			value: "chart-3",
 		},
 		{
-			name: "Accent 3",
+			name: chinese ? "强调色 3" : "Accent 3",
 			value: "chart-4",
 		},
 		{
-			name: "Accent 4",
+			name: chinese ? "强调色 4" : "Accent 4",
 			value: "chart-5",
 		},
-	];
+	]);
 </script>
 
 <Field.Set>
 	<Field.Group>
 		<Field.Set>
-			<Field.Legend>Compute Environment</Field.Legend>
-			<Field.Description>Select the compute environment for your cluster.</Field.Description>
+			<Field.Legend>{chinese ? "计算环境" : "Compute Environment"}</Field.Legend>
+			<Field.Description
+				>{chinese
+					? "为集群选择计算环境。"
+					: "Select the compute environment for your cluster."}</Field.Description
+			>
 			<RadioGroup.Root value="kubernetes">
 				<Field.Label for="kubernetes-r2h">
 					<Field.Field orientation="horizontal">
 						<Field.Content>
 							<Field.Title>Kubernetes</Field.Title>
 							<Field.Description>
-								Run GPU workloads on a K8s configured cluster. This is the default.
+								{chinese
+									? "在 Kubernetes 集群上运行 GPU 任务。这是默认选项。"
+									: "Run GPU workloads on a K8s configured cluster. This is the default."}
 							</Field.Description>
 						</Field.Content>
 						<RadioGroup.Item value="kubernetes" id="kubernetes-r2h" />
@@ -50,9 +58,11 @@
 				<Field.Label for="vm-z4k">
 					<Field.Field orientation="horizontal">
 						<Field.Content>
-							<Field.Title>Virtual Machine</Field.Title>
+							<Field.Title>{chinese ? "虚拟机" : "Virtual Machine"}</Field.Title>
 							<Field.Description>
-								Access a VM configured cluster to run workloads. (Coming soon)
+								{chinese
+									? "在虚拟机集群上运行任务（即将推出）。"
+									: "Access a VM configured cluster to run workloads. (Coming soon)"}
 							</Field.Description>
 						</Field.Content>
 						<RadioGroup.Item value="vm" id="vm-z4k" />
@@ -63,10 +73,12 @@
 		<Field.Separator />
 		<Field.Field orientation="horizontal">
 			<Field.Content>
-				<Field.Title>Accent</Field.Title>
-				<Field.Description>Select the accent color to use.</Field.Description>
+				<Field.Title>{chinese ? "强调色" : "Accent"}</Field.Title>
+				<Field.Description
+					>{chinese ? "选择要使用的强调色。" : "Select the accent color to use."}</Field.Description
+				>
 			</Field.Content>
-			<Field.Set aria-label="Accent">
+			<Field.Set aria-label={chinese ? "强调色" : "Accent"}>
 				<RadioGroup.Root class="flex flex-wrap gap-2" value="chart-2">
 					{#each accents as accent (accent.value)}
 						<Label
@@ -91,8 +103,11 @@
 		<Field.Separator />
 		<Field.Field orientation="horizontal">
 			<Field.Content>
-				<Field.Label for="number-of-gpus-f6l">Number of GPUs</Field.Label>
-				<Field.Description>You can add more later.</Field.Description>
+				<Field.Label for="number-of-gpus-f6l">{chinese ? "GPU 数量" : "Number of GPUs"}</Field.Label
+				>
+				<Field.Description
+					>{chinese ? "你可以稍后继续添加。" : "You can add more later."}</Field.Description
+				>
 			</Field.Content>
 			<ButtonGroup.Root>
 				<Input
@@ -102,10 +117,20 @@
 					class="w-14! font-mono"
 					maxlength={3}
 				/>
-				<Button aria-label="Decrease" variant="outline" size="icon-sm" type="button">
+				<Button
+					aria-label={chinese ? "减少" : "Decrease"}
+					variant="outline"
+					size="icon-sm"
+					type="button"
+				>
 					<MinusIcon />
 				</Button>
-				<Button aria-label="Increase" variant="outline" size="icon-sm" type="button">
+				<Button
+					aria-label={chinese ? "增加" : "Increase"}
+					variant="outline"
+					size="icon-sm"
+					type="button"
+				>
 					<PlusIcon />
 				</Button>
 			</ButtonGroup.Root>
@@ -113,8 +138,10 @@
 		<Field.Separator />
 		<Field.Field orientation="horizontal">
 			<Field.Content>
-				<Field.Label for="tinting">Wallpaper Tinting</Field.Label>
-				<Field.Description>Allow the wallpaper to be tinted.</Field.Description>
+				<Field.Label for="tinting">{chinese ? "壁纸着色" : "Wallpaper Tinting"}</Field.Label>
+				<Field.Description
+					>{chinese ? "允许调整壁纸色调。" : "Allow the wallpaper to be tinted."}</Field.Description
+				>
 			</Field.Content>
 			<Switch id="tinting" checked />
 		</Field.Field>

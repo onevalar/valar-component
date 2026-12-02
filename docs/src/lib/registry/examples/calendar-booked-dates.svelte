@@ -3,6 +3,11 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
 
+	const defaultCopy = {
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const year = today(getLocalTimeZone()).year;
 
 	let value = $state<CalendarDate | undefined>(new CalendarDate(year, 2, 3));
@@ -16,6 +21,6 @@
 
 <Card.Root class="mx-auto w-fit p-0">
 	<Card.Content class="p-0">
-		<Calendar type="single" bind:value isDateUnavailable={isBooked} />
+		<Calendar locale={copy.locale} type="single" bind:value isDateUnavailable={isBooked} />
 	</Card.Content>
 </Card.Root>

@@ -1,6 +1,18 @@
 <script lang="ts">
 	import * as Menubar from "$lib/registry/ui/menubar/index.js";
 
+	let {
+		view = "View",
+		codeText = "Code",
+		format = "Format",
+		superscriptText = "Superscript",
+		reload = "Reload",
+		strikethroughText = "Strikethrough",
+		forceReload = "Force Reload",
+		alwaysShowFullURLs = "Always Show Full URLs",
+		alwaysShowBookmarksBar = "Always Show Bookmarks Bar",
+	} = $props();
+
 	let showBookmarksBar = $state(false);
 	let showFullURLs = $state(true);
 	let strikethrough = $state(true);
@@ -10,27 +22,29 @@
 
 <Menubar.Root class="w-72">
 	<Menubar.Menu>
-		<Menubar.Trigger>View</Menubar.Trigger>
+		<Menubar.Trigger>{view}</Menubar.Trigger>
 		<Menubar.Content class="w-64">
 			<Menubar.CheckboxItem bind:checked={showBookmarksBar}>
-				Always Show Bookmarks Bar
+				{alwaysShowBookmarksBar}
 			</Menubar.CheckboxItem>
-			<Menubar.CheckboxItem bind:checked={showFullURLs}>Always Show Full URLs</Menubar.CheckboxItem>
+			<Menubar.CheckboxItem bind:checked={showFullURLs}>{alwaysShowFullURLs}</Menubar.CheckboxItem>
 			<Menubar.Separator />
 			<Menubar.Item inset>
-				Reload <Menubar.Shortcut>⌘R</Menubar.Shortcut>
+				{reload}
+				<Menubar.Shortcut>⌘R</Menubar.Shortcut>
 			</Menubar.Item>
 			<Menubar.Item disabled inset>
-				Force Reload <Menubar.Shortcut>⇧⌘R</Menubar.Shortcut>
+				{forceReload}
+				<Menubar.Shortcut>⇧⌘R</Menubar.Shortcut>
 			</Menubar.Item>
 		</Menubar.Content>
 	</Menubar.Menu>
 	<Menubar.Menu>
-		<Menubar.Trigger>Format</Menubar.Trigger>
+		<Menubar.Trigger>{format}</Menubar.Trigger>
 		<Menubar.Content>
-			<Menubar.CheckboxItem bind:checked={strikethrough}>Strikethrough</Menubar.CheckboxItem>
-			<Menubar.CheckboxItem bind:checked={code}>Code</Menubar.CheckboxItem>
-			<Menubar.CheckboxItem bind:checked={superscript}>Superscript</Menubar.CheckboxItem>
+			<Menubar.CheckboxItem bind:checked={strikethrough}>{strikethroughText}</Menubar.CheckboxItem>
+			<Menubar.CheckboxItem bind:checked={code}>{codeText}</Menubar.CheckboxItem>
+			<Menubar.CheckboxItem bind:checked={superscript}>{superscriptText}</Menubar.CheckboxItem>
 		</Menubar.Content>
 	</Menubar.Menu>
 </Menubar.Root>

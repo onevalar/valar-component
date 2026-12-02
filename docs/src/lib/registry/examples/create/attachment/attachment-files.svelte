@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import AttachmentRemove from "./attachment-remove.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -69,7 +70,9 @@
 
 <Example title="Files" class="gap-8">
 	<div class="flex w-full flex-col gap-2">
-		<div class="px-1 text-xs font-medium text-muted-foreground">Horizontal</div>
+		<div class="px-1 text-xs font-medium text-muted-foreground">
+			{previewCopy("Horizontal", "水平")}
+		</div>
 		<div class="flex flex-col gap-3">
 			{#each files as file (file.name)}
 				<Attachment.Root class="w-full">
@@ -79,14 +82,16 @@
 						<Attachment.Description>{file.meta}</Attachment.Description>
 					</Attachment.Content>
 					<Attachment.Actions>
-						<AttachmentRemove label={`Remove ${file.name}`} />
+						<AttachmentRemove label={previewCopy(`Remove ${file.name}`, `移除 ${file.name}`)} />
 					</Attachment.Actions>
 				</Attachment.Root>
 			{/each}
 		</div>
 	</div>
 	<div class="flex w-full flex-col gap-2">
-		<div class="px-1 text-xs font-medium text-muted-foreground">Vertical</div>
+		<div class="px-1 text-xs font-medium text-muted-foreground">
+			{previewCopy("Vertical", "垂直")}
+		</div>
 		<Attachment.Group class="w-full">
 			{#each verticalFiles as file (file.name)}
 				<Attachment.Root orientation="vertical">
@@ -96,7 +101,7 @@
 						<Attachment.Description>{file.meta}</Attachment.Description>
 					</Attachment.Content>
 					<Attachment.Actions>
-						<AttachmentRemove label={`Remove ${file.name}`} />
+						<AttachmentRemove label={previewCopy(`Remove ${file.name}`, `移除 ${file.name}`)} />
 					</Attachment.Actions>
 				</Attachment.Root>
 			{/each}

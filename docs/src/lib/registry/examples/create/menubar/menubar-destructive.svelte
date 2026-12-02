@@ -1,13 +1,14 @@
 <script lang="ts">
 	import * as Menubar from "$lib/registry/ui/menubar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Destructive">
 	<Menubar.Root>
 		<Menubar.Menu>
-			<Menubar.Trigger>File</Menubar.Trigger>
+			<Menubar.Trigger>{previewCopy("File", "文件")}</Menubar.Trigger>
 			<Menubar.Content class="w-40">
 				<Menubar.Item>
 					<IconPlaceholder
@@ -17,7 +18,8 @@
 						phosphor="FileIcon"
 						remixicon="RiFileLine"
 					/>
-					New File <Menubar.Shortcut>⌘N</Menubar.Shortcut>
+					{previewCopy("New File", "新建文件")}
+					<Menubar.Shortcut>⌘N</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
 					<IconPlaceholder
@@ -27,7 +29,7 @@
 						phosphor="FolderIcon"
 						remixicon="RiFolderLine"
 					/>
-					Open Folder
+					{previewCopy("Open Folder", "打开文件夹")}
 				</Menubar.Item>
 				<Menubar.Separator />
 				<Menubar.Item variant="destructive">
@@ -38,12 +40,13 @@
 						phosphor="TrashIcon"
 						remixicon="RiDeleteBinLine"
 					/>
-					Delete File <Menubar.Shortcut>⌘⌫</Menubar.Shortcut>
+					{previewCopy("Delete File", "删除文件")}
+					<Menubar.Shortcut>⌘⌫</Menubar.Shortcut>
 				</Menubar.Item>
 			</Menubar.Content>
 		</Menubar.Menu>
 		<Menubar.Menu>
-			<Menubar.Trigger>Account</Menubar.Trigger>
+			<Menubar.Trigger>{previewCopy("Account", "账户")}</Menubar.Trigger>
 			<Menubar.Content>
 				<Menubar.Item>
 					<IconPlaceholder
@@ -53,7 +56,7 @@
 						phosphor="UserIcon"
 						remixicon="RiUserLine"
 					/>
-					Profile
+					{previewCopy("Profile", "个人资料")}
 				</Menubar.Item>
 				<Menubar.Item>
 					<IconPlaceholder
@@ -63,7 +66,7 @@
 						phosphor="GearIcon"
 						remixicon="RiSettingsLine"
 					/>
-					Settings
+					{previewCopy("Settings", "设置")}
 				</Menubar.Item>
 				<Menubar.Separator />
 				<Menubar.Item variant="destructive">
@@ -74,7 +77,7 @@
 						phosphor="SignOutIcon"
 						remixicon="RiLogoutBoxLine"
 					/>
-					Sign out
+					{previewCopy("Sign out", "退出登录")}
 				</Menubar.Item>
 				<Menubar.Separator />
 				<Menubar.Item variant="destructive">
@@ -85,7 +88,7 @@
 						phosphor="TrashIcon"
 						remixicon="RiDeleteBinLine"
 					/>
-					Delete
+					{previewCopy("Delete", "删除")}
 				</Menubar.Item>
 			</Menubar.Content>
 		</Menubar.Menu>

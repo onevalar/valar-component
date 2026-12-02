@@ -9,6 +9,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const;
 
@@ -31,18 +32,23 @@
 	<Dialog.Root bind:open={dialogOpen}>
 		<Dialog.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" {...props}>Open Dialog</Button>
+				<Button variant="outline" {...props}>{previewCopy("Open Dialog", "打开对话框")}</Button>
 			{/snippet}
 		</Dialog.Trigger>
-		<Dialog.Content class="sm:max-w-[425px]">
+		<Dialog.Content class="sm:max-w-[425px]" closeLabel={previewCopy("Close", "关闭")}>
 			<Dialog.Header>
-				<Dialog.Title>Select Framework</Dialog.Title>
+				<Dialog.Title>{previewCopy("Select Framework", "选择框架")}</Dialog.Title>
 				<Dialog.Description>
-					Choose your preferred framework from the list below.
+					{previewCopy(
+						"Choose your preferred framework from the list below.",
+						"从下方列表中选择你偏好的框架。"
+					)}
 				</Dialog.Description>
 			</Dialog.Header>
 			<Field.Field>
-				<Field.Label for="framework-dialog" class="sr-only">Framework</Field.Label>
+				<Field.Label for="framework-dialog" class="sr-only"
+					>{previewCopy("Framework", "框架")}</Field.Label
+				>
 				<Popover.Root bind:open={comboboxOpen}>
 					<Popover.Trigger bind:ref={triggerRef}>
 						{#snippet child({ props })}
@@ -55,7 +61,7 @@
 								type="button"
 								id="framework-dialog"
 							>
-								{selectedValue ?? "Select a framework"}
+								{selectedValue ?? previewCopy("Select a framework", "选择框架")}
 								<IconPlaceholder
 									lucide="ChevronDownIcon"
 									tabler="IconChevronDown"
@@ -69,9 +75,9 @@
 					</Popover.Trigger>
 					<Popover.Content class="w-(--bits-popover-anchor-width) p-0" align="start">
 						<Command.Root>
-							<Command.Input placeholder="Search framework..." />
+							<Command.Input placeholder={previewCopy("Search framework...", "搜索框架…")} />
 							<Command.List>
-								<Command.Empty>No items found.</Command.Empty>
+								<Command.Empty>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty>
 								<Command.Group value="frameworks">
 									{#each frameworks as framework (framework)}
 										<Command.Item
@@ -101,17 +107,17 @@
 			<Dialog.Footer>
 				<Dialog.Close>
 					{#snippet child({ props })}
-						<Button variant="outline" {...props}>Cancel</Button>
+						<Button variant="outline" {...props}>{previewCopy("Cancel", "取消")}</Button>
 					{/snippet}
 				</Dialog.Close>
 				<Button
 					type="button"
 					onclick={() => {
-						toast("Framework selected.");
+						toast(previewCopy("Framework selected.", "已选择框架。"));
 						dialogOpen = false;
 					}}
 				>
-					Confirm
+					{previewCopy("Confirm", "确认")}
 				</Button>
 			</Dialog.Footer>
 		</Dialog.Content>

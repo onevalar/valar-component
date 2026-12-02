@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import { Chat } from "@ai-sdk/svelte";
 	import { Streamdown } from "svelte-streamdown";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
@@ -7,28 +8,23 @@
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const response = `Wrap the value in a \`useDebounce\` hook. It returns the latest value once it stops changing for \`delay\` milliseconds.
+	const defaultCopy = {
+		response:
+			"Wrap the value in a `useDebounce` hook. It returns the latest value once it stops changing for `delay` milliseconds.\n\n```tsx\nexport function useDebounce<T>(value: T, delay = 300) {\n  const [debounced, setDebounced] = React.useState(value)\n\n  React.useEffect(() => {\n    const timeout = setTimeout(() => setDebounced(value), delay)\n    return () => clearTimeout(timeout)\n  }, [value, delay])\n\n  return debounced\n}\n```\n\nPass the debounced value to your fetch instead of the raw input.",
+		replay: "Replay",
+		howDoIDebounceASearch: "How do I debounce a search input in React?",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 
-\`\`\`tsx
-export function useDebounce<T>(value: T, delay = 300) {
-  const [debounced, setDebounced] = React.useState(value)
+	const response = $derived(copy.response);
 
-  React.useEffect(() => {
-    const timeout = setTimeout(() => setDebounced(value), delay)
-    return () => clearTimeout(timeout)
-  }, [value, delay])
-
-  return debounced
-}
-\`\`\`
-
-Pass the debounced value to your fetch instead of the raw input.`;
-
-	const script = createChat()
-		.user("How do I debounce a search input in React?")
-		.assistant(({ writer }) => {
-			writer.text(response);
-		});
+	const script = untrack(() =>
+		createChat()
+			.user(copy.howDoIDebounceASearch)
+			.assistant(({ writer }) => {
+				writer.text(response);
+			})
+	);
 
 	const transcript = script.get();
 	const [question] = script.get(1);
@@ -78,7 +74,7 @@ Pass the debounced value to your fetch instead of the raw input.`;
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{copy.replay}
 		</Button>
 	{/if}
 </div>

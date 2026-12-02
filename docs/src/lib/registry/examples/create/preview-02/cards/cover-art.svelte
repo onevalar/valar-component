@@ -2,6 +2,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
 
@@ -18,7 +19,7 @@
 			for="cover-art"
 			class="text-center text-xs font-normal tracking-wider text-muted-foreground uppercase"
 		>
-			Cover Art
+			{previewCopy("Cover Art", "封面")}
 		</Label>
 		<Item.Root class="aspect-square" variant="outline">
 			<label for="cover-art" class="flex size-full cursor-pointer items-center justify-center">
@@ -42,12 +43,12 @@
 	</Card.Content>
 	<Card.Footer class="flex-col gap-2">
 		<Button variant="secondary" class="w-full" type="button" onclick={openPicker}
-			>Upload Artwork</Button
+			>{previewCopy("Upload Artwork", "上传封面")}</Button
 		>
 		<Card.Description class="text-center text-xs">
-			Minimum 3000 × 3000px
+			{previewCopy("Minimum 3000 × 3000px", "至少 3000 × 3000 像素")}
 			<br />
-			JPEG or PNG only
+			{previewCopy("JPEG or PNG only", "仅支持 JPEG 或 PNG")}
 		</Card.Description>
 	</Card.Footer>
 </Card.Root>

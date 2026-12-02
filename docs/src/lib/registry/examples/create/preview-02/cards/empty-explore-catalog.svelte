@@ -2,6 +2,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Empty from "$lib/registry/ui/empty/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
@@ -18,13 +19,16 @@
 				/>
 			</Empty.Media>
 			<Empty.Header>
-				<Empty.Title>Explore Catalog</Empty.Title>
+				<Empty.Title>{previewCopy("Explore Catalog", "浏览作品目录")}</Empty.Title>
 				<Empty.Description>
-					Check your ISRC codes, metadata, and visual assets before going live.
+					{previewCopy(
+						"Check your ISRC codes, metadata, and visual assets before going live.",
+						"上线前请核对 ISRC 编码、元数据和视觉素材。"
+					)}
 				</Empty.Description>
 			</Empty.Header>
 			<Empty.Content>
-				<Button>View Catalog</Button>
+				<Button>{previewCopy("View Catalog", "查看作品目录")}</Button>
 			</Empty.Content>
 		</Empty.Root>
 	</Card.Content>

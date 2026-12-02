@@ -2,6 +2,8 @@
 	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import AppSidebar from "./components/app-sidebar.svelte";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Provider>
@@ -10,15 +12,20 @@
 			<Breadcrumb.Root>
 				<Breadcrumb.List>
 					<Breadcrumb.Item class="hidden md:block">
-						<Breadcrumb.Link href="##">Build Your Application</Breadcrumb.Link>
+						<Breadcrumb.Link href="##"
+							>{chinese ? "构建应用" : "Build Your Application"}</Breadcrumb.Link
+						>
 					</Breadcrumb.Item>
 					<Breadcrumb.Separator class="hidden md:block" />
 					<Breadcrumb.Item>
-						<Breadcrumb.Page>Data Fetching</Breadcrumb.Page>
+						<Breadcrumb.Page>{chinese ? "数据获取" : "Data Fetching"}</Breadcrumb.Page>
 					</Breadcrumb.Item>
 				</Breadcrumb.List>
 			</Breadcrumb.Root>
-			<Sidebar.Trigger class="ms-auto -me-1 rotate-180" />
+			<Sidebar.Trigger
+				label={chinese ? "切换侧边栏" : "Toggle sidebar"}
+				class="ms-auto -me-1 rotate-180"
+			/>
 		</header>
 		<div class="flex flex-1 flex-col gap-4 p-4">
 			<div class="grid auto-rows-min gap-4 md:grid-cols-3">
@@ -29,5 +36,5 @@
 			<div class="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min"></div>
 		</div>
 	</Sidebar.Inset>
-	<AppSidebar side="right" />
+	<AppSidebar {chinese} side="right" />
 </Sidebar.Provider>

@@ -4,6 +4,8 @@
 	import SendIcon from "@lucide/svelte/icons/send";
 	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Provider>
@@ -16,7 +18,7 @@
 					>
 						{#snippet child({ props })}
 							<Collapsible.Trigger {...props}>
-								Help
+								{chinese ? "帮助" : "Help"}
 								<ChevronDownIcon
 									class="ms-auto transition-transform group-data-[state=open]/collapsible:rotate-180"
 								/>
@@ -29,13 +31,13 @@
 								<Sidebar.MenuItem>
 									<Sidebar.MenuButton>
 										<LifeBuoyIcon />
-										Support
+										{chinese ? "支持" : "Support"}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
 									<Sidebar.MenuButton>
 										<SendIcon />
-										Feedback
+										{chinese ? "反馈" : "Feedback"}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 							</Sidebar.Menu>

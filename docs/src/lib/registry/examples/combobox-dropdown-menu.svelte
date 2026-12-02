@@ -9,6 +9,26 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		createANewProject: "Create a new project",
+		openMenu: "Open menu",
+		actions: "Actions",
+		assignTo: "Assign to...",
+		setDueDate: "Set due date...",
+		applyLabel: "Apply label",
+		filterLabel: "Filter label...",
+		noLabelFound: "No label found.",
+		delete: "Delete",
+		feature: "Feature",
+		bug: "Bug",
+		enhancement: "Enhancement",
+		documentation: "Documentation",
+		design: "Design",
+		question: "Question",
+		maintenance: "Maintenance",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const labels = [
 		"feature",
 		"bug",
@@ -17,10 +37,19 @@
 		"design",
 		"question",
 		"maintenance",
-	];
+	] as const;
+	const labelNames = $derived({
+		feature: copy.feature,
+		bug: copy.bug,
+		enhancement: copy.enhancement,
+		documentation: copy.documentation,
+		design: copy.design,
+		question: copy.question,
+		maintenance: copy.maintenance,
+	});
 
 	let open = $state(false);
-	let selectedLabel = $state("feature");
+	let selectedLabel = $state<(typeof labels)[number]>("feature");
 	let triggerRef = $state<HTMLButtonElement>(null!);
 
 	// We want to refocus the trigger button when the user selects
@@ -39,50 +68,51 @@
 >
 	<p class="text-sm leading-none font-medium">
 		<span class="me-2 rounded-lg bg-primary px-2 py-1 text-xs text-primary-foreground">
-			{selectedLabel}
+			{labelNames[selectedLabel]}
 		</span>
-		<span class="text-muted-foreground">Create a new project</span>
+		<span class="text-muted-foreground">{copy.createANewProject}</span>
 	</p>
 	<DropdownMenu.Root bind:open>
 		<DropdownMenu.Trigger bind:ref={triggerRef}>
 			{#snippet child({ props })}
-				<Button variant="ghost" size="sm" {...props} aria-label="Open menu">
+				<Button variant="ghost" size="sm" {...props} aria-label={copy.openMenu}>
 					<EllipsisIcon />
 				</Button>
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content class="w-[200px]" align="end">
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>Actions</DropdownMenu.Label>
+				<DropdownMenu.Label>{copy.actions}</DropdownMenu.Label>
 				<DropdownMenu.Item>
 					<UserIcon class="me-2 size-4" />
-					Assign to...
+					{copy.assignTo}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
 					<CalendarIcon class="me-2 size-4" />
-					Set due date...
+					{copy.setDueDate}
 				</DropdownMenu.Item>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Sub>
 					<DropdownMenu.SubTrigger>
 						<TagsIcon class="me-2 size-4" />
-						Apply label
+						{copy.applyLabel}
 					</DropdownMenu.SubTrigger>
 					<DropdownMenu.SubContent class="p-0">
 						<Command.Root value={selectedLabel}>
-							<Command.Input autofocus placeholder="Filter label..." />
+							<Command.Input autofocus placeholder={copy.filterLabel} />
 							<Command.List>
-								<Command.Empty>No label found.</Command.Empty>
+								<Command.Empty>{copy.noLabelFound}</Command.Empty>
 								<Command.Group>
 									{#each labels as label (label)}
 										<Command.Item
 											value={label}
+											keywords={[labelNames[label]]}
 											onSelect={() => {
 												selectedLabel = label;
 												closeAndFocusTrigger();
 											}}
 										>
-											{label}
+											{labelNames[label]}
 										</Command.Item>
 									{/each}
 								</Command.Group>
@@ -93,7 +123,7 @@
 				<DropdownMenu.Separator />
 				<DropdownMenu.Item variant="destructive">
 					<TrashIcon class="me-2 size-4" />
-					Delete
+					{copy.delete}
 					<DropdownMenu.Shortcut>⌘⌫</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 			</DropdownMenu.Group>

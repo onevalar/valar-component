@@ -3,6 +3,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Toggle } from "$lib/registry/ui/toggle/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 </script>
 
 <Example title="With Button Icon + Text">
@@ -17,9 +18,13 @@
 					remixicon="RiBold"
 					data-icon="inline-start"
 				/>
-				Button
+				{previewCopy("Button", "按钮")}
 			</Button>
-			<Toggle variant="outline" aria-label="Toggle sm icon text" size="sm">
+			<Toggle
+				variant="outline"
+				aria-label={previewCopy("Toggle sm icon text", "小号图文切换按钮")}
+				size="sm"
+			>
 				<IconPlaceholder
 					lucide="BoldIcon"
 					tabler="IconBold"
@@ -27,7 +32,7 @@
 					phosphor="TextBIcon"
 					remixicon="RiBold"
 				/>
-				Toggle
+				{previewCopy("Toggle", "切换")}
 			</Toggle>
 		</div>
 		<div class="flex items-center gap-2">
@@ -40,9 +45,13 @@
 					remixicon="RiItalic"
 					data-icon="inline-start"
 				/>
-				Button
+				{previewCopy("Button", "按钮")}
 			</Button>
-			<Toggle variant="outline" aria-label="Toggle default icon text" size="default">
+			<Toggle
+				variant="outline"
+				aria-label={previewCopy("Toggle default icon text", "默认图文切换按钮")}
+				size="default"
+			>
 				<IconPlaceholder
 					lucide="ItalicIcon"
 					tabler="IconItalic"
@@ -50,7 +59,7 @@
 					phosphor="TextItalicIcon"
 					remixicon="RiItalic"
 				/>
-				Toggle
+				{previewCopy("Toggle", "切换")}
 			</Toggle>
 		</div>
 		<div class="flex items-center gap-2">
@@ -63,9 +72,13 @@
 					remixicon="RiUnderline"
 					data-icon="inline-start"
 				/>
-				Button
+				{previewCopy("Button", "按钮")}
 			</Button>
-			<Toggle variant="outline" aria-label="Toggle lg icon text" size="lg">
+			<Toggle
+				variant="outline"
+				aria-label={previewCopy("Toggle lg icon text", "大号图文切换按钮")}
+				size="lg"
+			>
 				<IconPlaceholder
 					lucide="UnderlineIcon"
 					tabler="IconUnderline"
@@ -73,7 +86,7 @@
 					phosphor="TextUnderlineIcon"
 					remixicon="RiUnderline"
 				/>
-				Toggle
+				{previewCopy("Toggle", "切换")}
 			</Toggle>
 		</div>
 	</div>

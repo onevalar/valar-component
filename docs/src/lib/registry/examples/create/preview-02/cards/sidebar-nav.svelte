@@ -2,6 +2,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 </script>
 
 <div class="grid grid-cols-2 items-start gap-6">
@@ -10,7 +11,7 @@
 			<Sidebar.Root collapsible="none" class="w-full bg-transparent">
 				<Sidebar.Content class="gap-0">
 					<Sidebar.Group class="pb-1">
-						<Sidebar.GroupLabel>Overview</Sidebar.GroupLabel>
+						<Sidebar.GroupLabel>{previewCopy("Overview", "概览")}</Sidebar.GroupLabel>
 						<Sidebar.GroupContent>
 							<Sidebar.Menu>
 								<Sidebar.MenuItem>
@@ -22,7 +23,7 @@
 											phosphor="SquaresFourIcon"
 											remixicon="RiDashboardLine"
 										/>
-										Dashboard
+										{previewCopy("Dashboard", "仪表盘")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -34,7 +35,7 @@
 											phosphor="ArrowsLeftRightIcon"
 											remixicon="RiArrowLeftRightLine"
 										/>
-										Transactions
+										{previewCopy("Transactions", "交易记录")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -46,7 +47,7 @@
 											phosphor="TrendUpIcon"
 											remixicon="RiLineChartLine"
 										/>
-										Investments
+										{previewCopy("Investments", "投资")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -58,7 +59,7 @@
 											phosphor="BankIcon"
 											remixicon="RiBankLine"
 										/>
-										Accounts
+										{previewCopy("Accounts", "账户")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -70,7 +71,7 @@
 											phosphor="ChartPieIcon"
 											remixicon="RiPieChartLine"
 										/>
-										Spending
+										{previewCopy("Spending", "支出")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 							</Sidebar.Menu>
@@ -78,7 +79,7 @@
 					</Sidebar.Group>
 					<Sidebar.Separator class="w-auto!" />
 					<Sidebar.Group class="pt-1">
-						<Sidebar.GroupLabel>Planning</Sidebar.GroupLabel>
+						<Sidebar.GroupLabel>{previewCopy("Planning", "规划")}</Sidebar.GroupLabel>
 						<Sidebar.GroupContent>
 							<Sidebar.Menu>
 								<Sidebar.MenuItem>
@@ -90,7 +91,7 @@
 											phosphor="TargetIcon"
 											remixicon="RiFocus3Line"
 										/>
-										Goals
+										{previewCopy("Goals", "目标")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -102,7 +103,7 @@
 											phosphor="WalletIcon"
 											remixicon="RiWalletLine"
 										/>
-										Budget
+										{previewCopy("Budget", "预算")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -114,7 +115,7 @@
 											phosphor="ChartBarIcon"
 											remixicon="RiBarChartLine"
 										/>
-										Reports
+										{previewCopy("Reports", "报告")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -126,7 +127,7 @@
 											phosphor="FileTextIcon"
 											remixicon="RiFileTextLine"
 										/>
-										Documents
+										{previewCopy("Documents", "文档")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 							</Sidebar.Menu>
@@ -141,7 +142,7 @@
 			<Sidebar.Root collapsible="none" class="w-full bg-transparent">
 				<Sidebar.Content class="gap-0">
 					<Sidebar.Group class="pb-1">
-						<Sidebar.GroupLabel>Account</Sidebar.GroupLabel>
+						<Sidebar.GroupLabel>{previewCopy("Account", "账户")}</Sidebar.GroupLabel>
 						<Sidebar.GroupContent>
 							<Sidebar.Menu>
 								<Sidebar.MenuItem>
@@ -153,7 +154,7 @@
 											phosphor="UserIcon"
 											remixicon="RiUserLine"
 										/>
-										Profile
+										{previewCopy("Profile", "个人资料")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -165,7 +166,7 @@
 											phosphor="CreditCardIcon"
 											remixicon="RiBankCardLine"
 										/>
-										Billing
+										{previewCopy("Billing", "账单")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -177,7 +178,7 @@
 											phosphor="BellIcon"
 											remixicon="RiBellLine"
 										/>
-										Notifications
+										{previewCopy("Notifications", "通知")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -189,7 +190,7 @@
 											phosphor="ShieldIcon"
 											remixicon="RiShieldLine"
 										/>
-										Security
+										{previewCopy("Security", "安全")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -201,7 +202,7 @@
 											phosphor="PaletteIcon"
 											remixicon="RiPaletteLine"
 										/>
-										Appearance
+										{previewCopy("Appearance", "外观")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 							</Sidebar.Menu>
@@ -209,7 +210,7 @@
 					</Sidebar.Group>
 					<Sidebar.Separator class="w-auto!" />
 					<Sidebar.Group class="pt-1">
-						<Sidebar.GroupLabel>Support</Sidebar.GroupLabel>
+						<Sidebar.GroupLabel>{previewCopy("Support", "支持")}</Sidebar.GroupLabel>
 						<Sidebar.GroupContent>
 							<Sidebar.Menu>
 								<Sidebar.MenuItem>
@@ -221,7 +222,7 @@
 											phosphor="QuestionIcon"
 											remixicon="RiQuestionLine"
 										/>
-										Help Center
+										{previewCopy("Help Center", "帮助中心")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -233,7 +234,7 @@
 											phosphor="ChatIcon"
 											remixicon="RiChat1Line"
 										/>
-										Contact Us
+										{previewCopy("Contact Us", "联系我们")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -245,7 +246,7 @@
 											phosphor="BookOpenIcon"
 											remixicon="RiBookOpenLine"
 										/>
-										Documentation
+										{previewCopy("Documentation", "文档")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 								<Sidebar.MenuItem>
@@ -257,7 +258,7 @@
 											phosphor="PulseIcon"
 											remixicon="RiPulseLine"
 										/>
-										Status
+										{previewCopy("Status", "状态")}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 							</Sidebar.Menu>

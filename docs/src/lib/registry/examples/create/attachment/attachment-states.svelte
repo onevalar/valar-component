@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 	import AttachmentRemove from "./attachment-remove.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -9,36 +10,56 @@
 		{
 			state: "idle" as const,
 			title: "selected-file.pdf",
-			horizontalMeta: "Ready to upload",
-			verticalMeta: "Ready",
+			get horizontalMeta() {
+				return previewCopy("Ready to upload", "准备上传");
+			},
+			get verticalMeta() {
+				return previewCopy("Ready", "就绪");
+			},
 			media: "clock" as const,
 		},
 		{
 			state: "uploading" as const,
 			title: "design-system.zip",
-			horizontalMeta: "Uploading · 64%",
-			verticalMeta: "Uploading",
+			get horizontalMeta() {
+				return previewCopy("Uploading · 64%", "正在上传 · 64%");
+			},
+			get verticalMeta() {
+				return previewCopy("Uploading", "正在上传");
+			},
 			media: "spinner" as const,
 		},
 		{
 			state: "processing" as const,
 			title: "market-research.pdf",
-			horizontalMeta: "Processing document",
-			verticalMeta: "Processing",
+			get horizontalMeta() {
+				return previewCopy("Processing document", "正在处理文档");
+			},
+			get verticalMeta() {
+				return previewCopy("Processing", "正在处理");
+			},
 			media: "file" as const,
 		},
 		{
 			state: "error" as const,
 			title: "financial-model.xlsx",
-			horizontalMeta: "Upload failed. Try again.",
-			verticalMeta: "Failed",
+			get horizontalMeta() {
+				return previewCopy("Upload failed. Try again.", "上传失败，请重试。");
+			},
+			get verticalMeta() {
+				return previewCopy("Failed", "失败");
+			},
 			media: "warning" as const,
 		},
 		{
 			state: "done" as const,
 			title: "uploaded-report.pdf",
-			horizontalMeta: "Uploaded · 1.8 MB",
-			verticalMeta: "Done",
+			get horizontalMeta() {
+				return previewCopy("Uploaded · 1.8 MB", "已上传 · 1.8 MB");
+			},
+			get verticalMeta() {
+				return previewCopy("Done", "完成");
+			},
 			media: "check" as const,
 		},
 	];
@@ -83,7 +104,7 @@
 {/snippet}
 
 {#snippet Retry()}
-	<Attachment.Action aria-label="Retry upload">
+	<Attachment.Action aria-label={previewCopy("Retry upload", "重试上传")}>
 		<IconPlaceholder
 			lucide="RefreshCwIcon"
 			tabler="IconRefresh"
@@ -96,7 +117,9 @@
 
 <Example title="States" class="gap-8">
 	<div class="flex w-full flex-col gap-3">
-		<div class="px-1 text-xs font-medium text-muted-foreground">Horizontal</div>
+		<div class="px-1 text-xs font-medium text-muted-foreground">
+			{previewCopy("Horizontal", "水平")}
+		</div>
 		<div class="flex flex-col gap-2">
 			{#each states as item (item.title + item.state)}
 				<Attachment.Root state={item.state} class="w-full">
@@ -108,7 +131,9 @@
 					<Attachment.Actions>
 						{#if item.state === "error"}{@render Retry()}{/if}
 						<AttachmentRemove
-							label={item.state === "error" ? "Remove attachment" : `Remove ${item.title}`}
+							label={item.state === "error"
+								? previewCopy("Remove attachment", "移除附件")
+								: previewCopy(`Remove ${item.title}`, `移除 ${item.title}`)}
 						/>
 					</Attachment.Actions>
 				</Attachment.Root>
@@ -116,7 +141,9 @@
 		</div>
 	</div>
 	<div class="flex w-full flex-col gap-3">
-		<div class="px-1 text-xs font-medium text-muted-foreground">Vertical</div>
+		<div class="px-1 text-xs font-medium text-muted-foreground">
+			{previewCopy("Vertical", "垂直")}
+		</div>
 		<Attachment.Group class="w-full">
 			{#each states as item (`v-${item.title}`)}
 				<Attachment.Root state={item.state} orientation="vertical">
@@ -127,7 +154,9 @@
 					</Attachment.Content>
 					<Attachment.Actions>
 						{#if item.state === "error"}
-							<Attachment.Action aria-label={`Retry ${item.title}`}>
+							<Attachment.Action
+								aria-label={previewCopy(`Retry ${item.title}`, `重试 ${item.title}`)}
+							>
 								<IconPlaceholder
 									lucide="RefreshCwIcon"
 									tabler="IconRefresh"
@@ -137,7 +166,7 @@
 								/>
 							</Attachment.Action>
 						{/if}
-						<AttachmentRemove label={`Remove ${item.title}`} />
+						<AttachmentRemove label={previewCopy(`Remove ${item.title}`, `移除 ${item.title}`)} />
 					</Attachment.Actions>
 				</Attachment.Root>
 			{/each}

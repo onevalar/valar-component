@@ -1,11 +1,20 @@
 <script lang="ts">
 	import * as NativeSelect from "$lib/registry/ui/native-select/index.js";
+
+	let {
+		todo = "Todo",
+		done = "Done",
+		status = "Status",
+		cancelled = "Cancelled",
+		inProgress = "In Progress",
+		selectStatus = "Select status",
+	} = $props();
 </script>
 
-<NativeSelect.Root aria-label="Status">
-	<NativeSelect.Option value="">Select status</NativeSelect.Option>
-	<NativeSelect.Option value="todo">Todo</NativeSelect.Option>
-	<NativeSelect.Option value="in-progress">In Progress</NativeSelect.Option>
-	<NativeSelect.Option value="done">Done</NativeSelect.Option>
-	<NativeSelect.Option value="cancelled">Cancelled</NativeSelect.Option>
+<NativeSelect.Root aria-label={status}>
+	<NativeSelect.Option value="">{selectStatus}</NativeSelect.Option>
+	<NativeSelect.Option value="todo">{todo}</NativeSelect.Option>
+	<NativeSelect.Option value="in-progress">{inProgress}</NativeSelect.Option>
+	<NativeSelect.Option value="done">{done}</NativeSelect.Option>
+	<NativeSelect.Option value="cancelled">{cancelled}</NativeSelect.Option>
 </NativeSelect.Root>

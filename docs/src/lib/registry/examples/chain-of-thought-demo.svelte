@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
 	import CircleAlertIcon from "@lucide/svelte/icons/circle-alert";
 	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
@@ -14,6 +15,29 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 	import type { Snippet } from "svelte";
+
+	const defaultCopy = {
+		steps: "Researched in {value} steps",
+		log2: "Failed to read the build log for {value}",
+		log1: "Read the build log for {value}",
+		log0: "Reading the build log for {value}",
+		code2: "Failed to search the code for {value}",
+		code1: "Searched the code for {value}",
+		code0: "Searching the code for {value}",
+		web2: "Failed to search the web for {value}",
+		web1: "Searched the web for {value}",
+		web0: "Searching the web for {value}",
+		opensInANewTab: "(opens in a new tab)",
+		researching: "Researching",
+		valueFailed: ", {value} failed",
+		replay: "Replay",
+		whyIsTheCheckoutDeploySo: "Why is the checkout deploy so slow?",
+		imageComponentNextjsOrg: "Image component | nextjs.org",
+		buildCacheVercelCom: "Build cache | vercel.com",
+		imageOptimizationTakesAlmostFourMinutes:
+			"Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 
 	type ChatMessage = UIMessage<
 		unknown,
@@ -41,38 +65,38 @@
 
 	type StepStatus = "running" | "error" | undefined;
 
-	const script = createChat<ChatMessage>()
-		.user("Why is the checkout deploy so slow?")
-		.assistant(({ writer }) => {
-			writer
-				.tool("readBuildLog", { input: { deployment: "dpl_8Kx2" } })
-				.sleep(900)
-				.output({
-					log: "install    41s\ncompile    38s\nimages   3m 52s",
-				});
-			writer
-				.tool("searchWeb", { input: { query: "next.js image cache key" } })
-				.sleep(900)
-				.output({
-					results: [
-						{
-							title: "Image component | nextjs.org",
-							url: "https://nextjs.org/docs/app/api-reference/components/image",
-						},
-						{
-							title: "Build cache | vercel.com",
-							url: "https://vercel.com/docs/deployments/troubleshoot-a-build",
-						},
-					],
-				});
-			writer
-				.tool("searchCode", { input: { query: "cacheKey" } })
-				.sleep(900)
-				.output({ files: ["next.config.ts", "scripts/optimize-images.ts"] });
-			writer.text(
-				"Image optimization takes almost four minutes because its cache key includes the commit hash. Key it on the image directory instead."
-			);
-		});
+	const script = untrack(() =>
+		createChat<ChatMessage>()
+			.user(copy.whyIsTheCheckoutDeploySo)
+			.assistant(({ writer }) => {
+				writer
+					.tool("readBuildLog", { input: { deployment: "dpl_8Kx2" } })
+					.sleep(900)
+					.output({
+						log: "install    41s\ncompile    38s\nimages   3m 52s",
+					});
+				writer
+					.tool("searchWeb", { input: { query: "next.js image cache key" } })
+					.sleep(900)
+					.output({
+						results: [
+							{
+								title: copy.imageComponentNextjsOrg,
+								url: "https://nextjs.org/docs/app/api-reference/components/image",
+							},
+							{
+								title: copy.buildCacheVercelCom,
+								url: "https://vercel.com/docs/deployments/troubleshoot-a-build",
+							},
+						],
+					});
+				writer
+					.tool("searchCode", { input: { query: "cacheKey" } })
+					.sleep(900)
+					.output({ files: ["next.config.ts", "scripts/optimize-images.ts"] });
+				writer.text(copy.imageOptimizationTakesAlmostFourMinutes);
+			})
+	);
 
 	const transcript = script.get();
 	const [question] = script.get(1);
@@ -154,7 +178,7 @@
 								</Trace.Icon>
 								<Trace.Title>
 									{result.title}
-									<span class="sr-only"> (opens in a new tab)</span>
+									<span class="sr-only"> {copy.opensInANewTab}</span>
 								</Trace.Title>
 								<Trace.Icon>
 									<ArrowUpRightIcon />
@@ -168,7 +192,7 @@
 			{/if}
 		{/snippet}
 		{@render step(
-			`${verb("Searching", "Searched", "Failed to search")} the web for ${part.input?.query}`,
+			verb(copy.web0, copy.web1, copy.web2).replace("{value}", () => String(part.input?.query)),
 			status,
 			false,
 			hasContent ? results : undefined
@@ -184,7 +208,9 @@
 			{/if}
 		{/snippet}
 		{@render step(
-			`${verb("Reading", "Read", "Failed to read")} the build log for ${part.input?.deployment}`,
+			verb(copy.log0, copy.log1, copy.log2).replace("{value}", () =>
+				String(part.input?.deployment)
+			),
 			status,
 			true,
 			hasContent ? log : undefined
@@ -202,7 +228,7 @@
 			{/if}
 		{/snippet}
 		{@render step(
-			`${verb("Searching", "Searched", "Failed to search")} the code for ${part.input?.query}`,
+			verb(copy.code0, copy.code1, copy.code2).replace("{value}", () => String(part.input?.query)),
 			status,
 			false,
 			hasContent ? files : undefined
@@ -226,8 +252,9 @@
 					</Trace.Icon>
 					<Trace.Title>
 						{running
-							? "Researching"
-							: `Researched in ${steps.length} steps${failed > 0 ? `, ${failed} failed` : ""}`}
+							? copy.researching
+							: copy.steps.replace("{value}", () => String(steps.length)) +
+								(failed > 0 ? copy.valueFailed.replace("{value}", () => String(failed)) : "")}
 					</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
@@ -279,7 +306,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{copy.replay}
 		</Button>
 	{/if}
 </div>

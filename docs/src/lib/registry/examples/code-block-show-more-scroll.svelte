@@ -4,6 +4,14 @@
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		copied: "Copied",
+		copy: "Copy",
+		showLess: "Show less",
+		showMore: "Show more",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const code = `"use client"
 
 import * as React from "react"
@@ -54,7 +62,7 @@ export function Chat() {
 		<CodeBlock.Header>
 			<CodeBlock.Title>components/chat.tsx</CodeBlock.Title>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={code} />
+				<CodeBlock.CopyButton copiedLabel={copy.copied} copyLabel={copy.copy} value={code} />
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content
@@ -75,7 +83,7 @@ export function Chat() {
 				onclick={() => (expanded = !expanded)}
 			>
 				<ChevronDownIcon class="transition-transform in-aria-expanded:rotate-180" />
-				{expanded ? "Show less" : "Show more"}
+				{expanded ? copy.showLess : copy.showMore}
 			</Button>
 		</CodeBlock.Footer>
 	</CodeBlock.Root>

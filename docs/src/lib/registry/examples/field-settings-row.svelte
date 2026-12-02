@@ -5,14 +5,29 @@
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 
+	const defaultCopy = {
+		interfaceTheme: "Interface theme",
+		chooseYourPreferredAppearance: "Choose your preferred appearance.",
+		identifier: "Identifier",
+		identifierHint: "Used as a prefix for team issues (e.g. {example}).",
+		use2To7LettersOr: "Use 2 to 7 letters or numbers.",
+		eGEng: "e.g. ENG",
+		parentTeam: "Parent team",
+		availableOnTheBusinessPlan: "Available on the Business plan",
+		systemPreference: "System preference",
+		light: "Light",
+		dark: "Dark",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const id = $props.id();
 	const triggerId = `${id}-theme`;
 	const descriptionId = `${id}-description`;
-	const themes = [
-		{ label: "System preference", value: "system" },
-		{ label: "Light", value: "light" },
-		{ label: "Dark", value: "dark" },
-	];
+	const themes = $derived([
+		{ label: copy.systemPreference, value: "system" },
+		{ label: copy.light, value: "light" },
+		{ label: copy.dark, value: "dark" },
+	]);
 	let theme = $state("system");
 	let identifier = $state("");
 	let edited = $state(false);
@@ -24,8 +39,9 @@
 		<Field.Group class="gap-0">
 			<Field.Field appearance="settings" orientation="responsive">
 				<Field.Content>
-					<Field.Label for={triggerId}>Interface theme</Field.Label>
-					<Field.Description id={descriptionId}>Choose your preferred appearance.</Field.Description
+					<Field.Label for={triggerId}>{copy.interfaceTheme}</Field.Label>
+					<Field.Description id={descriptionId}
+						>{copy.chooseYourPreferredAppearance}</Field.Description
 					>
 				</Field.Content>
 				<Select.Root type="single" items={themes} bind:value={theme}>
@@ -42,20 +58,20 @@
 			<Separator decorative class="mx-4 data-horizontal:w-auto" />
 			<Field.Field appearance="settings" orientation="responsive" data-invalid={error || undefined}>
 				<Field.Content>
-					<Field.Label for={`${id}-identifier`} required>Identifier</Field.Label>
+					<Field.Label for={`${id}-identifier`} required>{copy.identifier}</Field.Label>
 					<Field.Description id={`${id}-identifier-help`}>
-						Used as a prefix for team issues (e.g. {identifier || "ENG"}-123).
+						{copy.identifierHint.replace("{example}", () => `${identifier || "ENG"}-123`)}
 					</Field.Description>
 					<Field.Error
 						id={`${id}-identifier-error`}
-						errors={error ? [{ message: "Use 2 to 7 letters or numbers." }] : []}
+						errors={error ? [{ message: copy.use2To7LettersOr }] : []}
 					/>
 				</Field.Content>
 				<Input
 					id={`${id}-identifier`}
 					class="max-w-full @md/field-group:w-[172px]"
 					value={identifier}
-					placeholder="e.g. ENG"
+					placeholder={copy.eGEng}
 					maxlength={7}
 					required
 					aria-invalid={error}
@@ -69,8 +85,10 @@
 			</Field.Field>
 			<Separator decorative class="mx-4 data-horizontal:w-auto" />
 			<Field.Field appearance="settings" orientation="responsive" aria-labelledby={`${id}-parent`}>
-				<Field.Content><Field.Title id={`${id}-parent`}>Parent team</Field.Title></Field.Content>
-				<p class="text-sm text-muted-foreground">Available on the Business plan</p>
+				<Field.Content
+					><Field.Title id={`${id}-parent`}>{copy.parentTeam}</Field.Title></Field.Content
+				>
+				<p class="text-sm text-muted-foreground">{copy.availableOnTheBusinessPlan}</p>
 			</Field.Field>
 		</Field.Group>
 	</Card.Content>

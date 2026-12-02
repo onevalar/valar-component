@@ -5,13 +5,20 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
+
+	let {
+		lookingIntoTheSlowDeploy = "Looking into the slow deploy",
+		searchedForTheCheckoutBuild = "Searched for the checkout build log",
+		readTheLastTwelveDeploys = "Read the last twelve deploys",
+		searchingForTheCacheKey = "Searching for the cache key",
+	} = $props();
 </script>
 
 <div class="w-full max-w-sm">
 	<Trace.Collapsible open>
 		<Trace.CollapsibleTrigger>
 			<Trace.Line status="running">
-				<Trace.Title>Looking into the slow deploy</Trace.Title>
+				<Trace.Title>{lookingIntoTheSlowDeploy}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
@@ -22,7 +29,7 @@
 							<Trace.Icon>
 								<SearchIcon />
 							</Trace.Icon>
-							<Trace.Title>Searched for the checkout build log</Trace.Title>
+							<Trace.Title>{searchedForTheCheckoutBuild}</Trace.Title>
 						</Trace.Line>
 					</Trace.CollapsibleTrigger>
 					<Trace.CollapsibleContent class="flex flex-wrap gap-1.5">
@@ -35,7 +42,7 @@
 						<Trace.Icon>
 							<FileTextIcon />
 						</Trace.Icon>
-						<Trace.Title>Read the last twelve deploys</Trace.Title>
+						<Trace.Title>{readTheLastTwelveDeploys}</Trace.Title>
 						<Trace.Icon>
 							<ChevronRightIcon />
 						</Trace.Icon>
@@ -47,7 +54,7 @@
 							<Trace.Icon>
 								<SearchIcon />
 							</Trace.Icon>
-							<Trace.Title>Searching for the cache key</Trace.Title>
+							<Trace.Title>{searchingForTheCacheKey}</Trace.Title>
 						</Trace.Line>
 					</Trace.CollapsibleTrigger>
 					<Trace.CollapsibleContent>

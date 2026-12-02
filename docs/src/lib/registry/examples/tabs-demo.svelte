@@ -2,40 +2,52 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 
-	const tabs = [
+	let {
+		projectDashboard = "Project dashboard",
+		overview = "Overview",
+		viewYourKeyMetricsAnd = "View your key metrics and recent project activity. Track progress across all your active projects.",
+		youHave12ActiveProjects = "You have 12 active projects and 3 pending tasks.",
+		analytics = "Analytics",
+		trackPerformanceAndUserEngagement = "Track performance and user engagement metrics. Monitor trends and identify growth opportunities.",
+		pageViewsAreUp25 = "Page views are up 25% compared to last month.",
+		reportsLabel = "Reports",
+		generateAndDownloadYourDetailed = "Generate and download your detailed reports. Export data in multiple formats for analysis.",
+		youHave5ReportsReady = "You have 5 reports ready and available to export.",
+		settings = "Settings",
+		manageYourAccountPreferencesAnd = "Manage your account preferences and options. Customize your experience to fit your needs.",
+		configureNotificationsSecurityAndThemes = "Configure notifications, security, and themes.",
+	} = $props();
+
+	const tabs = $derived([
 		{
 			value: "overview",
-			title: "Overview",
-			description:
-				"View your key metrics and recent project activity. Track progress across all your active projects.",
-			content: "You have 12 active projects and 3 pending tasks.",
+			title: overview,
+			description: viewYourKeyMetricsAnd,
+			content: youHave12ActiveProjects,
 		},
 		{
 			value: "analytics",
-			title: "Analytics",
-			description:
-				"Track performance and user engagement metrics. Monitor trends and identify growth opportunities.",
-			content: "Page views are up 25% compared to last month.",
+			title: analytics,
+			description: trackPerformanceAndUserEngagement,
+			content: pageViewsAreUp25,
 		},
 		{
 			value: "reports",
-			title: "Reports",
-			description:
-				"Generate and download your detailed reports. Export data in multiple formats for analysis.",
-			content: "You have 5 reports ready and available to export.",
+			title: reportsLabel,
+			description: generateAndDownloadYourDetailed,
+			content: youHave5ReportsReady,
 		},
 		{
 			value: "settings",
-			title: "Settings",
-			description:
-				"Manage your account preferences and options. Customize your experience to fit your needs.",
-			content: "Configure notifications, security, and themes.",
+			title: settings,
+			description: manageYourAccountPreferencesAnd,
+			content: configureNotificationsSecurityAndThemes,
 		},
-	];
+	]);
 </script>
 
 <Tabs.Root value="overview" class="w-full max-w-[400px]">
-	<Tabs.List aria-label="Project dashboard">
+	<Tabs.List aria-label={projectDashboard}>
 		{#each tabs as tab (tab.value)}
 			<Tabs.Trigger value={tab.value}>{tab.title}</Tabs.Trigger>
 		{/each}

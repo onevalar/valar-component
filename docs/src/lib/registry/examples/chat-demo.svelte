@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from "svelte";
 	import ArrowUpIcon from "@lucide/svelte/icons/arrow-up";
 	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
 	import GlobeIcon from "@lucide/svelte/icons/globe";
@@ -26,6 +27,46 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 
+	const defaultCopy = {
+		toggleReply:
+			'mode-watcher is already set up in `src/routes/+layout.svelte`, so the toggle only has to call `setMode`.\n\n**Changes**\n\n- Added `src/lib/components/mode-toggle.svelte` with a Light and Dark option.\n- Put `<ModeToggle />` next to the Appearance heading in `src/routes/settings/+page.svelte`.\n\n```ts\nimport { setMode } from "mode-watcher"\n\nsetMode("dark")\n```\n',
+		systemReply:
+			'It was set to `light`. I updated the `ModeWatcher` in `src/routes/+layout.svelte`:\n\n```svelte\n<ModeWatcher defaultMode="system" />\n```\n\nNew visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.\n',
+		buildReply:
+			"The build passes, so it is ready to ship.\n\n- Compiled in **4.2s**.\n- Generated all **12** static pages.\n",
+		thinking: "Thinking",
+		thought: "Thought",
+		failedToRun: "Failed to run",
+		ran: "Ran",
+		running: "Running",
+		newThread: "New Thread",
+		askTheAgentToChangeYour: "Ask the agent to change your code.",
+		resetConversation: "Reset conversation",
+		reset: "Reset",
+		whatShouldWeBuild: "What should we build?",
+		theAgentCanReadYourCode:
+			"The agent can read your code, run commands and make changes. Press send to start.",
+		askTheAgent: "Ask the agent...",
+		message: "Message",
+		messages: "Messages",
+		scrollToBottom: "Scroll to bottom",
+		addContext: "Add context",
+		addPhotosFiles: "Add Photos & Files",
+		deepResearch: "Deep Research",
+		webSearch: "Web Search",
+		send: "Send",
+		addADarkModeToggleTo: "Add a dark mode toggle to the settings page.",
+		iNeedToKnowHowThemes:
+			"I need to know how themes are set up before I add a toggle. If mode-watcher is already in the layout, the toggle only has to call setMode.",
+		makeItFollowTheSystemSetting: "Make it follow the system setting by default.",
+		theDefaultThemeLivesOnThe:
+			"The default theme lives on the ModeWatcher. I should check what it is set to now.",
+		runTheBuildBeforeIShip: "Run the build before I ship it.",
+		thisDemoOnlyKnowsTheScripted:
+			"This demo only knows the scripted turns. Press reset to start over.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	type ChatMessage = UIMessage<
 		unknown,
 		UIDataTypes,
@@ -39,81 +80,58 @@
 
 	type ToolPart = Extract<ChatMessage["parts"][number], { type: "tool-runCommand" }>;
 
-	const script = createChat<ChatMessage>()
-		.user("Add a dark mode toggle to the settings page.")
-		.sleep(600)
-		.assistant(({ writer }) => {
-			writer.reasoning(
-				"I need to know how themes are set up before I add a toggle. If mode-watcher is already in the layout, the toggle only has to call setMode."
-			);
-			writer.sleep(400);
-			writer
-				.tool("runCommand", { input: { command: "rg -l ModeWatcher src/routes" } })
-				.sleep(800)
-				.output({ stdout: "src/routes/+layout.svelte" });
-			writer.sleep(500);
-			writer.text(`mode-watcher is already set up in \`src/routes/+layout.svelte\`, so the toggle only has to call \`setMode\`.
-
-**Changes**
-
-- Added \`src/lib/components/mode-toggle.svelte\` with a Light and Dark option.
-- Put \`<ModeToggle />\` next to the Appearance heading in \`src/routes/settings/+page.svelte\`.
-
-\`\`\`ts
-import { setMode } from "mode-watcher"
-
-setMode("dark")
-\`\`\`
-`);
-		})
-		.user("Make it follow the system setting by default.")
-		.sleep(600)
-		.assistant(({ writer }) => {
-			writer.reasoning(
-				"The default theme lives on the ModeWatcher. I should check what it is set to now."
-			);
-			writer.sleep(400);
-			writer
-				.tool("runCommand", {
-					input: { command: "rg -n defaultMode src/routes/+layout.svelte" },
-				})
-				.sleep(800)
-				.output({
-					stdout: '12:  <ModeWatcher defaultMode="light" />',
-				});
-			writer.sleep(500);
-			writer.text(`It was set to \`light\`. I updated the \`ModeWatcher\` in \`src/routes/+layout.svelte\`:
-
-\`\`\`svelte
-<ModeWatcher defaultMode="system" />
-\`\`\`
-
-New visitors now get the theme from their OS. The toggle also has a **System** option, so anyone who picked Light or Dark can switch back.
-`);
-		})
-		.user("Run the build before I ship it.")
-		.sleep(600)
-		.assistant(({ writer }) => {
-			writer
-				.tool("runCommand", { input: { command: "pnpm build" } })
-				.sleep(1600)
-				.output({
-					stdout:
-						"vite v8.1.5 building for production...\n\n✓ Built in 4.2s\n✓ Prerendered 12 pages",
-				});
-			writer.sleep(500);
-			writer.text(`The build passes, so it is ready to ship.
-
-- Compiled in **4.2s**.
-- Generated all **12** static pages.
-`);
-		});
+	const script = untrack(() =>
+		createChat<ChatMessage>()
+			.user(copy.addADarkModeToggleTo)
+			.sleep(600)
+			.assistant(({ writer }) => {
+				writer.reasoning(copy.iNeedToKnowHowThemes);
+				writer.sleep(400);
+				writer
+					.tool("runCommand", { input: { command: "rg -l ModeWatcher src/routes" } })
+					.sleep(800)
+					.output({ stdout: "src/routes/+layout.svelte" });
+				writer.sleep(500);
+				writer.text(copy.toggleReply);
+			})
+			.user(copy.makeItFollowTheSystemSetting)
+			.sleep(600)
+			.assistant(({ writer }) => {
+				writer.reasoning(copy.theDefaultThemeLivesOnThe);
+				writer.sleep(400);
+				writer
+					.tool("runCommand", {
+						input: { command: "rg -n defaultMode src/routes/+layout.svelte" },
+					})
+					.sleep(800)
+					.output({
+						stdout: '12:  <ModeWatcher defaultMode="light" />',
+					});
+				writer.sleep(500);
+				writer.text(copy.systemReply);
+			})
+			.user(copy.runTheBuildBeforeIShip)
+			.sleep(600)
+			.assistant(({ writer }) => {
+				writer
+					.tool("runCommand", { input: { command: "pnpm build" } })
+					.sleep(1600)
+					.output({
+						stdout:
+							"vite v8.1.5 building for production...\n\n✓ Built in 4.2s\n✓ Prerendered 12 pages",
+					});
+				writer.sleep(500);
+				writer.text(copy.buildReply);
+			})
+	);
 
 	const initialMessages = script.get(0);
-	const transport = script.transport({
-		delayMs: 16,
-		fallback: "This demo only knows the scripted turns. Press reset to start over.",
-	});
+	const transport = untrack(() =>
+		script.transport({
+			delayMs: 16,
+			fallback: copy.thisDemoOnlyKnowsTheScripted,
+		})
+	);
 
 	const chat = new Chat<ChatMessage>({ messages: initialMessages, transport });
 
@@ -163,7 +181,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 						<CircleCheckIcon />
 					{/if}
 				</Trace.Icon>
-				<Trace.Title>{running ? "Thinking" : "Thought"}</Trace.Title>
+				<Trace.Title>{running ? copy.thinking : copy.thought}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent class="whitespace-pre-wrap">{text}</Trace.CollapsibleContent>
@@ -181,7 +199,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 						<TerminalIcon />
 					</Trace.Icon>
 					<Trace.Title>
-						{failed ? "Failed to run" : "Ran"}
+						{failed ? copy.failedToRun : copy.ran}
 						{command}
 					</Trace.Title>
 				</Trace.Line>
@@ -202,7 +220,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 				<TerminalIcon />
 			</Trace.Icon>
 			<Trace.Title>
-				{streaming ? "Running" : "Failed to run"}
+				{streaming ? copy.running : copy.failedToRun}
 				{command}
 			</Trace.Title>
 		</Trace.Line>
@@ -214,10 +232,12 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 		class="relative flex w-full flex-col gap-4 [[data-slot=preview]:has(&)]:bg-background [[data-slot=preview]:has(&)>div]:p-0!"
 	>
 		<div class="flex h-200 w-full flex-col gap-4">
-			<div class="flex items-center justify-between gap-4 border-b-[0.5px] border-border/80 px-6 py-3">
+			<div
+				class="flex items-center justify-between gap-4 border-b-[0.5px] border-border/80 px-6 py-3"
+			>
 				<div class="flex flex-col gap-0.5">
-					<div class="text-[13px] font-medium">New Thread</div>
-					<div class="text-xs text-muted-foreground">Ask the agent to change your code.</div>
+					<div class="text-[13px] font-medium">{copy.newThread}</div>
+					<div class="text-xs text-muted-foreground">{copy.askTheAgentToChangeYour}</div>
 				</div>
 				<Tooltip.Root>
 					<Tooltip.Trigger>
@@ -227,7 +247,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 								variant="ghost"
 								size="icon-sm"
 								class="size-7 rounded-full text-muted-foreground hover:bg-accent hover:text-foreground [&_svg]:size-3.5"
-								aria-label="Reset conversation"
+								aria-label={copy.resetConversation}
 								onclick={() => {
 									chat.messages = initialMessages;
 									draft = null;
@@ -240,7 +260,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 						{/snippet}
 					</Tooltip.Trigger>
 					<Tooltip.Content>
-						<p>Reset</p>
+						<p>{copy.reset}</p>
 					</Tooltip.Content>
 				</Tooltip.Root>
 			</div>
@@ -251,15 +271,15 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 							<Empty.Media variant="icon">
 								<MessageCircleDashedIcon />
 							</Empty.Media>
-							<Empty.Title>What should we build?</Empty.Title>
+							<Empty.Title>{copy.whatShouldWeBuild}</Empty.Title>
 							<Empty.Description>
-								The agent can read your code, run commands and make changes. Press send to start.
+								{copy.theAgentCanReadYourCode}
 							</Empty.Description>
 						</Empty.Header>
 					</Empty.Root>
 				{:else}
 					<MessageScroller.Root>
-						<MessageScroller.Viewport>
+						<MessageScroller.Viewport aria-label={copy.messages}>
 							<MessageScroller.Content aria-busy={busy} class="gap-6 px-6 py-2">
 								{#each chat.messages as message (message.id)}
 									{#if message.role === "user"}
@@ -314,7 +334,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 								{/each}
 							</MessageScroller.Content>
 						</MessageScroller.Viewport>
-						<MessageScroller.Button />
+						<MessageScroller.Button label={copy.scrollToBottom} />
 					</MessageScroller.Root>
 				{/if}
 			</div>
@@ -323,8 +343,8 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 					<InputGroup.Root appearance="composer">
 						<InputGroup.Textarea
 							bind:value={() => text, (value) => (draft = value ?? "")}
-							placeholder="Ask the agent..."
-							aria-label="Message"
+							placeholder={copy.askTheAgent}
+							aria-label={copy.message}
 							rows={2}
 							onkeydown={(event) => {
 								if (event.key === "Enter" && !event.shiftKey) {
@@ -340,7 +360,7 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 										{#snippet child({ props })}
 											<InputGroup.Button
 												{...props}
-												aria-label="Add context"
+												aria-label={copy.addContext}
 												type="button"
 												size="icon-xs"
 												shape="pill"
@@ -354,21 +374,21 @@ New visitors now get the theme from their OS. The toggle also has a **System** o
 									<DropdownMenu.Content align="end" side="top" class="w-44">
 										<DropdownMenu.Item>
 											<PaperclipIcon />
-											Add Photos & Files
+											{copy.addPhotosFiles}
 										</DropdownMenu.Item>
 										<DropdownMenu.Separator />
 										<DropdownMenu.Item>
 											<TelescopeIcon />
-											Deep Research
+											{copy.deepResearch}
 										</DropdownMenu.Item>
 										<DropdownMenu.Item>
 											<GlobeIcon />
-											Web Search
+											{copy.webSearch}
 										</DropdownMenu.Item>
 									</DropdownMenu.Content>
 								</DropdownMenu.Root>
 								<InputGroup.Button
-									aria-label="Send"
+									aria-label={copy.send}
 									type="submit"
 									variant="default"
 									size="icon-xs"

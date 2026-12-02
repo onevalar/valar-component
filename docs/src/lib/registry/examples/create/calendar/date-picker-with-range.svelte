@@ -6,11 +6,14 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 	import type { DateRange } from "bits-ui";
 
-	const df = new DateFormatter("en-US", {
-		dateStyle: "medium",
-	});
+	const df = $derived(
+		new DateFormatter(previewCopy("en-US", "zh-CN"), {
+			dateStyle: "medium",
+		})
+	);
 
 	const currentDate = new CalendarDate(2022, 1, 20);
 	let date = $state<DateRange | undefined>({
@@ -21,7 +24,8 @@
 
 <Example title="Date Picker Range">
 	<Field.Field class="mx-auto w-72">
-		<Field.Label for="date-picker-range">Date Picker Range</Field.Label>
+		<Field.Label for="date-picker-range">{previewCopy("Date Picker Range", "日期范围")}</Field.Label
+		>
 		<Popover.Root>
 			<Popover.Trigger>
 				{#snippet child({ props })}
@@ -44,13 +48,17 @@
 								date.end.toDate(getLocalTimeZone())
 							)}
 						{:else}
-							Pick a date
+							{previewCopy("Pick a date", "选择日期")}
 						{/if}
 					</Button>
 				{/snippet}
 			</Popover.Trigger>
 			<Popover.Content class="w-auto p-0" align="start">
-				<RangeCalendar bind:value={date} numberOfMonths={2} />
+				<RangeCalendar
+					locale={previewCopy("en-US", "zh-CN")}
+					bind:value={date}
+					numberOfMonths={2}
+				/>
 			</Popover.Content>
 		</Popover.Root>
 	</Field.Field>

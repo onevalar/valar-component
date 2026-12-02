@@ -3,12 +3,25 @@
 	import * as Table from "$lib/registry/ui/table/index.js";
 	import { Checkbox } from "$lib/registry/ui/checkbox/index.js";
 
-	const tableData = [
-		{ id: "1", name: "Sarah Chen", email: "sarah.chen@example.com", role: "Admin" },
-		{ id: "2", name: "Marcus Rodriguez", email: "marcus.rodriguez@example.com", role: "User" },
-		{ id: "3", name: "Priya Patel", email: "priya.patel@example.com", role: "User" },
-		{ id: "4", name: "David Kim", email: "david.kim@example.com", role: "Editor" },
-	];
+	const defaultCopy = {
+		selected: "selected",
+		selectAllUsers: "Select all users",
+		name: "Name",
+		email: "Email",
+		role: "Role",
+		selectValue: "Select {value}",
+		admin: "Admin",
+		user: "User",
+		editor: "Editor",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const tableData = $derived([
+		{ id: "1", name: "Sarah Chen", email: "sarah.chen@example.com", role: copy.admin },
+		{ id: "2", name: "Marcus Rodriguez", email: "marcus.rodriguez@example.com", role: copy.user },
+		{ id: "3", name: "Priya Patel", email: "priya.patel@example.com", role: copy.user },
+		{ id: "4", name: "David Kim", email: "david.kim@example.com", role: copy.editor },
+	]);
 
 	const selectedRows = new SvelteSet<string>(["1"]);
 	const selectAll = $derived(selectedRows.size === tableData.length);
@@ -33,7 +46,7 @@
 </script>
 
 <div class="w-full min-w-0 space-y-2">
-	<p role="status" class="text-xs text-muted-foreground">{selectedRows.size} selected</p>
+	<p role="status" class="text-xs text-muted-foreground">{selectedRows.size} {copy.selected}</p>
 	<Table.Root>
 		<Table.Header>
 			<Table.Row>
@@ -41,15 +54,15 @@
 					<Checkbox
 						id="{id}-select-all"
 						name="select-all-checkbox"
-						aria-label="Select all users"
+						aria-label={copy.selectAllUsers}
 						checked={selectAll}
 						indeterminate={someSelected}
 						onCheckedChange={handleSelectAll}
 					/>
 				</Table.Head>
-				<Table.Head>Name</Table.Head>
-				<Table.Head>Email</Table.Head>
-				<Table.Head>Role</Table.Head>
+				<Table.Head>{copy.name}</Table.Head>
+				<Table.Head>{copy.email}</Table.Head>
+				<Table.Head>{copy.role}</Table.Head>
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
@@ -59,7 +72,7 @@
 						<Checkbox
 							id="{id}-row-{row.id}"
 							name="row-{row.id}-checkbox"
-							aria-label={`Select ${row.name}`}
+							aria-label={copy.selectValue.replace("{value}", () => String(row.name))}
 							checked={selectedRows.has(row.id)}
 							onCheckedChange={(checked) => handleSelectRow(row.id, checked === true)}
 						/>

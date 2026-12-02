@@ -3,15 +3,36 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Slider } from "$lib/registry/ui/slider/index.js";
 	import { Textarea } from "$lib/registry/ui/textarea/index.js";
 
 	const CURRENCIES = [
-		{ label: "USD — United States Dollar", value: "usd" },
-		{ label: "EUR — Euro", value: "eur" },
-		{ label: "GBP — British Pound", value: "gbp" },
-		{ label: "JPY — Japanese Yen", value: "jpy" },
+		{
+			get label() {
+				return previewCopy("USD — United States Dollar", "USD — 美元");
+			},
+			value: "usd",
+		},
+		{
+			get label() {
+				return previewCopy("EUR — Euro", "EUR — 欧元");
+			},
+			value: "eur",
+		},
+		{
+			get label() {
+				return previewCopy("GBP — British Pound", "GBP — 英镑");
+			},
+			value: "gbp",
+		},
+		{
+			get label() {
+				return previewCopy("JPY — Japanese Yen", "JPY — 日元");
+			},
+			value: "jpy",
+		},
 	] as const;
 
 	let amount = $state([3000]);
@@ -20,12 +41,20 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Payout Threshold</Card.Title>
+		<Card.Title>{previewCopy("Payout Threshold", "最低付款额度")}</Card.Title>
 		<Card.Description
-			>Set the minimum balance required before a payout is triggered.</Card.Description
+			>{previewCopy(
+				"Set the minimum balance required before a payout is triggered.",
+				"设置触发付款所需的最低余额。"
+			)}</Card.Description
 		>
 		<Card.Action>
-			<Button aria-label="Close" variant="ghost" size="icon-sm" class="bg-muted">
+			<Button
+				aria-label={previewCopy("Close", "关闭")}
+				variant="ghost"
+				size="icon-sm"
+				class="bg-muted"
+			>
 				<IconPlaceholder
 					lucide="XIcon"
 					tabler="IconX"
@@ -39,7 +68,9 @@
 	<Card.Content>
 		<Field.Group>
 			<Field.Field>
-				<Field.Label for="preferred-currency">Preferred Currency</Field.Label>
+				<Field.Label for="preferred-currency"
+					>{previewCopy("Preferred Currency", "首选货币")}</Field.Label
+				>
 				<Select.Root type="single" bind:value={currency}>
 					<Select.Trigger id="preferred-currency" class="w-full">
 						{CURRENCIES.find((c) => c.value === currency)?.label}
@@ -55,7 +86,9 @@
 			</Field.Field>
 			<Field.Field>
 				<div class="flex items-baseline justify-between">
-					<Field.Label for="min-payout">Minimum Payout Amount</Field.Label>
+					<Field.Label for="min-payout"
+						>{previewCopy("Minimum Payout Amount", "最低付款金额")}</Field.Label
+					>
 					<span class="text-2xl font-semibold tabular-nums">
 						${amount[0].toFixed(2)}
 					</span>
@@ -69,21 +102,24 @@
 					step={50}
 				/>
 				<div class="flex items-center justify-between">
-					<Field.Description>$50 (MIN)</Field.Description>
-					<Field.Description>$10,000 (MAX)</Field.Description>
+					<Field.Description>{previewCopy("$50 (MIN)", "$50（最低）")}</Field.Description>
+					<Field.Description>{previewCopy("$10,000 (MAX)", "$10,000（最高）")}</Field.Description>
 				</div>
 			</Field.Field>
 			<Field.Field>
-				<Field.Label for="payout-notes">Notes</Field.Label>
+				<Field.Label for="payout-notes">{previewCopy("Notes", "备注")}</Field.Label>
 				<Textarea
 					id="payout-notes"
-					placeholder="Add any notes for this payout configuration..."
+					placeholder={previewCopy(
+						"Add any notes for this payout configuration...",
+						"为此付款设置添加备注…"
+					)}
 					class="min-h-[100px]"
 				/>
 			</Field.Field>
 		</Field.Group>
 	</Card.Content>
 	<Card.Footer>
-		<Button class="w-full">Save Threshold</Button>
+		<Button class="w-full">{previewCopy("Save Threshold", "保存最低额度")}</Button>
 	</Card.Footer>
 </Card.Root>

@@ -6,6 +6,10 @@
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import ChartStyle from "$lib/registry/ui/chart/chart-style.svelte";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "饼图 · 交互式" : "Pie Chart - Interactive");
+	const locale = $derived(chinese ? "zh-CN" : "en-US");
+
 	const desktopData = [
 		{ month: "january", desktop: 186, color: "var(--color-january)" },
 		{ month: "february", desktop: 305, color: "var(--color-february)" },
@@ -14,14 +18,14 @@
 		{ month: "may", desktop: 209, color: "var(--color-may)" },
 	];
 
-	const chartConfig = {
-		desktop: { label: "Desktop" },
-		january: { label: "January", color: "var(--chart-1)" },
-		february: { label: "February", color: "var(--chart-2)" },
-		march: { label: "March", color: "var(--chart-3)" },
-		april: { label: "April", color: "var(--chart-4)" },
-		may: { label: "May", color: "var(--chart-5)" },
-	} satisfies Chart.ChartConfig;
+	const chartConfig = $derived({
+		desktop: { label: chinese ? "桌面端" : "Desktop" },
+		january: { label: chinese ? "1月" : "January", color: "var(--chart-1)" },
+		february: { label: chinese ? "2月" : "February", color: "var(--chart-2)" },
+		march: { label: chinese ? "3月" : "March", color: "var(--chart-3)" },
+		april: { label: chinese ? "4月" : "April", color: "var(--chart-4)" },
+		may: { label: chinese ? "5月" : "May", color: "var(--chart-5)" },
+	} satisfies Chart.ChartConfig);
 
 	let activeMonth = $state(desktopData[0].month);
 
@@ -36,19 +40,23 @@
 	<ChartStyle {id} config={chartConfig} />
 	<Card.Header class="flex flex-row items-start space-y-0 pb-0">
 		<div class="grid gap-1">
-			<Card.Title>Pie Chart - Interactive</Card.Title>
-			<Card.Description>January - June 2024</Card.Description>
+			<Card.Title>{title}</Card.Title>
+			<Card.Description>{chinese ? "2024 年 1 月至 6 月" : "January - June 2024"}</Card.Description>
 		</div>
 		<Select.Root type="single" bind:value={activeMonth}>
 			<Select.Trigger
 				class="ms-auto h-7 w-[130px] rounded-lg ps-2.5 text-sm"
-				aria-label="Select a value"
+				aria-label={chinese ? "选择月份" : "Select month"}
 			>
 				<span
 					class="flex h-3 w-3 shrink-0 rounded-sm"
 					style:background-color={`var(--color-${activeMonth})`}
 				></span>
-				{activeMonth ? chartConfig[activeMonth as keyof typeof chartConfig].label : "Select month"}
+				{activeMonth
+					? chartConfig[activeMonth as keyof typeof chartConfig].label
+					: chinese
+						? "选择月份"
+						: "Select month"}
 			</Select.Trigger>
 			<Select.Content align="end" class="rounded-xl">
 				{#each months as month (month)}
@@ -66,7 +74,13 @@
 		</Select.Root>
 	</Card.Header>
 	<Card.Content class="flex-1">
-		<Chart.Container {id} config={chartConfig} class="mx-auto aspect-square max-h-[250px]">
+		<Chart.Container
+			role="group"
+			aria-label={title}
+			{id}
+			config={chartConfig}
+			class="mx-auto aspect-square max-h-[250px]"
+		>
 			<PieChart
 				data={desktopData}
 				label="month"
@@ -87,14 +101,14 @@
 			>
 				{#snippet aboveMarks()}
 					<Text
-						value={desktopData[activeIndex].desktop.toLocaleString()}
+						value={desktopData[activeIndex].desktop.toLocaleString(locale)}
 						textAnchor="middle"
 						verticalAnchor="middle"
 						class="fill-foreground !text-3xl font-bold"
 						dy={3}
 					/>
 					<Text
-						value="Visitors"
+						value={chinese ? "访客数" : "Visitors"}
 						textAnchor="middle"
 						verticalAnchor="middle"
 						class="!fill-muted-foreground text-muted-foreground"
@@ -129,10 +143,11 @@
 	</Card.Content>
 	<Card.Footer class="flex-col gap-2 text-sm">
 		<div class="flex items-center gap-2 leading-none font-medium">
-			Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
+			{chinese ? "本月增长 5.2%" : "Trending up by 5.2% this month"}
+			<TrendingUpIcon class="size-4" />
 		</div>
 		<div class="leading-none text-muted-foreground">
-			Showing total visitors for the last 6 months
+			{chinese ? "最近 6 个月的访客总数" : "Showing total visitors for the last 6 months"}
 		</div>
 	</Card.Footer>
 </Card.Root>

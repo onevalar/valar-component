@@ -2,6 +2,7 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -44,7 +45,8 @@
 			<Trace.CollapsibleTrigger>
 				<Trace.Line status="running">
 					<Trace.Icon>{@render terminalGlyph()}</Trace.Icon>
-					<Trace.Title>Running npm --version</Trace.Title>
+					<Trace.Title>{previewCopy("Running npm --version", "正在运行 npm --version")}</Trace.Title
+					>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -57,7 +59,12 @@
 			<Trace.CollapsibleTrigger>
 				<Trace.Line>
 					<Trace.Icon>{@render globeGlyph()}</Trace.Icon>
-					<Trace.Title>Searched the web for app getting started installation</Trace.Title>
+					<Trace.Title
+						>{previewCopy(
+							"Searched the web for app getting started installation",
+							"已在网上搜索应用入门安装指南"
+						)}</Trace.Title
+					>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent class="flex flex-wrap gap-1.5">
@@ -67,13 +74,15 @@
 		</Trace.Collapsible>
 		<Trace.Line>
 			<Trace.Icon>{@render searchGlyph()}</Trace.Icon>
-			<Trace.Title>Searched for minimumReleaseAge</Trace.Title>
+			<Trace.Title
+				>{previewCopy("Searched for minimumReleaseAge", "已搜索 minimumReleaseAge")}</Trace.Title
+			>
 		</Trace.Line>
 		<Trace.Collapsible open>
 			<Trace.CollapsibleTrigger>
 				<Trace.Line>
 					<Trace.Icon>{@render terminalGlyph()}</Trace.Icon>
-					<Trace.Title>Ran node --version</Trace.Title>
+					<Trace.Title>{previewCopy("Ran node --version", "已运行 node --version")}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -86,7 +95,9 @@
 			<Trace.CollapsibleTrigger>
 				<Trace.Line status="error">
 					<Trace.Icon>{@render terminalGlyph()}</Trace.Icon>
-					<Trace.Title>Failed to run pnpm --version</Trace.Title>
+					<Trace.Title
+						>{previewCopy("Failed to run pnpm --version", "运行 pnpm --version 失败")}</Trace.Title
+					>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>

@@ -1,13 +1,14 @@
 <script lang="ts">
 	import * as Menubar from "$lib/registry/ui/menubar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="With Icons">
 	<Menubar.Root>
 		<Menubar.Menu>
-			<Menubar.Trigger>File</Menubar.Trigger>
+			<Menubar.Trigger>{previewCopy("File", "文件")}</Menubar.Trigger>
 			<Menubar.Content>
 				<Menubar.Item>
 					<IconPlaceholder
@@ -17,7 +18,8 @@
 						phosphor="FileIcon"
 						remixicon="RiFileLine"
 					/>
-					New File <Menubar.Shortcut>⌘N</Menubar.Shortcut>
+					{previewCopy("New File", "新建文件")}
+					<Menubar.Shortcut>⌘N</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
 					<IconPlaceholder
@@ -27,7 +29,7 @@
 						phosphor="FolderIcon"
 						remixicon="RiFolderLine"
 					/>
-					Open Folder
+					{previewCopy("Open Folder", "打开文件夹")}
 				</Menubar.Item>
 				<Menubar.Separator />
 				<Menubar.Item>
@@ -38,12 +40,13 @@
 						phosphor="FloppyDiskIcon"
 						remixicon="RiSaveLine"
 					/>
-					Save <Menubar.Shortcut>⌘S</Menubar.Shortcut>
+					{previewCopy("Save", "保存")}
+					<Menubar.Shortcut>⌘S</Menubar.Shortcut>
 				</Menubar.Item>
 			</Menubar.Content>
 		</Menubar.Menu>
 		<Menubar.Menu>
-			<Menubar.Trigger>More</Menubar.Trigger>
+			<Menubar.Trigger>{previewCopy("More", "更多")}</Menubar.Trigger>
 			<Menubar.Content>
 				<Menubar.Group>
 					<Menubar.Item>
@@ -54,7 +57,7 @@
 							phosphor="CircleDashedIcon"
 							remixicon="RiLoaderLine"
 						/>
-						Settings
+						{previewCopy("Settings", "设置")}
 					</Menubar.Item>
 					<Menubar.Item>
 						<IconPlaceholder
@@ -64,7 +67,7 @@
 							phosphor="CircleDashedIcon"
 							remixicon="RiLoaderLine"
 						/>
-						Help
+						{previewCopy("Help", "帮助")}
 					</Menubar.Item>
 					<Menubar.Separator />
 					<Menubar.Item variant="destructive">
@@ -75,7 +78,7 @@
 							phosphor="CircleDashedIcon"
 							remixicon="RiLoaderLine"
 						/>
-						Delete
+						{previewCopy("Delete", "删除")}
 					</Menubar.Item>
 				</Menubar.Group>
 			</Menubar.Content>

@@ -1,10 +1,12 @@
 <script lang="ts">
 	import { REGEXP_ONLY_DIGITS_AND_CHARS } from "bits-ui";
 	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
+
+	let { alphanumericVerificationCode = "Alphanumeric verification code" } = $props();
 </script>
 
 <InputOTP.Root
-	aria-label="Alphanumeric verification code"
+	aria-label={alphanumericVerificationCode}
 	maxlength={6}
 	pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
 >

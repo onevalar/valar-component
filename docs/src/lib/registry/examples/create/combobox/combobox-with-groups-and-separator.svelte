@@ -5,43 +5,9 @@
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
+	import { timezones, timezoneLabel } from "./timezones.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
-
-	const timezones = [
-		{
-			value: "Americas",
-			items: [
-				"(GMT-5) New York",
-				"(GMT-8) Los Angeles",
-				"(GMT-6) Chicago",
-				"(GMT-5) Toronto",
-				"(GMT-8) Vancouver",
-				"(GMT-3) São Paulo",
-			],
-		},
-		{
-			value: "Europe",
-			items: [
-				"(GMT+0) London",
-				"(GMT+1) Paris",
-				"(GMT+1) Berlin",
-				"(GMT+1) Rome",
-				"(GMT+1) Madrid",
-				"(GMT+1) Amsterdam",
-			],
-		},
-		{
-			value: "Asia/Pacific",
-			items: [
-				"(GMT+9) Tokyo",
-				"(GMT+8) Shanghai",
-				"(GMT+8) Singapore",
-				"(GMT+4) Dubai",
-				"(GMT+11) Sydney",
-				"(GMT+9) Seoul",
-			],
-		},
-	] as const;
+	import { previewCopy } from "../copy.js";
 
 	let open = $state(false);
 	let value = $state("");
@@ -64,9 +30,10 @@
 					variant="outline"
 					class="w-[200px] justify-between font-normal"
 					role="combobox"
+					aria-label={previewCopy("Select a timezone", "选择时区")}
 					aria-expanded={open}
 				>
-					{value || "Select a timezone"}
+					{value ? timezoneLabel(value) : previewCopy("Select a timezone", "选择时区")}
 					<IconPlaceholder
 						lucide="ChevronDownIcon"
 						tabler="IconChevronDown"
@@ -80,14 +47,15 @@
 		</Popover.Trigger>
 		<Popover.Content class="w-[200px] p-0" align="start">
 			<Command.Root>
-				<Command.Input placeholder="Search timezone..." />
+				<Command.Input placeholder={previewCopy("Search timezone...", "搜索时区…")} />
 				<Command.List>
-					<Command.Empty>No timezones found.</Command.Empty>
+					<Command.Empty>{previewCopy("No timezones found.", "未找到匹配的时区。")}</Command.Empty>
 					{#each timezones as group (group.value)}
-						<Command.Group heading={group.value} value={group.value}>
+						<Command.Group heading={timezoneLabel(group.value)} value={group.value}>
 							{#each group.items as item (item)}
 								<Command.Item
 									value={item}
+									keywords={[timezoneLabel(item)]}
 									onSelect={() => {
 										value = item;
 										closeAndFocusTrigger();
@@ -101,7 +69,7 @@
 										remixicon="RiCheckLine"
 										class={cn(value !== item && "text-transparent")}
 									/>
-									{item}
+									{timezoneLabel(item)}
 								</Command.Item>
 							{/each}
 						</Command.Group>

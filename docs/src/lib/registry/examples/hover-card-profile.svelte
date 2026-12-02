@@ -5,6 +5,14 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as HoverCard from "$lib/registry/ui/hover-card/index.js";
 
+	let {
+		online = "Online",
+		designTeam = "Design team",
+		workspaceMember = "Workspace member",
+		jordanLeeProfile = "Jordan Lee profile",
+		localTime1030AM = "Local time: 10:30 AM",
+	} = $props();
+
 	const profileId = $props.id();
 </script>
 
@@ -12,19 +20,19 @@
 	<ul class="grid gap-2 text-[12px]/[18px]">
 		<li class="flex items-center gap-2">
 			<CircleIcon class="size-4 shrink-0 fill-current text-emerald-500" aria-hidden="true" />
-			<span>Online</span>
+			<span>{online}</span>
 		</li>
 		<li class="flex items-center gap-2">
 			<ClockIcon class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-			<span>Local time: 10:30 AM</span>
+			<span>{localTime1030AM}</span>
 		</li>
 		<li class="flex items-center gap-2">
 			<UsersIcon class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-			<span>Design team</span>
+			<span>{designTeam}</span>
 		</li>
 		<li class="flex items-center gap-2">
 			<UsersIcon class="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-			<span>Workspace member</span>
+			<span>{workspaceMember}</span>
 		</li>
 	</ul>
 {/snippet}
@@ -68,7 +76,7 @@
 	<section
 		id={profileId}
 		tabindex="-1"
-		aria-label="Jordan Lee profile"
+		aria-label={jordanLeeProfile}
 		class="hidden text-sm target:block"
 	>
 		{@render profileDetails()}

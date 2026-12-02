@@ -1,24 +1,36 @@
 <script lang="ts">
 	import * as Select from "$lib/registry/ui/select/index.js";
 
-	const fruits = [
-		{ value: "apple", label: "Apple" },
-		{ value: "banana", label: "Banana" },
-		{ value: "blueberry", label: "Blueberry" },
-		{ value: "grapes", label: "Grapes" },
-		{ value: "pineapple", label: "Pineapple" },
-	];
+	let {
+		favoriteFruit = "Favorite fruit",
+		selectAFruit = "Select a fruit",
+		favoriteFruitOptions = "Favorite fruit options",
+		fruitsLabel = "Fruits",
+		apple = "Apple",
+		banana = "Banana",
+		blueberry = "Blueberry",
+		grapes = "Grapes",
+		pineapple = "Pineapple",
+	} = $props();
+
+	const fruits = $derived([
+		{ value: "apple", label: apple },
+		{ value: "banana", label: banana },
+		{ value: "blueberry", label: blueberry },
+		{ value: "grapes", label: grapes },
+		{ value: "pineapple", label: pineapple },
+	]);
 
 	let value = $state("");
 </script>
 
 <Select.Root type="single" name="favoriteFruit" items={fruits} bind:value>
-	<Select.Trigger class="w-full max-w-48" aria-label="Favorite fruit">
-		<Select.Value placeholder="Select a fruit" />
+	<Select.Trigger class="w-full max-w-48" aria-label={favoriteFruit}>
+		<Select.Value placeholder={selectAFruit} />
 	</Select.Trigger>
-	<Select.Content aria-label="Favorite fruit options">
+	<Select.Content aria-label={favoriteFruitOptions}>
 		<Select.Group>
-			<Select.GroupHeading>Fruits</Select.GroupHeading>
+			<Select.GroupHeading>{fruitsLabel}</Select.GroupHeading>
 			{#each fruits as fruit (fruit.value)}
 				<Select.Item value={fruit.value} label={fruit.label}>
 					{fruit.label}

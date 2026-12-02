@@ -7,6 +7,7 @@
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	let country = $state("+1");
 </script>
@@ -14,7 +15,7 @@
 <Example title="With Tooltip, Dropdown, Popover">
 	<Field.Group>
 		<Field.Field>
-			<Field.Label for="input-tooltip-20">Tooltip</Field.Label>
+			<Field.Label for="input-tooltip-20">{previewCopy("Tooltip", "工具提示")}</Field.Label>
 			<InputGroup.Root>
 				<InputGroup.Input id="input-tooltip-20" />
 				<InputGroup.Addon align="inline-end">
@@ -32,14 +33,24 @@
 								</InputGroup.Button>
 							{/snippet}
 						</Tooltip.Trigger>
-						<Tooltip.Content>This is content in a tooltip.</Tooltip.Content>
+						<Tooltip.Content
+							>{previewCopy(
+								"This is content in a tooltip.",
+								"这是工具提示的内容。"
+							)}</Tooltip.Content
+						>
 					</Tooltip.Root>
 				</InputGroup.Addon>
 			</InputGroup.Root>
-			<Field.Description>This is a description of the input group.</Field.Description>
+			<Field.Description
+				>{previewCopy(
+					"This is a description of the input group.",
+					"这是输入组的说明。"
+				)}</Field.Description
+			>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-dropdown-21">Dropdown</Field.Label>
+			<Field.Label for="input-dropdown-21">{previewCopy("Dropdown", "下拉菜单")}</Field.Label>
 			<InputGroup.Root>
 				<InputGroup.Input id="input-dropdown-21" />
 				<InputGroup.Addon>
@@ -66,16 +77,25 @@
 					</DropdownMenu.Root>
 				</InputGroup.Addon>
 			</InputGroup.Root>
-			<Field.Description>This is a description of the input group.</Field.Description>
+			<Field.Description
+				>{previewCopy(
+					"This is a description of the input group.",
+					"这是输入组的说明。"
+				)}</Field.Description
+			>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="input-secure-19">Popover</Field.Label>
+			<Field.Label for="input-secure-19">{previewCopy("Popover", "弹出面板")}</Field.Label>
 			<InputGroup.Root>
 				<Popover.Root>
 					<Popover.Trigger>
 						{#snippet child({ props })}
 							<InputGroup.Addon {...props}>
-								<InputGroup.Button aria-label="Info" variant="secondary" size="icon-xs">
+								<InputGroup.Button
+									aria-label={previewCopy("Info", "信息")}
+									variant="secondary"
+									size="icon-xs"
+								>
 									<IconPlaceholder
 										lucide="InfoIcon"
 										tabler="IconInfoCircle"
@@ -89,9 +109,14 @@
 					</Popover.Trigger>
 					<Popover.Content align="start">
 						<div class="space-y-2">
-							<h4 class="leading-none font-medium">Your connection is not secure.</h4>
+							<h4 class="leading-none font-medium">
+								{previewCopy("Your connection is not secure.", "你的连接不安全。")}
+							</h4>
 							<p class="text-sm text-muted-foreground">
-								You should not enter any sensitive information on this site.
+								{previewCopy(
+									"You should not enter any sensitive information on this site.",
+									"请勿在此网站输入敏感信息。"
+								)}
 							</p>
 						</div>
 					</Popover.Content>
@@ -99,7 +124,11 @@
 				<InputGroup.Addon class="pl-1 text-muted-foreground">https://</InputGroup.Addon>
 				<InputGroup.Input id="input-secure-19" />
 				<InputGroup.Addon align="inline-end">
-					<InputGroup.Button aria-label="Favorite" size="icon-xs" onclick={() => {}}>
+					<InputGroup.Button
+						aria-label={previewCopy("Favorite", "收藏")}
+						size="icon-xs"
+						onclick={() => {}}
+					>
 						<IconPlaceholder
 							lucide="StarIcon"
 							tabler="IconStar"
@@ -110,10 +139,15 @@
 					</InputGroup.Button>
 				</InputGroup.Addon>
 			</InputGroup.Root>
-			<Field.Description>This is a description of the input group.</Field.Description>
+			<Field.Description
+				>{previewCopy(
+					"This is a description of the input group.",
+					"这是输入组的说明。"
+				)}</Field.Description
+			>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="url">Button Group</Field.Label>
+			<Field.Label for="url">{previewCopy("Button Group", "按钮组")}</Field.Label>
 			<ButtonGroup.Root>
 				<ButtonGroup.Text>https://</ButtonGroup.Text>
 				<InputGroup.Root>
@@ -130,7 +164,12 @@
 				</InputGroup.Root>
 				<ButtonGroup.Text>.com</ButtonGroup.Text>
 			</ButtonGroup.Root>
-			<Field.Description>This is a description of the input group.</Field.Description>
+			<Field.Description
+				>{previewCopy(
+					"This is a description of the input group.",
+					"这是输入组的说明。"
+				)}</Field.Description
+			>
 		</Field.Field>
 	</Field.Group>
 </Example>

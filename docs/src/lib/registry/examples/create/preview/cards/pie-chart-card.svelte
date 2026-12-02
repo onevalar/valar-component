@@ -2,6 +2,7 @@
 	import { PieChart, Text } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Progress } from "$lib/registry/ui/progress/index.js";
 
@@ -13,7 +14,11 @@
 	];
 
 	const pieChartConfig = {
-		Visitors: { label: "Visitors" },
+		Visitors: {
+			get label() {
+				return previewCopy("Visitors", "访客");
+			},
+		},
 		Chrome: { label: "Chrome", color: "var(--chart-1)" },
 		Safari: { label: "Safari", color: "var(--chart-2)" },
 		Firefox: { label: "Firefox", color: "var(--chart-3)" },
@@ -32,8 +37,8 @@
 
 <Card.Root>
 	<Card.Header class="pb-0">
-		<Card.Title>Browser Share</Card.Title>
-		<Card.Description>January - June 2026</Card.Description>
+		<Card.Title>{previewCopy("Browser Share", "浏览器占比")}</Card.Title>
+		<Card.Description>{previewCopy("January - June 2026", "2026 年 1 月至 6 月")}</Card.Description>
 		<Card.Action>
 			<Badge variant="outline">{topBrowserLabel}</Badge>
 		</Card.Action>
@@ -58,7 +63,7 @@
 						dy={3}
 					/>
 					<Text
-						value="Visitors"
+						value={previewCopy("Visitors", "访客")}
 						textAnchor="middle"
 						verticalAnchor="middle"
 						class="fill-muted-foreground! text-muted-foreground"

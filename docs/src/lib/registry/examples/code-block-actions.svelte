@@ -5,6 +5,15 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		terminal: "Terminal",
+		wrapLines: "Wrap lines",
+		download: "Download",
+		copied: "Copied",
+		copy: "Copy",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const output = `$ pnpm lint
 apps/web/components/message-list.tsx
   18:22  error  'messages' is possibly 'undefined'. Add a guard before calling map  @typescript-eslint/no-unsafe-call
@@ -29,13 +38,13 @@ apps/web/components/message-list.tsx
 		<CodeBlock.Header>
 			<CodeBlock.Title>
 				<TerminalIcon />
-				Terminal
+				{copy.terminal}
 			</CodeBlock.Title>
 			<CodeBlock.Actions>
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					aria-label="Wrap lines"
+					aria-label={copy.wrapLines}
 					aria-pressed={wrap}
 					class="aria-pressed:text-foreground"
 					onclick={() => (wrap = !wrap)}
@@ -45,12 +54,12 @@ apps/web/components/message-list.tsx
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					aria-label="Download"
+					aria-label={copy.download}
 					onclick={() => download(output, "lint.log")}
 				>
 					<DownloadIcon />
 				</Button>
-				<CodeBlock.CopyButton value={output} />
+				<CodeBlock.CopyButton copiedLabel={copy.copied} copyLabel={copy.copy} value={output} />
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content {wrap} code={output} />

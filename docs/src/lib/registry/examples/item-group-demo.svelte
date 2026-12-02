@@ -4,6 +4,8 @@
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let { invite = "Invite" } = $props();
+
 	const people = [
 		{
 			username: "Valar",
@@ -37,7 +39,7 @@
 				<Item.Description>{person.email}</Item.Description>
 			</Item.Content>
 			<Item.Actions>
-				<Button aria-label="Invite" variant="ghost" size="icon">
+				<Button aria-label={invite} variant="ghost" size="icon">
 					<Plus />
 				</Button>
 			</Item.Actions>

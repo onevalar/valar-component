@@ -5,13 +5,25 @@
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
+
+	let {
+		workedFor2m4s1 = "Worked for 2m 4s, 1 command failed",
+		thought = "Thought",
+		count12s = "12s",
+		iShouldCheckWhichPackage = "I should check which package managers are installed before I scaffold anything.",
+		ran2Commands1Failed = "Ran 2 commands, 1 failed",
+		ranNodeVersion = "Ran node --version",
+		failedToRunPnpmVersion = "Failed to run pnpm --version",
+		nodeIsInstalledAndPnpm = "Node is installed and pnpm is not. Reading the docs config.",
+		readAppsV4LibDocs = "Read apps/v4/lib/docs.ts",
+	} = $props();
 </script>
 
 <div class="w-full max-w-sm">
 	<Trace.Collapsible open>
 		<Trace.CollapsibleTrigger>
 			<Trace.Line status="error">
-				<Trace.Title>Worked for 2m 4s, 1 command failed</Trace.Title>
+				<Trace.Title>{workedFor2m4s1}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent class="flex flex-col gap-2">
@@ -22,12 +34,12 @@
 							<Trace.Icon>
 								<BrainIcon />
 							</Trace.Icon>
-							<Trace.Title>Thought</Trace.Title>
-							<Trace.Description>12s</Trace.Description>
+							<Trace.Title>{thought}</Trace.Title>
+							<Trace.Description>{count12s}</Trace.Description>
 						</Trace.Line>
 					</Trace.CollapsibleTrigger>
 					<Trace.CollapsibleContent class="whitespace-pre-wrap">
-						I should check which package managers are installed before I scaffold anything.
+						{iShouldCheckWhichPackage}
 					</Trace.CollapsibleContent>
 				</Trace.Collapsible>
 				<Trace.Collapsible open>
@@ -36,7 +48,7 @@
 							<Trace.Icon>
 								<TerminalIcon />
 							</Trace.Icon>
-							<Trace.Title>Ran 2 commands, 1 failed</Trace.Title>
+							<Trace.Title>{ran2Commands1Failed}</Trace.Title>
 						</Trace.Line>
 					</Trace.CollapsibleTrigger>
 					<Trace.CollapsibleContent>
@@ -45,7 +57,7 @@
 								<Trace.Icon>
 									<TerminalIcon />
 								</Trace.Icon>
-								<Trace.Title>Ran node --version</Trace.Title>
+								<Trace.Title>{ranNodeVersion}</Trace.Title>
 							</Trace.Line>
 							<Trace.Collapsible>
 								<Trace.CollapsibleTrigger>
@@ -53,7 +65,7 @@
 										<Trace.Icon>
 											<TerminalIcon />
 										</Trace.Icon>
-										<Trace.Title>Failed to run pnpm --version</Trace.Title>
+										<Trace.Title>{failedToRunPnpmVersion}</Trace.Title>
 									</Trace.Line>
 								</Trace.CollapsibleTrigger>
 								<Trace.CollapsibleContent>
@@ -66,14 +78,14 @@
 					</Trace.CollapsibleContent>
 				</Trace.Collapsible>
 			</Trace.Root>
-			<p>Node is installed and pnpm is not. Reading the docs config.</p>
+			<p>{nodeIsInstalledAndPnpm}</p>
 			<Trace.Root>
 				<a href="#turn">
 					<Trace.Line>
 						<Trace.Icon>
 							<FileTextIcon />
 						</Trace.Icon>
-						<Trace.Title>Read apps/v4/lib/docs.ts</Trace.Title>
+						<Trace.Title>{readAppsV4LibDocs}</Trace.Title>
 						<Trace.Icon>
 							<ChevronRightIcon />
 						</Trace.Icon>

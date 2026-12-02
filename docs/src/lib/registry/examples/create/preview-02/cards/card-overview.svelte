@@ -3,6 +3,7 @@
 	import { BarChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { monthTick, previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
@@ -22,32 +23,41 @@
 	];
 
 	const chartConfig = {
-		amount: { label: "Activity", color: "var(--chart-2)" },
+		amount: {
+			get label() {
+				return previewCopy("Activity", "交易活动");
+			},
+			color: "var(--chart-2)",
+		},
 	} satisfies Chart.ChartConfig;
 </script>
 
 <div class="grid grid-cols-2 gap-3">
 	<Card.Root>
 		<Card.Content>
-			<Card.Description>Card Balance</Card.Description>
+			<Card.Description>{previewCopy("Card Balance", "卡片余额")}</Card.Description>
 			<Card.Title class="text-2xl tabular-nums">US$12.94</Card.Title>
-			<Card.Description class="tabular-nums">US$11,337.06 Available</Card.Description>
+			<Card.Description class="tabular-nums"
+				>{previewCopy("US$11,337.06 Available", "可用余额 US$11,337.06")}</Card.Description
+			>
 		</Card.Content>
 	</Card.Root>
 	<Card.Root class="flex flex-col justify-between">
 		<Card.Content class="flex flex-1 flex-col justify-between">
 			<div class="flex flex-col gap-1">
-				<Card.Description>Payment Due</Card.Description>
-				<Card.Title class="text-2xl">1 Apr</Card.Title>
+				<Card.Description>{previewCopy("Payment Due", "还款日")}</Card.Description>
+				<Card.Title class="text-2xl">{previewCopy("1 Apr", "4 月 1 日")}</Card.Title>
 			</div>
-			<Button variant="outline" size="sm" class="mt-3 w-full">Pay Early</Button>
+			<Button variant="outline" size="sm" class="mt-3 w-full"
+				>{previewCopy("Pay Early", "提前还款")}</Button
+			>
 		</Card.Content>
 	</Card.Root>
 	<Card.Root class="col-span-2">
 		<Card.Content class="flex flex-col gap-2">
 			<div class="flex items-center justify-between">
-				<Card.Description>Yearly Activity</Card.Description>
-				<Badge variant="secondary">+US$0.25 Daily Cash</Badge>
+				<Card.Description>{previewCopy("Yearly Activity", "全年交易记录")}</Card.Description>
+				<Badge variant="secondary">{previewCopy("+US$0.25 Daily Cash", "每日返现 +US$0.25")}</Badge>
 			</div>
 			<Chart.Container config={chartConfig} class="h-20 w-full">
 				<BarChart
@@ -66,7 +76,7 @@
 					props={{
 						bars: { rounded: "top" },
 						xAxis: {
-							format: (v: string) => String(v).slice(0, 1),
+							format: (v: string) => monthTick(v, true),
 							tickLength: 0,
 							class: "text-[10px]",
 						},

@@ -4,6 +4,7 @@
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 
 	const HOLDINGS = [
@@ -11,7 +12,9 @@
 			ticker: "VOO",
 			name: "Vanguard S&P 500 ETF",
 			type: "ETF",
-			added: "Jan 2021",
+			get added() {
+				return previewCopy("Jan 2021", "2021 年 1 月");
+			},
 			shares: "112",
 			value: "$48,230.40",
 		},
@@ -19,7 +22,9 @@
 			ticker: "VIG",
 			name: "Vanguard Dividend Appreciation",
 			type: "ETF",
-			added: "Mar 2022",
+			get added() {
+				return previewCopy("Mar 2022", "2022 年 3 月");
+			},
 			shares: "450",
 			value: "$26,033.79",
 		},
@@ -27,7 +32,9 @@
 			ticker: "AAPL",
 			name: "Apple Inc.",
 			type: "Stock",
-			added: "Nov 2020",
+			get added() {
+				return previewCopy("Nov 2020", "2020 年 11 月");
+			},
 			shares: "85",
 			value: "$18,488.90",
 		},
@@ -35,7 +42,9 @@
 			ticker: "O",
 			name: "Realty Income Corp",
 			type: "REIT",
-			added: "Jun 2023",
+			get added() {
+				return previewCopy("Jun 2023", "2023 年 6 月");
+			},
 			shares: "320",
 			value: "$15,136.59",
 		},
@@ -57,12 +66,14 @@
 						remixicon="RiSearchLine"
 					/>
 				</InputGroup.Addon>
-				<InputGroup.Input placeholder="Search holdings or tickers..." />
+				<InputGroup.Input
+					placeholder={previewCopy("Search holdings or tickers...", "搜索持仓或证券代码…")}
+				/>
 			</InputGroup.Root>
 			<ToggleGroup.Root type="multiple" bind:value={filters} variant="outline" spacing={1}>
-				<ToggleGroup.Item value="stocks">Stocks</ToggleGroup.Item>
-				<ToggleGroup.Item value="etfs">ETFs</ToggleGroup.Item>
-				<ToggleGroup.Item value="reits">REITs</ToggleGroup.Item>
+				<ToggleGroup.Item value="stocks">{previewCopy("Stocks", "股票")}</ToggleGroup.Item>
+				<ToggleGroup.Item value="etfs">{previewCopy("ETFs", "ETF")}</ToggleGroup.Item>
+				<ToggleGroup.Item value="reits">{previewCopy("REITs", "REIT")}</ToggleGroup.Item>
 			</ToggleGroup.Root>
 		</div>
 	</Card.Header>
@@ -80,13 +91,19 @@
 					<Item.Content>
 						<Item.Title>{holding.name}</Item.Title>
 						<Item.Description class="text-xs tracking-wider uppercase">
-							{holding.shares} Shares · {holding.added}
+							{holding.shares}
+							{previewCopy("Shares ·", "股 ·")}
+							{holding.added}
 						</Item.Description>
 					</Item.Content>
 					<div class="flex shrink-0 items-center gap-6">
-						<Badge variant="outline">{holding.type}</Badge>
+						<Badge variant="outline"
+							>{holding.type === "Stock" ? previewCopy("Stock", "股票") : holding.type}</Badge
+						>
 						<div class="flex flex-col items-end gap-0.5">
-							<span class="text-xs tracking-wider text-muted-foreground uppercase">Value</span>
+							<span class="text-xs tracking-wider text-muted-foreground uppercase"
+								>{previewCopy("Value", "价值")}</span
+							>
 							<span class="font-medium tabular-nums">{holding.value}</span>
 						</div>
 					</div>

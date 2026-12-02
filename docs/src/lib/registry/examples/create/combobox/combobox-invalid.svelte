@@ -7,6 +7,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const;
 
@@ -45,10 +46,11 @@
 						variant="outline"
 						class="w-[200px] justify-between font-normal"
 						role="combobox"
+						aria-label={previewCopy("Select a framework", "选择框架")}
 						aria-expanded={open}
 						aria-invalid="true"
 					>
-						{selectedValue ?? "Select a framework"}
+						{selectedValue ?? previewCopy("Select a framework", "选择框架")}
 						<IconPlaceholder
 							lucide="ChevronDownIcon"
 							tabler="IconChevronDown"
@@ -62,9 +64,9 @@
 			</Popover.Trigger>
 			<Popover.Content class="w-[200px] p-0" align="start">
 				<Command.Root>
-					<Command.Input placeholder="Search framework..." />
+					<Command.Input placeholder={previewCopy("Search framework...", "搜索框架…")} />
 					<Command.List>
-						<Command.Empty>No items found.</Command.Empty>
+						<Command.Empty>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty>
 						<Command.Group value="frameworks">
 							{#each frameworks as framework (framework)}
 								<Command.Item
@@ -91,7 +93,7 @@
 			</Popover.Content>
 		</Popover.Root>
 		<Field.Field data-invalid>
-			<Field.Label for="combobox-framework-invalid">Framework</Field.Label>
+			<Field.Label for="combobox-framework-invalid">{previewCopy("Framework", "框架")}</Field.Label>
 			<Popover.Root bind:open={openInvalid}>
 				<Popover.Trigger bind:ref={triggerRefInvalid}>
 					{#snippet child({ props })}
@@ -104,7 +106,7 @@
 							aria-invalid
 							id="combobox-framework-invalid"
 						>
-							{selectedValueInvalid ?? "Select a framework"}
+							{selectedValueInvalid ?? previewCopy("Select a framework", "选择框架")}
 							<IconPlaceholder
 								lucide="ChevronDownIcon"
 								tabler="IconChevronDown"
@@ -118,9 +120,9 @@
 				</Popover.Trigger>
 				<Popover.Content class="w-[200px] p-0" align="start">
 					<Command.Root>
-						<Command.Input placeholder="Search framework..." />
+						<Command.Input placeholder={previewCopy("Search framework...", "搜索框架…")} />
 						<Command.List>
-							<Command.Empty>No items found.</Command.Empty>
+							<Command.Empty>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty>
 							<Command.Group value="frameworks">
 								{#each frameworks as framework (framework)}
 									<Command.Item
@@ -146,8 +148,12 @@
 					</Command.Root>
 				</Popover.Content>
 			</Popover.Root>
-			<Field.Description>Please select a valid framework.</Field.Description>
-			<Field.Error errors={[{ message: "This field is required." }]} />
+			<Field.Description
+				>{previewCopy("Please select a valid framework.", "请选择有效的框架。")}</Field.Description
+			>
+			<Field.Error
+				errors={[{ message: previewCopy("This field is required.", "此项为必填项。") }]}
+			/>
 		</Field.Field>
 	</div>
 </Example>

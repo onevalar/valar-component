@@ -5,27 +5,38 @@
 	import UserIcon from "@lucide/svelte/icons/user";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+
+	const defaultCopy = {
+		open: "Open",
+		profile: "Profile",
+		billing: "Billing",
+		settings: "Settings",
+		logOut: "Log out",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <DropdownMenu.Root>
-	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}>Open</DropdownMenu.Trigger>
+	<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}
+		>{copy.open}</DropdownMenu.Trigger
+	>
 	<DropdownMenu.Content>
 		<DropdownMenu.Item>
 			<UserIcon />
-			Profile
+			{copy.profile}
 		</DropdownMenu.Item>
 		<DropdownMenu.Item>
 			<CreditCardIcon />
-			Billing
+			{copy.billing}
 		</DropdownMenu.Item>
 		<DropdownMenu.Item>
 			<SettingsIcon />
-			Settings
+			{copy.settings}
 		</DropdownMenu.Item>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Item variant="destructive">
 			<LogOutIcon />
-			Log out
+			{copy.logOut}
 		</DropdownMenu.Item>
 	</DropdownMenu.Content>
 </DropdownMenu.Root>

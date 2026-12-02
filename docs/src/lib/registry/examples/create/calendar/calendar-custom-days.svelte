@@ -4,6 +4,7 @@
 	import CalendarDayButton from "$lib/registry/ui/range-calendar/range-calendar-day.svelte";
 	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 	import type { DateRange } from "bits-ui";
 
 	const currentDate = new CalendarDate(2022, 1, 20);
@@ -14,9 +15,12 @@
 </script>
 
 <Example title="Custom Days">
-	<Card.Root class="mx-auto w-full max-w-[calc(var(--cell-size)*7+1.5rem)] p-0 [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]">
+	<Card.Root
+		class="mx-auto w-full max-w-[calc(var(--cell-size)*7+1.5rem)] p-0 [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
+	>
 		<Card.Content class="p-0">
 			<RangeCalendar
+				locale={previewCopy("en-US", "zh-CN")}
 				bind:value={date}
 				numberOfMonths={1}
 				captionLayout="dropdown"

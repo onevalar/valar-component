@@ -5,47 +5,73 @@
 	import * as NavigationMenu from "$lib/registry/ui/navigation-menu/index.js";
 	import { navigationMenuTriggerStyle } from "$lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte";
 
-	const components: { title: string; href: string; description: string }[] = [
+	let {
+		docsBase = "/docs",
+		navigationLabel = "Main navigation",
+		tabsText = "Tabs",
+		withIcon = "With Icon",
+		tooltipText = "Tooltip",
+		componentsText = "Components",
+		progressText = "Progress",
+		typography = "Typography",
+		hoverCard = "Hover Card",
+		docsText = "Docs",
+		scrollArea = "Scroll-area",
+		introduction = "Introduction",
+		installation = "Installation",
+		alertDialog = "Alert Dialog",
+		gettingStarted = "Getting started",
+		done = "Done",
+		toDo = "To Do",
+		backlog = "Backlog",
+		visuallyOrSemanticallySeparatesContent = "Visually or semantically separates content.",
+		stylesForHeadingsParagraphsListsEtc = "Styles for headings, paragraphs, lists...etc",
+		reUsableComponentsBuiltWithTailwind = "Re-usable components built with Tailwind CSS.",
+		howToInstallDependenciesAndStructure = "How to install dependencies and structure your app.",
+		forSightedUsersToPreviewContent = "For sighted users to preview content available behind a link.",
+		aModalDialogThatInterruptsThe = "A modal dialog that interrupts the user with important content and expects a response.",
+		aSetOfLayeredSectionsOf = "A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+		displaysAnIndicatorShowingTheCompletion = "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+		aPopupThatDisplaysInformationRelated = "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+	} = $props();
+
+	const components: { title: string; href: string; description: string }[] = $derived([
 		{
-			title: "Alert Dialog",
+			title: alertDialog,
 			href: "/docs/components/alert-dialog",
-			description:
-				"A modal dialog that interrupts the user with important content and expects a response.",
+			description: aModalDialogThatInterruptsThe,
 		},
 		{
-			title: "Hover Card",
+			title: hoverCard,
 			href: "/docs/components/hover-card",
-			description: "For sighted users to preview content available behind a link.",
+			description: forSightedUsersToPreviewContent,
 		},
 		{
-			title: "Progress",
+			title: progressText,
 			href: "/docs/components/progress",
-			description:
-				"Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+			description: displaysAnIndicatorShowingTheCompletion,
 		},
 		{
-			title: "Scroll-area",
+			title: scrollArea,
 			href: "/docs/components/scroll-area",
-			description: "Visually or semantically separates content.",
+			description: visuallyOrSemanticallySeparatesContent,
 		},
 		{
-			title: "Tabs",
+			title: tabsText,
 			href: "/docs/components/tabs",
-			description:
-				"A set of layered sections of content—known as tab panels—that are displayed one at a time.",
+			description: aSetOfLayeredSectionsOf,
 		},
 		{
-			title: "Tooltip",
+			title: tooltipText,
 			href: "/docs/components/tooltip",
-			description:
-				"A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+			description: aPopupThatDisplaysInformationRelated,
 		},
-	];
+	]);
 </script>
 
 {#snippet ListItem({ title, content, href }: { title: string; content: string; href: string })}
 	<li>
-		<NavigationMenu.Link {href}>
+		<NavigationMenu.Link href={docsBase + href.slice("/docs".length)}>
 			<div class="flex flex-col gap-1 text-sm">
 				<div class="leading-none font-medium">{title}</div>
 				<div class="line-clamp-2 text-muted-foreground">{content}</div>
@@ -56,69 +82,76 @@
 
 {#snippet componentLinks()}
 	{#each components as component (component.title)}
-		{@render ListItem({ title: component.title, href: component.href, content: component.description })}
+		{@render ListItem({
+			title: component.title,
+			href: component.href,
+			content: component.description,
+		})}
 	{/each}
 {/snippet}
 
-<NavigationMenu.Root class="@container mx-auto w-full min-w-0 max-w-full">
+<NavigationMenu.Root
+	aria-label={navigationLabel}
+	class="@container mx-auto w-full max-w-full min-w-0"
+>
 	<NavigationMenu.List class="flex-wrap">
 		<NavigationMenu.Item>
-			<NavigationMenu.Trigger>Getting started</NavigationMenu.Trigger>
+			<NavigationMenu.Trigger>{gettingStarted}</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="w-96 max-w-[calc(100cqi-2rem)]">
 					{@render ListItem({
 						href: "/docs",
-						title: "Introduction",
-						content: "Re-usable components built with Tailwind CSS.",
+						title: introduction,
+						content: reUsableComponentsBuiltWithTailwind,
 					})}
 					{@render ListItem({
 						href: "/docs/installation",
-						title: "Installation",
-						content: "How to install dependencies and structure your app.",
+						title: installation,
+						content: howToInstallDependenciesAndStructure,
 					})}
 					{@render ListItem({
 						href: "/docs/components/typography",
-						title: "Typography",
-						content: "Styles for headings, paragraphs, lists...etc",
+						title: typography,
+						content: stylesForHeadingsParagraphsListsEtc,
 					})}
 				</ul>
-				<ul aria-label="Components" class="w-96 max-w-[calc(100cqi-2rem)] md:hidden">
+				<ul aria-label={componentsText} class="w-96 max-w-[calc(100cqi-2rem)] md:hidden">
 					{@render componentLinks()}
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
 		<NavigationMenu.Item class="hidden md:flex">
-			<NavigationMenu.Trigger>Components</NavigationMenu.Trigger>
+			<NavigationMenu.Trigger>{componentsText}</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
-				<ul class="grid w-[500px] max-w-[calc(100cqi-2rem)] gap-2 @md:grid-cols-2 lg:w-[600px]">
+				<ul class="grid w-[500px] max-w-[calc(100cqi-2rem)] gap-2 lg:w-[600px] @md:grid-cols-2">
 					{@render componentLinks()}
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
 		<NavigationMenu.Item>
-			<NavigationMenu.Trigger>With Icon</NavigationMenu.Trigger>
+			<NavigationMenu.Trigger>{withIcon}</NavigationMenu.Trigger>
 			<NavigationMenu.Content>
 				<ul class="grid w-[200px]">
 					<li>
 						<NavigationMenu.Link href="##" class="flex-row items-center gap-2">
 							<CircleAlertIcon />
-							Backlog
+							{backlog}
 						</NavigationMenu.Link>
 						<NavigationMenu.Link href="##" class="flex-row items-center gap-2">
 							<CircleDashedIcon />
-							To Do
+							{toDo}
 						</NavigationMenu.Link>
 						<NavigationMenu.Link href="##" class="flex-row items-center gap-2">
 							<CircleCheckIcon />
-							Done
+							{done}
 						</NavigationMenu.Link>
 					</li>
 				</ul>
 			</NavigationMenu.Content>
 		</NavigationMenu.Item>
 		<NavigationMenu.Item>
-			<NavigationMenu.Link href="/docs" class={navigationMenuTriggerStyle()}>
-				Docs
+			<NavigationMenu.Link href={docsBase} class={navigationMenuTriggerStyle()}>
+				{docsText}
 			</NavigationMenu.Link>
 		</NavigationMenu.Item>
 	</NavigationMenu.List>

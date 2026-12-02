@@ -2,15 +2,22 @@
 	import BoldIcon from "@lucide/svelte/icons/bold";
 	import ItalicIcon from "@lucide/svelte/icons/italic";
 	import { Toggle } from "$lib/registry/ui/toggle/index.js";
+
+	let {
+		toggleItalic = "Toggle italic",
+		italic = "Italic",
+		toggleBold = "Toggle bold",
+		bold = "Bold",
+	} = $props();
 </script>
 
 <div class="flex flex-wrap items-center gap-2">
-	<Toggle variant="outline" aria-label="Toggle italic">
+	<Toggle variant="outline" aria-label={toggleItalic}>
 		<ItalicIcon />
-		Italic
+		{italic}
 	</Toggle>
-	<Toggle variant="outline" aria-label="Toggle bold">
+	<Toggle variant="outline" aria-label={toggleBold}>
 		<BoldIcon />
-		Bold
+		{bold}
 	</Toggle>
 </div>

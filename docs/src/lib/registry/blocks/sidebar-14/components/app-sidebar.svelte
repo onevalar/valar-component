@@ -2,96 +2,102 @@
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import type { ComponentProps } from "svelte";
 
+	let {
+		chinese = false,
+		ref = $bindable(null),
+		...restProps
+	}: ComponentProps<typeof Sidebar.Root> & { chinese?: boolean } = $props();
+
 	// This is sample data.
-	const data = {
+	const data = $derived({
 		navMain: [
 			{
-				title: "Getting Started",
+				title: chinese ? "入门" : "Getting Started",
 				url: "#",
 				items: [
 					{
-						title: "Installation",
+						title: chinese ? "安装" : "Installation",
 						url: "#",
 					},
 					{
-						title: "Project Structure",
+						title: chinese ? "项目结构" : "Project Structure",
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Build Your Application",
+				title: chinese ? "构建应用" : "Build Your Application",
 				url: "#",
 				items: [
 					{
-						title: "Routing",
+						title: chinese ? "路由" : "Routing",
 						url: "#",
 					},
 					{
-						title: "Data Fetching",
+						title: chinese ? "数据获取" : "Data Fetching",
 						url: "#",
 						isActive: true,
 					},
 					{
-						title: "Rendering",
+						title: chinese ? "渲染" : "Rendering",
 						url: "#",
 					},
 					{
-						title: "Caching",
+						title: chinese ? "缓存" : "Caching",
 						url: "#",
 					},
 					{
-						title: "Styling",
+						title: chinese ? "样式" : "Styling",
 						url: "#",
 					},
 					{
-						title: "Optimizing",
+						title: chinese ? "优化" : "Optimizing",
 						url: "#",
 					},
 					{
-						title: "Configuring",
+						title: chinese ? "配置" : "Configuring",
 						url: "#",
 					},
 					{
-						title: "Testing",
+						title: chinese ? "测试" : "Testing",
 						url: "#",
 					},
 					{
-						title: "Authentication",
+						title: chinese ? "身份验证" : "Authentication",
 						url: "#",
 					},
 					{
-						title: "Deploying",
+						title: chinese ? "部署" : "Deploying",
 						url: "#",
 					},
 					{
-						title: "Upgrading",
+						title: chinese ? "升级" : "Upgrading",
 						url: "#",
 					},
 					{
-						title: "Examples",
+						title: chinese ? "示例" : "Examples",
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "API Reference",
+				title: chinese ? "API 参考" : "API Reference",
 				url: "#",
 				items: [
 					{
-						title: "Components",
+						title: chinese ? "组件" : "Components",
 						url: "#",
 					},
 					{
-						title: "File Conventions",
+						title: chinese ? "文件约定" : "File Conventions",
 						url: "#",
 					},
 					{
-						title: "Functions",
+						title: chinese ? "函数" : "Functions",
 						url: "#",
 					},
 					{
-						title: "next.config.js Options",
+						title: chinese ? "next.config.js 配置项" : "next.config.js Options",
 						url: "#",
 					},
 					{
@@ -99,29 +105,29 @@
 						url: "#",
 					},
 					{
-						title: "Edge Runtime",
+						title: chinese ? "边缘运行时" : "Edge Runtime",
 						url: "#",
 					},
 				],
 			},
 			{
-				title: "Architecture",
+				title: chinese ? "架构" : "Architecture",
 				url: "#",
 				items: [
 					{
-						title: "Accessibility",
+						title: chinese ? "无障碍" : "Accessibility",
 						url: "#",
 					},
 					{
-						title: "Fast Refresh",
+						title: chinese ? "快速刷新" : "Fast Refresh",
 						url: "#",
 					},
 					{
-						title: "Next.js Compiler",
+						title: chinese ? "Next.js 编译器" : "Next.js Compiler",
 						url: "#",
 					},
 					{
-						title: "Supported Browsers",
+						title: chinese ? "支持的浏览器" : "Supported Browsers",
 						url: "#",
 					},
 					{
@@ -131,25 +137,23 @@
 				],
 			},
 			{
-				title: "Community",
+				title: chinese ? "社区" : "Community",
 				url: "#",
 				items: [
 					{
-						title: "Contribution Guide",
+						title: chinese ? "贡献指南" : "Contribution Guide",
 						url: "#",
 					},
 				],
 			},
 		],
-	};
-
-	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
+	});
 </script>
 
 <Sidebar.Root bind:ref {...restProps}>
 	<Sidebar.Content>
 		<Sidebar.Group>
-			<Sidebar.GroupLabel>Table of Contents</Sidebar.GroupLabel>
+			<Sidebar.GroupLabel>{chinese ? "目录" : "Table of Contents"}</Sidebar.GroupLabel>
 			<Sidebar.GroupContent>
 				<Sidebar.Menu>
 					{#each data.navMain as item (item.title)}
@@ -178,5 +182,8 @@
 			</Sidebar.GroupContent>
 		</Sidebar.Group>
 	</Sidebar.Content>
-	<Sidebar.Rail />
+	<Sidebar.Rail
+		aria-label={chinese ? "切换侧边栏" : "Toggle sidebar"}
+		title={chinese ? "切换侧边栏" : "Toggle sidebar"}
+	/>
 </Sidebar.Root>

@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { Slider } from "$lib/registry/ui/slider/index.js";
 
+	let {
+		firstVerticalLevel = "First vertical level",
+		secondVerticalLevel = "Second vertical level",
+	} = $props();
+
 	let first = $state(50);
 	let second = $state(25);
 </script>
@@ -8,7 +13,7 @@
 <div class="mx-auto flex w-full max-w-xs items-center justify-center gap-6">
 	<Slider
 		type="single"
-		aria-label="First vertical level"
+		aria-label={firstVerticalLevel}
 		bind:value={first}
 		max={100}
 		step={1}
@@ -17,7 +22,7 @@
 	/>
 	<Slider
 		type="single"
-		aria-label="Second vertical level"
+		aria-label={secondVerticalLevel}
 		bind:value={second}
 		max={100}
 		step={1}

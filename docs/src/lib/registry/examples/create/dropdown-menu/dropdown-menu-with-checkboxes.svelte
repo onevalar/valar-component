@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -13,12 +14,14 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" class="w-fit" {...props}>Checkboxes</Button>
+				<Button variant="outline" class="w-fit" {...props}
+					>{previewCopy("Checkboxes", "复选框")}</Button
+				>
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content class="min-w-40">
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>Appearance</DropdownMenu.Label>
+				<DropdownMenu.Label>{previewCopy("Appearance", "外观")}</DropdownMenu.Label>
 				<DropdownMenu.CheckboxItem bind:checked={showStatusBar}>
 					<IconPlaceholder
 						lucide="LayoutIcon"
@@ -27,7 +30,7 @@
 						phosphor="LayoutIcon"
 						remixicon="RiLayoutLine"
 					/>
-					Status Bar
+					{previewCopy("Status Bar", "状态栏")}
 				</DropdownMenu.CheckboxItem>
 				<DropdownMenu.CheckboxItem bind:checked={showActivityBar} disabled>
 					<IconPlaceholder
@@ -37,7 +40,7 @@
 						phosphor="PulseIcon"
 						remixicon="RiPulseLine"
 					/>
-					Activity Bar
+					{previewCopy("Activity Bar", "活动栏")}
 				</DropdownMenu.CheckboxItem>
 				<DropdownMenu.CheckboxItem bind:checked={showPanel}>
 					<IconPlaceholder
@@ -47,7 +50,7 @@
 						phosphor="SidebarIcon"
 						remixicon="RiSideBarLine"
 					/>
-					Panel
+					{previewCopy("Panel", "面板")}
 				</DropdownMenu.CheckboxItem>
 			</DropdownMenu.Group>
 		</DropdownMenu.Content>

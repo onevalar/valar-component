@@ -3,6 +3,13 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 
+	let {
+		productUpdates = "Product updates",
+		applyThisPreferenceImmediately = "Apply this preference immediately.",
+		savingChanges = "Saving changes…",
+		preferenceSaved = "Preference saved.",
+	} = $props();
+
 	const id = $props.id();
 	let checked = $state(false);
 	let pending = $state(false);
@@ -14,10 +21,10 @@
 		const restoreFocus = document.activeElement === control;
 		checked = next;
 		pending = true;
-		status = "Saving changes…";
+		status = savingChanges;
 		timeout = setTimeout(async () => {
 			pending = false;
-			status = "Preference saved.";
+			status = preferenceSaved;
 			await tick();
 			if (restoreFocus && document.activeElement === document.body) control?.focus();
 		}, 650);
@@ -28,10 +35,8 @@
 
 <Field.Field orientation="horizontal" appearance="settings" class="max-w-sm rounded-lg border">
 	<Field.Content>
-		<Field.Label for={id}>Product updates</Field.Label>
-		<Field.Description id={`${id}-description`}
-			>Apply this preference immediately.</Field.Description
-		>
+		<Field.Label for={id}>{productUpdates}</Field.Label>
+		<Field.Description id={`${id}-description`}>{applyThisPreferenceImmediately}</Field.Description>
 		<p role="status" class="text-xs text-muted-foreground">{status}</p>
 	</Field.Content>
 	<Switch

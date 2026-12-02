@@ -4,13 +4,29 @@
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 
 	const roles = [
-		{ value: "admin", label: "Admin" },
-		{ value: "editor", label: "Editor" },
-		{ value: "viewer", label: "Viewer" },
+		{
+			value: "admin",
+			get label() {
+				return previewCopy("Admin", "管理员");
+			},
+		},
+		{
+			value: "editor",
+			get label() {
+				return previewCopy("Editor", "编辑者");
+			},
+		},
+		{
+			value: "viewer",
+			get label() {
+				return previewCopy("Viewer", "查看者");
+			},
+		},
 	];
 
 	let role1 = $state("editor");
@@ -19,8 +35,10 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Invite Team</Card.Title>
-		<Card.Description>Add members to your workspace</Card.Description>
+		<Card.Title>{previewCopy("Invite Team", "邀请团队成员")}</Card.Title>
+		<Card.Description
+			>{previewCopy("Add members to your workspace", "向工作区添加成员")}</Card.Description
+		>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">
 		<div class="flex flex-col gap-3">
@@ -64,15 +82,17 @@
 				remixicon="RiAddLine"
 				data-icon="inline-start"
 			/>
-			Add another
+			{previewCopy("Add another", "再添加一位")}
 		</Button>
 		<Separator />
 		<Field.Field>
-			<Field.Label for="invite-link">Or share invite link</Field.Label>
+			<Field.Label for="invite-link"
+				>{previewCopy("Or share invite link", "或分享邀请链接")}</Field.Label
+			>
 			<InputGroup.Root>
 				<InputGroup.Input id="invite-link" value="https://app.co/invite/x8f2k" readonly />
 				<InputGroup.Addon align="inline-end">
-					<InputGroup.Button size="icon-xs" aria-label="Copy link">
+					<InputGroup.Button size="icon-xs" aria-label={previewCopy("Copy link", "复制链接")}>
 						<IconPlaceholder
 							lucide="CopyIcon"
 							tabler="IconCopy"
@@ -86,6 +106,6 @@
 		</Field.Field>
 	</Card.Content>
 	<Card.Footer>
-		<Button class="w-full">Send Invites</Button>
+		<Button class="w-full">{previewCopy("Send Invites", "发送邀请")}</Button>
 	</Card.Footer>
 </Card.Root>

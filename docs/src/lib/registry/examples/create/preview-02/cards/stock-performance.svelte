@@ -9,6 +9,7 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { monthTick, previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 
@@ -43,7 +44,12 @@
 	];
 
 	const chartConfig = {
-		price: { label: "Price", color: "var(--chart-1)" },
+		price: {
+			get label() {
+				return previewCopy("Price", "价格");
+			},
+			color: "var(--chart-1)",
+		},
 	} satisfies Chart.ChartConfig;
 
 	let ticker = $state<(typeof TICKERS)[number]>("VOO");
@@ -60,13 +66,15 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Stock Performance</Card.Title>
-		<Card.Description>6-month price history.</Card.Description>
+		<Card.Title>{previewCopy("Stock Performance", "股价走势")}</Card.Title>
+		<Card.Description
+			>{previewCopy("6-month price history.", "过去 6 个月的价格走势。")}</Card.Description
+		>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">
 		<Field.Group>
 			<Field.Field>
-				<Field.Label for="ticker-select">Ticker</Field.Label>
+				<Field.Label for="ticker-select">{previewCopy("Ticker", "证券代码")}</Field.Label>
 				<Popover.Root bind:open>
 					<Popover.Trigger bind:ref={triggerRef}>
 						{#snippet child({ props })}
@@ -92,9 +100,11 @@
 					</Popover.Trigger>
 					<Popover.Content class="w-[var(--bits-popover-anchor-width)] p-0" align="start">
 						<Command.Root>
-							<Command.Input placeholder="Search ticker..." />
+							<Command.Input placeholder={previewCopy("Search ticker...", "搜索证券代码…")} />
 							<Command.List>
-								<Command.Empty>No tickers found.</Command.Empty>
+								<Command.Empty
+									>{previewCopy("No tickers found.", "未找到匹配的证券代码。")}</Command.Empty
+								>
 								<Command.Group>
 									{#each TICKERS as t (t)}
 										<Command.Item
@@ -135,7 +145,7 @@
 						motion: "tween",
 					},
 					xAxis: {
-						format: (d: string) => d.slice(0, 3),
+						format: (d: string) => monthTick(d),
 						tickLength: 0,
 					},
 				}}

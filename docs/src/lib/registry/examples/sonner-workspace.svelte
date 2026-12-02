@@ -1,9 +1,17 @@
 <script lang="ts">
+	import CopyIcon from "@lucide/svelte/icons/copy";
 	import { onDestroy } from "svelte";
 	import { toast } from "svelte-sonner";
-	import CopyIcon from "@lucide/svelte/icons/copy";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Toaster } from "$lib/registry/ui/sonner/index.js";
+
+	let {
+		copyIssueIdLabel = "Copy issue ID",
+		copyFeedback = "Copy feedback",
+		dismiss = "Dismiss",
+		unableToCopyIssueId = "Unable to copy issue ID",
+		copied = '"{id}" copied to clipboard',
+	} = $props();
 
 	const exampleIssueId = "VLR-42";
 	const toasterId = $props.id();
@@ -14,10 +22,13 @@
 		try {
 			await navigator.clipboard.writeText(exampleIssueId);
 			if (active) {
-				toast.info(`"${exampleIssueId}" copied to clipboard`, { id: notificationId, toasterId });
+				toast.info(
+					copied.replace("{id}", () => exampleIssueId),
+					{ id: notificationId, toasterId }
+				);
 			}
 		} catch {
-			if (active) toast.error("Unable to copy issue ID", { id: notificationId, toasterId });
+			if (active) toast.error(unableToCopyIssueId, { id: notificationId, toasterId });
 		}
 	}
 
@@ -29,13 +40,13 @@
 
 <Button variant="outline" size="sm" onclick={copyIssueId}>
 	<CopyIcon />
-	Copy issue ID
+	{copyIssueIdLabel}
 </Button>
 
 <Toaster
 	id={toasterId}
 	appearance="workspace"
-	containerAriaLabel="Copy feedback"
-	closeButtonAriaLabel="Dismiss"
+	containerAriaLabel={copyFeedback}
+	closeButtonAriaLabel={dismiss}
 	hotkey={["altKey", "KeyY"]}
 />

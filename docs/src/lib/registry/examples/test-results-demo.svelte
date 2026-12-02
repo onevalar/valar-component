@@ -14,6 +14,25 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 
+	let {
+		runningLabel = "Running",
+		failedToRun = "Failed to run",
+		ran = "Ran",
+		replay = "Replay",
+		runTheCheckoutTests = "Run the checkout tests.",
+		addsAnItem = "adds an item",
+		removesAnItem = "removes an item",
+		appliesADiscountCode = "applies a discount code",
+		chargesTheSavedCard = "charges the saved card",
+		retriesADeclinedCard = "retries a declined card",
+		oneTestFailedThePayment = "One test failed. The payment client does not retry a declined card, so the second charge attempt never happens.",
+		testCount = "{count} tests",
+		failedCount = "{count} failed",
+		skippedCount = "{count} skipped",
+		skippedTest = "Skipped {name}",
+		listSeparator = ", ",
+	} = $props();
+
 	type Test = {
 		name: string;
 		status: "passed" | "failed" | "skipped";
@@ -34,7 +53,7 @@
 	type ToolPart = Extract<ChatMessage["parts"][number], { type: "tool-runTests" }>;
 
 	const script = createChat<ChatMessage>()
-		.user("Run the checkout tests.")
+		.user(untrack(() => runTheCheckoutTests))
 		.assistant(({ writer }) => {
 			writer
 				.tool("runTests", { input: { command: "pnpm test checkout" } })
@@ -44,17 +63,17 @@
 						{
 							name: "cart.test.ts",
 							tests: [
-								{ name: "adds an item", status: "passed" },
-								{ name: "removes an item", status: "passed" },
-								{ name: "applies a discount code", status: "passed" },
+								{ name: addsAnItem, status: "passed" },
+								{ name: removesAnItem, status: "passed" },
+								{ name: appliesADiscountCode, status: "passed" },
 							],
 						},
 						{
 							name: "payment.test.ts",
 							tests: [
-								{ name: "charges the saved card", status: "passed" },
+								{ name: chargesTheSavedCard, status: "passed" },
 								{
-									name: "retries a declined card",
+									name: retriesADeclinedCard,
 									status: "failed",
 									error: `Expected 2 charge attempts, received 1
 
@@ -64,9 +83,7 @@
 						},
 					],
 				});
-			writer.text(
-				"One test failed. The payment client does not retry a declined card, so the second charge attempt never happens."
-			);
+			writer.text(oneTestFailedThePayment);
 		});
 
 	const transcript = script.get();
@@ -85,9 +102,13 @@
 	}
 
 	function formatCounts({ total, failed, skipped }: ReturnType<typeof countTests>) {
-		return [`${total} tests`, failed > 0 && `${failed} failed`, skipped > 0 && `${skipped} skipped`]
+		return [
+			testCount.replace("{count}", () => String(total)),
+			failed > 0 && failedCount.replace("{count}", () => String(failed)),
+			skipped > 0 && skippedCount.replace("{count}", () => String(skipped)),
+		]
 			.filter(Boolean)
-			.join(", ");
+			.join(listSeparator);
 	}
 </script>
 
@@ -118,7 +139,7 @@
 				{/if}
 			</Trace.Icon>
 			<Trace.Title>
-				{test.status === "skipped" ? `Skipped ${test.name}` : test.name}
+				{test.status === "skipped" ? skippedTest.replace("{name}", () => test.name) : test.name}
 			</Trace.Title>
 		</Trace.Line>
 	{/if}
@@ -133,7 +154,7 @@
 				<FlaskConicalIcon />
 			</Trace.Icon>
 			<Trace.Title>
-				{running ? "Running" : "Failed to run"}
+				{running ? runningLabel : failedToRun}
 				{command}
 			</Trace.Title>
 		</Trace.Line>
@@ -147,7 +168,7 @@
 					<Trace.Icon>
 						<FlaskConicalIcon />
 					</Trace.Icon>
-					<Trace.Title>Ran {formatCounts(summary)}</Trace.Title>
+					<Trace.Title>{ran} {formatCounts(summary)}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -220,7 +241,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

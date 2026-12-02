@@ -2,12 +2,13 @@
 	import * as Questionnaire from "$lib/registry/ui/questionnaire/index.js";
 	import QuestionnaireNavigation from "./questionnaire-navigation.svelte";
 	import QuestionnaireQuestions from "./questionnaire-questions.svelte";
-	import { questionnaireItems, handleSubmit } from "./questionnaire-data.js";
+	import { questionnaireItems, handleSubmit, questionnaireMessages } from "./questionnaire-data.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Standalone" containerClass="md:col-span-2">
 	<Questionnaire.Root
+		messages={questionnaireMessages()}
 		class="mx-auto max-w-lg"
 		defaultItem="direction"
 		items={questionnaireItems}

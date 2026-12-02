@@ -3,33 +3,34 @@
 	import * as Checkbox from "$lib/registry/ui/checkbox/index.js";
 	import * as Table from "$lib/registry/ui/table/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
-	const tableData = [
+	const tableData = $derived([
 		{
 			id: "1",
 			name: "Sarah Chen",
 			email: "sarah.chen@example.com",
-			role: "Admin",
+			role: previewCopy("Admin", "管理员"),
 		},
 		{
 			id: "2",
 			name: "Marcus Rodriguez",
 			email: "marcus.rodriguez@example.com",
-			role: "User",
+			role: previewCopy("User", "用户"),
 		},
 		{
 			id: "3",
 			name: "Priya Patel",
 			email: "priya.patel@example.com",
-			role: "User",
+			role: previewCopy("User", "用户"),
 		},
 		{
 			id: "4",
 			name: "David Kim",
 			email: "david.kim@example.com",
-			role: "Editor",
+			role: previewCopy("Editor", "编辑者"),
 		},
-	];
+	]);
 
 	let selectedRows = new SvelteSet(["1"]);
 
@@ -61,14 +62,15 @@
 				<Table.Head class="w-8">
 					<Checkbox.Root
 						id="select-all"
+						aria-label={previewCopy("Select all rows", "选择所有行")}
 						checked={selectAll}
 						indeterminate={!selectAll && selectedRows.size > 0}
 						onCheckedChange={handleSelectAll}
 					/>
 				</Table.Head>
-				<Table.Head>Name</Table.Head>
-				<Table.Head>Email</Table.Head>
-				<Table.Head>Role</Table.Head>
+				<Table.Head>{previewCopy("Name", "姓名")}</Table.Head>
+				<Table.Head>{previewCopy("Email", "邮箱")}</Table.Head>
+				<Table.Head>{previewCopy("Role", "角色")}</Table.Head>
 			</Table.Row>
 		</Table.Header>
 		<Table.Body>
@@ -77,6 +79,7 @@
 					<Table.Cell>
 						<Checkbox.Root
 							id={`row-${row.id}`}
+							aria-label={previewCopy(`Select ${row.name}`, `选择 ${row.name}`)}
 							checked={selectedRows.has(row.id)}
 							onCheckedChange={(checked) => handleSelectRow(row.id, checked)}
 						/>

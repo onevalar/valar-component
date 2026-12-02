@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					aria-label="Wrap lines"
+					aria-label={previewCopy("Wrap lines", "自动换行")}
 					aria-pressed={wrap}
 					class="aria-pressed:text-foreground"
 					onclick={() => (wrap = !wrap)}
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					aria-label="Download"
+					aria-label={previewCopy("Download", "下载")}
 					onclick={() => download(source, "route.ts")}
 				>
 					<IconPlaceholder
@@ -70,7 +71,11 @@ export async function POST(request: Request) {
 						remixicon="RiDownloadLine"
 					/>
 				</Button>
-				<CodeBlock.CopyButton value={source} />
+				<CodeBlock.CopyButton
+					copyLabel={previewCopy("Copy", "复制")}
+					copiedLabel={previewCopy("Copied", "已复制")}
+					value={source}
+				/>
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content {wrap} lineNumbers>

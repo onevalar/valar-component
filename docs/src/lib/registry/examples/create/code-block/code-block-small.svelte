@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const install = `$ pnpm add ai @ai-sdk/react zod
@@ -26,7 +27,11 @@ Done in 2.8s using pnpm v10.18.0`;
 				pnpm add ai @ai-sdk/react zod
 			</CodeBlock.Title>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={install} />
+				<CodeBlock.CopyButton
+					copyLabel={previewCopy("Copy", "复制")}
+					copiedLabel={previewCopy("Copied", "已复制")}
+					value={install}
+				/>
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content wrap code={install} />

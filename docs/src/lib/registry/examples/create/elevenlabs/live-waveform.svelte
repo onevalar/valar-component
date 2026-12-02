@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
@@ -451,10 +452,10 @@
 	bind:this={containerRef}
 	style="height: {heightStyle};"
 	aria-label={active
-		? "Live audio waveform"
+		? previewCopy("Live audio waveform", "实时音频波形")
 		: processing
-			? "Processing audio"
-			: "Audio waveform idle"}
+			? previewCopy("Processing audio", "正在处理音频")
+			: previewCopy("Audio waveform idle", "音频波形空闲")}
 	role="img"
 	{...restProps}
 >

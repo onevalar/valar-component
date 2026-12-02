@@ -12,21 +12,40 @@
 	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 
-	const primary = [
-		{ label: "Inbox", icon: InboxIcon },
-		{ label: "My issues", icon: ScanIcon },
-		{ label: "Agent", icon: MousePointer2Icon },
-	] as const;
-	const workspace = [
-		{ label: "Projects", icon: BoxIcon },
-		{ label: "Views", icon: LayersIcon },
-		{ label: "Documents", icon: BookOpenIcon },
-		{ label: "Notifications", icon: BellIcon },
-		{ label: "Triage", icon: ListTodoIcon },
-		{ label: "Settings", icon: SettingsIcon },
-	] as const;
+	let {
+		workspaceNavigation = "Workspace navigation",
+		chooseAWorkspaceView = "Choose a workspace view.",
+		closeSidebar = "Close sidebar",
+		workspaceLabel = "Workspace",
+		toggleSidebar = "Toggle sidebar",
+		projects = "Projects",
+		notifications = "Notifications",
+		inbox = "Inbox",
+		myIssues = "My issues",
+		agent = "Agent",
+		views = "Views",
+		documents = "Documents",
+		triage = "Triage",
+		settings = "Settings",
+	} = $props();
+
+	const primary = $derived([
+		{ label: inbox, icon: InboxIcon },
+		{ label: myIssues, icon: ScanIcon },
+		{ label: agent, icon: MousePointer2Icon },
+	] as const);
+	const workspace = $derived([
+		{ label: projects, icon: BoxIcon },
+		{ label: views, icon: LayersIcon },
+		{ label: documents, icon: BookOpenIcon },
+		{ label: notifications, icon: BellIcon },
+		{ label: triage, icon: ListTodoIcon },
+		{ label: settings, icon: SettingsIcon },
+	] as const);
 	const panelId = $props.id();
-	let current = $state<string>("My issues");
+	let currentIndex = $state(1);
+	const navigation = $derived([...primary, ...workspace]);
+	const current = $derived(navigation[currentIndex].label);
 </script>
 
 <Sidebar.Provider
@@ -39,8 +58,8 @@
 		collapsible="icon"
 		id={panelId}
 		mobileCloseButton={false}
-		mobileTitle="Workspace navigation"
-		mobileDescription="Choose a workspace view."
+		mobileTitle={workspaceNavigation}
+		mobileDescription={chooseAWorkspaceView}
 	>
 		<Sidebar.Header class="relative py-3">
 			<Sidebar.Menu>
@@ -57,12 +76,12 @@
 				</Sidebar.MenuItem>
 			</Sidebar.Menu>
 			<Sidebar.Trigger
-				label="Close sidebar"
+				label={closeSidebar}
 				class="absolute end-3 hidden in-data-[mobile=true]:inline-flex"
 			/>
 		</Sidebar.Header>
 		<Sidebar.Content>
-			<nav aria-label="Workspace navigation">
+			<nav aria-label={workspaceNavigation}>
 				<Sidebar.Group>
 					<Sidebar.Menu>
 						{#each primary as item (item.label)}
@@ -75,7 +94,7 @@
 						<Sidebar.GroupLabel class="gap-1">
 							{#snippet child({ props })}
 								<Collapsible.Trigger {...props}>
-									Workspace
+									{workspaceLabel}
 									<ChevronDownIcon
 										aria-hidden="true"
 										class="transition-transform duration-150 group-data-[state=closed]/collapsible:-rotate-90 motion-reduce:transition-none"
@@ -98,7 +117,7 @@
 
 	<section class="z-0 m-1 flex min-w-0 flex-1 flex-col rounded-lg border bg-background">
 		<header class="flex items-center gap-2 border-b p-2">
-			<Sidebar.Trigger label="Toggle sidebar" aria-controls={panelId} />
+			<Sidebar.Trigger label={toggleSidebar} aria-controls={panelId} />
 			<h3 class="truncate text-[13px] font-medium" aria-live="polite">{current}</h3>
 		</header>
 	</section>
@@ -108,17 +127,17 @@
 	<Sidebar.MenuItem>
 		<Sidebar.MenuButton
 			type="button"
-			size={item.label === "Projects" ? "sm" : "default"}
+			size={item.label === projects ? "sm" : "default"}
 			aria-label={item.label}
 			aria-current={current === item.label ? "page" : undefined}
 			isActive={current === item.label}
 			tooltipContent={item.label}
-			onclick={() => (current = item.label)}
+			onclick={() => (currentIndex = navigation.indexOf(item))}
 		>
 			<item.icon aria-hidden="true" />
 			<span class="group-data-[collapsible=icon]:sr-only">{item.label}</span>
 		</Sidebar.MenuButton>
-		{#if item.label === "Notifications"}
+		{#if item.label === notifications}
 			<Sidebar.MenuBadge>4</Sidebar.MenuBadge>
 		{/if}
 	</Sidebar.MenuItem>

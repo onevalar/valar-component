@@ -7,6 +7,23 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		filterWork: "Filter work",
+		workFilters: "Work filters",
+		addFilter: "Add filter…",
+		filterFields: "Filter fields",
+		noMatchingFilters: "No matching filters.",
+		issueFields: "Issue fields",
+		status: "Status",
+		priority: "Priority",
+		labels: "Labels",
+		team: "Team",
+		loadingMoreFilters: "Loading more filters…",
+		selectedValue: "Selected {value}",
+		chooseAFilterField: "Choose a filter field",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let open = $state(false);
 	let loading = $state(false);
 	let selected = $state("");
@@ -35,41 +52,60 @@
 	<Popover.Root bind:open onOpenChange={handleOpenChange}>
 		<Popover.Trigger>
 			{#snippet child({ props })}
-				<Button {...props} variant="outline">Filter work</Button>
+				<Button {...props} variant="outline">{copy.filterWork}</Button>
 			{/snippet}
 		</Popover.Trigger>
-		<Popover.Content role="dialog" aria-label="Work filters" appearance="surface" class="w-52 p-0">
-			<Command.Root appearance="compact" label="Work filters">
-				<Command.Input placeholder="Add filter…" />
-				<Command.List aria-label="Filter fields" aria-busy={loading}>
-					{#if !loading}<Command.Empty>No matching filters.</Command.Empty>{/if}
-					<Command.Group heading="Issue fields">
-						<Command.Item value="Status" onSelect={() => select("Status")}>
+		<Popover.Content
+			role="dialog"
+			aria-label={copy.workFilters}
+			appearance="surface"
+			class="w-52 p-0"
+		>
+			<Command.Root appearance="compact" label={copy.workFilters}>
+				<Command.Input placeholder={copy.addFilter} />
+				<Command.List aria-label={copy.filterFields} aria-busy={loading}>
+					{#if !loading}<Command.Empty>{copy.noMatchingFilters}</Command.Empty>{/if}
+					<Command.Group heading={copy.issueFields}>
+						<Command.Item
+							value="Status"
+							keywords={[copy.status]}
+							onSelect={() => select(copy.status)}
+						>
 							<CircleDotIcon />
-							<span>Status</span>
+							<span>{copy.status}</span>
 						</Command.Item>
-						<Command.Item value="Priority" onSelect={() => select("Priority")}>
+						<Command.Item
+							value="Priority"
+							keywords={[copy.priority]}
+							onSelect={() => select(copy.priority)}
+						>
 							<FlagIcon />
-							<span>Priority</span>
+							<span>{copy.priority}</span>
 						</Command.Item>
 						{#if !loading}
-							<Command.Item value="Labels" onSelect={() => select("Labels")}>
+							<Command.Item
+								value="Labels"
+								keywords={[copy.labels]}
+								onSelect={() => select(copy.labels)}
+							>
 								<TagsIcon />
-								<span>Labels</span>
+								<span>{copy.labels}</span>
 							</Command.Item>
 						{/if}
-						<Command.Item value="Team" disabled>
-							<span>Team</span>
+						<Command.Item value="Team" keywords={[copy.team]} disabled>
+							<span>{copy.team}</span>
 						</Command.Item>
 					</Command.Group>
 				</Command.List>
 				{#if loading}
-					<Command.Loading>Loading more filters…</Command.Loading>
+					<Command.Loading>{copy.loadingMoreFilters}</Command.Loading>
 				{/if}
 			</Command.Root>
 		</Popover.Content>
 	</Popover.Root>
 	<p role="status" class="text-sm text-muted-foreground">
-		{selected ? `Selected ${selected}` : "Choose a filter field"}
+		{selected
+			? copy.selectedValue.replace("{value}", () => String(selected))
+			: copy.chooseAFilterField}
 	</p>
 </div>

@@ -12,7 +12,11 @@
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	let { class: className, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();
+	let {
+		chinese = false,
+		class: className,
+		...restProps
+	}: HTMLAttributes<HTMLDivElement> & { chinese?: boolean } = $props();
 
 	const id = $props.id();
 </script>
@@ -23,27 +27,29 @@
 			<form class="p-6 md:p-8">
 				<FieldGroup>
 					<div class="flex flex-col items-center gap-2 text-center">
-						<h1 class="text-2xl font-bold">Welcome back</h1>
-						<p class="text-balance text-muted-foreground">Login to your Acme Inc account</p>
+						<h1 class="text-2xl font-bold">{chinese ? "欢迎回来" : "Welcome back"}</h1>
+						<p class="text-balance text-muted-foreground">
+							{chinese ? "登录你的 Acme Inc 账户" : "Login to your Acme Inc account"}
+						</p>
 					</div>
 					<Field>
-						<FieldLabel for="email-{id}">Email</FieldLabel>
+						<FieldLabel for="email-{id}">{chinese ? "邮箱" : "Email"}</FieldLabel>
 						<Input id="email-{id}" type="email" placeholder="m@example.com" required />
 					</Field>
 					<Field>
 						<div class="flex items-center">
-							<FieldLabel for="password-{id}">Password</FieldLabel>
+							<FieldLabel for="password-{id}">{chinese ? "密码" : "Password"}</FieldLabel>
 							<a href="##" class="ms-auto text-sm underline-offset-2 hover:underline">
-								Forgot your password?
+								{chinese ? "忘记密码？" : "Forgot your password?"}
 							</a>
 						</div>
 						<Input id="password-{id}" type="password" required />
 					</Field>
 					<Field>
-						<Button type="submit">Login</Button>
+						<Button type="submit">{chinese ? "登录" : "Login"}</Button>
 					</Field>
 					<FieldSeparator class="*:data-[slot=field-separator-content]:bg-card">
-						Or continue with
+						{chinese ? "或使用以下方式继续" : "Or continue with"}
 					</FieldSeparator>
 					<Field class="grid grid-cols-3 gap-4">
 						<Button variant="outline" type="button">
@@ -53,7 +59,7 @@
 									fill="currentColor"
 								/>
 							</svg>
-							<span class="sr-only">Login with Apple</span>
+							<span class="sr-only">{chinese ? "使用 Apple 登录" : "Login with Apple"}</span>
 						</Button>
 						<Button variant="outline" type="button">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -62,7 +68,7 @@
 									fill="currentColor"
 								/>
 							</svg>
-							<span class="sr-only">Login with Google</span>
+							<span class="sr-only">{chinese ? "使用 Google 登录" : "Login with Google"}</span>
 						</Button>
 						<Button variant="outline" type="button">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -71,11 +77,12 @@
 									fill="currentColor"
 								/>
 							</svg>
-							<span class="sr-only">Login with Meta</span>
+							<span class="sr-only">{chinese ? "使用 Meta 登录" : "Login with Meta"}</span>
 						</Button>
 					</Field>
 					<FieldDescription class="text-center">
-						Don't have an account? <a href="##">Sign up</a>
+						{chinese ? "还没有账户？" : "Don't have an account?"}
+						<a href="##">{chinese ? "注册" : "Sign up"}</a>
 					</FieldDescription>
 				</FieldGroup>
 			</form>
@@ -89,7 +96,9 @@
 		</Card.Content>
 	</Card.Root>
 	<FieldDescription class="px-6 text-center">
-		By clicking continue, you agree to our <a href="##">Terms of Service</a> and
-		<a href="##">Privacy Policy</a>.
+		{chinese ? "点击继续即表示你同意我们的" : "By clicking continue, you agree to our"}
+		<a href="##">{chinese ? "服务条款" : "Terms of Service"}</a>
+		{chinese ? "和" : "and"}
+		<a href="##">{chinese ? "隐私政策" : "Privacy Policy"}</a>.
 	</FieldDescription>
 </div>

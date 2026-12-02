@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 
 	const usernames = ["Designer", "Developer", "Reviewer"] as const;
@@ -9,7 +10,8 @@
 <Card.Root class="max-w-sm">
 	<Card.Header>
 		<Card.Title>
-			Team preview <Badge variant="secondary">Demo</Badge>
+			{previewCopy("Team preview", "团队预览")}
+			<Badge variant="secondary">{previewCopy("Demo", "演示")}</Badge>
 		</Card.Title>
 	</Card.Header>
 	<Card.Content>
@@ -27,7 +29,7 @@
 			href="https://github.com/onevalar/valar-svelte/graphs/contributors"
 			class="text-sm underline underline-offset-4"
 		>
-			View repository
+			{previewCopy("View repository", "查看仓库")}
 		</a>
 	</Card.Footer>
 </Card.Root>

@@ -5,6 +5,16 @@
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 
+	const defaultCopy = {
+		desktopNotifications: "Desktop notifications",
+		showUpdatesWhenThisWorkspaceIs: "Show updates when this workspace is open.",
+		weeklyActivitySummary: "Weekly activity summary",
+		groupTheUpdatesYouMissedInto: "Group the updates you missed into a weekly summary.",
+		restoreTheInitialNotificationPreferences: "Restore the initial notification preferences.",
+		resetPreferences: "Reset preferences",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let alerts = $state(false);
 	let summaries = $state(true);
 </script>
@@ -18,8 +28,8 @@
 				class="min-h-16 gap-3 p-4 @md/field-group:items-center!"
 			>
 				<Field.Content class="min-w-0">
-					<Field.Label for="card-settings-alerts">Desktop notifications</Field.Label>
-					<Field.Description>Show updates when this workspace is open.</Field.Description>
+					<Field.Label for="card-settings-alerts">{copy.desktopNotifications}</Field.Label>
+					<Field.Description>{copy.showUpdatesWhenThisWorkspaceIs}</Field.Description>
 				</Field.Content>
 				<Switch id="card-settings-alerts" bind:checked={alerts} />
 			</Field.Field>
@@ -30,14 +40,14 @@
 				class="min-h-16 gap-3 p-4 @md/field-group:items-center!"
 			>
 				<Field.Content class="min-w-0">
-					<Field.Label for="card-settings-summaries">Weekly activity summary</Field.Label>
-					<Field.Description>Group the updates you missed into a weekly summary.</Field.Description>
+					<Field.Label for="card-settings-summaries">{copy.weeklyActivitySummary}</Field.Label>
+					<Field.Description>{copy.groupTheUpdatesYouMissedInto}</Field.Description>
 				</Field.Content>
 				<Switch id="card-settings-summaries" bind:checked={summaries} />
 			</Field.Field>
 			<Separator />
 			<div class="flex min-h-16 flex-wrap items-center justify-between gap-3 p-4">
-				<p class="text-sm text-muted-foreground">Restore the initial notification preferences.</p>
+				<p class="text-sm text-muted-foreground">{copy.restoreTheInitialNotificationPreferences}</p>
 				<Button
 					variant="outline"
 					size="sm"
@@ -45,7 +55,7 @@
 					onclick={() => {
 						alerts = false;
 						summaries = true;
-					}}>Reset preferences</Button
+					}}>{copy.resetPreferences}</Button
 				>
 			</div>
 		</Field.Group>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Empty from "$lib/registry/ui/empty/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -8,15 +9,18 @@
 <Example title="With Muted Background">
 	<Empty.Root class="bg-muted">
 		<Empty.Header>
-			<Empty.Title>No results found</Empty.Title>
+			<Empty.Title>{previewCopy("No results found", "未找到结果")}</Empty.Title>
 			<Empty.Description>
-				No results found for your search. Try adjusting your search terms.
+				{previewCopy(
+					"No results found for your search. Try adjusting your search terms.",
+					"没有找到匹配的结果，请试试其他搜索词。"
+				)}
 			</Empty.Description>
 		</Empty.Header>
 		<Empty.Content>
-			<Button>Try again</Button>
+			<Button>{previewCopy("Try again", "重试")}</Button>
 			<Button variant="link" href="#/" class="text-muted-foreground">
-				Learn more
+				{previewCopy("Learn more", "了解更多")}
 				<IconPlaceholder
 					lucide="ArrowUpRightIcon"
 					tabler="IconArrowUpRight"

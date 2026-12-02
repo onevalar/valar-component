@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -37,7 +38,11 @@ export async function POST(request: Request) {
 				app/api/chat/route.ts
 			</CodeBlock.Title>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={source} />
+				<CodeBlock.CopyButton
+					copyLabel={previewCopy("Copy", "复制")}
+					copiedLabel={previewCopy("Copied", "已复制")}
+					value={source}
+				/>
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content lineNumbers>

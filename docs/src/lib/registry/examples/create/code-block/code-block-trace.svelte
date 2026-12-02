@@ -2,6 +2,7 @@
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const install = `$ pnpm add ai @ai-sdk/react zod
@@ -32,7 +33,12 @@ Done in 2.8s using pnpm v10.18.0`;
 							remixicon="RiTerminalBoxLine"
 						/>
 					</Trace.Icon>
-					<Trace.Title>Ran pnpm add ai @ai-sdk/react zod</Trace.Title>
+					<Trace.Title
+						>{previewCopy(
+							"Ran pnpm add ai @ai-sdk/react zod",
+							"已运行 pnpm add ai @ai-sdk/react zod"
+						)}</Trace.Title
+					>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>
@@ -53,7 +59,7 @@ Done in 2.8s using pnpm v10.18.0`;
 							remixicon="RiTerminalBoxLine"
 						/>
 					</Trace.Icon>
-					<Trace.Title>Failed to run pnpm dev</Trace.Title>
+					<Trace.Title>{previewCopy("Failed to run pnpm dev", "运行 pnpm dev 失败")}</Trace.Title>
 				</Trace.Line>
 			</Trace.CollapsibleTrigger>
 			<Trace.CollapsibleContent>

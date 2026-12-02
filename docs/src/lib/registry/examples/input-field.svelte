@@ -2,6 +2,12 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
+	let {
+		eGENG = "e.g. ENG",
+		identifierText = "Identifier",
+		issuesUseThisPrefixForExample = "Issues use this prefix, for example",
+	} = $props();
+
 	const id = $props.id();
 	let identifier = $state("");
 </script>
@@ -9,9 +15,9 @@
 <Field.Group class="max-w-2xl rounded-[10px] border border-border bg-card">
 	<Field.Field appearance="settings" orientation="responsive">
 		<Field.Content>
-			<Field.Label for={id}>Identifier</Field.Label>
+			<Field.Label for={id}>{identifierText}</Field.Label>
 			<Field.Description id={`${id}-description`}
-				>Issues use this prefix, for example {identifier || "ENG"}-123.</Field.Description
+				>{issuesUseThisPrefixForExample} {identifier || "ENG"}-123.</Field.Description
 			>
 		</Field.Content>
 		<Input
@@ -21,7 +27,7 @@
 			autocapitalize="characters"
 			spellcheck={false}
 			maxlength={7}
-			placeholder="e.g. ENG"
+			placeholder={eGENG}
 			value={identifier}
 			oninput={({ currentTarget }) => {
 				const { selectionStart, selectionEnd, value } = currentTarget;

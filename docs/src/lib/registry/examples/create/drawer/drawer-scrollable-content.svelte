@@ -1,38 +1,39 @@
 <script lang="ts">
 	import * as Drawer from "$lib/registry/ui/drawer/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { scrollParagraph } from "../overlay-copy.js";
 </script>
 
 <Example title="Scrollable Content">
 	<Drawer.Root direction="right">
 		<Drawer.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" {...props}>Scrollable Content</Button>
+				<Button variant="outline" {...props}
+					>{previewCopy("Scrollable Content", "可滚动内容")}</Button
+				>
 			{/snippet}
 		</Drawer.Trigger>
 		<Drawer.Content>
 			<Drawer.Header>
-				<Drawer.Title>Move Goal</Drawer.Title>
-				<Drawer.Description>Set your daily activity goal.</Drawer.Description>
+				<Drawer.Title>{previewCopy("Move Goal", "活动目标")}</Drawer.Title>
+				<Drawer.Description
+					>{previewCopy("Set your daily activity goal.", "设置每日活动目标。")}</Drawer.Description
+				>
 			</Drawer.Header>
 			<div class="no-scrollbar overflow-y-auto px-4">
 				{#each Array.from({ length: 10 }) as _, index (index)}
 					<p class="mb-4 leading-normal">
-						Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-						incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
-						exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
-						dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-						Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-						mollit anim id est laborum.
+						{scrollParagraph()}
 					</p>
 				{/each}
 			</div>
 			<Drawer.Footer>
-				<Button>Submit</Button>
+				<Button>{previewCopy("Submit", "提交")}</Button>
 				<Drawer.Close>
 					{#snippet child({ props })}
-						<Button variant="outline" {...props}>Cancel</Button>
+						<Button variant="outline" {...props}>{previewCopy("Cancel", "取消")}</Button>
 					{/snippet}
 				</Drawer.Close>
 			</Drawer.Footer>

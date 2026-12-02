@@ -3,15 +3,18 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Table from "$lib/registry/ui/table/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Recent Transactions</Card.Title>
-		<Card.Description>Your latest account activity.</Card.Description>
+		<Card.Title>{previewCopy("Recent Transactions", "近期交易")}</Card.Title>
+		<Card.Description
+			>{previewCopy("Your latest account activity.", "查看账户最近的交易记录。")}</Card.Description
+		>
 		<Card.Action>
-			<Button variant="outline" size="sm">View All</Button>
+			<Button variant="outline" size="sm">{previewCopy("View All", "查看全部")}</Button>
 		</Card.Action>
 	</Card.Header>
 	<Card.Content>
@@ -33,10 +36,14 @@
 					<Table.Cell>
 						<div class="flex flex-col">
 							<span class="font-medium">Blue Bottle Coffee</span>
-							<span class="text-sm text-muted-foreground">Food & Drink</span>
+							<span class="text-sm text-muted-foreground"
+								>{previewCopy("Food & Drink", "餐饮")}</span
+							>
 						</div>
 					</Table.Cell>
-					<Table.Cell class="text-sm text-muted-foreground">Today, 10:24 AM</Table.Cell>
+					<Table.Cell class="text-sm text-muted-foreground"
+						>{previewCopy("Today, 10:24 AM", "今天上午 10:24")}</Table.Cell
+					>
 					<Table.Cell class="text-right">
 						<span class="text-sm font-semibold tabular-nums">-$6.50</span>
 					</Table.Cell>
@@ -56,11 +63,11 @@
 								{/snippet}
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end">
-								<DropdownMenu.Item>View details</DropdownMenu.Item>
-								<DropdownMenu.Item>Add note</DropdownMenu.Item>
-								<DropdownMenu.Item>Categorize</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("View details", "查看详情")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Add note", "添加备注")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Categorize", "设置分类")}</DropdownMenu.Item>
 								<DropdownMenu.Separator />
-								<DropdownMenu.Item>Dispute</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Dispute", "提出异议")}</DropdownMenu.Item>
 							</DropdownMenu.Content>
 						</DropdownMenu.Root>
 					</Table.Cell>
@@ -81,10 +88,14 @@
 					<Table.Cell>
 						<div class="flex flex-col">
 							<span class="font-medium">Whole Foods Market</span>
-							<span class="text-sm text-muted-foreground">Groceries</span>
+							<span class="text-sm text-muted-foreground"
+								>{previewCopy("Groceries", "日用杂货")}</span
+							>
 						</div>
 					</Table.Cell>
-					<Table.Cell class="text-sm text-muted-foreground">Yesterday</Table.Cell>
+					<Table.Cell class="text-sm text-muted-foreground"
+						>{previewCopy("Yesterday", "昨天")}</Table.Cell
+					>
 					<Table.Cell class="text-right">
 						<span class="text-sm font-semibold tabular-nums">-$142.30</span>
 					</Table.Cell>
@@ -104,11 +115,11 @@
 								{/snippet}
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end">
-								<DropdownMenu.Item>View details</DropdownMenu.Item>
-								<DropdownMenu.Item>Add note</DropdownMenu.Item>
-								<DropdownMenu.Item>Categorize</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("View details", "查看详情")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Add note", "添加备注")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Categorize", "设置分类")}</DropdownMenu.Item>
 								<DropdownMenu.Separator />
-								<DropdownMenu.Item>Dispute</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Dispute", "提出异议")}</DropdownMenu.Item>
 							</DropdownMenu.Content>
 						</DropdownMenu.Root>
 					</Table.Cell>
@@ -128,11 +139,13 @@
 					</Table.Cell>
 					<Table.Cell>
 						<div class="flex flex-col">
-							<span class="font-medium">Stripe Payout</span>
-							<span class="text-sm text-muted-foreground">Income</span>
+							<span class="font-medium">{previewCopy("Stripe Payout", "Stripe 入账")}</span>
+							<span class="text-sm text-muted-foreground">{previewCopy("Income", "收入")}</span>
 						</div>
 					</Table.Cell>
-					<Table.Cell class="text-sm text-muted-foreground">Oct 12</Table.Cell>
+					<Table.Cell class="text-sm text-muted-foreground"
+						>{previewCopy("Oct 12", "10 月 12 日")}</Table.Cell
+					>
 					<Table.Cell class="text-right">
 						<span class="text-sm font-semibold text-chart-2 tabular-nums">+$4,200.00</span>
 					</Table.Cell>
@@ -152,11 +165,11 @@
 								{/snippet}
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end">
-								<DropdownMenu.Item>View details</DropdownMenu.Item>
-								<DropdownMenu.Item>Add note</DropdownMenu.Item>
-								<DropdownMenu.Item>Categorize</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("View details", "查看详情")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Add note", "添加备注")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Categorize", "设置分类")}</DropdownMenu.Item>
 								<DropdownMenu.Separator />
-								<DropdownMenu.Item>Dispute</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Dispute", "提出异议")}</DropdownMenu.Item>
 							</DropdownMenu.Content>
 						</DropdownMenu.Root>
 					</Table.Cell>
@@ -177,10 +190,12 @@
 					<Table.Cell>
 						<div class="flex flex-col">
 							<span class="font-medium">Uber Technologies</span>
-							<span class="text-sm text-muted-foreground">Transport</span>
+							<span class="text-sm text-muted-foreground">{previewCopy("Transport", "交通")}</span>
 						</div>
 					</Table.Cell>
-					<Table.Cell class="text-sm text-muted-foreground">Oct 11</Table.Cell>
+					<Table.Cell class="text-sm text-muted-foreground"
+						>{previewCopy("Oct 11", "10 月 11 日")}</Table.Cell
+					>
 					<Table.Cell class="text-right">
 						<span class="text-sm font-semibold tabular-nums">-$24.10</span>
 					</Table.Cell>
@@ -200,11 +215,11 @@
 								{/snippet}
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end">
-								<DropdownMenu.Item>View details</DropdownMenu.Item>
-								<DropdownMenu.Item>Add note</DropdownMenu.Item>
-								<DropdownMenu.Item>Categorize</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("View details", "查看详情")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Add note", "添加备注")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Categorize", "设置分类")}</DropdownMenu.Item>
 								<DropdownMenu.Separator />
-								<DropdownMenu.Item>Dispute</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Dispute", "提出异议")}</DropdownMenu.Item>
 							</DropdownMenu.Content>
 						</DropdownMenu.Root>
 					</Table.Cell>
@@ -224,11 +239,15 @@
 					</Table.Cell>
 					<Table.Cell>
 						<div class="flex flex-col">
-							<span class="font-medium">Netflix Subscription</span>
-							<span class="text-sm text-muted-foreground">Entertainment</span>
+							<span class="font-medium">{previewCopy("Netflix Subscription", "Netflix 订阅")}</span>
+							<span class="text-sm text-muted-foreground"
+								>{previewCopy("Entertainment", "娱乐")}</span
+							>
 						</div>
 					</Table.Cell>
-					<Table.Cell class="text-sm text-muted-foreground">Oct 10</Table.Cell>
+					<Table.Cell class="text-sm text-muted-foreground"
+						>{previewCopy("Oct 10", "10 月 10 日")}</Table.Cell
+					>
 					<Table.Cell class="text-right">
 						<span class="text-sm font-semibold tabular-nums">-$19.99</span>
 					</Table.Cell>
@@ -248,11 +267,11 @@
 								{/snippet}
 							</DropdownMenu.Trigger>
 							<DropdownMenu.Content align="end">
-								<DropdownMenu.Item>View details</DropdownMenu.Item>
-								<DropdownMenu.Item>Add note</DropdownMenu.Item>
-								<DropdownMenu.Item>Categorize</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("View details", "查看详情")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Add note", "添加备注")}</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Categorize", "设置分类")}</DropdownMenu.Item>
 								<DropdownMenu.Separator />
-								<DropdownMenu.Item>Dispute</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Dispute", "提出异议")}</DropdownMenu.Item>
 							</DropdownMenu.Content>
 						</DropdownMenu.Root>
 					</Table.Cell>

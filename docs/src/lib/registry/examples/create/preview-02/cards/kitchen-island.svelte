@@ -3,6 +3,7 @@
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Slider } from "$lib/registry/ui/slider/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 
@@ -38,7 +39,7 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Kitchen Island</Card.Title>
+		<Card.Title>{previewCopy("Kitchen Island", "厨房岛台")}</Card.Title>
 		<Card.Description>Hue Color Ambient</Card.Description>
 		<Card.Action>
 			<Switch bind:checked={enabled} />
@@ -46,7 +47,7 @@
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">
 		<div class="flex flex-col gap-2">
-			<span class="sr-only">Scenes</span>
+			<span class="sr-only">{previewCopy("Scenes", "场景")}</span>
 			<ToggleGroup.Root
 				type="single"
 				bind:value={scene}
@@ -55,10 +56,18 @@
 				spacing={1}
 				class="flex-wrap"
 			>
-				<ToggleGroup.Item value="cooking" disabled={!enabled}>Cooking</ToggleGroup.Item>
-				<ToggleGroup.Item value="dining" disabled={!enabled}>Dining</ToggleGroup.Item>
-				<ToggleGroup.Item value="nightlight" disabled={!enabled}>Nightlight</ToggleGroup.Item>
-				<ToggleGroup.Item value="focus" disabled={!enabled}>Focus</ToggleGroup.Item>
+				<ToggleGroup.Item value="cooking" disabled={!enabled}
+					>{previewCopy("Cooking", "烹饪")}</ToggleGroup.Item
+				>
+				<ToggleGroup.Item value="dining" disabled={!enabled}
+					>{previewCopy("Dining", "用餐")}</ToggleGroup.Item
+				>
+				<ToggleGroup.Item value="nightlight" disabled={!enabled}
+					>{previewCopy("Nightlight", "夜灯")}</ToggleGroup.Item
+				>
+				<ToggleGroup.Item value="focus" disabled={!enabled}
+					>{previewCopy("Focus", "专注")}</ToggleGroup.Item
+				>
 			</ToggleGroup.Root>
 		</div>
 		<Item.Group>
@@ -73,7 +82,7 @@
 					/>
 				</Item.Media>
 				<Item.Content class="flex-row items-center gap-3">
-					<Item.Title class="shrink-0">Brightness</Item.Title>
+					<Item.Title class="shrink-0">{previewCopy("Brightness", "亮度")}</Item.Title>
 				</Item.Content>
 				<Item.Actions class="flex-1">
 					<Slider
@@ -96,7 +105,7 @@
 					/>
 				</Item.Media>
 				<Item.Content class="flex-row items-center gap-3">
-					<Item.Title class="shrink-0">Color Temp</Item.Title>
+					<Item.Title class="shrink-0">{previewCopy("Color Temp", "色温")}</Item.Title>
 				</Item.Content>
 				<Item.Actions class="flex-1">
 					<Slider type="multiple" bind:value={colorTemp} max={100} disabled={!enabled} />
@@ -113,7 +122,7 @@
 					/>
 				</Item.Media>
 				<Item.Content class="flex-row items-center gap-3">
-					<Item.Title class="shrink-0">Volume</Item.Title>
+					<Item.Title class="shrink-0">{previewCopy("Volume", "音量")}</Item.Title>
 				</Item.Content>
 				<Item.Actions class="flex-1">
 					<Slider type="multiple" bind:value={volume} max={100} disabled={!enabled} />
@@ -130,7 +139,7 @@
 					/>
 				</Item.Media>
 				<Item.Content class="flex-row items-center gap-3">
-					<Item.Title class="shrink-0">Fade</Item.Title>
+					<Item.Title class="shrink-0">{previewCopy("Fade", "渐变")}</Item.Title>
 				</Item.Content>
 				<Item.Actions class="flex-1">
 					<Slider type="multiple" bind:value={fade} max={100} disabled={!enabled} />

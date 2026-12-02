@@ -4,26 +4,36 @@
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 
-	const images = [
+	const defaultCopy = {
+		uploading64: "Uploading · 64%",
+		cancelUpload: "Cancel upload",
+		removeMessageRendererTsx: "Remove message-renderer.tsx",
+		workspace: "Workspace",
+		desk: "Desk",
+		office: "Office",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
+	const images = $derived([
 		{
 			name: "workspace.png",
 			meta: "PNG · 820 KB",
 			src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
-			alt: "Workspace",
+			alt: copy.workspace,
 		},
 		{
 			name: "desk-reference.jpg",
 			meta: "JPG · 1.1 MB",
 			src: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80",
-			alt: "Desk",
+			alt: copy.desk,
 		},
 		{
 			name: "office-reference.jpg",
 			meta: "JPG · 940 KB",
 			src: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80",
-			alt: "Office",
+			alt: copy.office,
 		},
-	];
+	]);
 </script>
 
 <div class="mx-auto flex w-full max-w-sm flex-col gap-3 py-12">
@@ -42,14 +52,14 @@
 	</Attachment.Group>
 	<Attachment.Root state="uploading" class="w-full">
 		<Attachment.Media>
-			<Spinner />
+			<Spinner aria-hidden="true" aria-label={null} />
 		</Attachment.Media>
 		<Attachment.Content>
 			<Attachment.Title>sales-dashboard.pdf</Attachment.Title>
-			<Attachment.Description>Uploading · 64%</Attachment.Description>
+			<Attachment.Description>{copy.uploading64}</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label="Cancel upload">
+			<Attachment.Action aria-label={copy.cancelUpload}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>
@@ -63,7 +73,7 @@
 			<Attachment.Description>TypeScript · 12 KB</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label="Remove message-renderer.tsx">
+			<Attachment.Action aria-label={copy.removeMessageRendererTsx}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>

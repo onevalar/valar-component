@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
@@ -15,12 +16,16 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" class="w-fit" {...props}>Notifications</Button>
+				<Button variant="outline" class="w-fit" {...props}
+					>{previewCopy("Notifications", "通知")}</Button
+				>
 			{/snippet}
 		</DropdownMenu.Trigger>
 		<DropdownMenu.Content class="min-w-56">
 			<DropdownMenu.Group>
-				<DropdownMenu.Label>Notification Preferences</DropdownMenu.Label>
+				<DropdownMenu.Label
+					>{previewCopy("Notification Preferences", "通知偏好")}</DropdownMenu.Label
+				>
 				<DropdownMenu.CheckboxItem
 					checked={notifications.email}
 					onCheckedChange={(checked) =>
@@ -33,7 +38,7 @@
 						phosphor="EnvelopeIcon"
 						remixicon="RiMailLine"
 					/>
-					Email notifications
+					{previewCopy("Email notifications", "邮件通知")}
 				</DropdownMenu.CheckboxItem>
 				<DropdownMenu.CheckboxItem
 					checked={notifications.sms}
@@ -47,7 +52,7 @@
 						phosphor="ChatCircleIcon"
 						remixicon="RiChat1Line"
 					/>
-					SMS notifications
+					{previewCopy("SMS notifications", "短信通知")}
 				</DropdownMenu.CheckboxItem>
 				<DropdownMenu.CheckboxItem
 					checked={notifications.push}
@@ -61,7 +66,7 @@
 						phosphor="BellIcon"
 						remixicon="RiNotificationLine"
 					/>
-					Push notifications
+					{previewCopy("Push notifications", "推送通知")}
 				</DropdownMenu.CheckboxItem>
 			</DropdownMenu.Group>
 		</DropdownMenu.Content>

@@ -5,6 +5,7 @@
 	import type { Component } from "svelte";
 
 	let {
+		chinese = false,
 		items,
 	}: {
 		items: {
@@ -17,11 +18,11 @@
 				url: string;
 			}[];
 		}[];
-	} = $props();
+	} & { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Group>
-	<Sidebar.GroupLabel>Platform</Sidebar.GroupLabel>
+	<Sidebar.GroupLabel>{chinese ? "平台" : "Platform"}</Sidebar.GroupLabel>
 	<Sidebar.Menu>
 		{#each items as item (item.title)}
 			<Collapsible.Root open={item.isActive}>
@@ -40,7 +41,7 @@
 								{#snippet child({ props })}
 									<Sidebar.MenuAction {...props} class="data-[state=open]:rotate-90">
 										<ChevronRightIcon />
-										<span class="sr-only">Toggle</span>
+										<span class="sr-only">{chinese ? "切换" : "Toggle"}</span>
 									</Sidebar.MenuAction>
 								{/snippet}
 							</Collapsible.Trigger>

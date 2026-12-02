@@ -9,6 +9,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"] as const;
 
@@ -29,7 +30,9 @@
 		e.preventDefault();
 		const formData = new FormData(e.target as HTMLFormElement);
 		const framework = formData.get("framework") as string;
-		toast(`You selected ${framework} as your framework.`);
+		toast(
+			previewCopy(`You selected ${framework} as your framework.`, `你选择了 ${framework} 框架。`)
+		);
 	}
 </script>
 
@@ -39,7 +42,7 @@
 			<form id="form-with-combobox" class="w-full" onsubmit={handleSubmit}>
 				<Field.Group>
 					<Field.Field>
-						<Field.Label for="framework">Framework</Field.Label>
+						<Field.Label for="framework">{previewCopy("Framework", "框架")}</Field.Label>
 						<div class="relative">
 							<input type="hidden" name="framework" {value} />
 							<Popover.Root bind:open>
@@ -50,11 +53,12 @@
 											variant="outline"
 											class="w-full justify-between font-normal"
 											role="combobox"
+											id="framework"
 											aria-expanded={open}
 											type="button"
 											aria-describedby={undefined}
 										>
-											{selectedValue ?? "Select a framework"}
+											{selectedValue ?? previewCopy("Select a framework", "选择框架")}
 											<IconPlaceholder
 												lucide="ChevronDownIcon"
 												tabler="IconChevronDown"
@@ -68,9 +72,11 @@
 								</Popover.Trigger>
 								<Popover.Content class="w-[200px] p-0" align="start">
 									<Command.Root>
-										<Command.Input placeholder="Search framework..." />
+										<Command.Input placeholder={previewCopy("Search framework...", "搜索框架…")} />
 										<Command.List>
-											<Command.Empty>No items found.</Command.Empty>
+											<Command.Empty
+												>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty
+											>
 											<Command.Group value="frameworks">
 												{#each frameworks as framework (framework)}
 													<Command.Item
@@ -102,7 +108,7 @@
 			</form>
 		</Card.Content>
 		<Card.Footer>
-			<Button type="submit" form="form-with-combobox">Submit</Button>
+			<Button type="submit" form="form-with-combobox">{previewCopy("Submit", "提交")}</Button>
 		</Card.Footer>
 	</Card.Root>
 </Example>

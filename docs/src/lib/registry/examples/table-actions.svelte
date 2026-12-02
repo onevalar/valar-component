@@ -4,41 +4,56 @@
 	import * as Table from "$lib/registry/ui/table/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
-	const products = [
-		{ name: "Wireless Mouse", price: "$29.99" },
-		{ name: "Mechanical Keyboard", price: "$129.99" },
-		{ name: "USB-C Hub", price: "$49.99" },
-	];
+	let {
+		productLabel = "Product",
+		priceLabel = "Price",
+		actions = "Actions",
+		openMenu = "Open menu",
+		edit = "Edit",
+		duplicate = "Duplicate",
+		deleteLabel = "Delete",
+		wirelessMouse = "Wireless Mouse",
+		mechanicalKeyboard = "Mechanical Keyboard",
+		usbCHub = "USB-C Hub",
+		locale = "en-US",
+	} = $props();
+
+	const products = $derived([
+		{ name: wirelessMouse, price: 29.99 },
+		{ name: mechanicalKeyboard, price: 129.99 },
+		{ name: usbCHub, price: 49.99 },
+	]);
+	const currency = $derived(new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }));
 </script>
 
 <Table.Root>
 	<Table.Header>
 		<Table.Row>
-			<Table.Head>Product</Table.Head>
-			<Table.Head>Price</Table.Head>
-			<Table.Head class="text-right">Actions</Table.Head>
+			<Table.Head>{productLabel}</Table.Head>
+			<Table.Head>{priceLabel}</Table.Head>
+			<Table.Head class="text-right">{actions}</Table.Head>
 		</Table.Row>
 	</Table.Header>
 	<Table.Body>
 		{#each products as product (product.name)}
 			<Table.Row>
 				<Table.Cell class="font-medium">{product.name}</Table.Cell>
-				<Table.Cell>{product.price}</Table.Cell>
+				<Table.Cell>{currency.format(product.price)}</Table.Cell>
 				<Table.Cell class="text-right">
 					<DropdownMenu.Root>
 						<DropdownMenu.Trigger>
 							{#snippet child({ props })}
 								<Button {...props} variant="ghost" size="icon-sm">
 									<EllipsisIcon />
-									<span class="sr-only">Open menu</span>
+									<span class="sr-only">{openMenu}</span>
 								</Button>
 							{/snippet}
 						</DropdownMenu.Trigger>
 						<DropdownMenu.Content align="end">
-							<DropdownMenu.Item>Edit</DropdownMenu.Item>
-							<DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+							<DropdownMenu.Item>{edit}</DropdownMenu.Item>
+							<DropdownMenu.Item>{duplicate}</DropdownMenu.Item>
 							<DropdownMenu.Separator />
-							<DropdownMenu.Item variant="destructive">Delete</DropdownMenu.Item>
+							<DropdownMenu.Item variant="destructive">{deleteLabel}</DropdownMenu.Item>
 						</DropdownMenu.Content>
 					</DropdownMenu.Root>
 				</Table.Cell>

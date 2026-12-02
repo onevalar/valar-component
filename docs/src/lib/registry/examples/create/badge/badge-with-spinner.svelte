@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -8,27 +9,27 @@
 	<div class="flex flex-wrap gap-2">
 		<Badge>
 			<Spinner data-icon="inline-start" />
-			Default
+			{previewCopy("Default", "默认")}
 		</Badge>
 		<Badge variant="secondary">
 			<Spinner data-icon="inline-start" />
-			Secondary
+			{previewCopy("Secondary", "次要")}
 		</Badge>
 		<Badge variant="destructive">
 			<Spinner data-icon="inline-start" />
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 		</Badge>
 		<Badge variant="outline">
 			<Spinner data-icon="inline-start" />
-			Outline
+			{previewCopy("Outline", "描边")}
 		</Badge>
 		<Badge variant="ghost">
 			<Spinner data-icon="inline-start" />
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 		</Badge>
 		<Badge variant="link">
 			<Spinner data-icon="inline-start" />
-			Link
+			{previewCopy("Link", "链接")}
 		</Badge>
 	</div>
 </Example>

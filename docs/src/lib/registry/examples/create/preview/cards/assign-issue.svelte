@@ -5,6 +5,7 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
@@ -35,8 +36,13 @@
 
 <Card.Root class="w-full max-w-sm" size="sm">
 	<Card.Header class="border-b">
-		<Card.Title class="text-sm">Assign Issue</Card.Title>
-		<Card.Description class="text-sm">Select users to assign to this issue.</Card.Description>
+		<Card.Title class="text-sm">{previewCopy("Assign Issue", "分派议题")}</Card.Title>
+		<Card.Description class="text-sm"
+			>{previewCopy(
+				"Select users to assign to this issue.",
+				"选择此议题的负责人。"
+			)}</Card.Description
+		>
 		<Card.Action>
 			<Tooltip.Root>
 				<Tooltip.Trigger>
@@ -52,7 +58,7 @@
 						</Button>
 					{/snippet}
 				</Tooltip.Trigger>
-				<Tooltip.Content>Add user</Tooltip.Content>
+				<Tooltip.Content>{previewCopy("Add user", "添加用户")}</Tooltip.Content>
 			</Tooltip.Root>
 		</Card.Action>
 	</Card.Header>
@@ -64,7 +70,7 @@
 						{...props}
 						role="combobox"
 						aria-expanded={open}
-						class="flex min-h-9 min-w-0 cursor-pointer flex-wrap items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm transition-colors focus-within:ring-1 focus-within:ring-inset "
+						class="flex min-h-9 min-w-0 cursor-pointer flex-wrap items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-sm transition-colors focus-within:ring-1 focus-within:ring-inset"
 					>
 						{#each selected as username (username)}
 							<Badge
@@ -90,16 +96,18 @@
 							</Badge>
 						{/each}
 						<span class="flex-1 py-1 text-sm text-muted-foreground">
-							{selected.length > 0 ? "Select users..." : "Select a user..."}
+							{selected.length > 0
+								? previewCopy("Select users...", "选择更多用户…")
+								: previewCopy("Select a user...", "选择用户…")}
 						</span>
 					</div>
 				{/snippet}
 			</Popover.Trigger>
 			<Popover.Content class="w-(--bits-popover-trigger-width) p-0" align="start">
 				<Command.Root>
-					<Command.Input placeholder="Search users..." />
+					<Command.Input placeholder={previewCopy("Search users...", "搜索用户…")} />
 					<Command.List>
-						<Command.Empty>No users found.</Command.Empty>
+						<Command.Empty>{previewCopy("No users found.", "未找到用户。")}</Command.Empty>
 						<Command.Group value="users">
 							{#each users as username (username)}
 								<Command.Item value={username} onSelect={() => toggleUser(username)}>

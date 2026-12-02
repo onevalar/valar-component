@@ -1,42 +1,51 @@
 <script lang="ts">
 	import * as Menubar from "$lib/registry/ui/menubar/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="With Shortcuts">
 	<Menubar.Root>
 		<Menubar.Menu>
-			<Menubar.Trigger>File</Menubar.Trigger>
+			<Menubar.Trigger>{previewCopy("File", "文件")}</Menubar.Trigger>
 			<Menubar.Content>
 				<Menubar.Item>
-					New Tab <Menubar.Shortcut>⌘T</Menubar.Shortcut>
+					{previewCopy("New Tab", "新建标签页")}
+					<Menubar.Shortcut>⌘T</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
-					New Window <Menubar.Shortcut>⌘N</Menubar.Shortcut>
+					{previewCopy("New Window", "新建窗口")}
+					<Menubar.Shortcut>⌘N</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
-					Print... <Menubar.Shortcut>⌘P</Menubar.Shortcut>
+					{previewCopy("Print...", "打印…")}
+					<Menubar.Shortcut>⌘P</Menubar.Shortcut>
 				</Menubar.Item>
 			</Menubar.Content>
 		</Menubar.Menu>
 		<Menubar.Menu>
-			<Menubar.Trigger>Edit</Menubar.Trigger>
+			<Menubar.Trigger>{previewCopy("Edit", "编辑")}</Menubar.Trigger>
 			<Menubar.Content>
 				<Menubar.Item>
-					Undo <Menubar.Shortcut>⌘Z</Menubar.Shortcut>
+					{previewCopy("Undo", "撤销")}
+					<Menubar.Shortcut>⌘Z</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
-					Redo <Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut>
+					{previewCopy("Redo", "重做")}
+					<Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Separator />
 				<Menubar.Item>
-					Cut <Menubar.Shortcut>⌘X</Menubar.Shortcut>
+					{previewCopy("Cut", "剪切")}
+					<Menubar.Shortcut>⌘X</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
-					Copy <Menubar.Shortcut>⌘C</Menubar.Shortcut>
+					{previewCopy("Copy", "复制")}
+					<Menubar.Shortcut>⌘C</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
-					Paste <Menubar.Shortcut>⌘V</Menubar.Shortcut>
+					{previewCopy("Paste", "粘贴")}
+					<Menubar.Shortcut>⌘V</Menubar.Shortcut>
 				</Menubar.Item>
 			</Menubar.Content>
 		</Menubar.Menu>

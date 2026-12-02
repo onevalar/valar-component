@@ -6,6 +6,8 @@
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Textarea } from "$lib/registry/ui/textarea/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let month = $state<string>();
 	let year = $state<string>();
 </script>
@@ -14,21 +16,31 @@
 	<form>
 		<Field.Group>
 			<Field.Set>
-				<Field.Legend>Payment Method</Field.Legend>
-				<Field.Description>All transactions are secure and encrypted</Field.Description>
+				<Field.Legend>{chinese ? "付款方式" : "Payment Method"}</Field.Legend>
+				<Field.Description
+					>{chinese
+						? "所有交易均经过安全加密"
+						: "All transactions are secure and encrypted"}</Field.Description
+				>
 				<Field.Group>
 					<Field.Field>
-						<Field.Label for="checkout-7j9-card-name-43j">Name on Card</Field.Label>
+						<Field.Label for="checkout-7j9-card-name-43j"
+							>{chinese ? "持卡人姓名" : "Name on Card"}</Field.Label
+						>
 						<Input id="checkout-7j9-card-name-43j" placeholder="Evil Rabbit" required />
 					</Field.Field>
 					<Field.Field>
-						<Field.Label for="checkout-7j9-card-number-uw1">Card Number</Field.Label>
+						<Field.Label for="checkout-7j9-card-number-uw1"
+							>{chinese ? "卡号" : "Card Number"}</Field.Label
+						>
 						<Input id="checkout-7j9-card-number-uw1" placeholder="1234 5678 9012 3456" required />
-						<Field.Description>Enter your 16-digit card number</Field.Description>
+						<Field.Description
+							>{chinese ? "输入 16 位卡号" : "Enter your 16-digit card number"}</Field.Description
+						>
 					</Field.Field>
 					<div class="grid grid-cols-3 gap-4">
 						<Field.Field>
-							<Field.Label for="checkout-exp-month-ts6">Month</Field.Label>
+							<Field.Label for="checkout-exp-month-ts6">{chinese ? "月" : "Month"}</Field.Label>
 							<Select.Root type="single" bind:value={month}>
 								<Select.Trigger id="checkout-exp-month-ts6">
 									<span>
@@ -52,7 +64,7 @@
 							</Select.Root>
 						</Field.Field>
 						<Field.Field>
-							<Field.Label for="checkout-7j9-exp-year-f59">Year</Field.Label>
+							<Field.Label for="checkout-7j9-exp-year-f59">{chinese ? "年" : "Year"}</Field.Label>
 							<Select.Root type="single" bind:value={year}>
 								<Select.Trigger id="checkout-7j9-exp-year-f59">
 									<span>
@@ -70,7 +82,7 @@
 							</Select.Root>
 						</Field.Field>
 						<Field.Field>
-							<Field.Label for="checkout-7j9-cvv">CVV</Field.Label>
+							<Field.Label for="checkout-7j9-cvv">{chinese ? "安全码" : "CVV"}</Field.Label>
 							<Input id="checkout-7j9-cvv" placeholder="123" required />
 						</Field.Field>
 					</div>
@@ -78,15 +90,17 @@
 			</Field.Set>
 			<Field.Separator />
 			<Field.Set>
-				<Field.Legend>Billing Address</Field.Legend>
+				<Field.Legend>{chinese ? "账单地址" : "Billing Address"}</Field.Legend>
 				<Field.Description>
-					The billing address associated with your payment method
+					{chinese
+						? "与付款方式关联的账单地址"
+						: "The billing address associated with your payment method"}
 				</Field.Description>
 				<Field.Group>
 					<Field.Field orientation="horizontal">
 						<Checkbox id="checkout-7j9-same-as-shipping-wgm" checked={true} />
 						<Field.Label for="checkout-7j9-same-as-shipping-wgm" class="font-normal">
-							Same as shipping address
+							{chinese ? "与收货地址相同" : "Same as shipping address"}
 						</Field.Label>
 					</Field.Field>
 				</Field.Group>
@@ -95,18 +109,20 @@
 			<Field.Set>
 				<Field.Group>
 					<Field.Field>
-						<Field.Label for="checkout-7j9-optional-comments">Comments</Field.Label>
+						<Field.Label for="checkout-7j9-optional-comments"
+							>{chinese ? "备注" : "Comments"}</Field.Label
+						>
 						<Textarea
 							id="checkout-7j9-optional-comments"
-							placeholder="Add any additional comments"
+							placeholder={chinese ? "填写补充说明" : "Add any additional comments"}
 							class="resize-none"
 						/>
 					</Field.Field>
 				</Field.Group>
 			</Field.Set>
 			<Field.Field orientation="horizontal">
-				<Button type="submit">Submit</Button>
-				<Button variant="outline" type="button">Cancel</Button>
+				<Button type="submit">{chinese ? "提交" : "Submit"}</Button>
+				<Button variant="outline" type="button">{chinese ? "取消" : "Cancel"}</Button>
 			</Field.Field>
 		</Field.Group>
 	</form>

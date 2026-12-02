@@ -4,28 +4,43 @@
 	import { tick } from "svelte";
 	import * as Item from "$lib/registry/ui/item/index.js";
 
-	const issues = [
+	let {
+		nov8 = "Nov 8",
+		nov11 = "Nov 11",
+		backlog = "Backlog",
+		inProgress = "In progress",
+		createdIssues = "Created issues",
+		archivedIssue = "Archived issue",
+		lowPriority = "Low priority",
+		issueDetails = "Issue details",
+		mediumPriority = "Medium priority",
+		updateEmptyStateCopy = "Update empty state copy",
+		selectAnIssueToViewIts = "Select an issue to view its details.",
+		reviewMenuKeyboardNavigationAndCheck = "Review menu keyboard navigation and check focus after closing the workspace submenu",
+	} = $props();
+
+	const issues = $derived([
 		{
 			id: "DS-42",
-			title: "Review menu keyboard navigation and check focus after closing the workspace submenu",
-			priority: "Medium priority",
+			title: reviewMenuKeyboardNavigationAndCheck,
+			priority: mediumPriority,
 			priorityLevel: 2,
-			status: "In progress",
+			status: inProgress,
 			statusIcon: CircleDotIcon,
-			date: "Nov 11",
+			date: nov11,
 			dateTime: "2026-11-11",
 		},
 		{
 			id: "DS-31",
-			title: "Update empty state copy",
-			priority: "Low priority",
+			title: updateEmptyStateCopy,
+			priority: lowPriority,
 			priorityLevel: 1,
-			status: "Backlog",
+			status: backlog,
 			statusIcon: CircleDashedIcon,
-			date: "Nov 8",
+			date: nov8,
 			dateTime: "2026-11-08",
 		},
-	];
+	]);
 	const id = $props.id();
 	let activeIssue = $state<(typeof issues)[number] | null>(null);
 	let detail = $state<HTMLElement | null>(null);
@@ -39,7 +54,7 @@
 </script>
 
 <div class="grid w-full max-w-xl min-w-0 grid-cols-1 gap-3">
-	<Item.Group aria-label="Created issues" class="gap-0">
+	<Item.Group aria-label={createdIssues} class="gap-0">
 		{#each issues as issue (issue.id)}
 			<div role="listitem">
 				<Item.Root appearance="issue-row">
@@ -83,7 +98,7 @@
 			<Item.Root appearance="issue-row" aria-disabled="true">
 				<Item.Content>
 					<Item.Description>DS-16</Item.Description>
-					<Item.Title>Archived issue</Item.Title>
+					<Item.Title>{archivedIssue}</Item.Title>
 				</Item.Content>
 			</Item.Root>
 		</div>
@@ -95,11 +110,11 @@
 		aria-labelledby={`${id}-detail-title`}
 		class="grid gap-1 rounded-lg border p-3 text-sm focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid"
 	>
-		<h3 id={`${id}-detail-title`} class="font-medium">{activeIssue?.title ?? "Issue details"}</h3>
+		<h3 id={`${id}-detail-title`} class="font-medium">{activeIssue?.title ?? issueDetails}</h3>
 		<p class="text-muted-foreground">
 			{activeIssue
 				? `${activeIssue.id} · ${activeIssue.status} · ${activeIssue.priority}`
-				: "Select an issue to view its details."}
+				: selectAnIssueToViewIts}
 		</p>
 	</section>
 </div>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	const install = `$ pnpm add ai @ai-sdk/react zod
@@ -31,13 +32,17 @@ export async function POST(request: Request) {
 	<div class="flex flex-col gap-4">
 		<CodeBlock.Root>
 			<CodeBlock.Header>
-				<CodeBlock.Title>Title only</CodeBlock.Title>
+				<CodeBlock.Title>{previewCopy("Title only", "仅标题")}</CodeBlock.Title>
 			</CodeBlock.Header>
 			<CodeBlock.Content code={titleOnly} />
 		</CodeBlock.Root>
 		<CodeBlock.Root>
 			<CodeBlock.Actions>
-				<CodeBlock.CopyButton value={install} />
+				<CodeBlock.CopyButton
+					copyLabel={previewCopy("Copy", "复制")}
+					copiedLabel={previewCopy("Copied", "已复制")}
+					value={install}
+				/>
 			</CodeBlock.Actions>
 			<CodeBlock.Content code={install} />
 		</CodeBlock.Root>
@@ -54,7 +59,11 @@ export async function POST(request: Request) {
 					apps/web/app/(dashboard)/settings/organizations/[organizationId]/members/invitations/page.tsx
 				</CodeBlock.Title>
 				<CodeBlock.Actions>
-					<CodeBlock.CopyButton value={source} />
+					<CodeBlock.CopyButton
+						copyLabel={previewCopy("Copy", "复制")}
+						copiedLabel={previewCopy("Copied", "已复制")}
+						value={source}
+					/>
 				</CodeBlock.Actions>
 			</CodeBlock.Header>
 			<CodeBlock.Content code={"export default function Page() {}"} />

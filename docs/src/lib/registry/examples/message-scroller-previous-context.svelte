@@ -17,38 +17,52 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Slider } from "$lib/registry/ui/slider/index.js";
 
+	let {
+		messagesLabel = "Messages",
+		send = "Send",
+		resetText = "Reset",
+		addFiles = "Add files",
+		resetContextExample = "Reset context example",
+		previousContextPeek = "Previous context peek",
+		keepingContextVisible = "Keeping Context Visible",
+		webSearch = "Web Search",
+		createImage = "Create Image",
+		deepResearch = "Deep Research",
+		addPhotosFiles = "Add Photos & Files",
+		lastOneDoesThisWorkWith = "Last one — does this work with assistive tech?",
+		newTurnsKeepPartOfThe = "New turns keep part of the previous reply in view.",
+		noMessagesQueuedResetTheContext = "No messages queued. Reset the context.",
+		adjustTheSliderAndSendObserve = "Adjust the slider and send. Observe the previous message peak",
+		andIfTheyVeScrolledUp = "And if they've scrolled up to re-read an older answer? I don't want to yank them back down.",
+		okayButWhenSomeoneSendsA = "Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top.",
+		iMBuildingAChatFor = "I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around.",
+		messagescrollercontentSetsRoleLogAndAria = '`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.',
+		messagescrolleritemFixesThatWithTurnAnchoring = "MessageScrollerItem fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container.",
+		thatSTheClassicStreamingScroll = "That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent.",
+		youWonTAutoScrollOnly = "You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.",
+		scrollToBottom = "Scroll to bottom",
+	} = $props();
+
 	const DEFAULT_PEEK = 64;
 
-	const script = createChat()
-		.user(
-			"I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around."
-		)
-		.sleep(1000)
-		.assistant(
-			"That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` — the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent."
-		)
-		.user(
-			"Okay, but when someone sends a new message the view still feels jarring — like the whole conversation reloads from the top."
-		)
-		.sleep(1000)
-		.assistant(
-			"MessageScrollerItem fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container."
-		)
-		.user(
-			"And if they've scrolled up to re-read an older answer? I don't want to yank them back down."
-		)
-		.sleep(1000)
-		.assistant(
-			"You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out — their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not."
-		)
-		.user("Last one — does this work with assistive tech?")
-		.sleep(1000)
-		.assistant(
-			'`MessageScrollerContent` sets `role="log"` and `aria-relevant="additions"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it\'s removed from the tab order when you\'re already at the bottom — no ghost focus stops.'
-		);
-	const initialMessages = script.get(2);
-	const transport = script.transport({ delayMs: 35 });
-	const chat = new Chat({ messages: initialMessages, transport });
+	const script = $derived(
+		createChat()
+			.user(iMBuildingAChatFor)
+			.sleep(1000)
+			.assistant(thatSTheClassicStreamingScroll)
+			.user(okayButWhenSomeoneSendsA)
+			.sleep(1000)
+			.assistant(messagescrolleritemFixesThatWithTurnAnchoring)
+			.user(andIfTheyVeScrolledUp)
+			.sleep(1000)
+			.assistant(youWonTAutoScrollOnly)
+			.user(lastOneDoesThisWorkWith)
+			.sleep(1000)
+			.assistant(messagescrollercontentSetsRoleLogAndAria)
+	);
+	const initialMessages = $derived(script.get(2));
+	const transport = $derived(script.transport({ delayMs: 35 }));
+	const chat = $derived(new Chat({ messages: initialMessages, transport }));
 	const nextMessage = $derived(script.next(chat.messages));
 	const isBusy = $derived(chat.status === "submitted" || chat.status === "streaming");
 
@@ -75,8 +89,8 @@
 		<div class="relative flex flex-col gap-4">
 			<Card.Root class="mx-auto h-140 w-full max-w-sm gap-0">
 				<Card.Header class="gap-1 border-b">
-					<Card.Title>Keeping Context Visible</Card.Title>
-					<Card.Description>New turns keep part of the previous reply in view.</Card.Description>
+					<Card.Title>{keepingContextVisible}</Card.Title>
+					<Card.Description>{newTurnsKeepPartOfThe}</Card.Description>
 					<Card.Action>
 						<Tooltip.Root>
 							<Tooltip.Trigger>
@@ -85,7 +99,7 @@
 										{...props}
 										variant="outline"
 										size="icon"
-										aria-label="Reset context example"
+										aria-label={resetContextExample}
 										disabled={isBusy}
 										onclick={reset}
 									>
@@ -94,21 +108,21 @@
 								{/snippet}
 							</Tooltip.Trigger>
 							<Tooltip.Content>
-								<p>Reset</p>
+								<p>{resetText}</p>
 							</Tooltip.Content>
 						</Tooltip.Root>
 					</Card.Action>
 				</Card.Header>
 				<Card.Content class="flex-1 overflow-hidden p-0">
 					<MessageScroller.Root>
-						<MessageScroller.Viewport>
+						<MessageScroller.Viewport aria-label={messagesLabel}>
 							<MessageScroller.Content aria-busy={isBusy} class="p-(--card-spacing)">
 								{#each chat.messages as message (message.id)}
 									<MessageAnimated {message} scrollAnchor={message.role === "user"} />
 								{/each}
 							</MessageScroller.Content>
 						</MessageScroller.Viewport>
-						<MessageScroller.Button />
+						<MessageScroller.Button label={scrollToBottom} />
 					</MessageScroller.Root>
 				</Card.Content>
 				<Card.Footer class="flex-col gap-2">
@@ -123,7 +137,7 @@
 										{getMessageText(nextMessage)}
 									{:else}
 										<span class="text-muted-foreground">
-											No messages queued. Reset the context.
+											{noMessagesQueuedResetTheContext}
 										</span>
 									{/if}
 								</span>
@@ -134,7 +148,7 @@
 										{#snippet child({ props })}
 											<InputGroup.Button
 												{...props}
-												aria-label="Add files"
+												aria-label={addFiles}
 												type="button"
 												size="icon-sm"
 												variant="outline"
@@ -146,20 +160,20 @@
 									<DropdownMenu.Content align="start" side="top" class="w-44">
 										<DropdownMenu.Item>
 											<PaperclipIcon />
-											Add Photos & Files
+											{addPhotosFiles}
 										</DropdownMenu.Item>
 										<DropdownMenu.Separator />
 										<DropdownMenu.Item>
 											<ImageIcon />
-											Create Image
+											{createImage}
 										</DropdownMenu.Item>
 										<DropdownMenu.Item>
 											<TelescopeIcon />
-											Deep Research
+											{deepResearch}
 										</DropdownMenu.Item>
 										<DropdownMenu.Item>
 											<GlobeIcon />
-											Web Search
+											{webSearch}
 										</DropdownMenu.Item>
 									</DropdownMenu.Content>
 								</DropdownMenu.Root>
@@ -167,7 +181,7 @@
 									<span class="text-xs text-muted-foreground tabular-nums">{peek}px</span>
 									<Slider
 										type="single"
-										aria-label="Previous context peek"
+										aria-label={previousContextPeek}
 										bind:value={peek}
 										min={64}
 										max={128}
@@ -176,7 +190,7 @@
 									/>
 								</div>
 								<InputGroup.Button
-									aria-label="Send"
+									aria-label={send}
 									type="submit"
 									variant="default"
 									size="icon-sm"
@@ -191,7 +205,7 @@
 				</Card.Footer>
 			</Card.Root>
 			<div class="px-0.5 text-center text-xs text-muted-foreground">
-				Adjust the slider and send. Observe the previous message peak
+				{adjustTheSliderAndSendObserve}
 			</div>
 		</div>
 	</MessageScroller.Provider>

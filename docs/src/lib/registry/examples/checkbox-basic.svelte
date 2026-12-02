@@ -1,11 +1,16 @@
 <script lang="ts">
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Checkbox } from "$lib/registry/ui/checkbox/index.js";
+
+	const defaultCopy = {
+		acceptTermsAndConditions: "Accept terms and conditions",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
 <Field.Group class="mx-auto w-56">
 	<Field.Field orientation="horizontal">
 		<Checkbox id="terms-checkbox-basic" name="terms-checkbox-basic" />
-		<Field.Label for="terms-checkbox-basic">Accept terms and conditions</Field.Label>
+		<Field.Label for="terms-checkbox-basic">{copy.acceptTermsAndConditions}</Field.Label>
 	</Field.Field>
 </Field.Group>

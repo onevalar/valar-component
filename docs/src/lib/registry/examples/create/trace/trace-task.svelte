@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -48,30 +49,32 @@
 	<Trace.Collapsible class="max-w-md" open>
 		<Trace.CollapsibleTrigger>
 			<Trace.Line>
-				<Trace.Title>Found the project files</Trace.Title>
+				<Trace.Title>{previewCopy("Found the project files", "已找到项目文件")}</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
 		<Trace.CollapsibleContent>
 			<Trace.Root>
 				<Trace.Line>
 					<Trace.Icon>{@render searchGlyph()}</Trace.Icon>
-					<Trace.Title>Searched for app/page.tsx</Trace.Title>
+					<Trace.Title
+						>{previewCopy("Searched for app/page.tsx", "已搜索 app/page.tsx")}</Trace.Title
+					>
 				</Trace.Line>
 				<a href="#task">
 					<Trace.Line>
 						<Trace.Icon>{@render fileGlyph()}</Trace.Icon>
-						<Trace.Title>Read app/page.tsx</Trace.Title>
+						<Trace.Title>{previewCopy("Read app/page.tsx", "已读取 app/page.tsx")}</Trace.Title>
 						<Trace.Icon>{@render chevronRightGlyph()}</Trace.Icon>
 					</Trace.Line>
 				</a>
 				<Trace.Line>
 					<Trace.Icon>{@render fileSearchGlyph()}</Trace.Icon>
-					<Trace.Title>Scanned 52 files</Trace.Title>
+					<Trace.Title>{previewCopy("Scanned 52 files", "已扫描 52 个文件")}</Trace.Title>
 				</Trace.Line>
 				<a href="#task">
 					<Trace.Line>
 						<Trace.Icon>{@render fileGlyph()}</Trace.Icon>
-						<Trace.Title>Read app/layout.tsx</Trace.Title>
+						<Trace.Title>{previewCopy("Read app/layout.tsx", "已读取 app/layout.tsx")}</Trace.Title>
 						<Trace.Icon>{@render chevronRightGlyph()}</Trace.Icon>
 					</Trace.Line>
 				</a>

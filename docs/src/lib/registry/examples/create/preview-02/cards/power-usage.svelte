@@ -3,6 +3,7 @@
 	import { BarChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Progress } from "$lib/registry/ui/progress/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 
@@ -18,14 +19,19 @@
 	];
 
 	const chartConfig = {
-		usage: { label: "Usage (kW)", color: "var(--chart-2)" },
+		usage: {
+			get label() {
+				return previewCopy("Usage (kW)", "用电功率（kW）");
+			},
+			color: "var(--chart-2)",
+		},
 	} satisfies Chart.ChartConfig;
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Power Usage</Card.Title>
-		<Card.Description>Whole Home</Card.Description>
+		<Card.Title>{previewCopy("Power Usage", "用电情况")}</Card.Title>
+		<Card.Description>{previewCopy("Whole Home", "全屋")}</Card.Description>
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">
 		<Chart.Container config={chartConfig} class="h-[140px] w-full">
@@ -44,7 +50,12 @@
 				]}
 				props={{
 					bars: { rounded: "top" },
-					xAxis: { tickLength: 0, class: "text-xs" },
+					xAxis: {
+						tickLength: 0,
+						class: "text-xs",
+						format: (d: string) =>
+							previewCopy(d, `${(parseInt(d) % 12) + (d.endsWith("p") ? 12 : 0)}时`),
+					},
 				}}
 			>
 				{#snippet tooltip()}
@@ -55,17 +66,19 @@
 		<Separator />
 		<div class="grid grid-cols-2 gap-4">
 			<div class="flex flex-col gap-0.5">
-				<span class="text-sm text-muted-foreground">Currently Using</span>
+				<span class="text-sm text-muted-foreground"
+					>{previewCopy("Currently Using", "当前用电功率")}</span
+				>
 				<span class="text-lg font-semibold tabular-nums">3.4 kW</span>
 			</div>
 			<div class="flex flex-col gap-0.5">
-				<span class="text-sm text-muted-foreground">Solar Gen</span>
+				<span class="text-sm text-muted-foreground">{previewCopy("Solar Gen", "太阳能发电")}</span>
 				<span class="text-lg font-semibold text-chart-1 tabular-nums">+1.2 kW</span>
 			</div>
 		</div>
 	</Card.Content>
 	<Card.Footer class="flex-col items-start gap-1">
-		<span class="text-sm text-muted-foreground">Battery Level</span>
+		<span class="text-sm text-muted-foreground">{previewCopy("Battery Level", "电池电量")}</span>
 		<div class="flex w-full items-center gap-2">
 			<Progress value={85} class="flex-1" />
 			<span class="text-sm font-medium tabular-nums">85%</span>

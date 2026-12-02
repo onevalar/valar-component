@@ -2,13 +2,14 @@
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	let value = $state("newest");
 </script>
 
 <Example title="Sort">
 	<ToggleGroup.Root type="single" bind:value variant="outline" size="sm">
-		<ToggleGroup.Item value="newest" aria-label="Newest">
+		<ToggleGroup.Item value="newest" aria-label={previewCopy("Newest", "最新")}>
 			<IconPlaceholder
 				lucide="ArrowDownIcon"
 				tabler="IconArrowDown"
@@ -16,9 +17,9 @@
 				phosphor="ArrowDownIcon"
 				remixicon="RiArrowDownLine"
 			/>
-			Newest
+			{previewCopy("Newest", "最新")}
 		</ToggleGroup.Item>
-		<ToggleGroup.Item value="oldest" aria-label="Oldest">
+		<ToggleGroup.Item value="oldest" aria-label={previewCopy("Oldest", "最早")}>
 			<IconPlaceholder
 				lucide="ArrowUpIcon"
 				tabler="IconArrowUp"
@@ -26,9 +27,9 @@
 				phosphor="ArrowUpIcon"
 				remixicon="RiArrowUpLine"
 			/>
-			Oldest
+			{previewCopy("Oldest", "最早")}
 		</ToggleGroup.Item>
-		<ToggleGroup.Item value="popular" aria-label="Popular">
+		<ToggleGroup.Item value="popular" aria-label={previewCopy("Popular", "热门")}>
 			<IconPlaceholder
 				lucide="TrendingUpIcon"
 				tabler="IconTrendingUp"
@@ -36,7 +37,7 @@
 				phosphor="TrendUpIcon"
 				remixicon="RiLineChartLine"
 			/>
-			Popular
+			{previewCopy("Popular", "热门")}
 		</ToggleGroup.Item>
 	</ToggleGroup.Root>
 </Example>

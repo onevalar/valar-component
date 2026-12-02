@@ -2,6 +2,37 @@
 	import { toast } from "svelte-sonner";
 	import * as Questionnaire from "$lib/registry/ui/questionnaire/index.js";
 
+	let {
+		ofText = "of",
+		next = "Next",
+		none = "None",
+		patchOnly = "Patch only",
+		checkpoint = "Checkpoint",
+		smallPatch = "Small patch",
+		finishPlan = "Finish plan",
+		singleCommit = "Single commit",
+		packageSuite = "Package suite",
+		targetedTests = "Targeted tests",
+		fullWorkspace = "Full workspace",
+		logicalCommits = "Logical commits",
+		committedLocally = "Committed locally",
+		featureSizedChange = "Feature-sized change",
+		crossPackageChange = "Cross-package change",
+		squashBeforeReview = "Squash before review",
+		pushAReviewBranch = "Push a review branch",
+		whichTestsShouldRun = "Which tests should run?",
+		howLargeIsTheChange = "How large is the change?",
+		pullRequestPlanReady = "Pull request plan ready",
+		howShouldCommitsBeOrganized = "How should commits be organized?",
+		howShouldTheWorkBeDelivered = "How should the work be delivered?",
+		scope0Commits1Tests2 = "Scope: {0} · Commits: {1} · Tests: {2} · Delivery: {3}",
+		previousLabel = "Previous",
+		progressLabel = "Questionnaire progress",
+		progressFormat = "Question {current} of {total}",
+		requiredError = "Choose an answer to continue.",
+		optionalError = "Choose an answer or skip this question.",
+	} = $props();
+
 	const items = [
 		{ name: "scope", required: true },
 		{ name: "strategy", required: true },
@@ -9,16 +40,52 @@
 		{ name: "delivery", required: true },
 	] as const;
 
+	const answerLabels: Record<string, string> = $derived({
+		small: smallPatch,
+		medium: featureSizedChange,
+		large: crossPackageChange,
+		single: singleCommit,
+		logical: logicalCommits,
+		squash: squashBeforeReview,
+		targeted: targetedTests,
+		package: packageSuite,
+		workspace: fullWorkspace,
+		patch: patchOnly,
+		commit: committedLocally,
+		branch: pushAReviewBranch,
+	});
+
+	function answerLabel(value: unknown) {
+		const text = String(value);
+		return Object.hasOwn(answerLabels, text) ? answerLabels[text] : text;
+	}
+
 	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		const formData = new FormData(event.currentTarget as HTMLFormElement);
-		toast("Pull request plan ready", {
-			description: `Scope: ${formData.get("scope") ?? "None"} · Commits: ${formData.get("strategy") ?? "None"} · Tests: ${formData.get("tests") ?? "None"} · Delivery: ${formData.get("delivery") ?? "None"}`,
+		toast(pullRequestPlanReady, {
+			description: scope0Commits1Tests2
+				.replace("{0}", () => answerLabel(formData.get("scope") ?? none))
+				.replace("{1}", () => answerLabel(formData.get("strategy") ?? none))
+				.replace("{2}", () => answerLabel(formData.get("tests") ?? none))
+				.replace("{3}", () => answerLabel(formData.get("delivery") ?? none)),
 		});
 	}
 </script>
 
-<Questionnaire.Root class="mx-auto max-w-md" defaultItem="scope" {items} onSubmit={handleSubmit}>
+<Questionnaire.Root
+	messages={{
+		progressLabel,
+		requiredError,
+		optionalError,
+		progress: (current, total) =>
+			progressFormat.replace("{current}", String(current)).replace("{total}", String(total)),
+	}}
+	class="mx-auto max-w-md"
+	defaultItem="scope"
+	{items}
+	onSubmit={handleSubmit}
+>
 	<Questionnaire.Progress class="w-full">
 		{#snippet child({ props, current, total })}
 			<div {...props}>
@@ -31,54 +98,54 @@
 						></span>
 					{/each}
 				</div>
-				<span>Checkpoint {current} of {total}</span>
+				<span>{checkpoint} {current} {ofText} {total}</span>
 			</div>
 		{/snippet}
 	</Questionnaire.Progress>
 
 	<Questionnaire.Item name="scope" required>
-		<Questionnaire.Title>How large is the change?</Questionnaire.Title>
+		<Questionnaire.Title>{howLargeIsTheChange}</Questionnaire.Title>
 		<Questionnaire.Choices>
-			<Questionnaire.Choice value="small">Small patch</Questionnaire.Choice>
-			<Questionnaire.Choice value="medium">Feature-sized change</Questionnaire.Choice>
-			<Questionnaire.Choice value="large">Cross-package change</Questionnaire.Choice>
+			<Questionnaire.Choice value="small">{smallPatch}</Questionnaire.Choice>
+			<Questionnaire.Choice value="medium">{featureSizedChange}</Questionnaire.Choice>
+			<Questionnaire.Choice value="large">{crossPackageChange}</Questionnaire.Choice>
 		</Questionnaire.Choices>
 		<Questionnaire.Error />
 	</Questionnaire.Item>
 
 	<Questionnaire.Item name="strategy" required>
-		<Questionnaire.Title>How should commits be organized?</Questionnaire.Title>
+		<Questionnaire.Title>{howShouldCommitsBeOrganized}</Questionnaire.Title>
 		<Questionnaire.Choices>
-			<Questionnaire.Choice value="single">Single commit</Questionnaire.Choice>
-			<Questionnaire.Choice value="logical">Logical commits</Questionnaire.Choice>
-			<Questionnaire.Choice value="squash">Squash before review</Questionnaire.Choice>
+			<Questionnaire.Choice value="single">{singleCommit}</Questionnaire.Choice>
+			<Questionnaire.Choice value="logical">{logicalCommits}</Questionnaire.Choice>
+			<Questionnaire.Choice value="squash">{squashBeforeReview}</Questionnaire.Choice>
 		</Questionnaire.Choices>
 		<Questionnaire.Error />
 	</Questionnaire.Item>
 
 	<Questionnaire.Item name="tests" required>
-		<Questionnaire.Title>Which tests should run?</Questionnaire.Title>
+		<Questionnaire.Title>{whichTestsShouldRun}</Questionnaire.Title>
 		<Questionnaire.Choices>
-			<Questionnaire.Choice value="targeted">Targeted tests</Questionnaire.Choice>
-			<Questionnaire.Choice value="package">Package suite</Questionnaire.Choice>
-			<Questionnaire.Choice value="workspace">Full workspace</Questionnaire.Choice>
+			<Questionnaire.Choice value="targeted">{targetedTests}</Questionnaire.Choice>
+			<Questionnaire.Choice value="package">{packageSuite}</Questionnaire.Choice>
+			<Questionnaire.Choice value="workspace">{fullWorkspace}</Questionnaire.Choice>
 		</Questionnaire.Choices>
 		<Questionnaire.Error />
 	</Questionnaire.Item>
 
 	<Questionnaire.Item name="delivery" required>
-		<Questionnaire.Title>How should the work be delivered?</Questionnaire.Title>
+		<Questionnaire.Title>{howShouldTheWorkBeDelivered}</Questionnaire.Title>
 		<Questionnaire.Choices>
-			<Questionnaire.Choice value="patch">Patch only</Questionnaire.Choice>
-			<Questionnaire.Choice value="commit">Committed locally</Questionnaire.Choice>
-			<Questionnaire.Choice value="branch">Push a review branch</Questionnaire.Choice>
+			<Questionnaire.Choice value="patch">{patchOnly}</Questionnaire.Choice>
+			<Questionnaire.Choice value="commit">{committedLocally}</Questionnaire.Choice>
+			<Questionnaire.Choice value="branch">{pushAReviewBranch}</Questionnaire.Choice>
 		</Questionnaire.Choices>
 		<Questionnaire.Error />
 	</Questionnaire.Item>
 
 	<Questionnaire.Actions>
-		<Questionnaire.Previous />
-		<Questionnaire.Next>Next</Questionnaire.Next>
-		<Questionnaire.Submit>Finish plan</Questionnaire.Submit>
+		<Questionnaire.Previous>{previousLabel}</Questionnaire.Previous>
+		<Questionnaire.Next>{next}</Questionnaire.Next>
+		<Questionnaire.Submit>{finishPlan}</Questionnaire.Submit>
 	</Questionnaire.Actions>
 </Questionnaire.Root>

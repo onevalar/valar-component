@@ -8,6 +8,8 @@
 		ref = $bindable(null),
 		class: className,
 		children,
+		child: renderChild,
+		"aria-label": label,
 		variant = "ghost",
 		...restProps
 	}: CalendarPrimitive.NextButtonProps & {
@@ -37,9 +39,12 @@
 	)}
 	{...restProps}
 >
-	{#if children}
-		{@render children?.()}
-	{:else}
-		{@render Fallback()}
-	{/if}
+	{#snippet child({ props })}
+		{@const buttonProps = label ? { ...props, "aria-label": label } : props}
+		{#if renderChild}
+			{@render renderChild({ props: buttonProps })}
+		{:else}
+			<button {...buttonProps}>{@render (children ?? Fallback)()}</button>
+		{/if}
+	{/snippet}
 </CalendarPrimitive.NextButton>

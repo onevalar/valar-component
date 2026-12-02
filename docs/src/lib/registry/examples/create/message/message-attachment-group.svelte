@@ -3,6 +3,7 @@
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -15,7 +16,7 @@
 						<Attachment.Media variant="image">
 							<img
 								src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
-								alt="Workspace"
+								alt={previewCopy("Workspace", "工作区")}
 							/>
 						</Attachment.Media>
 					</Attachment.Root>
@@ -23,7 +24,7 @@
 						<Attachment.Media variant="image">
 							<img
 								src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
-								alt="Desk"
+								alt={previewCopy("Desk", "书桌")}
 							/>
 						</Attachment.Media>
 					</Attachment.Root>
@@ -31,20 +32,30 @@
 						<Attachment.Media variant="image">
 							<img
 								src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
-								alt="Office"
+								alt={previewCopy("Office", "办公室")}
 							/>
 						</Attachment.Media>
 					</Attachment.Root>
 				</Attachment.Group>
 				<Bubble.Root>
-					<Bubble.Content>Here are the brand photos. Can you add them to the deck?</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"Here are the brand photos. Can you add them to the deck?",
+							"这些是品牌照片。能把它们加到演示文稿里吗？"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 			</Message.Content>
 		</Message.Root>
 		<Message.Root>
 			<Message.Content>
 				<Bubble.Root variant="muted">
-					<Bubble.Content>Done. Here's the draft deck and the exported assets.</Bubble.Content>
+					<Bubble.Content
+						>{previewCopy(
+							"Done. Here's the draft deck and the exported assets.",
+							"完成了。这是演示文稿草案和导出的素材。"
+						)}</Bubble.Content
+					>
 				</Bubble.Root>
 				<Attachment.Group class="w-full">
 					<Attachment.Root class="w-64">
@@ -64,8 +75,8 @@
 						<Attachment.Actions>
 							<Attachment.Action
 								type="button"
-								title="Download"
-								aria-label="Download brand-deck.pdf"
+								title={previewCopy("Download", "下载")}
+								aria-label={previewCopy("Download brand-deck.pdf", "下载 brand-deck.pdf")}
 								size="icon-sm"
 								variant="secondary"
 							>
@@ -96,8 +107,8 @@
 						<Attachment.Actions>
 							<Attachment.Action
 								type="button"
-								title="Download"
-								aria-label="Download brand-deck.key"
+								title={previewCopy("Download", "下载")}
+								aria-label={previewCopy("Download brand-deck.key", "下载 brand-deck.key")}
 								size="icon-sm"
 								variant="secondary"
 							>
@@ -128,8 +139,8 @@
 						<Attachment.Actions>
 							<Attachment.Action
 								type="button"
-								title="Download"
-								aria-label="Download brand-assets.zip"
+								title={previewCopy("Download", "下载")}
+								aria-label={previewCopy("Download brand-assets.zip", "下载 brand-assets.zip")}
 								size="icon-sm"
 								variant="secondary"
 							>

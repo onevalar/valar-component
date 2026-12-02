@@ -1,46 +1,82 @@
 <script lang="ts">
 	import { Combobox } from "$lib/registry/ui/combobox/index.js";
 
-	const countries = [
-		{ code: "", value: "", continent: "", label: "Select country" },
-		{ code: "ar", value: "argentina", label: "Argentina", continent: "South America" },
-		{ code: "au", value: "australia", label: "Australia", continent: "Oceania" },
-		{ code: "br", value: "brazil", label: "Brazil", continent: "South America" },
-		{ code: "ca", value: "canada", label: "Canada", continent: "North America" },
-		{ code: "cn", value: "china", label: "China", continent: "Asia" },
-		{ code: "co", value: "colombia", label: "Colombia", continent: "South America" },
-		{ code: "eg", value: "egypt", label: "Egypt", continent: "Africa" },
-		{ code: "fr", value: "france", label: "France", continent: "Europe" },
-		{ code: "de", value: "germany", label: "Germany", continent: "Europe" },
-		{ code: "it", value: "italy", label: "Italy", continent: "Europe" },
-		{ code: "jp", value: "japan", label: "Japan", continent: "Asia" },
-		{ code: "ke", value: "kenya", label: "Kenya", continent: "Africa" },
-		{ code: "mx", value: "mexico", label: "Mexico", continent: "North America" },
-		{ code: "nz", value: "new-zealand", label: "New Zealand", continent: "Oceania" },
-		{ code: "ng", value: "nigeria", label: "Nigeria", continent: "Africa" },
-		{ code: "za", value: "south-africa", label: "South Africa", continent: "Africa" },
-		{ code: "kr", value: "south-korea", label: "South Korea", continent: "Asia" },
-		{ code: "gb", value: "united-kingdom", label: "United Kingdom", continent: "Europe" },
-		{ code: "us", value: "united-states", label: "United States", continent: "North America" },
-	];
+	const defaultCopy = {
+		chooseACountry: "Choose a country",
+		findACountry: "Find a country…",
+		noMatchingCountries: "No matching countries.",
+		setCountry: "+ Set country",
+		selectCountry: "Select country",
+		argentina: "Argentina",
+		southAmerica: "South America",
+		australia: "Australia",
+		oceania: "Oceania",
+		brazil: "Brazil",
+		canada: "Canada",
+		northAmerica: "North America",
+		china: "China",
+		asia: "Asia",
+		colombia: "Colombia",
+		egypt: "Egypt",
+		africa: "Africa",
+		france: "France",
+		europe: "Europe",
+		germany: "Germany",
+		italy: "Italy",
+		japan: "Japan",
+		kenya: "Kenya",
+		mexico: "Mexico",
+		newZealand: "New Zealand",
+		nigeria: "Nigeria",
+		southAfrica: "South Africa",
+		southKorea: "South Korea",
+		unitedKingdom: "United Kingdom",
+		unitedStates: "United States",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 
-	const options = countries
-		.filter((country) => country.code !== "")
-		.map((country) => ({ id: country.value, label: country.label, keywords: [country.code] }));
+	const countries = $derived([
+		{ code: "", value: "", continent: "", label: copy.selectCountry },
+		{ code: "ar", value: "argentina", label: copy.argentina, continent: copy.southAmerica },
+		{ code: "au", value: "australia", label: copy.australia, continent: copy.oceania },
+		{ code: "br", value: "brazil", label: copy.brazil, continent: copy.southAmerica },
+		{ code: "ca", value: "canada", label: copy.canada, continent: copy.northAmerica },
+		{ code: "cn", value: "china", label: copy.china, continent: copy.asia },
+		{ code: "co", value: "colombia", label: copy.colombia, continent: copy.southAmerica },
+		{ code: "eg", value: "egypt", label: copy.egypt, continent: copy.africa },
+		{ code: "fr", value: "france", label: copy.france, continent: copy.europe },
+		{ code: "de", value: "germany", label: copy.germany, continent: copy.europe },
+		{ code: "it", value: "italy", label: copy.italy, continent: copy.europe },
+		{ code: "jp", value: "japan", label: copy.japan, continent: copy.asia },
+		{ code: "ke", value: "kenya", label: copy.kenya, continent: copy.africa },
+		{ code: "mx", value: "mexico", label: copy.mexico, continent: copy.northAmerica },
+		{ code: "nz", value: "new-zealand", label: copy.newZealand, continent: copy.oceania },
+		{ code: "ng", value: "nigeria", label: copy.nigeria, continent: copy.africa },
+		{ code: "za", value: "south-africa", label: copy.southAfrica, continent: copy.africa },
+		{ code: "kr", value: "south-korea", label: copy.southKorea, continent: copy.asia },
+		{ code: "gb", value: "united-kingdom", label: copy.unitedKingdom, continent: copy.europe },
+		{ code: "us", value: "united-states", label: copy.unitedStates, continent: copy.northAmerica },
+	]);
+
+	const options = $derived(
+		countries
+			.filter((country) => country.code !== "")
+			.map((country) => ({ id: country.value, label: country.label, keywords: [country.code] }))
+	);
 	let value = $state<readonly string[]>([]);
 	const country = $derived(countries.find((country) => country.value === value[0]));
 </script>
 
 <Combobox
-	label="Choose a country"
-	placeholder="Find a country…"
-	empty="No matching countries."
+	label={copy.chooseACountry}
+	placeholder={copy.findACountry}
+	empty={copy.noMatchingCountries}
 	{options}
 	bind:value
 	side="right"
 	contentClass="w-64"
 >
 	{#snippet children()}
-		<span>{country?.label ?? "+ Set country"}</span>
+		<span>{country?.label ?? copy.setCountry}</span>
 	{/snippet}
 </Combobox>

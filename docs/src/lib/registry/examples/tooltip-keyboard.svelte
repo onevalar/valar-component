@@ -1,19 +1,25 @@
 <script lang="ts">
 	import SaveIcon from "@lucide/svelte/icons/save";
-	import { Button } from "$lib/registry/ui/button/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
+
+	let {
+		saveChanges = "Save changes",
+		noChangesSaved = "No changes saved",
+		savedCount = "Saved {count}",
+	} = $props();
 
 	let saved = $state(0);
 </script>
 
 <div class="flex items-center gap-3">
-	<Tooltip.Hint label="Save changes" keys={["⇧", "S"]} side="top">
+	<Tooltip.Hint label={saveChanges} keys={["⇧", "S"]} side="top">
 		{#snippet trigger({ props })}
 			<Button
 				{...props}
 				variant="outline"
 				size="icon-sm"
-				aria-label="Save changes"
+				aria-label={saveChanges}
 				aria-keyshortcuts="Shift+S"
 				onclick={() => (saved += 1)}
 				onkeydown={(event) => {
@@ -28,6 +34,6 @@
 		{/snippet}
 	</Tooltip.Hint>
 	<p class="text-sm text-muted-foreground" aria-live="polite">
-		{saved ? `Saved ${saved}` : "No changes saved"}
+		{saved ? savedCount.replace("{count}", () => String(saved)) : noChangesSaved}
 	</p>
 </div>

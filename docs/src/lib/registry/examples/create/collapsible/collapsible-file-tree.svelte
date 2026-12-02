@@ -4,6 +4,7 @@
 	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 
 	type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] };
@@ -70,8 +71,8 @@
 		<Card.Header>
 			<Tabs.Root value="explorer">
 				<Tabs.List class="w-full">
-					<Tabs.Trigger value="explorer">Explorer</Tabs.Trigger>
-					<Tabs.Trigger value="settings">Outline</Tabs.Trigger>
+					<Tabs.Trigger value="explorer">{previewCopy("Explorer", "资源管理器")}</Tabs.Trigger>
+					<Tabs.Trigger value="settings">{previewCopy("Outline", "描边")}</Tabs.Trigger>
 				</Tabs.List>
 			</Tabs.Root>
 		</Card.Header>

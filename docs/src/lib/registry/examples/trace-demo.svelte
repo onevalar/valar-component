@@ -14,6 +14,23 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 
+	let {
+		thinking = "Thinking",
+		thoughtFor5s = "Thought for 5s",
+		failedToRun = "Failed to run",
+		ran = "Ran",
+		runningLabel = "Running",
+		using = "Using",
+		used = "Used",
+		sourcesLabel = "sources",
+		opensInANewTab = "(opens in a new tab)",
+		replay = "Replay",
+		whyDoesPnpmInstallFail = "Why does pnpm install fail in CI?",
+		ciInstallsWithAFrozen = "CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree. I should check what the last commit changed, then reproduce the install.",
+		continuousIntegrationPnpmIo = "Continuous Integration | pnpm.io",
+		theLastCommitBumpedA = "The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the lockfile.",
+	} = $props();
+
 	type ChatMessage = UIMessage<
 		unknown,
 		UIDataTypes,
@@ -30,12 +47,9 @@
 	type SourcePart = Extract<Part, { type: "source-url" }>;
 
 	const script = createChat<ChatMessage>()
-		.user("Why does pnpm install fail in CI?")
+		.user(untrack(() => whyDoesPnpmInstallFail))
 		.assistant(({ writer }) => {
-			writer.reasoning(
-				"CI installs with a frozen lockfile, so the install stops when package.json and pnpm-lock.yaml disagree. I should check what the last commit changed, then reproduce the install.",
-				{ delayMs: 40 }
-			);
+			writer.reasoning(ciInstallsWithAFrozen, { delayMs: 40 });
 			writer
 				.tool("runCommand", { input: { command: "pnpm --version" } })
 				.sleep(700)
@@ -64,12 +78,10 @@
 			});
 			writer.sourceUrl({
 				url: "https://pnpm.io/continuous-integration",
-				title: "Continuous Integration | pnpm.io",
+				title: continuousIntegrationPnpmIo,
 			});
 			writer.sleep(1000);
-			writer.text(
-				"The last commit bumped a version in package.json without updating pnpm-lock.yaml, so the frozen install fails. Run pnpm install locally and commit the lockfile."
-			);
+			writer.text(theLastCommitBumpedA);
 		});
 
 	const transcript = script.get();
@@ -92,7 +104,7 @@
 				<CircleCheckIcon />
 			{/if}
 		</Trace.Icon>
-		<Trace.Title>{running ? "Thinking" : "Thought for 5s"}</Trace.Title>
+		<Trace.Title>{running ? thinking : thoughtFor5s}</Trace.Title>
 	</Trace.Line>
 {/snippet}
 
@@ -127,7 +139,7 @@
 						{/if}
 					</Trace.Icon>
 					<Trace.Title>
-						{failed ? "Failed to run" : "Ran"}
+						{failed ? failedToRun : ran}
 						{command}
 					</Trace.Title>
 				</Trace.Line>
@@ -154,7 +166,7 @@
 				{/if}
 			</Trace.Icon>
 			<Trace.Title>
-				{streaming ? "Running" : "Failed to run"}
+				{streaming ? runningLabel : failedToRun}
 				{command}
 			</Trace.Title>
 		</Trace.Line>
@@ -173,8 +185,9 @@
 					{/if}
 				</Trace.Icon>
 				<Trace.Title>
-					{running ? "Using" : "Used"}
-					{sources.length} sources
+					{running ? using : used}
+					{sources.length}
+					{sourcesLabel}
 				</Trace.Title>
 			</Trace.Line>
 		</Trace.CollapsibleTrigger>
@@ -188,7 +201,7 @@
 							</Trace.Icon>
 							<Trace.Title>
 								{source.title ?? new URL(source.url).hostname}
-								<span class="sr-only"> (opens in a new tab)</span>
+								<span class="sr-only"> {opensInANewTab}</span>
 							</Trace.Title>
 							<Trace.Icon>
 								<ArrowUpRightIcon />
@@ -261,7 +274,7 @@
 				void chat.sendMessage(question);
 			}}
 		>
-			Replay
+			{replay}
 		</Button>
 	{/if}
 </div>

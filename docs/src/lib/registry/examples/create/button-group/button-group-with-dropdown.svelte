@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { ButtonGroup } from "$lib/registry/ui/button-group/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -9,11 +10,16 @@
 <Example title="With Dropdown">
 	<div class="flex flex-col gap-4">
 		<ButtonGroup>
-			<Button variant="outline">Update</Button>
+			<Button variant="outline">{previewCopy("Update", "更新")}</Button>
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger>
 					{#snippet child({ props })}
-						<Button variant="outline" size="icon" {...props}>
+						<Button
+							aria-label={previewCopy("More options", "更多选项")}
+							variant="outline"
+							size="icon"
+							{...props}
+						>
 							<IconPlaceholder
 								lucide="ChevronDownIcon"
 								tabler="IconChevronDown"
@@ -25,17 +31,24 @@
 					{/snippet}
 				</DropdownMenu.Trigger>
 				<DropdownMenu.Content align="end">
-					<DropdownMenu.Item>Disable</DropdownMenu.Item>
-					<DropdownMenu.Item variant="destructive">Uninstall</DropdownMenu.Item>
+					<DropdownMenu.Item>{previewCopy("Disable", "停用")}</DropdownMenu.Item>
+					<DropdownMenu.Item variant="destructive"
+						>{previewCopy("Uninstall", "卸载")}</DropdownMenu.Item
+					>
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>
 		</ButtonGroup>
 		<ButtonGroup>
-			<Button variant="outline">Follow</Button>
+			<Button variant="outline">{previewCopy("Follow", "关注")}</Button>
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger>
 					{#snippet child({ props })}
-						<Button variant="outline" size="icon" {...props}>
+						<Button
+							aria-label={previewCopy("More options", "更多选项")}
+							variant="outline"
+							size="icon"
+							{...props}
+						>
 							<IconPlaceholder
 								lucide="ChevronDownIcon"
 								tabler="IconChevronDown"
@@ -56,7 +69,7 @@
 								phosphor="SpeakerSlashIcon"
 								remixicon="RiVolumeMuteLine"
 							/>
-							Mute Conversation
+							{previewCopy("Mute Conversation", "将对话静音")}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<IconPlaceholder
@@ -66,7 +79,7 @@
 								phosphor="CheckIcon"
 								remixicon="RiCheckLine"
 							/>
-							Mark as Read
+							{previewCopy("Mark as Read", "标为已读")}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<IconPlaceholder
@@ -76,7 +89,7 @@
 								phosphor="WarningIcon"
 								remixicon="RiErrorWarningLine"
 							/>
-							Report Conversation
+							{previewCopy("Report Conversation", "举报对话")}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<IconPlaceholder
@@ -86,7 +99,7 @@
 								phosphor="UserMinusIcon"
 								remixicon="RiUserUnfollowLine"
 							/>
-							Block User
+							{previewCopy("Block User", "屏蔽用户")}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<IconPlaceholder
@@ -96,7 +109,7 @@
 								phosphor="ShareIcon"
 								remixicon="RiShareLine"
 							/>
-							Share Conversation
+							{previewCopy("Share Conversation", "分享对话")}
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<IconPlaceholder
@@ -106,7 +119,7 @@
 								phosphor="CopyIcon"
 								remixicon="RiFileCopyLine"
 							/>
-							Copy Conversation
+							{previewCopy("Copy Conversation", "复制对话")}
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 					<DropdownMenu.Separator />
@@ -119,7 +132,7 @@
 								phosphor="TrashIcon"
 								remixicon="RiDeleteBinLine"
 							/>
-							Delete Conversation
+							{previewCopy("Delete Conversation", "删除对话")}
 						</DropdownMenu.Item>
 					</DropdownMenu.Group>
 				</DropdownMenu.Content>

@@ -4,6 +4,7 @@
 	import { AreaChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { monthTick, previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 
 	const areaChartData = [
@@ -17,7 +18,9 @@
 
 	const areaChartConfig = {
 		desktop: {
-			label: "Desktop",
+			get label() {
+				return previewCopy("Desktop", "桌面端");
+			},
 			color: "var(--chart-1)",
 		},
 	} satisfies Chart.ChartConfig;
@@ -33,11 +36,11 @@
 
 <Card.Root class="pb-0">
 	<Card.Header>
-		<Card.Title>Visitors</Card.Title>
-		<Card.Description>Last 6 months</Card.Description>
+		<Card.Title>{previewCopy("Visitors", "访客")}</Card.Title>
+		<Card.Description>{previewCopy("Last 6 months", "过去 6 个月")}</Card.Description>
 		<Card.Action>
 			<Badge variant={trendPercent >= 0 ? "secondary" : "destructive"}>
-				{trendPrefix}{trendPercent}% vs last month
+				{trendPrefix}{trendPercent}{previewCopy("% vs last month", "%，与上月相比")}
 			</Badge>
 		</Card.Action>
 	</Card.Header>
@@ -51,7 +54,7 @@
 				series={[
 					{
 						key: "desktop",
-						label: "Desktop",
+						label: previewCopy("Desktop", "桌面端"),
 						color: areaChartConfig.desktop.color,
 					},
 				]}
@@ -62,7 +65,7 @@
 						motion: "tween",
 					},
 					xAxis: {
-						format: (d: string) => d.slice(0, 3),
+						format: (d: string) => monthTick(d),
 						tickLength: 0,
 					},
 				}}

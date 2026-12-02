@@ -2,6 +2,8 @@
 	import { CalendarDate, type DateValue } from "@internationalized/date";
 	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	let value = $state<CalendarDate[]>([
 		new CalendarDate(2025, 6, 12),
 		new CalendarDate(2025, 7, 24),
@@ -11,6 +13,7 @@
 </script>
 
 <Calendar
+	locale={chinese ? "zh-CN" : "en-US"}
 	type="multiple"
 	bind:value
 	bind:placeholder

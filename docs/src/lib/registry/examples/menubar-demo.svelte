@@ -1,6 +1,39 @@
 <script lang="ts">
 	import * as Menubar from "$lib/registry/ui/menubar/index.js";
 
+	let {
+		cut = "Cut",
+		file = "File",
+		edit = "Edit",
+		find = "Find",
+		copy = "Copy",
+		view = "View",
+		share = "Share",
+		notes = "Notes",
+		paste = "Paste",
+		find2 = "Find...",
+		edit2 = "Edit...",
+		messages = "Messages",
+		profiles = "Profiles",
+		findNext = "Find Next",
+		fullURLs = "Full URLs",
+		emailLink = "Email link",
+		undo = "Undo",
+		redo = "Redo",
+		hideSidebar = "Hide Sidebar",
+		findPrevious = "Find Previous",
+		bookmarksBar = "Bookmarks Bar",
+		reload = "Reload",
+		newTab = "New Tab",
+		searchTheWeb = "Search the web",
+		addProfile = "Add Profile...",
+		print = "Print...",
+		newWindow = "New Window",
+		toggleFullscreen = "Toggle Fullscreen",
+		forceReload = "Force Reload",
+		newIncognitoWindow = "New Incognito Window",
+	} = $props();
+
 	let bookmarks = $state(false);
 	let fullUrls = $state(true);
 	let profileRadioValue = $state("benoit");
@@ -8,26 +41,28 @@
 
 <Menubar.Root class="w-72">
 	<Menubar.Menu>
-		<Menubar.Trigger>File</Menubar.Trigger>
+		<Menubar.Trigger>{file}</Menubar.Trigger>
 		<Menubar.Content>
 			<Menubar.Group>
 				<Menubar.Item>
-					New Tab <Menubar.Shortcut>⌘T</Menubar.Shortcut>
+					{newTab}
+					<Menubar.Shortcut>⌘T</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
-					New Window <Menubar.Shortcut>⌘N</Menubar.Shortcut>
+					{newWindow}
+					<Menubar.Shortcut>⌘N</Menubar.Shortcut>
 				</Menubar.Item>
-				<Menubar.Item disabled>New Incognito Window</Menubar.Item>
+				<Menubar.Item disabled>{newIncognitoWindow}</Menubar.Item>
 			</Menubar.Group>
 			<Menubar.Separator />
 			<Menubar.Group>
 				<Menubar.Sub>
-					<Menubar.SubTrigger>Share</Menubar.SubTrigger>
+					<Menubar.SubTrigger>{share}</Menubar.SubTrigger>
 					<Menubar.SubContent>
 						<Menubar.Group>
-							<Menubar.Item>Email link</Menubar.Item>
-							<Menubar.Item>Messages</Menubar.Item>
-							<Menubar.Item>Notes</Menubar.Item>
+							<Menubar.Item>{emailLink}</Menubar.Item>
+							<Menubar.Item>{messages}</Menubar.Item>
+							<Menubar.Item>{notes}</Menubar.Item>
 						</Menubar.Group>
 					</Menubar.SubContent>
 				</Menubar.Sub>
@@ -35,75 +70,80 @@
 			<Menubar.Separator />
 			<Menubar.Group>
 				<Menubar.Item>
-					Print... <Menubar.Shortcut>⌘P</Menubar.Shortcut>
+					{print}
+					<Menubar.Shortcut>⌘P</Menubar.Shortcut>
 				</Menubar.Item>
 			</Menubar.Group>
 		</Menubar.Content>
 	</Menubar.Menu>
 	<Menubar.Menu>
-		<Menubar.Trigger>Edit</Menubar.Trigger>
+		<Menubar.Trigger>{edit}</Menubar.Trigger>
 		<Menubar.Content>
 			<Menubar.Group>
 				<Menubar.Item>
-					Undo <Menubar.Shortcut>⌘Z</Menubar.Shortcut>
+					{undo}
+					<Menubar.Shortcut>⌘Z</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item>
-					Redo <Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut>
+					{redo}
+					<Menubar.Shortcut>⇧⌘Z</Menubar.Shortcut>
 				</Menubar.Item>
 			</Menubar.Group>
 			<Menubar.Separator />
 			<Menubar.Group>
 				<Menubar.Sub>
-					<Menubar.SubTrigger>Find</Menubar.SubTrigger>
+					<Menubar.SubTrigger>{find}</Menubar.SubTrigger>
 					<Menubar.SubContent>
 						<Menubar.Group>
-							<Menubar.Item>Search the web</Menubar.Item>
+							<Menubar.Item>{searchTheWeb}</Menubar.Item>
 						</Menubar.Group>
 						<Menubar.Separator />
 						<Menubar.Group>
-							<Menubar.Item>Find...</Menubar.Item>
-							<Menubar.Item>Find Next</Menubar.Item>
-							<Menubar.Item>Find Previous</Menubar.Item>
+							<Menubar.Item>{find2}</Menubar.Item>
+							<Menubar.Item>{findNext}</Menubar.Item>
+							<Menubar.Item>{findPrevious}</Menubar.Item>
 						</Menubar.Group>
 					</Menubar.SubContent>
 				</Menubar.Sub>
 			</Menubar.Group>
 			<Menubar.Separator />
 			<Menubar.Group>
-				<Menubar.Item>Cut</Menubar.Item>
-				<Menubar.Item>Copy</Menubar.Item>
-				<Menubar.Item>Paste</Menubar.Item>
+				<Menubar.Item>{cut}</Menubar.Item>
+				<Menubar.Item>{copy}</Menubar.Item>
+				<Menubar.Item>{paste}</Menubar.Item>
 			</Menubar.Group>
 		</Menubar.Content>
 	</Menubar.Menu>
 	<Menubar.Menu>
-		<Menubar.Trigger>View</Menubar.Trigger>
+		<Menubar.Trigger>{view}</Menubar.Trigger>
 		<Menubar.Content class="w-44">
 			<Menubar.Group>
-				<Menubar.CheckboxItem bind:checked={bookmarks}>Bookmarks Bar</Menubar.CheckboxItem>
-				<Menubar.CheckboxItem bind:checked={fullUrls}>Full URLs</Menubar.CheckboxItem>
+				<Menubar.CheckboxItem bind:checked={bookmarks}>{bookmarksBar}</Menubar.CheckboxItem>
+				<Menubar.CheckboxItem bind:checked={fullUrls}>{fullURLs}</Menubar.CheckboxItem>
 			</Menubar.Group>
 			<Menubar.Separator />
 			<Menubar.Group>
 				<Menubar.Item inset>
-					Reload <Menubar.Shortcut>⌘R</Menubar.Shortcut>
+					{reload}
+					<Menubar.Shortcut>⌘R</Menubar.Shortcut>
 				</Menubar.Item>
 				<Menubar.Item disabled inset>
-					Force Reload <Menubar.Shortcut>⇧⌘R</Menubar.Shortcut>
+					{forceReload}
+					<Menubar.Shortcut>⇧⌘R</Menubar.Shortcut>
 				</Menubar.Item>
 			</Menubar.Group>
 			<Menubar.Separator />
 			<Menubar.Group>
-				<Menubar.Item inset>Toggle Fullscreen</Menubar.Item>
+				<Menubar.Item inset>{toggleFullscreen}</Menubar.Item>
 			</Menubar.Group>
 			<Menubar.Separator />
 			<Menubar.Group>
-				<Menubar.Item inset>Hide Sidebar</Menubar.Item>
+				<Menubar.Item inset>{hideSidebar}</Menubar.Item>
 			</Menubar.Group>
 		</Menubar.Content>
 	</Menubar.Menu>
 	<Menubar.Menu>
-		<Menubar.Trigger>Profiles</Menubar.Trigger>
+		<Menubar.Trigger>{profiles}</Menubar.Trigger>
 		<Menubar.Content>
 			<Menubar.RadioGroup bind:value={profileRadioValue}>
 				<Menubar.RadioItem value="andy">Andy</Menubar.RadioItem>
@@ -112,11 +152,11 @@
 			</Menubar.RadioGroup>
 			<Menubar.Separator />
 			<Menubar.Group>
-				<Menubar.Item inset>Edit...</Menubar.Item>
+				<Menubar.Item inset>{edit2}</Menubar.Item>
 			</Menubar.Group>
 			<Menubar.Separator />
 			<Menubar.Group>
-				<Menubar.Item inset>Add Profile...</Menubar.Item>
+				<Menubar.Item inset>{addProfile}</Menubar.Item>
 			</Menubar.Group>
 		</Menubar.Content>
 	</Menubar.Menu>

@@ -3,6 +3,8 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as Empty from "$lib/registry/ui/empty/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Empty.Root>
@@ -23,13 +25,17 @@
 				</Avatar.Root>
 			</div>
 		</Empty.Media>
-		<Empty.Title>No Team Members</Empty.Title>
-		<Empty.Description>Invite your team to collaborate on this project.</Empty.Description>
+		<Empty.Title>{chinese ? "暂无团队成员" : "No Team Members"}</Empty.Title>
+		<Empty.Description
+			>{chinese
+				? "邀请团队成员协作处理此项目。"
+				: "Invite your team to collaborate on this project."}</Empty.Description
+		>
 	</Empty.Header>
 	<Empty.Content>
 		<Button size="sm">
 			<PlusIcon />
-			Invite Members
+			{chinese ? "邀请成员" : "Invite Members"}
 		</Button>
 	</Empty.Content>
 </Empty.Root>

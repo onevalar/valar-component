@@ -1,5 +1,10 @@
 <script lang="ts">
 	import { Calendar } from "$lib/registry/ui/calendar/index.js";
+
+	const defaultCopy = {
+		locale: "en-US",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
-<Calendar type="single" class="rounded-lg border" />
+<Calendar locale={copy.locale} type="single" class="rounded-lg border" />

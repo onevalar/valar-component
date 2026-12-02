@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Kbd from "$lib/registry/ui/kbd/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -14,7 +15,7 @@
 				phosphor="ArrowLeftIcon"
 				remixicon="RiArrowLeftLine"
 			/>
-			Left
+			{previewCopy("Left", "左侧")}
 		</Kbd.Root>
 		<Kbd.Root>
 			<IconPlaceholder
@@ -24,7 +25,7 @@
 				phosphor="CircleDashedIcon"
 				remixicon="RiLoaderLine"
 			/>
-			Voice Enabled
+			{previewCopy("Voice Enabled", "已启用语音")}
 		</Kbd.Root>
 	</Kbd.Group>
 </Example>

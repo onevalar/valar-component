@@ -2,13 +2,16 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
+	let { workEmail = "Work email", enterAValidEmailAddress = "Enter a valid email address." } =
+		$props();
+
 	const id = $props.id();
 	let email = $state("jordan@");
 	let invalid = $state(true);
 </script>
 
 <Field.Field data-invalid={invalid || undefined} class="max-w-xs">
-	<Field.Label for={id}>Work email</Field.Label>
+	<Field.Label for={id}>{workEmail}</Field.Label>
 	<Input
 		{id}
 		type="email"
@@ -20,6 +23,6 @@
 		oninput={({ currentTarget }) => (invalid = !currentTarget.validity.valid)}
 	/>
 	{#if invalid}
-		<Field.Error id={`${id}-error`}>Enter a valid email address.</Field.Error>
+		<Field.Error id={`${id}-error`}>{enterAValidEmailAddress}</Field.Error>
 	{/if}
 </Field.Field>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -15,7 +16,7 @@
 					phosphor="AppWindowIcon"
 					remixicon="RiWindowLine"
 				/>
-				Preview
+				{previewCopy("Preview", "预览")}
 			</Tabs.Trigger>
 			<Tabs.Trigger value="code">
 				<IconPlaceholder
@@ -25,7 +26,7 @@
 					phosphor="CodeIcon"
 					remixicon="RiCodeLine"
 				/>
-				Code
+				{previewCopy("Code", "代码")}
 			</Tabs.Trigger>
 		</Tabs.List>
 	</Tabs.Root>

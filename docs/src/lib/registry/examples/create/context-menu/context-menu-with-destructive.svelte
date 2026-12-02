@@ -1,6 +1,7 @@
 <script lang="ts">
 	import * as ContextMenu from "$lib/registry/ui/context-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -9,7 +10,7 @@
 		<ContextMenu.Trigger
 			class="flex aspect-[2/0.5] w-full items-center justify-center rounded-lg border text-sm"
 		>
-			Right click here
+			{previewCopy("Right click here", "在此处点击右键")}
 		</ContextMenu.Trigger>
 		<ContextMenu.Content>
 			<ContextMenu.Group>
@@ -21,7 +22,7 @@
 						phosphor="PencilIcon"
 						remixicon="RiPencilLine"
 					/>
-					Edit
+					{previewCopy("Edit", "编辑")}
 				</ContextMenu.Item>
 				<ContextMenu.Item>
 					<IconPlaceholder
@@ -31,7 +32,7 @@
 						phosphor="ShareIcon"
 						remixicon="RiShareLine"
 					/>
-					Share
+					{previewCopy("Share", "分享")}
 				</ContextMenu.Item>
 			</ContextMenu.Group>
 			<ContextMenu.Separator />
@@ -44,7 +45,7 @@
 						phosphor="ArchiveIcon"
 						remixicon="RiArchiveLine"
 					/>
-					Archive
+					{previewCopy("Archive", "归档")}
 				</ContextMenu.Item>
 				<ContextMenu.Item variant="destructive">
 					<IconPlaceholder
@@ -54,7 +55,7 @@
 						phosphor="TrashIcon"
 						remixicon="RiDeleteBinLine"
 					/>
-					Delete
+					{previewCopy("Delete", "删除")}
 				</ContextMenu.Item>
 			</ContextMenu.Group>
 		</ContextMenu.Content>

@@ -4,30 +4,38 @@
 	import { FieldGroup, Field, FieldLabel, FieldDescription } from "$lib/registry/ui/field/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+
 	const id = $props.id();
 </script>
 
 <Card.Root class="mx-auto w-full max-w-sm">
 	<Card.Header>
-		<Card.Title class="text-2xl">Login</Card.Title>
-		<Card.Description>Enter your email below to login to your account</Card.Description>
+		<Card.Title class="text-2xl">{chinese ? "登录" : "Login"}</Card.Title>
+		<Card.Description
+			>{chinese
+				? "输入邮箱以登录账户"
+				: "Enter your email below to login to your account"}</Card.Description
+		>
 	</Card.Header>
 	<Card.Content>
 		<form>
 			<FieldGroup>
 				<Field>
-					<FieldLabel for="email-{id}">Email</FieldLabel>
+					<FieldLabel for="email-{id}">{chinese ? "邮箱" : "Email"}</FieldLabel>
 					<Input id="email-{id}" type="email" placeholder="m@example.com" required />
 				</Field>
 				<Field>
 					<div class="flex items-center">
-						<FieldLabel for="password-{id}">Password</FieldLabel>
-						<a href="##" class="ms-auto inline-block text-sm underline"> Forgot your password? </a>
+						<FieldLabel for="password-{id}">{chinese ? "密码" : "Password"}</FieldLabel>
+						<a href="##" class="ms-auto inline-block text-sm underline">
+							{chinese ? "忘记密码？" : "Forgot your password?"}
+						</a>
 					</div>
 					<Input id="password-{id}" type="password" required />
 				</Field>
 				<Field>
-					<Button type="submit" class="w-full">Login</Button>
+					<Button type="submit" class="w-full">{chinese ? "登录" : "Login"}</Button>
 					<Button variant="outline" class="w-full">
 						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 							<path
@@ -35,10 +43,11 @@
 								fill="currentColor"
 							/>
 						</svg>
-						Login with Google
+						{chinese ? "使用 Google 登录" : "Login with Google"}
 					</Button>
 					<FieldDescription class="text-center">
-						Don't have an account? <a href="##">Sign up</a>
+						{chinese ? "还没有账户？" : "Don't have an account?"}
+						<a href="##">{chinese ? "注册" : "Sign up"}</a>
 					</FieldDescription>
 				</Field>
 			</FieldGroup>

@@ -6,8 +6,13 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const largeListItems = Array.from({ length: 100 }, (_, i) => `Item ${i + 1}`);
+
+	function itemLabel(item: string) {
+		return previewCopy(item, `选项 ${item.slice(5)}`);
+	}
 
 	let open = $state(false);
 	let value = $state("");
@@ -30,9 +35,10 @@
 					variant="outline"
 					class="w-[200px] justify-between font-normal"
 					role="combobox"
+					aria-label={previewCopy("Search from 100 items", "从 100 个选项中搜索")}
 					aria-expanded={open}
 				>
-					{value || "Search from 100 items"}
+					{value ? itemLabel(value) : previewCopy("Search from 100 items", "从 100 个选项中搜索")}
 					<IconPlaceholder
 						lucide="ChevronDownIcon"
 						tabler="IconChevronDown"
@@ -46,13 +52,14 @@
 		</Popover.Trigger>
 		<Popover.Content class="max-h-72 w-[200px] p-0" align="start">
 			<Command.Root>
-				<Command.Input placeholder="Search..." />
+				<Command.Input placeholder={previewCopy("Search...", "搜索…")} />
 				<Command.List>
-					<Command.Empty>No items found.</Command.Empty>
+					<Command.Empty>{previewCopy("No items found.", "未找到匹配项。")}</Command.Empty>
 					<Command.Group value="items">
 						{#each largeListItems as item (item)}
 							<Command.Item
 								value={item}
+								keywords={[itemLabel(item)]}
 								onSelect={() => {
 									value = item;
 									closeAndFocusTrigger();
@@ -66,7 +73,7 @@
 									remixicon="RiCheckLine"
 									class={cn(value !== item && "text-transparent")}
 								/>
-								{item}
+								{itemLabel(item)}
 							</Command.Item>
 						{/each}
 					</Command.Group>

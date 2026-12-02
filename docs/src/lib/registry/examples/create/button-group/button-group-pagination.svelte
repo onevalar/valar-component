@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { ButtonGroup } from "$lib/registry/ui/button-group/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -16,7 +17,7 @@
 				remixicon="RiArrowLeftLine"
 				data-icon="inline-start"
 			/>
-			Previous
+			{previewCopy("Previous", "上一页")}
 		</Button>
 		<Button variant="outline" size="sm">1</Button>
 		<Button variant="outline" size="sm">2</Button>
@@ -24,7 +25,7 @@
 		<Button variant="outline" size="sm">4</Button>
 		<Button variant="outline" size="sm">5</Button>
 		<Button variant="outline" size="sm">
-			Next
+			{previewCopy("Next", "下一页")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"

@@ -5,20 +5,30 @@
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import * as Trace from "$lib/registry/ui/trace/index.js";
 
-	const results = [
+	let {
+		searchedTheWebForCache = "Searched the web for cache keys",
+		threeResultsWereUsedIn = "Three results were used in the response.",
+		opensInANewTab = "(opens in a new tab)",
+		cachingBuildOutputs = "Caching build outputs",
+		imageOptimizationReference = "Image optimization reference",
+		deployHooksAndCacheKeys = "Deploy hooks and cache keys",
+		closeLabel = "Close",
+	} = $props();
+
+	const results = $derived([
 		{
-			title: "Caching build outputs",
+			title: cachingBuildOutputs,
 			url: "https://nextjs.org/docs/app/guides/caching",
 		},
 		{
-			title: "Image optimization reference",
+			title: imageOptimizationReference,
 			url: "https://nextjs.org/docs/app/api-reference/components/image",
 		},
 		{
-			title: "Deploy hooks and cache keys",
+			title: deployHooksAndCacheKeys,
 			url: "https://vercel.com/docs/deploy-hooks",
 		},
-	];
+	]);
 </script>
 
 <Trace.Root class="max-w-sm">
@@ -28,16 +38,16 @@
 				<Trace.Icon>
 					<GlobeIcon />
 				</Trace.Icon>
-				<Trace.Title>Searched the web for cache keys</Trace.Title>
+				<Trace.Title>{searchedTheWebForCache}</Trace.Title>
 				<Trace.Icon>
 					<ChevronRightIcon />
 				</Trace.Icon>
 			</Trace.Line>
 		</Dialog.Trigger>
-		<Dialog.Content>
+		<Dialog.Content {closeLabel}>
 			<Dialog.Header>
-				<Dialog.Title>Searched the web for cache keys</Dialog.Title>
-				<Dialog.Description>Three results were used in the response.</Dialog.Description>
+				<Dialog.Title>{searchedTheWebForCache}</Dialog.Title>
+				<Dialog.Description>{threeResultsWereUsedIn}</Dialog.Description>
 			</Dialog.Header>
 			<Trace.Root>
 				{#each results as result, index (index)}
@@ -48,7 +58,7 @@
 							</Trace.Icon>
 							<Trace.Title>
 								{result.title}
-								<span class="sr-only"> (opens in a new tab)</span>
+								<span class="sr-only"> {opensInANewTab}</span>
 							</Trace.Title>
 							<Trace.Icon>
 								<ArrowUpRightIcon />

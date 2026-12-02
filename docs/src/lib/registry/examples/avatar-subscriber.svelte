@@ -2,6 +2,12 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		useInitials: "Use initials",
+		restorePhoto: "Restore photo",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	let showPhoto = $state(true);
 </script>
 
@@ -20,6 +26,6 @@
 		<span class="wrap-anywhere">Jordan Lee</span>
 	</div>
 	<Button variant="outline" size="sm" onclick={() => (showPhoto = !showPhoto)}>
-		{showPhoto ? "Use initials" : "Restore photo"}
+		{showPhoto ? copy.useInitials : copy.restorePhoto}
 	</Button>
 </div>

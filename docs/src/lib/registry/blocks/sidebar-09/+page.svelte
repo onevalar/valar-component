@@ -3,22 +3,24 @@
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import AppSidebar from "./components/app-sidebar.svelte";
+
+	let { chinese = false }: { chinese?: boolean } = $props();
 </script>
 
 <Sidebar.Provider style="--sidebar-width: 350px;">
-	<AppSidebar />
+	<AppSidebar {chinese} />
 	<Sidebar.Inset>
 		<header class="sticky top-0 flex shrink-0 items-center gap-2 border-b bg-background p-4">
-			<Sidebar.Trigger class="-ms-1" />
+			<Sidebar.Trigger label={chinese ? "切换侧边栏" : "Toggle sidebar"} class="-ms-1" />
 			<Separator orientation="vertical" class="me-2 data-vertical:h-4 data-vertical:self-auto" />
 			<Breadcrumb.Root>
 				<Breadcrumb.List>
 					<Breadcrumb.Item class="hidden md:block">
-						<Breadcrumb.Link href="##">All Inboxes</Breadcrumb.Link>
+						<Breadcrumb.Link href="##">{chinese ? "所有收件箱" : "All Inboxes"}</Breadcrumb.Link>
 					</Breadcrumb.Item>
 					<Breadcrumb.Separator class="hidden md:block" />
 					<Breadcrumb.Item>
-						<Breadcrumb.Page>Inbox</Breadcrumb.Page>
+						<Breadcrumb.Page>{chinese ? "收件箱" : "Inbox"}</Breadcrumb.Page>
 					</Breadcrumb.Item>
 				</Breadcrumb.List>
 			</Breadcrumb.Root>

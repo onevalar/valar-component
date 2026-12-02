@@ -2,6 +2,7 @@
 	import * as Button from "$lib/registry/ui/button/index.js";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
@@ -10,13 +11,16 @@
 		<div class="inse.t-0 absolute z-30 aspect-video bg-primary opacity-50 mix-blend-color"></div>
 		<img
 			src="https://images.unsplash.com/photo-1604076850742-4c7221f3101b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-			alt="by mymind on Unsplash"
+			alt={previewCopy("by mymind on Unsplash", "照片来自 Unsplash 上的 mymind")}
 			class="relative z-20 aspect-video w-full object-cover brightness-60 grayscale"
 		/>
 		<Card.Header>
-			<Card.Title>Beautiful Landscape</Card.Title>
+			<Card.Title>{previewCopy("Beautiful Landscape", "美丽的风景")}</Card.Title>
 			<Card.Description>
-				A stunning view that captures the essence of natural beauty.
+				{previewCopy(
+					"A stunning view that captures the essence of natural beauty.",
+					"壮丽的景色展现出大自然的美。"
+				)}
 			</Card.Description>
 		</Card.Header>
 		<Card.Footer>
@@ -29,7 +33,7 @@
 					remixicon="RiAddLine"
 					data-icon="inline-start"
 				/>
-				Button
+				{previewCopy("Button", "按钮")}
 			</Button.Root>
 		</Card.Footer>
 	</Card.Root>

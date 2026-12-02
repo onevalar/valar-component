@@ -5,24 +5,35 @@
 	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	let {
+		verify = "Verify",
+		verifyYourLogin = "Verify your login",
+		verificationCode = "Verification code",
+		resendCode = "Resend Code",
+		contactSupport = "Contact support",
+		havingTroubleSigningIn = "Having trouble signing in?",
+		iNoLongerHaveAccessTo = "I no longer have access to this email address.",
+		enterTheVerificationCodeWeSent = "Enter the verification code we sent to your email address:",
+	} = $props();
+
 	const codeId = $props.id();
 </script>
 
 <Card.Root class="mx-auto max-w-md">
 	<Card.Header>
-		<Card.Title>Verify your login</Card.Title>
+		<Card.Title>{verifyYourLogin}</Card.Title>
 		<Card.Description>
-			Enter the verification code we sent to your email address:
+			{enterTheVerificationCodeWeSent}
 			<span class="font-medium">m@example.com</span>.
 		</Card.Description>
 	</Card.Header>
 	<Card.Content>
 		<Field.Field>
 			<div class="flex items-center justify-between">
-				<Field.Label for={codeId}>Verification code</Field.Label>
+				<Field.Label for={codeId}>{verificationCode}</Field.Label>
 				<Button variant="outline" size="xs">
 					<RefreshCwIcon />
-					Resend Code
+					{resendCode}
 				</Button>
 			</div>
 			<InputOTP.Root maxlength={6} inputId={codeId} required>
@@ -45,17 +56,17 @@
 				{/snippet}
 			</InputOTP.Root>
 			<Field.Description>
-				<a href="##">I no longer have access to this email address.</a>
+				<a href="##">{iNoLongerHaveAccessTo}</a>
 			</Field.Description>
 		</Field.Field>
 	</Card.Content>
 	<Card.Footer>
 		<Field.Field>
-			<Button type="submit" class="w-full">Verify</Button>
+			<Button type="submit" class="w-full">{verify}</Button>
 			<div class="text-sm text-muted-foreground">
-				Having trouble signing in?
+				{havingTroubleSigningIn}
 				<a href="##" class="underline underline-offset-4 transition-colors hover:text-primary">
-					Contact support
+					{contactSupport}
 				</a>
 			</div>
 		</Field.Field>

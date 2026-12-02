@@ -5,42 +5,54 @@
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	let { class: className, ...restProps }: HTMLAttributes<HTMLFormElement> = $props();
+	let {
+		chinese = false,
+		class: className,
+		...restProps
+	}: HTMLAttributes<HTMLFormElement> & { chinese?: boolean } = $props();
 </script>
 
 <form class={cn("flex flex-col gap-6", className)} {...restProps}>
 	<Field.Group>
 		<div class="flex flex-col items-center gap-1 text-center">
-			<h1 class="text-2xl font-bold">Create your account</h1>
+			<h1 class="text-2xl font-bold">{chinese ? "创建账户" : "Create your account"}</h1>
 			<p class="text-sm text-balance text-muted-foreground">
-				Fill in the form below to create your account
+				{chinese ? "填写下方表单以创建账户" : "Fill in the form below to create your account"}
 			</p>
 		</div>
 		<Field.Field>
-			<Field.Label for="name">Full Name</Field.Label>
+			<Field.Label for="name">{chinese ? "姓名" : "Full Name"}</Field.Label>
 			<Input id="name" type="text" placeholder="John Doe" required />
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="email">Email</Field.Label>
+			<Field.Label for="email">{chinese ? "邮箱" : "Email"}</Field.Label>
 			<Input id="email" type="email" placeholder="m@example.com" required />
 			<Field.Description>
-				We'll use this to contact you. We will not share your email with anyone else.
+				{chinese
+					? "我们将通过此邮箱与你联系，不会向他人透露你的邮箱。"
+					: "We'll use this to contact you. We will not share your email with anyone else."}
 			</Field.Description>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="password">Password</Field.Label>
+			<Field.Label for="password">{chinese ? "密码" : "Password"}</Field.Label>
 			<Input id="password" type="password" required />
-			<Field.Description>Must be at least 8 characters long.</Field.Description>
+			<Field.Description
+				>{chinese
+					? "至少需要 8 个字符。"
+					: "Must be at least 8 characters long."}</Field.Description
+			>
 		</Field.Field>
 		<Field.Field>
-			<Field.Label for="confirm-password">Confirm Password</Field.Label>
+			<Field.Label for="confirm-password">{chinese ? "确认密码" : "Confirm Password"}</Field.Label>
 			<Input id="confirm-password" type="password" required />
-			<Field.Description>Please confirm your password.</Field.Description>
+			<Field.Description
+				>{chinese ? "请再次输入密码。" : "Please confirm your password."}</Field.Description
+			>
 		</Field.Field>
 		<Field.Field>
-			<Button type="submit">Create Account</Button>
+			<Button type="submit">{chinese ? "创建账户" : "Create Account"}</Button>
 		</Field.Field>
-		<Field.Separator>Or continue with</Field.Separator>
+		<Field.Separator>{chinese ? "或使用以下方式继续" : "Or continue with"}</Field.Separator>
 		<Field.Field>
 			<Button variant="outline" type="button">
 				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -49,10 +61,11 @@
 						fill="currentColor"
 					/>
 				</svg>
-				Sign up with GitHub
+				{chinese ? "使用 GitHub 注册" : "Sign up with GitHub"}
 			</Button>
 			<Field.Description class="px-6 text-center">
-				Already have an account? <a href="#/">Sign in</a>
+				{chinese ? "已有账户？" : "Already have an account?"}
+				<a href="#/">{chinese ? "登录" : "Sign in"}</a>
 			</Field.Description>
 		</Field.Field>
 	</Field.Group>

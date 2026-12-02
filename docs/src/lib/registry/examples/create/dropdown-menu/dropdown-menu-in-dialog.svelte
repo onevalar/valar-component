@@ -2,6 +2,7 @@
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -10,18 +11,25 @@
 	<Dialog.Root>
 		<Dialog.Trigger>
 			{#snippet child({ props })}
-				<Button variant="outline" {...props}>Open Dialog</Button>
+				<Button variant="outline" {...props}>{previewCopy("Open Dialog", "打开对话框")}</Button>
 			{/snippet}
 		</Dialog.Trigger>
-		<Dialog.Content>
+		<Dialog.Content closeLabel={previewCopy("Close", "关闭")}>
 			<Dialog.Header>
-				<Dialog.Title>Dropdown Menu Example</Dialog.Title>
-				<Dialog.Description>Click the button below to see the dropdown menu.</Dialog.Description>
+				<Dialog.Title>{previewCopy("Dropdown Menu Example", "下拉菜单示例")}</Dialog.Title>
+				<Dialog.Description
+					>{previewCopy(
+						"Click the button below to see the dropdown menu.",
+						"点击下方按钮，查看下拉菜单。"
+					)}</Dialog.Description
+				>
 			</Dialog.Header>
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger>
 					{#snippet child({ props })}
-						<Button variant="outline" class="w-fit" {...props}>Open Menu</Button>
+						<Button variant="outline" class="w-fit" {...props}
+							>{previewCopy("Open Menu", "打开菜单")}</Button
+						>
 					{/snippet}
 				</DropdownMenu.Trigger>
 				<DropdownMenu.Content>
@@ -33,7 +41,7 @@
 							phosphor="CopyIcon"
 							remixicon="RiFileCopyLine"
 						/>
-						Copy
+						{previewCopy("Copy", "复制")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<IconPlaceholder
@@ -43,7 +51,7 @@
 							phosphor="ScissorsIcon"
 							remixicon="RiScissorsLine"
 						/>
-						Cut
+						{previewCopy("Cut", "剪切")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<IconPlaceholder
@@ -53,18 +61,24 @@
 							phosphor="ClipboardIcon"
 							remixicon="RiClipboardLine"
 						/>
-						Paste
+						{previewCopy("Paste", "粘贴")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Separator />
 					<DropdownMenu.Sub>
-						<DropdownMenu.SubTrigger>More Options</DropdownMenu.SubTrigger>
+						<DropdownMenu.SubTrigger
+							>{previewCopy("More Options", "更多选项")}</DropdownMenu.SubTrigger
+						>
 						<DropdownMenu.Portal>
 							<DropdownMenu.SubContent>
-								<DropdownMenu.Item>Save Page...</DropdownMenu.Item>
-								<DropdownMenu.Item>Create Shortcut...</DropdownMenu.Item>
-								<DropdownMenu.Item>Name Window...</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Save Page...", "保存网页…")}</DropdownMenu.Item>
+								<DropdownMenu.Item
+									>{previewCopy("Create Shortcut...", "创建快捷方式…")}</DropdownMenu.Item
+								>
+								<DropdownMenu.Item>{previewCopy("Name Window...", "为窗口命名…")}</DropdownMenu.Item
+								>
 								<DropdownMenu.Separator />
-								<DropdownMenu.Item>Developer Tools</DropdownMenu.Item>
+								<DropdownMenu.Item>{previewCopy("Developer Tools", "开发者工具")}</DropdownMenu.Item
+								>
 							</DropdownMenu.SubContent>
 						</DropdownMenu.Portal>
 					</DropdownMenu.Sub>
@@ -77,7 +91,7 @@
 							phosphor="TrashIcon"
 							remixicon="RiDeleteBinLine"
 						/>
-						Delete
+						{previewCopy("Delete", "删除")}
 					</DropdownMenu.Item>
 				</DropdownMenu.Content>
 			</DropdownMenu.Root>

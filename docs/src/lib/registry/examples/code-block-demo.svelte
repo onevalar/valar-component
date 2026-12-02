@@ -6,6 +6,14 @@
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
+	const defaultCopy = {
+		wrapLines: "Wrap lines",
+		download: "Download",
+		copied: "Copied",
+		copy: "Copy",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const code = `import { convertToModelMessages, streamText } from "ai"
 import type { RequestHandler } from "./$types"
 
@@ -49,7 +57,7 @@ export const POST: RequestHandler = async ({ request }) => {
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					aria-label="Wrap lines"
+					aria-label={copy.wrapLines}
 					aria-pressed={wrap}
 					class="aria-pressed:text-foreground"
 					onclick={() => (wrap = !wrap)}
@@ -59,12 +67,12 @@ export const POST: RequestHandler = async ({ request }) => {
 				<Button
 					variant="ghost"
 					size="icon-xs"
-					aria-label="Download"
+					aria-label={copy.download}
 					onclick={() => download(code, "+server.ts")}
 				>
 					<DownloadIcon />
 				</Button>
-				<CodeBlock.CopyButton value={code} />
+				<CodeBlock.CopyButton copiedLabel={copy.copied} copyLabel={copy.copy} value={code} />
 			</CodeBlock.Actions>
 		</CodeBlock.Header>
 		<CodeBlock.Content {wrap} lineNumbers>

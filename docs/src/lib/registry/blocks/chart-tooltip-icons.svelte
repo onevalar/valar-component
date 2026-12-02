@@ -7,6 +7,10 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
+	let { chinese = false }: { chinese?: boolean } = $props();
+	const title = $derived(chinese ? "工具提示 · 图标" : "Tooltip - Icons");
+	const locale = $derived(chinese ? "zh-CN" : "en-US");
+
 	const chartData = [
 		{ date: "2024-07-15", running: 450, swimming: 300 },
 		{ date: "2024-07-16", running: 380, swimming: 420 },
@@ -16,19 +20,19 @@
 		{ date: "2024-07-20", running: 480, swimming: 400 },
 	];
 
-	const chartConfig = {
-		running: { label: "Running", color: "var(--chart-1)", icon: FootprintsIcon },
-		swimming: { label: "Swimming", color: "var(--chart-2)", icon: WavesIcon },
-	} satisfies Chart.ChartConfig;
+	const chartConfig = $derived({
+		running: { label: chinese ? "跑步" : "Running", color: "var(--chart-1)", icon: FootprintsIcon },
+		swimming: { label: chinese ? "游泳" : "Swimming", color: "var(--chart-2)", icon: WavesIcon },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>Tooltip - Icons</Card.Title>
-		<Card.Description>Tooltip with icons.</Card.Description>
+		<Card.Title>{title}</Card.Title>
+		<Card.Description>{chinese ? "在提示中显示图标。" : "Tooltip with icons."}</Card.Description>
 	</Card.Header>
 	<Card.Content>
-		<Chart.Container config={chartConfig}>
+		<Chart.Container role="group" aria-label={title} config={chartConfig}>
 			<BarChart
 				data={chartData}
 				xScale={scaleBand().padding(0.25)}
@@ -38,13 +42,13 @@
 				series={[
 					{
 						key: "running",
-						label: "Running",
+						label: chartConfig.running.label,
 						color: chartConfig.running.color,
 						props: { rounded: "bottom" },
 					},
 					{
 						key: "swimming",
-						label: "Swimming",
+						label: chartConfig.swimming.label,
 						color: chartConfig.swimming.color,
 					},
 				]}
@@ -58,7 +62,8 @@
 					},
 					xAxis: {
 						format: (d) =>
-							new Date(d).toLocaleDateString("en-US", {
+							new Date(d).toLocaleDateString(locale, {
+								timeZone: "UTC",
 								weekday: "short",
 							}),
 						tickLabelProps: {

@@ -2,6 +2,7 @@
 	import * as Input from "$lib/registry/ui/input/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
+	import { previewCopy } from "../copy.js";
 
 	const currencyItems = [
 		{ label: "USD", value: "usd" },
@@ -17,7 +18,7 @@
 
 <Example title="With Select">
 	<div class="flex w-full gap-2">
-		<Input.Root type="text" placeholder="Enter amount" class="flex-1" />
+		<Input.Root type="text" placeholder={previewCopy("Enter amount", "输入金额")} class="flex-1" />
 		<Select.Root type="single" bind:value={currency}>
 			<Select.Trigger class="w-32">
 				{currencyLabel}

@@ -3,6 +3,14 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Checkbox } from "$lib/registry/ui/checkbox/index.js";
 
+	const defaultCopy = {
+		acceptTermsAndConditions: "Accept terms and conditions",
+		acceptTheTermsToContinue: "Accept the terms to continue.",
+		continue: "Continue",
+		preferencesSubmitted: "Preferences submitted.",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const id = $props.id();
 	let checked = $state(false);
 	let attempted = $state(false);
@@ -34,13 +42,13 @@
 				aria-describedby={invalid ? `${id}-error` : undefined}
 			/>
 			<Field.Content>
-				<Field.Label for={id}>Accept terms and conditions</Field.Label>
+				<Field.Label for={id}>{copy.acceptTermsAndConditions}</Field.Label>
 				{#if invalid}
-					<Field.Error id={`${id}-error`}>Accept the terms to continue.</Field.Error>
+					<Field.Error id={`${id}-error`}>{copy.acceptTheTermsToContinue}</Field.Error>
 				{/if}
 			</Field.Content>
 		</Field.Field>
-		<Button type="submit" class="w-fit">Continue</Button>
-		{#if submitted}<p role="status" class="text-sm">Preferences submitted.</p>{/if}
+		<Button type="submit" class="w-fit">{copy.continue}</Button>
+		{#if submitted}<p role="status" class="text-sm">{copy.preferencesSubmitted}</p>{/if}
 	</Field.Group>
 </form>

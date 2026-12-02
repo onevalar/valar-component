@@ -3,6 +3,13 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as Item from "$lib/registry/ui/item/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+
+	let {
+		invite = "Invite",
+		noTeamMembers = "No Team Members",
+		lastSeen5MonthsAgo = "Last seen 5 months ago",
+		inviteYourTeamToCollaborateOn = "Invite your team to collaborate on this project.",
+	} = $props();
 </script>
 
 <div class="flex w-full max-w-lg flex-col gap-6">
@@ -15,10 +22,10 @@
 		</Item.Media>
 		<Item.Content>
 			<Item.Title>Evil Rabbit</Item.Title>
-			<Item.Description>Last seen 5 months ago</Item.Description>
+			<Item.Description>{lastSeen5MonthsAgo}</Item.Description>
 		</Item.Content>
 		<Item.Actions>
-			<Button size="icon-sm" variant="outline" aria-label="Invite">
+			<Button size="icon-sm" variant="outline" aria-label={invite}>
 				<Plus />
 			</Button>
 		</Item.Actions>
@@ -43,11 +50,11 @@
 			</div>
 		</Item.Media>
 		<Item.Content>
-			<Item.Title>No Team Members</Item.Title>
-			<Item.Description>Invite your team to collaborate on this project.</Item.Description>
+			<Item.Title>{noTeamMembers}</Item.Title>
+			<Item.Description>{inviteYourTeamToCollaborateOn}</Item.Description>
 		</Item.Content>
 		<Item.Actions>
-			<Button size="sm" variant="outline">Invite</Button>
+			<Button size="sm" variant="outline">{invite}</Button>
 		</Item.Actions>
 	</Item.Root>
 </div>

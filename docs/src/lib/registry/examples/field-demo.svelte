@@ -6,6 +6,24 @@
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Textarea } from "$lib/registry/ui/textarea/index.js";
 
+	const defaultCopy = {
+		paymentMethod: "Payment Method",
+		allTransactionsAreSecureAndEncrypted: "All transactions are secure and encrypted",
+		nameOnCard: "Name on Card",
+		cardNumber: "Card Number",
+		enterYour16DigitCardNumber: "Enter your 16-digit card number",
+		month: "Month",
+		year: "Year",
+		billingAddress: "Billing Address",
+		theBillingAddressAssociatedWithYour: "The billing address associated with your payment method",
+		sameAsShippingAddress: "Same as shipping address",
+		comments: "Comments",
+		addAnyAdditionalComments: "Add any additional comments",
+		submit: "Submit",
+		cancel: "Cancel",
+	};
+	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
+
 	const months = [
 		{ label: "01", value: "01" },
 		{ label: "02", value: "02" },
@@ -38,21 +56,21 @@
 	<form>
 		<Field.Group>
 			<Field.Set>
-				<Field.Legend>Payment Method</Field.Legend>
-				<Field.Description>All transactions are secure and encrypted</Field.Description>
+				<Field.Legend>{copy.paymentMethod}</Field.Legend>
+				<Field.Description>{copy.allTransactionsAreSecureAndEncrypted}</Field.Description>
 				<Field.Group>
 					<Field.Field>
-						<Field.Label for="checkout-7j9-card-name-43j">Name on Card</Field.Label>
+						<Field.Label for="checkout-7j9-card-name-43j">{copy.nameOnCard}</Field.Label>
 						<Input id="checkout-7j9-card-name-43j" placeholder="Evil Rabbit" required />
 					</Field.Field>
 					<Field.Field>
-						<Field.Label for="checkout-7j9-card-number-uw1">Card Number</Field.Label>
+						<Field.Label for="checkout-7j9-card-number-uw1">{copy.cardNumber}</Field.Label>
 						<Input id="checkout-7j9-card-number-uw1" placeholder="1234 5678 9012 3456" required />
-						<Field.Description>Enter your 16-digit card number</Field.Description>
+						<Field.Description>{copy.enterYour16DigitCardNumber}</Field.Description>
 					</Field.Field>
 					<div class="grid grid-cols-3 gap-4">
 						<Field.Field>
-							<Field.Label for="checkout-exp-month-ts6">Month</Field.Label>
+							<Field.Label for="checkout-exp-month-ts6">{copy.month}</Field.Label>
 							<Select.Root type="single" items={months} bind:value={month}>
 								<Select.Trigger id="checkout-exp-month-ts6">
 									<Select.Value placeholder="MM" />
@@ -69,7 +87,7 @@
 							</Select.Root>
 						</Field.Field>
 						<Field.Field>
-							<Field.Label for="checkout-7j9-exp-year-f59">Year</Field.Label>
+							<Field.Label for="checkout-7j9-exp-year-f59">{copy.year}</Field.Label>
 							<Select.Root type="single" items={years} bind:value={year}>
 								<Select.Trigger id="checkout-7j9-exp-year-f59">
 									<Select.Value placeholder="YYYY" />
@@ -94,15 +112,15 @@
 			</Field.Set>
 			<Field.Separator />
 			<Field.Set>
-				<Field.Legend>Billing Address</Field.Legend>
+				<Field.Legend>{copy.billingAddress}</Field.Legend>
 				<Field.Description>
-					The billing address associated with your payment method
+					{copy.theBillingAddressAssociatedWithYour}
 				</Field.Description>
 				<Field.Group>
 					<Field.Field orientation="horizontal">
 						<Checkbox id="checkout-7j9-same-as-shipping-wgm" checked={true} />
 						<Field.Label for="checkout-7j9-same-as-shipping-wgm" class="font-normal">
-							Same as shipping address
+							{copy.sameAsShippingAddress}
 						</Field.Label>
 					</Field.Field>
 				</Field.Group>
@@ -110,18 +128,18 @@
 			<Field.Set>
 				<Field.Group>
 					<Field.Field>
-						<Field.Label for="checkout-7j9-optional-comments">Comments</Field.Label>
+						<Field.Label for="checkout-7j9-optional-comments">{copy.comments}</Field.Label>
 						<Textarea
 							id="checkout-7j9-optional-comments"
-							placeholder="Add any additional comments"
+							placeholder={copy.addAnyAdditionalComments}
 							class="resize-none"
 						/>
 					</Field.Field>
 				</Field.Group>
 			</Field.Set>
 			<Field.Field orientation="horizontal">
-				<Button type="submit">Submit</Button>
-				<Button variant="outline" type="button">Cancel</Button>
+				<Button type="submit">{copy.submit}</Button>
+				<Button variant="outline" type="button">{copy.cancel}</Button>
 			</Field.Field>
 		</Field.Group>
 	</form>

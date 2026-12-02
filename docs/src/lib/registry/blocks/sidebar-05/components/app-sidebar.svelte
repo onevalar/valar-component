@@ -1,146 +1,5 @@
 <script lang="ts" module>
 	// sample data
-
-	// This is sample data.
-	const data = {
-		navMain: [
-			{
-				title: "Getting Started",
-				url: "#",
-				items: [
-					{
-						title: "Installation",
-						url: "#",
-					},
-					{
-						title: "Project Structure",
-						url: "#",
-					},
-				],
-			},
-			{
-				title: "Build Your Application",
-				url: "#",
-				items: [
-					{
-						title: "Routing",
-						url: "#",
-					},
-					{
-						title: "Data Fetching",
-						url: "#",
-						isActive: true,
-					},
-					{
-						title: "Rendering",
-						url: "#",
-					},
-					{
-						title: "Caching",
-						url: "#",
-					},
-					{
-						title: "Styling",
-						url: "#",
-					},
-					{
-						title: "Optimizing",
-						url: "#",
-					},
-					{
-						title: "Configuring",
-						url: "#",
-					},
-					{
-						title: "Testing",
-						url: "#",
-					},
-					{
-						title: "Authentication",
-						url: "#",
-					},
-					{
-						title: "Deploying",
-						url: "#",
-					},
-					{
-						title: "Upgrading",
-						url: "#",
-					},
-					{
-						title: "Examples",
-						url: "#",
-					},
-				],
-			},
-			{
-				title: "API Reference",
-				url: "#",
-				items: [
-					{
-						title: "Components",
-						url: "#",
-					},
-					{
-						title: "File Conventions",
-						url: "#",
-					},
-					{
-						title: "Functions",
-						url: "#",
-					},
-					{
-						title: "next.config.js Options",
-						url: "#",
-					},
-					{
-						title: "CLI",
-						url: "#",
-					},
-					{
-						title: "Edge Runtime",
-						url: "#",
-					},
-				],
-			},
-			{
-				title: "Architecture",
-				url: "#",
-				items: [
-					{
-						title: "Accessibility",
-						url: "#",
-					},
-					{
-						title: "Fast Refresh",
-						url: "#",
-					},
-					{
-						title: "Next.js Compiler",
-						url: "#",
-					},
-					{
-						title: "Supported Browsers",
-						url: "#",
-					},
-					{
-						title: "Turbopack",
-						url: "#",
-					},
-				],
-			},
-			{
-				title: "Community",
-				url: "#",
-				items: [
-					{
-						title: "Contribution Guide",
-						url: "#",
-					},
-				],
-			},
-		],
-	};
 </script>
 
 <script lang="ts">
@@ -152,7 +11,152 @@
 	import SearchForm from "./search-form.svelte";
 	import type { ComponentProps } from "svelte";
 
-	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof Sidebar.Root> = $props();
+	let {
+		chinese = false,
+		ref = $bindable(null),
+		...restProps
+	}: ComponentProps<typeof Sidebar.Root> & { chinese?: boolean } = $props();
+
+	// This is sample data.
+	const data = $derived({
+		navMain: [
+			{
+				title: chinese ? "入门" : "Getting Started",
+				url: "#",
+				items: [
+					{
+						title: chinese ? "安装" : "Installation",
+						url: "#",
+					},
+					{
+						title: chinese ? "项目结构" : "Project Structure",
+						url: "#",
+					},
+				],
+			},
+			{
+				title: chinese ? "构建应用" : "Build Your Application",
+				url: "#",
+				items: [
+					{
+						title: chinese ? "路由" : "Routing",
+						url: "#",
+					},
+					{
+						title: chinese ? "数据获取" : "Data Fetching",
+						url: "#",
+						isActive: true,
+					},
+					{
+						title: chinese ? "渲染" : "Rendering",
+						url: "#",
+					},
+					{
+						title: chinese ? "缓存" : "Caching",
+						url: "#",
+					},
+					{
+						title: chinese ? "样式" : "Styling",
+						url: "#",
+					},
+					{
+						title: chinese ? "优化" : "Optimizing",
+						url: "#",
+					},
+					{
+						title: chinese ? "配置" : "Configuring",
+						url: "#",
+					},
+					{
+						title: chinese ? "测试" : "Testing",
+						url: "#",
+					},
+					{
+						title: chinese ? "身份验证" : "Authentication",
+						url: "#",
+					},
+					{
+						title: chinese ? "部署" : "Deploying",
+						url: "#",
+					},
+					{
+						title: chinese ? "升级" : "Upgrading",
+						url: "#",
+					},
+					{
+						title: chinese ? "示例" : "Examples",
+						url: "#",
+					},
+				],
+			},
+			{
+				title: chinese ? "API 参考" : "API Reference",
+				url: "#",
+				items: [
+					{
+						title: chinese ? "组件" : "Components",
+						url: "#",
+					},
+					{
+						title: chinese ? "文件约定" : "File Conventions",
+						url: "#",
+					},
+					{
+						title: chinese ? "函数" : "Functions",
+						url: "#",
+					},
+					{
+						title: chinese ? "next.config.js 配置项" : "next.config.js Options",
+						url: "#",
+					},
+					{
+						title: "CLI",
+						url: "#",
+					},
+					{
+						title: chinese ? "边缘运行时" : "Edge Runtime",
+						url: "#",
+					},
+				],
+			},
+			{
+				title: chinese ? "架构" : "Architecture",
+				url: "#",
+				items: [
+					{
+						title: chinese ? "无障碍" : "Accessibility",
+						url: "#",
+					},
+					{
+						title: chinese ? "快速刷新" : "Fast Refresh",
+						url: "#",
+					},
+					{
+						title: chinese ? "Next.js 编译器" : "Next.js Compiler",
+						url: "#",
+					},
+					{
+						title: chinese ? "支持的浏览器" : "Supported Browsers",
+						url: "#",
+					},
+					{
+						title: "Turbopack",
+						url: "#",
+					},
+				],
+			},
+			{
+				title: chinese ? "社区" : "Community",
+				url: "#",
+				items: [
+					{
+						title: chinese ? "贡献指南" : "Contribution Guide",
+						url: "#",
+					},
+				],
+			},
+		],
+	});
 </script>
 
 <Sidebar.Root bind:ref {...restProps}>
@@ -168,7 +172,7 @@
 								<GalleryVerticalEndIcon class="size-4" />
 							</div>
 							<div class="flex flex-col gap-0.5 leading-none">
-								<span class="font-medium">Documentation</span>
+								<span class="font-medium">{chinese ? "文档" : "Documentation"}</span>
 								<span class="">v1.0.0</span>
 							</div>
 						</a>
@@ -176,7 +180,7 @@
 				</Sidebar.MenuButton>
 			</Sidebar.MenuItem>
 		</Sidebar.Menu>
-		<SearchForm />
+		<SearchForm {chinese} />
 	</Sidebar.Header>
 	<Sidebar.Content>
 		<Sidebar.Group>
@@ -214,5 +218,8 @@
 			</Sidebar.Menu>
 		</Sidebar.Group>
 	</Sidebar.Content>
-	<Sidebar.Rail />
+	<Sidebar.Rail
+		aria-label={chinese ? "切换侧边栏" : "Toggle sidebar"}
+		title={chinese ? "切换侧边栏" : "Toggle sidebar"}
+	/>
 </Sidebar.Root>

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { ScrollArea } from "$lib/registry/ui/scroll-area/index.js";
 
+	let { artworkGallery = "Artwork gallery", photoBy = "Photo by" } = $props();
+
 	type Artwork = {
 		artist: string;
 		art: string;
@@ -25,7 +27,7 @@
 <ScrollArea
 	class="w-96 max-w-full rounded-md border whitespace-nowrap"
 	orientation="horizontal"
-	viewportLabel="Artwork gallery"
+	viewportLabel={artworkGallery}
 >
 	<div class="flex w-max space-x-4 p-4">
 		{#each works as artwork (artwork.artist)}
@@ -33,14 +35,14 @@
 				<div class="overflow-hidden rounded-md">
 					<img
 						src={artwork.art}
-						alt="Photo by {artwork.artist}"
+						alt="{photoBy} {artwork.artist}"
 						class="aspect-[3/4] w-full object-cover"
 						width={300}
 						height={400}
 					/>
 				</div>
 				<figcaption class="pt-2 text-xs text-muted-foreground">
-					Photo by
+					{photoBy}
 					<span class="font-semibold text-foreground">
 						{artwork.artist}
 					</span>

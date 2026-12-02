@@ -2,6 +2,7 @@
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import AttachmentRemove from "./attachment-remove.svelte";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
@@ -26,7 +27,7 @@
 				<Attachment.Description>PDF · 820 KB</Attachment.Description>
 			</Attachment.Content>
 			<Attachment.Actions>
-				<Attachment.Action aria-label="Download attachment">
+				<Attachment.Action aria-label={previewCopy("Download attachment", "下载附件")}>
 					<IconPlaceholder
 						lucide="DownloadIcon"
 						tabler="IconDownload"
@@ -35,7 +36,10 @@
 						remixicon="RiDownloadLine"
 					/>
 				</Attachment.Action>
-				<Attachment.Action aria-label="Remove attachment" onclick={() => (isVisible = false)}>
+				<Attachment.Action
+					aria-label={previewCopy("Remove attachment", "移除附件")}
+					onclick={() => (isVisible = false)}
+				>
 					<IconPlaceholder
 						lucide="XIcon"
 						tabler="IconX"
@@ -45,14 +49,18 @@
 					/>
 				</Attachment.Action>
 			</Attachment.Actions>
-			<Attachment.Trigger aria-label="Open contract-review.pdf">
+			<Attachment.Trigger
+				aria-label={previewCopy("Open contract-review.pdf", "打开 contract-review.pdf")}
+			>
 				{#snippet child({ props })}
 					<a href="#/" target="_blank" rel="noreferrer" {...props}></a>
 				{/snippet}
 			</Attachment.Trigger>
 		</Attachment.Root>
 	{:else}
-		<Button variant="outline" onclick={() => (isVisible = true)}>Restore attachment</Button>
+		<Button variant="outline" onclick={() => (isVisible = true)}
+			>{previewCopy("Restore attachment", "恢复附件")}</Button
+		>
 	{/if}
 	<Dialog.Root>
 		<Attachment.Root class="w-full">
@@ -67,10 +75,12 @@
 			</Attachment.Media>
 			<Attachment.Content>
 				<Attachment.Title>research-summary.pdf</Attachment.Title>
-				<Attachment.Description>Open preview dialog</Attachment.Description>
+				<Attachment.Description
+					>{previewCopy("Open preview dialog", "打开预览对话框")}</Attachment.Description
+				>
 			</Attachment.Content>
 			<Attachment.Actions>
-				<Attachment.Action aria-label="Copy link">
+				<Attachment.Action aria-label={previewCopy("Copy link", "复制链接")}>
 					<IconPlaceholder
 						lucide="CopyIcon"
 						tabler="IconCopy"
@@ -79,19 +89,27 @@
 						remixicon="RiFileCopyLine"
 					/>
 				</Attachment.Action>
-				<AttachmentRemove label="Remove research-summary.pdf" />
+				<AttachmentRemove
+					label={previewCopy("Remove research-summary.pdf", "移除 research-summary.pdf")}
+				/>
 			</Attachment.Actions>
 			<Dialog.Trigger>
 				{#snippet child({ props })}
-					<Attachment.Trigger {...props} aria-label="Preview research-summary.pdf" />
+					<Attachment.Trigger
+						{...props}
+						aria-label={previewCopy("Preview research-summary.pdf", "预览 research-summary.pdf")}
+					/>
 				{/snippet}
 			</Dialog.Trigger>
 		</Attachment.Root>
-		<Dialog.Content class="sm:max-w-md">
+		<Dialog.Content closeLabel={previewCopy("Close", "关闭")} class="sm:max-w-md">
 			<Dialog.Header>
 				<Dialog.Title>research-summary.pdf</Dialog.Title>
 				<Dialog.Description>
-					Attachment triggers can open dialogs while actions remain independently reachable.
+					{previewCopy(
+						"Attachment triggers can open dialogs while actions remain independently reachable.",
+						"点击附件可打开对话框，也可以单独使用附件上的操作按钮。"
+					)}
 				</Dialog.Description>
 			</Dialog.Header>
 		</Dialog.Content>

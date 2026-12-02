@@ -1,5 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import Example from "../../../../../routes/[[lang]]/(app)/(layout)/(create)/components/example.svelte";
 </script>
@@ -7,7 +8,7 @@
 <Example title="Icon Right">
 	<div class="flex flex-wrap items-center gap-2">
 		<Button size="xs">
-			Default
+			{previewCopy("Default", "默认")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -18,7 +19,7 @@
 			/>
 		</Button>
 		<Button size="xs" variant="secondary">
-			Secondary
+			{previewCopy("Secondary", "次要")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -29,7 +30,7 @@
 			/>
 		</Button>
 		<Button size="xs" variant="outline">
-			Outline
+			{previewCopy("Outline", "描边")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -40,7 +41,7 @@
 			/>
 		</Button>
 		<Button size="xs" variant="ghost">
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -51,7 +52,7 @@
 			/>
 		</Button>
 		<Button size="xs" variant="destructive">
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -62,7 +63,7 @@
 			/>
 		</Button>
 		<Button size="xs" variant="link">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -75,7 +76,7 @@
 	</div>
 	<div class="flex flex-wrap items-center gap-2">
 		<Button size="sm">
-			Default
+			{previewCopy("Default", "默认")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -86,7 +87,7 @@
 			/>
 		</Button>
 		<Button size="sm" variant="secondary">
-			Secondary
+			{previewCopy("Secondary", "次要")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -97,7 +98,7 @@
 			/>
 		</Button>
 		<Button size="sm" variant="outline">
-			Outline
+			{previewCopy("Outline", "描边")}
 			<IconPlaceholder
 				data-icon="inline-end"
 				lucide="ArrowRightIcon"
@@ -108,7 +109,7 @@
 			/>
 		</Button>
 		<Button size="sm" variant="ghost">
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -119,7 +120,7 @@
 			/>
 		</Button>
 		<Button size="sm" variant="destructive">
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -130,7 +131,7 @@
 			/>
 		</Button>
 		<Button size="sm" variant="link">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -143,7 +144,7 @@
 	</div>
 	<div class="flex flex-wrap items-center gap-2">
 		<Button>
-			Default
+			{previewCopy("Default", "默认")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -154,7 +155,7 @@
 			/>
 		</Button>
 		<Button variant="secondary">
-			Secondary
+			{previewCopy("Secondary", "次要")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -165,7 +166,7 @@
 			/>
 		</Button>
 		<Button variant="outline">
-			Outline
+			{previewCopy("Outline", "描边")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -176,7 +177,7 @@
 			/>
 		</Button>
 		<Button variant="ghost">
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -187,7 +188,7 @@
 			/>
 		</Button>
 		<Button variant="destructive">
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -198,7 +199,7 @@
 			/>
 		</Button>
 		<Button variant="link">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -211,7 +212,7 @@
 	</div>
 	<div class="flex flex-wrap items-center gap-2">
 		<Button size="lg">
-			Default
+			{previewCopy("Default", "默认")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -222,7 +223,7 @@
 			/>
 		</Button>
 		<Button size="lg" variant="secondary">
-			Secondary
+			{previewCopy("Secondary", "次要")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -233,7 +234,7 @@
 			/>
 		</Button>
 		<Button size="lg" variant="outline">
-			Outline
+			{previewCopy("Outline", "描边")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -244,7 +245,7 @@
 			/>
 		</Button>
 		<Button size="lg" variant="ghost">
-			Ghost
+			{previewCopy("Ghost", "无底色")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -255,7 +256,7 @@
 			/>
 		</Button>
 		<Button size="lg" variant="destructive">
-			Destructive
+			{previewCopy("Destructive", "危险操作")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"
@@ -266,7 +267,7 @@
 			/>
 		</Button>
 		<Button size="lg" variant="link">
-			Link
+			{previewCopy("Link", "链接")}
 			<IconPlaceholder
 				lucide="ArrowRightIcon"
 				tabler="IconArrowRight"

@@ -8,6 +8,7 @@
 	import type { Component } from "svelte";
 
 	let {
+		chinese = false,
 		projects,
 	}: {
 		projects: {
@@ -15,13 +16,13 @@
 			url: string;
 			icon: Component;
 		}[];
-	} = $props();
+	} & { chinese?: boolean } = $props();
 
 	const sidebar = Sidebar.useSidebar();
 </script>
 
 <Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-	<Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+	<Sidebar.GroupLabel>{chinese ? "项目" : "Projects"}</Sidebar.GroupLabel>
 	<Sidebar.Menu>
 		{#each projects as item (item.name)}
 			<Sidebar.MenuItem>
@@ -38,7 +39,7 @@
 						{#snippet child({ props })}
 							<Sidebar.MenuAction showOnHover {...props}>
 								<EllipsisIcon />
-								<span class="sr-only">More</span>
+								<span class="sr-only">{chinese ? "更多" : "More"}</span>
 							</Sidebar.MenuAction>
 						{/snippet}
 					</DropdownMenu.Trigger>
@@ -49,16 +50,16 @@
 					>
 						<DropdownMenu.Item>
 							<FolderIcon class="text-muted-foreground" />
-							<span>View Project</span>
+							<span>{chinese ? "查看项目" : "View Project"}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<ShareIcon class="text-muted-foreground" />
-							<span>Share Project</span>
+							<span>{chinese ? "分享项目" : "Share Project"}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Item>
 							<Trash2Icon class="text-muted-foreground" />
-							<span>Delete Project</span>
+							<span>{chinese ? "删除项目" : "Delete Project"}</span>
 						</DropdownMenu.Item>
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>
@@ -67,7 +68,7 @@
 		<Sidebar.MenuItem>
 			<Sidebar.MenuButton>
 				<EllipsisIcon />
-				<span>More</span>
+				<span>{chinese ? "更多" : "More"}</span>
 			</Sidebar.MenuButton>
 		</Sidebar.MenuItem>
 	</Sidebar.Menu>

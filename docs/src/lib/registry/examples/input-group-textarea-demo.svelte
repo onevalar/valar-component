@@ -3,6 +3,14 @@
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 
+	let {
+		send = "Send",
+		messageDraft = "Message draft",
+		writeAMessage = "Write a message…",
+		label280Characters = "/ 280 characters",
+		sent0 = "Sent: {0}",
+	} = $props();
+
 	const id = $props.id();
 	let message = $state("");
 	let submitted = $state("");
@@ -18,22 +26,25 @@
 	}}
 >
 	<Field.Field>
-		<Field.Label for={id}>Message draft</Field.Label>
+		<Field.Label for={id}>{messageDraft}</Field.Label>
 		<InputGroup.Root>
 			<InputGroup.Textarea
 				{id}
 				bind:value={message}
 				maxlength={280}
 				aria-describedby={`${id}-limit`}
-				placeholder="Write a message…"
+				placeholder={writeAMessage}
 			/>
 			<InputGroup.Addon align="block-end" class="justify-between">
-				<InputGroup.Text id={`${id}-limit`}>{message.length} / 280 characters</InputGroup.Text>
+				<InputGroup.Text id={`${id}-limit`}>{message.length} {label280Characters}</InputGroup.Text>
 				<InputGroup.Button size="sm" type="submit" variant="default" disabled={!message.trim()}>
-					Send <IconCornerDownLeft aria-hidden="true" />
+					{send}
+					<IconCornerDownLeft aria-hidden="true" />
 				</InputGroup.Button>
 			</InputGroup.Addon>
 		</InputGroup.Root>
 	</Field.Field>
-	<p role="status" class="text-sm break-words">{submitted ? `Sent: ${submitted}` : ""}</p>
+	<p role="status" class="text-sm break-words">
+		{submitted ? sent0.replace("{0}", () => String(submitted)) : ""}
+	</p>
 </form>

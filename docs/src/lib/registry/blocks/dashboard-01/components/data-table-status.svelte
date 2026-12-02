@@ -2,11 +2,13 @@
 	import CircleCheckFilledIcon from "@tabler/icons-svelte/icons/circle-check-filled";
 	import LoaderIcon from "@tabler/icons-svelte/icons/loader";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import { documentLabel } from "./document-label.js";
 	import type { DashboardTableFeatures } from "./data-table-features.js";
 	import type { Schema } from "./schemas.js";
 	import type { Row } from "@tanstack/svelte-table";
 
-	let { row }: { row: Row<DashboardTableFeatures, Schema> } = $props();
+	let { chinese = false, row }: { chinese?: boolean; row: Row<DashboardTableFeatures, Schema> } =
+		$props();
 </script>
 
 <Badge variant="outline" class="px-1.5 text-muted-foreground">
@@ -15,5 +17,5 @@
 	{:else}
 		<LoaderIcon />
 	{/if}
-	{row.original.status}
+	{documentLabel(row.original.status, chinese)}
 </Badge>
