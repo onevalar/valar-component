@@ -3,6 +3,7 @@
 	import { HugeiconsIcon } from "@hugeicons/svelte";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { useDesignSystem, type Lockable } from "$lib/features/design-system/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { cn } from "$lib/utils.js";
 
 	type Props = {
@@ -25,7 +26,7 @@
 			"flex size-4 cursor-pointer items-center justify-center rounded opacity-0 transition-opacity group-focus-within/picker:opacity-100 group-hover/picker:opacity-100 focus-visible:opacity-100 data-[locked=true]:opacity-100 pointer-coarse:hidden",
 			className
 		)}
-		aria-label={isLocked ? "Unlock" : "Lock"}
+		aria-label={isLocked ? previewCopy("Unlock", "解锁") : previewCopy("Lock", "锁定")}
 	>
 		{#if isLocked}
 			<HugeiconsIcon icon={SquareLock01Icon} strokeWidth={2} className="text-foreground size-5" />
@@ -34,6 +35,6 @@
 		{/if}
 	</Tooltip.Trigger>
 	<Tooltip.Content>
-		{isLocked ? "Locked" : "Unlocked"}
+		{isLocked ? previewCopy("Locked", "已锁定") : previewCopy("Unlocked", "未锁定")}
 	</Tooltip.Content>
 </Tooltip.Root>

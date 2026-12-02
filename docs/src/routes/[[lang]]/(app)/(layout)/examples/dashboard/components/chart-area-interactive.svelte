@@ -7,6 +7,7 @@
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
+	import { copy, dateLabel } from "../../copy.js";
 
 	const chartData = [
 		{ date: new Date("2024-04-01"), desktop: 222, mobile: 150 },
@@ -107,13 +108,13 @@
 	const selectedLabel = $derived.by(() => {
 		switch (timeRange) {
 			case "90d":
-				return "Last 3 months";
+				return copy("Last 3 months", "最近 3 个月");
 			case "30d":
-				return "Last 30 days";
+				return copy("Last 30 days", "最近 30 天");
 			case "7d":
-				return "Last 7 days";
+				return copy("Last 7 days", "最近 7 天");
 			default:
-				return "Last 3 months";
+				return copy("Last 3 months", "最近 3 个月");
 		}
 	});
 
@@ -133,18 +134,20 @@
 		})
 	);
 
-	const chartConfig = {
-		desktop: { label: "Desktop", color: "var(--primary)" },
-		mobile: { label: "Mobile", color: "var(--primary)" },
-	} satisfies Chart.ChartConfig;
+	const chartConfig = $derived({
+		desktop: { label: copy("Desktop", "桌面端"), color: "var(--primary)" },
+		mobile: { label: copy("Mobile", "移动端"), color: "var(--primary)" },
+	} satisfies Chart.ChartConfig);
 </script>
 
 <Card.Root class="@container/card">
 	<Card.Header>
-		<Card.Title>Total Visitors</Card.Title>
+		<Card.Title>{copy("Total Visitors", "访客总数")}</Card.Title>
 		<Card.Description>
-			<span class="hidden @[540px]/card:block"> Total for the last 3 months </span>
-			<span class="@[540px]/card:hidden">Last 3 months</span>
+			<span class="hidden @[540px]/card:block">
+				{copy("Total for the last 3 months", "最近 3 个月的访客总数")}
+			</span>
+			<span class="@[540px]/card:hidden">{copy("Last 3 months", "最近 3 个月")}</span>
 		</Card.Description>
 		<Card.Action>
 			<ToggleGroup.Root
@@ -153,24 +156,29 @@
 				variant="outline"
 				class="hidden *:data-[slot=toggle-group-item]:!px-4 @[767px]/card:flex"
 			>
-				<ToggleGroup.Item value="90d">Last 3 months</ToggleGroup.Item>
-				<ToggleGroup.Item value="30d">Last 30 days</ToggleGroup.Item>
-				<ToggleGroup.Item value="7d">Last 7 days</ToggleGroup.Item>
+				<ToggleGroup.Item value="90d">{copy("Last 3 months", "最近 3 个月")}</ToggleGroup.Item>
+				<ToggleGroup.Item value="30d">{copy("Last 30 days", "最近 30 天")}</ToggleGroup.Item>
+				<ToggleGroup.Item value="7d">{copy("Last 7 days", "最近 7 天")}</ToggleGroup.Item>
 			</ToggleGroup.Root>
 			<Select.Root type="single" bind:value={timeRange}>
 				<Select.Trigger
 					size="sm"
 					class="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
-					aria-label="Select a value"
+					aria-label={copy("Select a value", "选择时间范围")}
 				>
 					<span data-slot="select-value">
 						{selectedLabel}
 					</span>
 				</Select.Trigger>
 				<Select.Content class="rounded-xl">
-					<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
-					<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
-					<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+					<Select.Item value="90d" class="rounded-lg"
+						>{copy("Last 3 months", "最近 3 个月")}</Select.Item
+					>
+					<Select.Item value="30d" class="rounded-lg"
+						>{copy("Last 30 days", "最近 30 天")}</Select.Item
+					>
+					<Select.Item value="7d" class="rounded-lg">{copy("Last 7 days", "最近 7 天")}</Select.Item
+					>
 				</Select.Content>
 			</Select.Root>
 		</Card.Action>
@@ -184,12 +192,12 @@
 				series={[
 					{
 						key: "mobile",
-						label: "Mobile",
+						label: copy("Mobile", "移动端"),
 						color: chartConfig.mobile.color,
 					},
 					{
 						key: "desktop",
-						label: "Desktop",
+						label: copy("Desktop", "桌面端"),
 						color: chartConfig.desktop.color,
 					},
 				]}
@@ -198,7 +206,7 @@
 					xAxis: {
 						ticks: timeRange === "7d" ? 7 : undefined,
 						format: (v) => {
-							return v.toLocaleDateString("en-US", {
+							return dateLabel(v, {
 								month: "short",
 								day: "numeric",
 							});
@@ -240,7 +248,7 @@
 				{#snippet tooltip()}
 					<Chart.Tooltip
 						labelFormatter={(v: Date) => {
-							return v.toLocaleDateString("en-US", {
+							return dateLabel(v, {
 								month: "short",
 								day: "numeric",
 							});

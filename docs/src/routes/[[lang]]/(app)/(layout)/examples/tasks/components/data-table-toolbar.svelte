@@ -3,6 +3,7 @@
 	import Button from "$lib/registry/ui/button/button.svelte";
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { DataTableFacetedFilter, DataTableViewOptions } from "./index.js";
+	import { copy } from "../../copy.js";
 	import { priorities, statuses } from "../data/data.js";
 	import type { TasksTableFeatures } from "./data-table-features.js";
 	import type { RowData, SvelteTable } from "@tanstack/svelte-table";
@@ -17,7 +18,8 @@
 <div class="flex items-center justify-between">
 	<div class="flex flex-1 items-center space-x-2">
 		<Input
-			placeholder="Filter tasks..."
+			aria-label={copy("Filter tasks", "筛选任务")}
+			placeholder={copy("Filter tasks...", "筛选任务…")}
 			value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
 			oninput={(e) => {
 				table.getColumn("title")?.setFilterValue(e.currentTarget.value);
@@ -29,15 +31,23 @@
 		/>
 
 		{#if statusCol}
-			<DataTableFacetedFilter column={statusCol} title="Status" options={statuses} />
+			<DataTableFacetedFilter
+				column={statusCol}
+				title={copy("Status", "状态")}
+				options={statuses}
+			/>
 		{/if}
 		{#if priorityCol}
-			<DataTableFacetedFilter column={priorityCol} title="Priority" options={priorities} />
+			<DataTableFacetedFilter
+				column={priorityCol}
+				title={copy("Priority", "优先级")}
+				options={priorities}
+			/>
 		{/if}
 
 		{#if isFiltered}
 			<Button variant="ghost" onclick={() => table.resetColumnFilters()} class="h-8 px-2 lg:px-3">
-				Reset
+				{copy("Reset", "重置")}
 				<XIcon />
 			</Button>
 		{/if}

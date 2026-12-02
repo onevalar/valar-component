@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { onMount, type Component } from "svelte";
 	import { z } from "zod";
 	import {
@@ -10,7 +11,7 @@
 
 	const previews = import.meta.glob<Component>(
 		"/src/lib/features/workbench/sonner-preview.svelte",
-		{ eager: true, import: "default", query: "?flattened=valar" }
+		{ eager: true, import: "default", query: "?flattened=valar" },
 	);
 	const SonnerPreview = previews["/src/lib/features/workbench/sonner-preview.svelte"]!;
 	const connectSchema = z
@@ -22,7 +23,7 @@
 		if (state?.revision !== revision) return;
 		window.parent.postMessage(
 			{ type: "valar-sonner-preview", action: "applied", revision },
-			location.origin
+			location.origin,
 		);
 	}
 	onMount(() => {
@@ -51,7 +52,7 @@
 			event.preventDefault();
 			window.parent.postMessage(
 				{ type: "valar-sonner-preview", action: "request-close" },
-				location.origin
+				location.origin,
 			);
 		}
 		window.addEventListener("message", receive);
@@ -80,7 +81,7 @@
 </script>
 
 <svelte:head>
-	<title>Sonner 独立通知预览</title>
+	<title>{wb("Sonner 独立通知预览", "Standalone Sonner notification preview")}</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -92,6 +93,8 @@
 	{#if state}
 		<SonnerPreview {state} onApplied={applied} />
 	{:else}
-		<p role="status" class="p-6 text-sm text-muted-foreground">正在等待编辑器预览配置…</p>
+		<p role="status" class="p-6 text-sm text-muted-foreground">
+			{wb("正在等待编辑器预览配置…", "Waiting for the editor’s preview settings…")}
+		</p>
 	{/if}
 </div>

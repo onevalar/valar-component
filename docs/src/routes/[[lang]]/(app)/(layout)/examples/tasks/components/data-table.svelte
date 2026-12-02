@@ -25,6 +25,7 @@
 	import TitleCell from "./data-table-title-cell.svelte";
 	import DataTableToolbar from "./data-table-toolbar.svelte";
 	import { features, type TasksTableFeatures } from "./data-table-features.js";
+	import { copy, pageLabel, selectedRows } from "../../copy.js";
 	import { type Task } from "../data/schemas.js";
 
 	let { data }: { data: Task[] } = $props();
@@ -39,13 +40,13 @@
 					checked: table.getIsAllPageRowsSelected(),
 					onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(value),
 					indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
-					"aria-label": "Select all",
+					"aria-label": copy("Select all", "全选"),
 				}),
 			cell: ({ row }) =>
 				renderComponent(Checkbox, {
 					checked: row.getIsSelected(),
 					onCheckedChange: (value: boolean) => row.toggleSelected(value),
-					"aria-label": "Select row",
+					"aria-label": copy("Select row", "选择行"),
 				}),
 			enableSorting: false,
 			enableHiding: false,
@@ -54,7 +55,7 @@
 			header: ({ column }) => {
 				return renderComponent(ColumnHeader, {
 					column,
-					title: "Task",
+					title: copy("Task", "任务"),
 				});
 			},
 			cell: ({ row }) => {
@@ -73,7 +74,8 @@
 			enableHiding: false,
 		}),
 		columnHelper.accessor("title", {
-			header: ({ column }) => renderComponent(ColumnHeader, { column, title: "Title" }),
+			header: ({ column }) =>
+				renderComponent(ColumnHeader, { column, title: copy("Title", "标题") }),
 			cell: ({ row }) => {
 				return renderComponent(TitleCell, {
 					labelValue: row.original.label,
@@ -85,7 +87,7 @@
 			header: ({ column }) =>
 				renderComponent(ColumnHeader, {
 					column,
-					title: "Status",
+					title: copy("Status", "状态"),
 				}),
 			cell: ({ row }) => {
 				return renderComponent(StatusCell, {
@@ -99,7 +101,7 @@
 		columnHelper.accessor("priority", {
 			header: ({ column }) => {
 				return renderComponent(ColumnHeader, {
-					title: "Priority",
+					title: copy("Priority", "优先级"),
 					column,
 				});
 			},
@@ -141,12 +143,14 @@
 {#snippet Pagination({ table }: { table: SvelteTable<TasksTableFeatures, Task> })}
 	<div class="relative flex items-center justify-between px-2">
 		<div class="flex-1 text-sm text-muted-foreground">
-			{table.getFilteredSelectedRowModel().rows.length} of
-			{table.getFilteredRowModel().rows.length} row(s) selected.
+			{selectedRows(
+				table.getFilteredSelectedRowModel().rows.length,
+				table.getFilteredRowModel().rows.length
+			)}
 		</div>
 		<div class="flex items-center space-x-6 lg:space-x-8">
 			<div class="flex items-center space-x-2">
-				<p class="text-sm font-medium">Rows per page</p>
+				<p class="text-sm font-medium">{copy("Rows per page", "每页行数")}</p>
 				<Select.Root
 					allowDeselect={false}
 					type="single"
@@ -155,7 +159,7 @@
 						table.setPageSize(Number(value));
 					}}
 				>
-					<Select.Trigger class="h-8 w-[70px]">
+					<Select.Trigger aria-label={copy("Rows per page", "每页行数")} class="h-8 w-[70px]">
 						{String(table.atoms.pagination.get().pageSize)}
 					</Select.Trigger>
 					<Select.Content side="top">
@@ -168,8 +172,7 @@
 				</Select.Root>
 			</div>
 			<div class="flex w-[100px] items-center justify-center text-sm font-medium">
-				Page {table.atoms.pagination.get().pageIndex + 1} of
-				{table.getPageCount()}
+				{pageLabel(table.atoms.pagination.get().pageIndex + 1, table.getPageCount())}
 			</div>
 			<div class="flex items-center space-x-2">
 				<Button
@@ -178,7 +181,7 @@
 					onclick={() => table.setPageIndex(0)}
 					disabled={!table.getCanPreviousPage()}
 				>
-					<span class="sr-only">Go to first page</span>
+					<span class="sr-only">{copy("Go to first page", "转到第一页")}</span>
 					<ChevronsLeftIcon />
 				</Button>
 				<Button
@@ -187,7 +190,7 @@
 					onclick={() => table.previousPage()}
 					disabled={!table.getCanPreviousPage()}
 				>
-					<span class="sr-only">Go to previous page</span>
+					<span class="sr-only">{copy("Go to previous page", "转到上一页")}</span>
 					<ChevronLeftIcon />
 				</Button>
 				<Button
@@ -196,7 +199,7 @@
 					onclick={() => table.nextPage()}
 					disabled={!table.getCanNextPage()}
 				>
-					<span class="sr-only">Go to next page</span>
+					<span class="sr-only">{copy("Go to next page", "转到下一页")}</span>
 					<ChevronRightIcon />
 				</Button>
 				<Button
@@ -205,7 +208,7 @@
 					onclick={() => table.setPageIndex(table.getPageCount() - 1)}
 					disabled={!table.getCanNextPage()}
 				>
-					<span class="sr-only">Go to last page</span>
+					<span class="sr-only">{copy("Go to last page", "转到最后一页")}</span>
 					<ChevronsRightIcon />
 				</Button>
 			</div>
@@ -241,7 +244,9 @@
 					</Table.Row>
 				{:else}
 					<Table.Row>
-						<Table.Cell colspan={columns.length} class="h-24 text-center">No results.</Table.Cell>
+						<Table.Cell colspan={columns.length} class="h-24 text-center"
+							>{copy("No results.", "无匹配结果。")}</Table.Cell
+						>
 					</Table.Row>
 				{/each}
 			</Table.Body>

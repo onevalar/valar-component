@@ -7,6 +7,7 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+	import { copy } from "../../copy.js";
 
 	let {
 		user,
@@ -68,21 +69,21 @@
 				<DropdownMenu.Group>
 					<DropdownMenu.Item>
 						<UserCircleIcon />
-						Account
+						{copy("Account", "账户")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<CreditCardIcon />
-						Billing
+						{copy("Billing", "账单")}
 					</DropdownMenu.Item>
 					<DropdownMenu.Item>
 						<NotificationIcon />
-						Notifications
+						{copy("Notifications", "通知")}
 					</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Item>
 					<LogoutIcon />
-					Log out
+					{copy("Log out", "退出登录")}
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>

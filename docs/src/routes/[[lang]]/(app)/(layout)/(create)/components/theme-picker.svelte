@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import { mode } from "mode-watcher";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
+	import { t } from "$lib/i18n/index.js";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import { BASE_THEMES, THEMES, type BaseTheme, type Theme } from "$lib/registry/config.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import * as Picker from "./picker/index.js";
 	import LockButton from "./lock-button.svelte";
@@ -39,7 +41,7 @@
 			<div class="flex flex-col justify-start text-left">
 				<div class="text-xs text-muted-foreground">{t("create.theme")}</div>
 				<div class="text-sm font-medium text-foreground">
-					{currentTheme?.title}
+					{editorLabel(currentTheme?.title)}
 				</div>
 			</div>
 			<div
@@ -67,9 +69,9 @@
 										></div>
 									{/if}
 									<div class="flex flex-col justify-start pointer-coarse:gap-1">
-										<div>{theme.title}</div>
+										<div>{editorLabel(theme.title)}</div>
 										<div class="text-xs text-muted-foreground pointer-coarse:text-sm">
-											Match base color
+											{previewCopy("Match base color", "匹配基础色")}
 										</div>
 									</div>
 								</div>
@@ -88,7 +90,7 @@
 										class="size-4 rounded-full bg-(--color)"
 									></div>
 								{/if}
-								{theme.title}
+								{editorLabel(theme.title)}
 							</div>
 						</Picker.RadioItem>
 					{/each}

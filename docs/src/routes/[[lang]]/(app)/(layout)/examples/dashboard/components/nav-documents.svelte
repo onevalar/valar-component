@@ -5,6 +5,8 @@
 	import TrashIcon from "@tabler/icons-svelte/icons/trash";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+	import { copy } from "../../copy.js";
+	import { dashboardLabel } from "../labels.js";
 	import type { Icon } from "@tabler/icons-svelte";
 
 	let { items }: { items: { name: string; url: string; icon?: Icon }[] } = $props();
@@ -13,7 +15,7 @@
 </script>
 
 <Sidebar.Group class="group-data-[collapsible=icon]:hidden">
-	<Sidebar.GroupLabel>Documents</Sidebar.GroupLabel>
+	<Sidebar.GroupLabel>{copy("Documents", "文档")}</Sidebar.GroupLabel>
 	<Sidebar.Menu>
 		{#each items as item (item.name)}
 			<Sidebar.MenuItem>
@@ -21,7 +23,7 @@
 					{#snippet child({ props })}
 						<a href={item.url} {...props}>
 							<item.icon />
-							<span>{item.name}</span>
+							<span>{dashboardLabel(item.name)}</span>
 						</a>
 					{/snippet}
 				</Sidebar.MenuButton>
@@ -29,7 +31,7 @@
 					<DropdownMenu.Trigger>
 						<Sidebar.MenuAction showOnHover class="rounded-sm data-[state=open]:bg-accent">
 							<DotsIcon />
-							<span class="sr-only">More</span>
+							<span class="sr-only">{copy("More", "更多")}</span>
 						</Sidebar.MenuAction>
 					</DropdownMenu.Trigger>
 					<DropdownMenu.Content
@@ -39,16 +41,16 @@
 					>
 						<DropdownMenu.Item>
 							<FolderIcon />
-							<span>Open</span>
+							<span>{copy("Open", "打开")}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Item>
 							<Share3Icon />
-							<span>Share</span>
+							<span>{copy("Share", "分享")}</span>
 						</DropdownMenu.Item>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Item variant="destructive">
 							<TrashIcon />
-							<span>Delete</span>
+							<span>{copy("Delete", "删除")}</span>
 						</DropdownMenu.Item>
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>
@@ -57,7 +59,7 @@
 		<Sidebar.MenuItem>
 			<Sidebar.MenuButton class="text-sidebar-foreground/70">
 				<DotsIcon class="text-sidebar-foreground/70" />
-				<span>More</span>
+				<span>{copy("More", "更多")}</span>
 			</Sidebar.MenuButton>
 		</Sidebar.MenuItem>
 	</Sidebar.Menu>

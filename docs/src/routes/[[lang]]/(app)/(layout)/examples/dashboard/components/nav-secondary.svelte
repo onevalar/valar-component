@@ -1,5 +1,6 @@
 <script lang="ts">
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+	import { dashboardLabel } from "../labels.js";
 	import type { Icon } from "@tabler/icons-svelte";
 	import type { ComponentProps } from "svelte";
 
@@ -24,7 +25,7 @@
 						{#snippet child({ props })}
 							<a href={item.url} {...props}>
 								<item.icon />
-								<span>{item.title}</span>
+								<span>{dashboardLabel(item.title)}</span>
 							</a>
 						{/snippet}
 					</Sidebar.MenuButton>

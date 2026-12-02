@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
+	import { t } from "$lib/i18n/index.js";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import { STYLES } from "$lib/registry/config.js";
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import * as Picker from "./picker/index.js";
@@ -54,7 +55,7 @@
 								<div class="flex flex-col justify-start pointer-coarse:gap-1">
 									<div>{style.title}</div>
 									<div class="text-xs text-muted-foreground! pointer-coarse:text-sm">
-										{style.description}
+										{editorLabel(style.description)}
 									</div>
 								</div>
 							</div>

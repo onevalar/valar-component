@@ -6,6 +6,7 @@
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
+	import { copy } from "../../copy.js";
 	import type { TasksTableFeatures } from "./data-table-features.js";
 	import type { Column, RowData } from "@tanstack/svelte-table";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -52,16 +53,16 @@
 			<DropdownMenu.Content align="start">
 				<DropdownMenu.Item onclick={() => column.toggleSorting(false)}>
 					<ArrowUpIcon class="me-2 size-3.5 text-muted-foreground/70" />
-					Asc
+					{copy("Asc", "升序")}
 				</DropdownMenu.Item>
 				<DropdownMenu.Item onclick={() => column.toggleSorting(true)}>
 					<ArrowDownIcon class="me-2 size-3.5 text-muted-foreground/70" />
-					Desc
+					{copy("Desc", "降序")}
 				</DropdownMenu.Item>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Item onclick={() => column.toggleVisibility(false)}>
 					<EyeOffIcon class="me-2 size-3.5 text-muted-foreground/70" />
-					Hide
+					{copy("Hide", "隐藏")}
 				</DropdownMenu.Item>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>

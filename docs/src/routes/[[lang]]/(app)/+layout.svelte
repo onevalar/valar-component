@@ -41,6 +41,11 @@
 <ModeWatcher defaultMode="system" disableTransitions />
 
 <Tooltip.Provider>
-	<Toaster position="top-center" appearance="workspace" />
+	<Toaster
+		position="top-center"
+		appearance="workspace"
+		containerAriaLabel={data.locale === "zh" ? "通知" : undefined}
+		closeButtonAriaLabel={data.locale === "zh" ? "关闭通知" : undefined}
+	/>
 	{@render children()}
 </Tooltip.Provider>

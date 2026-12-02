@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
+	import { t } from "$lib/i18n/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 
@@ -28,5 +29,5 @@
 		className
 	)}
 >
-	<span>{clipboard.copied ? "Copied" : `--preset ${presetCode}`}</span>
+	<span>{clipboard.copied ? t("docs.copied") : `--preset ${presetCode}`}</span>
 </Button>

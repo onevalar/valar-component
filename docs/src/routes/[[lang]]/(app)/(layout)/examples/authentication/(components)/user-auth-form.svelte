@@ -5,6 +5,7 @@
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
 	import { cn } from "$lib/utils.js";
+	import { copy } from "../../copy.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let { class: className, ...restProps }: HTMLAttributes<HTMLElement> = $props();
@@ -24,7 +25,7 @@
 	<form onsubmit={onSubmit}>
 		<div class="grid gap-2">
 			<div class="grid gap-1">
-				<Label class="sr-only" for="email">Email</Label>
+				<Label class="sr-only" for="email">{copy("Email", "邮箱")}</Label>
 				<Input
 					id="email"
 					placeholder="name@example.com"
@@ -38,8 +39,10 @@
 			<Button disabled={isLoading}>
 				{#if isLoading}
 					<SpinnerIcon class="me-2 size-4 animate-spin" />
+					{copy("Signing in…", "正在登录…")}
+				{:else}
+					{copy("Sign In with Email", "使用邮箱登录")}
 				{/if}
-				Sign In with Email
 			</Button>
 		</div>
 	</form>
@@ -48,7 +51,9 @@
 			<span class="w-full border-t"></span>
 		</div>
 		<div class="relative flex justify-center text-xs uppercase">
-			<span class="bg-background px-2 text-muted-foreground"> Or continue with </span>
+			<span class="bg-background px-2 text-muted-foreground">
+				{copy("Or continue with", "或使用以下方式继续")}
+			</span>
 		</div>
 	</div>
 	<Button variant="outline" type="button" disabled={isLoading}>

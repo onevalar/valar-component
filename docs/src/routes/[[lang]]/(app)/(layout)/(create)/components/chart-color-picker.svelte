@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
-	import { mode } from "mode-watcher";
 	import { PRESET_CHART_COLORS } from "@valar/svelte-cli/preset";
+	import { mode } from "mode-watcher";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
+	import { t } from "$lib/i18n/index.js";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import {
 		BASE_THEMES,
 		getThemesForBaseColor,
@@ -58,7 +59,7 @@
 			<div class="flex flex-col justify-start text-left">
 				<div class="text-xs text-muted-foreground">{t("create.chartColor")}</div>
 				<div class="text-sm font-medium text-foreground">
-					{currentChartColor?.title}
+					{editorLabel(currentChartColor?.title)}
 				</div>
 			</div>
 			{#if mode.current}
@@ -79,7 +80,7 @@
 				<Picker.Group>
 					{#each availableChartColors.filter( (theme) => BASE_THEMES.some((baseColor) => baseColor.name === theme.name) ) as theme (theme.name)}
 						<Picker.RadioItem value={theme.name} closeOnSelect={false}>
-							{theme.title}
+							{editorLabel(theme.title)}
 						</Picker.RadioItem>
 					{/each}
 				</Picker.Group>
@@ -87,7 +88,7 @@
 				<Picker.Group>
 					{#each availableChartColors.filter((theme) => !BASE_THEMES.some((baseColor) => baseColor.name === theme.name)) as theme (theme.name)}
 						<Picker.RadioItem value={theme.name} closeOnSelect={false}>
-							{theme.title}
+							{editorLabel(theme.title)}
 						</Picker.RadioItem>
 					{/each}
 				</Picker.Group>

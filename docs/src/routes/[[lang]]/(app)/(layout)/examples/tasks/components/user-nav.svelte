@@ -2,6 +2,7 @@
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import Button from "$lib/registry/ui/button/button.svelte";
+	import { copy } from "../../copy.js";
 </script>
 
 <DropdownMenu.Root>
@@ -26,22 +27,22 @@
 			<DropdownMenu.Separator />
 			<DropdownMenu.Group>
 				<DropdownMenu.Item>
-					Profile
+					{copy("Profile", "个人资料")}
 					<DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
-					Billing
+					{copy("Billing", "账单")}
 					<DropdownMenu.Shortcut>⌘B</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
 				<DropdownMenu.Item>
-					Settings
+					{copy("Settings", "设置")}
 					<DropdownMenu.Shortcut>⌘S</DropdownMenu.Shortcut>
 				</DropdownMenu.Item>
-				<DropdownMenu.Item>New Team</DropdownMenu.Item>
+				<DropdownMenu.Item>{copy("New Team", "新建团队")}</DropdownMenu.Item>
 			</DropdownMenu.Group>
 			<DropdownMenu.Separator />
 			<DropdownMenu.Item>
-				Log out
+				{copy("Log out", "退出登录")}
 				<DropdownMenu.Shortcut>⇧⌘Q</DropdownMenu.Shortcut>
 			</DropdownMenu.Item>
 		</DropdownMenu.Group>

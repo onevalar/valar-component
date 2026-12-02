@@ -5,6 +5,7 @@
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import Separator from "$lib/registry/ui/separator/separator.svelte";
 	import { FONT_HEADING_OPTIONS, FONTS } from "$lib/fonts.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import BaseColorPicker from "./base-color-picker.svelte";
 	import ChartColorPicker from "./chart-color-picker.svelte";
@@ -51,8 +52,12 @@
 				</FieldGroup.Group>
 				<Separator />
 				<FieldGroup.Group class="flex-row gap-2.5 p-3 md:flex-col md:gap-3.25">
-					<FontPicker label="Heading" param="fontHeading" fonts={FONT_HEADING_OPTIONS} />
-					<FontPicker label="Font" param="font" fonts={FONTS} />
+					<FontPicker
+						label={previewCopy("Heading", "标题")}
+						param="fontHeading"
+						fonts={FONT_HEADING_OPTIONS}
+					/>
+					<FontPicker label={previewCopy("Font", "字体")} param="font" fonts={FONTS} />
 				</FieldGroup.Group>
 				<Separator />
 				<FieldGroup.Group class="flex-row gap-2.5 p-3 md:flex-col md:gap-3.25">
@@ -73,15 +78,11 @@
 			<Card.Footer class="flex min-w-0 gap-2 px-3! pt-2 md:flex-col md:**:[button,a]:w-full">
 				<Button variant="default" onclick={() => (initializeProjectCtx.open = true)}>
 					<SquareTerminal />
-					Initialize Project
+					{previewCopy("Initialize Project", "初始化项目")}
 				</Button>
 			</Card.Footer>
 		</Card.Root>
-		<div class="hidden w-full flex-1 flex-col gap-12 md:flex">
-			
-		</div>
-		<div class="hidden flex-col gap-12 md:flex">
-			
-		</div>
+		<div class="hidden w-full flex-1 flex-col gap-12 md:flex"></div>
+		<div class="hidden flex-col gap-12 md:flex"></div>
 	</div>
 </Tooltip.Provider>

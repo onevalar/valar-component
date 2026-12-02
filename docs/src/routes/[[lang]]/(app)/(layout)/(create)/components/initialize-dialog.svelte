@@ -1,17 +1,18 @@
 <script lang="ts">
-	import { localizeHref, type Locale } from "$lib/i18n/config.js";
-	import { t } from "$lib/i18n/index.js";
+	import { page } from "$app/state";
 	import BookOpenIcon from "@lucide/svelte/icons/book-open";
 	import CheckIcon from "@lucide/svelte/icons/check";
 	import CopyIcon from "@lucide/svelte/icons/copy";
-	import { page } from "$app/state";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import Callout from "$lib/components/callout.svelte";
 	import PMExecute from "$lib/components/pm-execute.svelte";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
+	import { localizeHref, type Locale } from "$lib/i18n/config.js";
+	import { t } from "$lib/i18n/index.js";
 	import { getCommand, type PackageManager } from "$lib/package-manager.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { UserConfigContext } from "$lib/user-config.svelte.js";
 	import {
@@ -29,7 +30,9 @@
 
 	const clipboard = new UseClipboard();
 
-	const command = $derived(`@valar/svelte-cli init --preset ${designSystem.preset} --cwd /absolute/path/to/your-app`);
+	const command = $derived(
+		`@valar/svelte-cli init --preset ${designSystem.preset} --cwd /absolute/path/to/your-app`
+	);
 
 	function commandTextForPm(agent: PackageManager) {
 		const resolved = getCommand(agent, "execute", command);
@@ -68,7 +71,7 @@
 				{:else}
 					<CopyIcon />
 				{/if}
-				Copy Command
+				{previewCopy("Copy Command", "复制命令")}
 			</Button>
 		</Dialog.Footer>
 	</Dialog.Content>

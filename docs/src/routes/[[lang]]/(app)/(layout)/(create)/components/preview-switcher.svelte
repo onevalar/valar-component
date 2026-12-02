@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
+	import { getLocale, localizeHref, t } from "$lib/i18n/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
 	const PREVIEW_ITEMS = [
@@ -27,7 +28,10 @@
 				size="sm"
 				data-active={item === previewItem.value}
 				class="h-7 min-w-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
-				onclick={() => goto(`/create/${previewItem.value}${page.url.search}`)}
+				aria-label="{t('docs.preview')} {previewItem.label}"
+				aria-pressed={item === previewItem.value}
+				onclick={() =>
+					goto(localizeHref(`/create/${previewItem.value}${page.url.search}`, getLocale()))}
 			>
 				{previewItem.label}
 			</Button>

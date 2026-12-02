@@ -11,6 +11,8 @@
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import { copy, dateLabel } from "../../copy.js";
+	import { dashboardLabel } from "../labels.js";
 	import type { Schema } from "./schemas.js";
 
 	const chartData = [
@@ -22,16 +24,16 @@
 		{ date: new Date("2024-06-01"), desktop: 214, mobile: 140 },
 	];
 
-	const chartConfig = {
+	const chartConfig = $derived({
 		desktop: {
-			label: "Desktop",
+			label: copy("Desktop", "桌面端"),
 			color: "var(--primary)",
 		},
 		mobile: {
-			label: "Mobile",
+			label: copy("Mobile", "移动端"),
 			color: "var(--primary)",
 		},
-	} satisfies Chart.ChartConfig;
+	} satisfies Chart.ChartConfig);
 
 	const isMobile = new IsMobile();
 
@@ -46,14 +48,19 @@
 	<Drawer.Trigger>
 		{#snippet child({ props })}
 			<Button variant="link" class="w-fit px-0 text-start text-foreground" {...props}>
-				{item.header}
+				{dashboardLabel(item.header)}
 			</Button>
 		{/snippet}
 	</Drawer.Trigger>
 	<Drawer.Content>
 		<Drawer.Header class="gap-1">
-			<Drawer.Title>{item.header}</Drawer.Title>
-			<Drawer.Description>Showing total visitors for the last 6 months</Drawer.Description>
+			<Drawer.Title>{dashboardLabel(item.header)}</Drawer.Title>
+			<Drawer.Description
+				>{copy(
+					"Showing total visitors for the last 6 months",
+					"显示最近 6 个月的访客总数"
+				)}</Drawer.Description
+			>
 		</Drawer.Header>
 		<div class="flex flex-col gap-4 overflow-y-auto px-4 text-sm">
 			{#if !isMobile.current}
@@ -66,12 +73,12 @@
 						series={[
 							{
 								key: "mobile",
-								label: "Mobile",
+								label: copy("Mobile", "移动端"),
 								color: chartConfig.mobile.color,
 							},
 							{
 								key: "desktop",
-								label: "Desktop",
+								label: copy("Desktop", "桌面端"),
 								color: chartConfig.desktop.color,
 							},
 						]}
@@ -84,7 +91,7 @@
 								motion: "tween",
 							},
 							xAxis: {
-								format: (v) => v.toLocaleDateString("en-US", { month: "short" }),
+								format: (v) => dateLabel(v, { month: "short" }),
 							},
 							yAxis: { ticks: [0, 300, 600] },
 						}}
@@ -92,7 +99,7 @@
 						{#snippet tooltip()}
 							<Chart.Tooltip
 								labelFormatter={(v: Date) => {
-									return v.toLocaleDateString("en-US", {
+									return dateLabel(v, {
 										month: "long",
 									});
 								}}
@@ -104,69 +111,66 @@
 				<Separator />
 				<div class="grid gap-2">
 					<div class="flex gap-2 leading-none font-medium">
-						Trending up by 5.2% this month
+						{copy("Trending up by 5.2% this month", "本月增长 5.2%")}
 						<TrendingUpIcon class="size-4" />
 					</div>
 					<div class="text-muted-foreground">
-						Showing total visitors for the last 6 months. This is just some random text to test the
-						layout. It spans multiple lines and should wrap around.
+						{copy(
+							"Showing total visitors for the last 6 months. This is just some random text to test the layout. It spans multiple lines and should wrap around.",
+							"这里显示最近 6 个月的访客总数。这段示例文字用于测试多行内容的布局和自动换行。"
+						)}
 					</div>
 				</div>
 				<Separator />
 			{/if}
 			<form class="flex flex-col gap-4">
 				<div class="flex flex-col gap-3">
-					<Label for="header">Header</Label>
-					<Input id="header" value={item.header} />
+					<Label for="header">{copy("Header", "标题")}</Label>
+					<Input id="header" value={dashboardLabel(item.header)} />
 				</div>
 				<div class="grid grid-cols-2 gap-4">
 					<div class="flex flex-col gap-3">
-						<Label for="type">Type</Label>
+						<Label for="type">{copy("Type", "类型")}</Label>
 						<Select.Root type="single" bind:value={type}>
 							<Select.Trigger id="type" class="w-full">
-								{type ?? "Select a type"}
+								{dashboardLabel(type ?? "Select a type")}
 							</Select.Trigger>
 							<Select.Content>
-								<Select.Item value="Table of Contents">Table of Contents</Select.Item>
-								<Select.Item value="Executive Summary">Executive Summary</Select.Item>
-								<Select.Item value="Technical Approach">Technical Approach</Select.Item>
-								<Select.Item value="Design">Design</Select.Item>
-								<Select.Item value="Capabilities">Capabilities</Select.Item>
-								<Select.Item value="Focus Documents">Focus Documents</Select.Item>
-								<Select.Item value="Narrative">Narrative</Select.Item>
-								<Select.Item value="Cover Page">Cover Page</Select.Item>
+								{#each ["Table of Contents", "Executive Summary", "Technical Approach", "Design", "Capabilities", "Focus Documents", "Narrative", "Cover Page"] as value (value)}
+									<Select.Item {value} label={dashboardLabel(value)} />
+								{/each}
 							</Select.Content>
 						</Select.Root>
 					</div>
 					<div class="flex flex-col gap-3">
-						<Label for="status">Status</Label>
+						<Label for="status">{copy("Status", "状态")}</Label>
 						<Select.Root type="single" bind:value={status}>
 							<Select.Trigger id="status" class="w-full">
-								{status ?? "Select a status"}
+								{dashboardLabel(status ?? "Select a status")}
 							</Select.Trigger>
 							<Select.Content>
-								<Select.Item value="Done">Done</Select.Item>
-								<Select.Item value="In Progress">In Progress</Select.Item>
-								<Select.Item value="Not Started">Not Started</Select.Item>
+								{#each ["Done", "In Progress", "Not Started"] as value (value)}
+									<Select.Item {value} label={dashboardLabel(value)} />
+								{/each}
 							</Select.Content>
 						</Select.Root>
 					</div>
 				</div>
 				<div class="grid grid-cols-2 gap-4">
 					<div class="flex flex-col gap-3">
-						<Label for="target">Target</Label>
+						<Label for="target">{copy("Target", "目标")}</Label>
 						<Input id="target" value={item.target} />
 					</div>
 					<div class="flex flex-col gap-3">
-						<Label for="limit">Limit</Label>
+						<Label for="limit">{copy("Limit", "上限")}</Label>
 						<Input id="limit" value={item.limit} />
 					</div>
 				</div>
 				<div class="flex flex-col gap-3">
-					<Label for="reviewer">Reviewer</Label>
+					<Label for="reviewer">{copy("Reviewer", "审核人")}</Label>
 					<Select.Root type="single" bind:value={reviewer}>
 						<Select.Trigger id="reviewer" class="w-full">
-							{reviewer ?? "Select a reviewer"}
+							{dashboardLabel(reviewer ?? "Select a reviewer")}
 						</Select.Trigger>
 						<Select.Content>
 							<Select.Item value="Eddie Lake">Eddie Lake</Select.Item>
@@ -178,10 +182,10 @@
 			</form>
 		</div>
 		<Drawer.Footer>
-			<Button>Submit</Button>
+			<Button>{copy("Submit", "提交")}</Button>
 			<Drawer.Close>
 				{#snippet child({ props })}
-					<Button variant="outline" {...props}>Done</Button>
+					<Button variant="outline" {...props}>{copy("Done", "完成")}</Button>
 				{/snippet}
 			</Drawer.Close>
 		</Drawer.Footer>

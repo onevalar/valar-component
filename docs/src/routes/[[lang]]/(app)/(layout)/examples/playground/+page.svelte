@@ -3,6 +3,7 @@
 	import * as HoverCard from "$lib/registry/ui/hover-card/index.js";
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import Metadata from "$lib/components/metadata.svelte";
+	import { t } from "$lib/i18n/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
@@ -20,9 +21,13 @@
 	} from "./(components)/index.js";
 	import { models, types } from "./(data)/models.js";
 	import { presets } from "./(data)/presets.js";
+	import MobilePreview from "../mobile-preview.svelte";
+	import { copy } from "../copy.js";
 
-	const title = "Playground";
-	const description = "The OpenAI Playground build using the components.";
+	const title = $derived(t("examples.playground"));
+	const description = $derived(
+		copy("The OpenAI Playground build using the components.", "使用组件搭建的 OpenAI 演练场。")
+	);
 </script>
 
 <Metadata
@@ -33,15 +38,12 @@
 	}}
 />
 
-<div class="md:hidden">
-	<img src="/img/examples/playground-light.png" alt="Playground" class="block dark:hidden" />
-	<img src="/img/examples/playground-dark.png" alt="Playground" class="hidden dark:block" />
-</div>
+<MobilePreview example="playground" />
 <div class="hidden h-full flex-col md:flex">
 	<div
 		class="container flex flex-col items-start justify-between space-y-2 py-4 sm:flex-row sm:items-center sm:space-y-0 md:h-16"
 	>
-		<h2 class="text-lg font-semibold">Playground</h2>
+		<h2 class="shrink-0 text-lg font-semibold">{t("examples.playground")}</h2>
 		<div class="ms-auto flex w-full space-x-2 sm:justify-end">
 			<PresetSelector {presets} />
 			<PresetSave />
@@ -65,19 +67,20 @@
 										class="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
 										{...props}
 									>
-										Mode
+										{copy("Mode", "模式")}
 									</span>
 								{/snippet}
 							</HoverCard.Trigger>
 							<HoverCard.Content class="w-[320px] text-sm" side="left">
-								Choose the interface that best suits your task. You can provide: a simple prompt to
-								complete, starting and ending text to insert a completion within, or some text with
-								instructions to edit it.
+								{copy(
+									"Choose the interface that best suits your task. You can provide: a simple prompt to complete, starting and ending text to insert a completion within, or some text with instructions to edit it.",
+									"选择适合任务的模式：输入提示词以补全文本，提供开头和结尾以插入内容，或提供原文及指令进行编辑。"
+								)}
 							</HoverCard.Content>
 						</HoverCard.Root>
 						<Tabs.List class="grid grid-cols-3">
 							<Tabs.Trigger value="complete">
-								<span class="sr-only">Complete</span>
+								<span class="sr-only">{copy("Complete", "补全")}</span>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									viewBox="0 0 20 20"
@@ -94,7 +97,7 @@
 								</svg>
 							</Tabs.Trigger>
 							<Tabs.Trigger value="insert">
-								<span class="sr-only">Insert</span>
+								<span class="sr-only">{copy("Insert", "插入")}</span>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									viewBox="0 0 20 20"
@@ -113,7 +116,7 @@
 								</svg>
 							</Tabs.Trigger>
 							<Tabs.Trigger value="edit">
-								<span class="sr-only">Edit</span>
+								<span class="sr-only">{copy("Edit", "编辑")}</span>
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									viewBox="0 0 20 20"
@@ -142,13 +145,16 @@
 					<Tabs.Content value="complete" class="mt-0 border-0 p-0">
 						<div class="flex h-full flex-col space-y-4">
 							<Textarea
-								placeholder="Write a tagline for an ice cream shop"
+								placeholder={copy(
+									"Write a tagline for an ice cream shop",
+									"为一家冰淇淋店写一句广告语"
+								)}
 								class="min-h-[400px] flex-1 p-4 md:min-h-[700px] lg:min-h-[700px]"
 							/>
 							<div class="flex items-center space-x-2">
-								<Button>Submit</Button>
+								<Button>{copy("Submit", "提交")}</Button>
 								<Button variant="secondary">
-									<span class="sr-only">Show history</span>
+									<span class="sr-only">{copy("Show history", "查看历史记录")}</span>
 									<RotateCCWIcon class="size-4" />
 								</Button>
 							</div>
@@ -158,15 +164,18 @@
 						<div class="flex flex-col space-y-4">
 							<div class="grid h-full grid-rows-2 gap-6 lg:grid-cols-2 lg:grid-rows-1">
 								<Textarea
-									placeholder="We're writing to [inset]. Congrats from OpenAI!"
+									placeholder={copy(
+										"We're writing to [inset]. Congrats from OpenAI!",
+										"我们写信是为了[在此插入]。OpenAI 向你表示祝贺！"
+									)}
 									class="h-full min-h-[300px] lg:min-h-[700px] xl:min-h-[700px]"
 								/>
 								<div class="rounded-md border bg-muted"></div>
 							</div>
 							<div class="flex items-center space-x-2">
-								<Button>Submit</Button>
+								<Button>{copy("Submit", "提交")}</Button>
 								<Button variant="secondary">
-									<span class="sr-only">Show history</span>
+									<span class="sr-only">{copy("Show history", "查看历史记录")}</span>
 									<RotateCCWIcon class="size-4" />
 								</Button>
 							</div>
@@ -177,16 +186,19 @@
 							<div class="grid h-full gap-6 lg:grid-cols-2">
 								<div class="flex flex-col space-y-4">
 									<div class="flex flex-1 flex-col space-y-2">
-										<Label for="input">Input</Label>
+										<Label for="input">{copy("Input", "输入")}</Label>
 										<Textarea
 											id="input"
-											placeholder="We is going to the market."
+											placeholder={copy("We is going to the market.", "我们昨天要去市场了。")}
 											class="flex-1 lg:min-h-[580px]"
 										/>
 									</div>
 									<div class="flex flex-col space-y-2">
-										<Label for="instructions">Instructions</Label>
-										<Textarea id="instructions" placeholder="Fix the grammar." />
+										<Label for="instructions">{copy("Instructions", "指令")}</Label>
+										<Textarea
+											id="instructions"
+											placeholder={copy("Fix the grammar.", "修正语法错误。")}
+										/>
 									</div>
 								</div>
 								<div
@@ -194,9 +206,9 @@
 								></div>
 							</div>
 							<div class="flex items-center space-x-2">
-								<Button>Submit</Button>
+								<Button>{copy("Submit", "提交")}</Button>
 								<Button variant="secondary">
-									<span class="sr-only">Show history</span>
+									<span class="sr-only">{copy("Show history", "查看历史记录")}</span>
 									<RotateCCWIcon class="size-4" />
 								</Button>
 							</div>

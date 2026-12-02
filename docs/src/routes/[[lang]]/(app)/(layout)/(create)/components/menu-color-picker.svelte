@@ -1,10 +1,11 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import { browser } from "$app/environment";
 	import MenuIcon from "@lucide/svelte/icons/menu";
 	import { mode } from "mode-watcher";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
+	import { t } from "$lib/i18n/index.js";
 	import type { MenuColorValue } from "$lib/registry/config.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import * as Picker from "./picker/index.js";
 	import LockButton from "./lock-button.svelte";
@@ -22,10 +23,30 @@
 	const isMobile = new IsMobile();
 
 	const MENU_OPTIONS: { value: MenuColorValue; label: string }[] = [
-		{ value: "default", label: "Default / Solid" },
-		{ value: "default-translucent", label: "Default / Translucent" },
-		{ value: "inverted", label: "Inverted / Solid" },
-		{ value: "inverted-translucent", label: "Inverted / Translucent" },
+		{
+			value: "default",
+			get label() {
+				return previewCopy("Default / Solid", "默认 / 实色");
+			},
+		},
+		{
+			value: "default-translucent",
+			get label() {
+				return previewCopy("Default / Translucent", "默认 / 半透明");
+			},
+		},
+		{
+			value: "inverted",
+			get label() {
+				return previewCopy("Inverted / Solid", "反色 / 实色");
+			},
+		},
+		{
+			value: "inverted-translucent",
+			get label() {
+				return previewCopy("Inverted / Translucent", "反色 / 半透明");
+			},
+		},
 	];
 
 	function getMenuColorValue(color: ColorChoice, translucent: boolean): MenuColorValue {
@@ -115,10 +136,10 @@
 					onValueChange={(value) => setColor(value as ColorChoice)}
 				>
 					<Picker.RadioItem value="default" closeOnSelect={isMobile.current}>
-						Default
+						{previewCopy("Default", "默认")}
 					</Picker.RadioItem>
 					<Picker.RadioItem value="inverted" closeOnSelect={isMobile.current} disabled={isDark}>
-						Inverted
+						{previewCopy("Inverted", "反色")}
 					</Picker.RadioItem>
 				</Picker.RadioGroup>
 			</Picker.Group>
@@ -129,9 +150,11 @@
 					value={surfaceChoice}
 					onValueChange={(value) => setSurface(value as SurfaceChoice)}
 				>
-					<Picker.RadioItem value="solid" closeOnSelect={isMobile.current}>{t("create.solid")}</Picker.RadioItem>
+					<Picker.RadioItem value="solid" closeOnSelect={isMobile.current}
+						>{t("create.solid")}</Picker.RadioItem
+					>
 					<Picker.RadioItem value="translucent" closeOnSelect={isMobile.current}>
-						Translucent
+						{previewCopy("Translucent", "半透明")}
 					</Picker.RadioItem>
 				</Picker.RadioGroup>
 			</Picker.Group>

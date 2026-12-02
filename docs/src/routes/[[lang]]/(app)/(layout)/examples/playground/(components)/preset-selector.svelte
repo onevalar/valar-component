@@ -7,6 +7,7 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
+	import { copy } from "../../copy.js";
 	import type { Preset } from "../(data)/presets.js";
 
 	let { presets }: { presets: Preset[] } = $props();
@@ -15,7 +16,9 @@
 
 	let value = $state("");
 
-	const selectedValue = $derived(presets.find((f) => f.name === value)?.name ?? "Load a preset...");
+	const selectedValue = $derived(
+		presets.find((f) => f.name === value)?.label ?? copy("Load a preset...", "加载预设…")
+	);
 
 	let triggerId = useId();
 
@@ -37,6 +40,7 @@
 			class: "flex-1 justify-between md:max-w-[200px] lg:max-w-[300px]",
 		})}
 		role="combobox"
+		aria-label={copy("Preset", "预设")}
 		aria-expanded={open}
 		id={triggerId}
 	>
@@ -45,20 +49,21 @@
 	</Popover.Trigger>
 	<Popover.Content class="w-full p-0 md:w-[200px] lg:w-[300px]">
 		<Command.Root>
-			<Command.Input placeholder="Search presets..." />
+			<Command.Input placeholder={copy("Search presets...", "搜索预设…")} />
 			<Command.List>
-				<Command.Empty>No presets found.</Command.Empty>
-				<Command.Group heading="Examples">
+				<Command.Empty>{copy("No presets found.", "未找到预设。")}</Command.Empty>
+				<Command.Group heading={copy("Examples", "示例")}>
 					{#each presets as preset (preset)}
 						<Command.Item
 							value={preset.name}
+							keywords={[preset.label]}
 							class="aria-selected:bg-primary aria-selected:text-primary-foreground"
 							onSelect={() => {
 								value = preset.name;
 								closeAndFocusTrigger(triggerId);
 							}}
 						>
-							{preset.name}
+							{preset.label}
 							<CheckIcon class={cn(value === preset.name ? "opacity-100" : "opacity-0")} />
 						</Command.Item>
 					{/each}

@@ -1,16 +1,21 @@
 <script lang="ts">
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+	import { copy } from "../../copy.js";
 </script>
 
 <Dialog.Root>
-	<Dialog.Trigger class={buttonVariants({ variant: "secondary" })}>View code</Dialog.Trigger>
-	<Dialog.Content class="sm:max-w-[625px]">
+	<Dialog.Trigger class={buttonVariants({ variant: "secondary" })}
+		>{copy("View code", "查看代码")}</Dialog.Trigger
+	>
+	<Dialog.Content closeLabel={copy("Close", "关闭")} class="sm:max-w-[625px]">
 		<Dialog.Header>
-			<Dialog.Title>View code</Dialog.Title>
+			<Dialog.Title>{copy("View code", "查看代码")}</Dialog.Title>
 			<Dialog.Description>
-				You can use the following code to start integrating your current prompt and settings into
-				your application.
+				{copy(
+					"You can use the following code to start integrating your current prompt and settings into your application.",
+					"使用下方代码，将当前提示词和设置集成到你的应用中。"
+				)}
 			</Dialog.Description>
 		</Dialog.Header>
 		<div class="grid gap-4">
@@ -37,8 +42,10 @@
 			</div>
 			<div>
 				<p class="text-sm text-muted-foreground">
-					Your API Key can be found here. You should use environment variables or a secret
-					management tool to expose your key to your applications.
+					{copy(
+						"Your API Key can be found here. You should use environment variables or a secret management tool to expose your key to your applications.",
+						"可在此处找到 API 密钥。请通过环境变量或密钥管理工具向应用提供密钥。"
+					)}
 				</p>
 			</div>
 		</div>

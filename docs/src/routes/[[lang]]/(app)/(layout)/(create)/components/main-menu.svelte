@@ -1,11 +1,12 @@
 <svelte:options runes />
 
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import { setMode, mode } from "mode-watcher";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
 	import { useIsMac } from "$lib/hooks/use-is-mac.svelte.js";
+	import { t } from "$lib/i18n/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { cn } from "$lib/utils.js";
 	import * as Picker from "./picker/index.js";
 	import { ActionMenuCtx } from "./action-menu-context.svelte.js";
@@ -46,31 +47,31 @@
 	<Picker.Content side="right" align="start" alignOffset={-8}>
 		<Picker.Group>
 			<Picker.Item onSelect={() => (actionMenuCtx.open = true)}>
-				Navigate...
+				{previewCopy("Navigate...", "跳转至…")}
 				<Picker.Shortcut>{isMac.current ? "⌘P" : "Ctrl+P"}</Picker.Shortcut>
 			</Picker.Item>
 			<Picker.Item onSelect={() => designSystem.randomize()}>
-				Shuffle
+				{previewCopy("Shuffle", "随机")}
 				<Picker.Shortcut>R</Picker.Shortcut>
 			</Picker.Item>
 			<Picker.Item onSelect={toggleTheme}>
-				Light/Dark
+				{previewCopy("Light/Dark", "浅色 / 深色")}
 				<Picker.Shortcut>D</Picker.Shortcut>
 			</Picker.Item>
 		</Picker.Group>
 		<Picker.Separator />
 		<Picker.Group>
 			<Picker.Item onSelect={() => designSystem.undo()} disabled={!designSystem.canUndo}>
-				Undo
+				{previewCopy("Undo", "撤销")}
 				<Picker.Shortcut>{isMac.current ? "⌘Z" : "Ctrl+Z"}</Picker.Shortcut>
 			</Picker.Item>
 			<Picker.Item onSelect={() => designSystem.redo()} disabled={!designSystem.canRedo}>
-				Redo
+				{previewCopy("Redo", "重做")}
 				<Picker.Shortcut>{isMac.current ? "⇧⌘Z" : "Ctrl+Shift+Z"}</Picker.Shortcut>
 			</Picker.Item>
 			<Picker.Separator />
 			<Picker.Item onSelect={() => designSystem.reset()}>
-				Reset
+				{previewCopy("Reset", "重置")}
 				<Picker.Shortcut>{isMac.current ? "⇧R" : "Shift+R"}</Picker.Shortcut>
 			</Picker.Item>
 		</Picker.Group>

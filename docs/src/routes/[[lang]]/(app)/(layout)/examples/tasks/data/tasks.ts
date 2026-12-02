@@ -2,6 +2,7 @@ export const data = [
 	{
 		id: "TASK-8782",
 		title: "You can't compress the program without quantifying the open-source SSD pixel!",
+		titleZh: "先量化开源 SSD 像素，再压缩程序。",
 		status: "in progress",
 		label: "documentation",
 		priority: "medium",
@@ -9,6 +10,7 @@ export const data = [
 	{
 		id: "TASK-7878",
 		title: "Try to calculate the EXE feed, maybe it will index the multi-byte pixel!",
+		titleZh: "计算 EXE 数据流，尝试为多字节像素建立索引。",
 		status: "backlog",
 		label: "documentation",
 		priority: "medium",
@@ -16,6 +18,7 @@ export const data = [
 	{
 		id: "TASK-7839",
 		title: "We need to bypass the neural TCP card!",
+		titleZh: "绕过神经网络 TCP 卡。",
 		status: "todo",
 		label: "bug",
 		priority: "high",
@@ -24,6 +27,7 @@ export const data = [
 		id: "TASK-5562",
 		title:
 			"The SAS interface is down, bypass the open-source pixel so we can back up the PNG bandwidth!",
+		titleZh: "SAS 接口已中断，绕过开源像素以备份 PNG 带宽。",
 		status: "backlog",
 		label: "feature",
 		priority: "medium",
@@ -31,6 +35,7 @@ export const data = [
 	{
 		id: "TASK-8686",
 		title: "I'll parse the wireless SSL protocol, that should driver the API panel!",
+		titleZh: "解析无线 SSL 协议以驱动 API 面板。",
 		status: "canceled",
 		label: "feature",
 		priority: "medium",
@@ -38,6 +43,7 @@ export const data = [
 	{
 		id: "TASK-1280",
 		title: "Use the digital TLS panel, then you can transmit the haptic system!",
+		titleZh: "使用数字 TLS 面板传输触觉系统数据。",
 		status: "done",
 		label: "bug",
 		priority: "high",
@@ -46,6 +52,7 @@ export const data = [
 		id: "TASK-7262",
 		title:
 			"The UTF8 application is down, parse the neural bandwidth so we can back up the PNG firewall!",
+		titleZh: "UTF8 应用已中断，解析神经网络带宽以备份 PNG 防火墙。",
 		status: "done",
 		label: "feature",
 		priority: "high",
@@ -53,6 +60,7 @@ export const data = [
 	{
 		id: "TASK-1138",
 		title: "Generating the driver won't do anything, we need to quantify the 1080p SMTP bandwidth!",
+		titleZh: "量化 1080p SMTP 带宽，而不是生成驱动程序。",
 		status: "in progress",
 		label: "feature",
 		priority: "medium",
@@ -60,6 +68,7 @@ export const data = [
 	{
 		id: "TASK-7184",
 		title: "We need to program the back-end THX pixel!",
+		titleZh: "为后端 THX 像素编程。",
 		status: "todo",
 		label: "feature",
 		priority: "low",
@@ -67,6 +76,7 @@ export const data = [
 	{
 		id: "TASK-5160",
 		title: "Calculating the bus won't do anything, we need to navigate the back-end JSON protocol!",
+		titleZh: "检查后端 JSON 协议，而不是计算总线。",
 		status: "in progress",
 		label: "documentation",
 		priority: "high",
@@ -74,6 +84,7 @@ export const data = [
 	{
 		id: "TASK-5618",
 		title: "Generating the driver won't do anything, we need to index the online SSL application!",
+		titleZh: "为在线 SSL 应用建立索引，而不是生成驱动程序。",
 		status: "done",
 		label: "documentation",
 		priority: "medium",
@@ -81,6 +92,7 @@ export const data = [
 	{
 		id: "TASK-6699",
 		title: "I'll transmit the wireless JBOD capacitor, that should hard drive the SSD feed!",
+		titleZh: "传输无线 JBOD 电容数据以驱动 SSD 数据流。",
 		status: "backlog",
 		label: "documentation",
 		priority: "medium",
@@ -88,6 +100,7 @@ export const data = [
 	{
 		id: "TASK-2858",
 		title: "We need to override the online UDP bus!",
+		titleZh: "覆盖在线 UDP 总线。",
 		status: "backlog",
 		label: "bug",
 		priority: "medium",
@@ -95,6 +108,7 @@ export const data = [
 	{
 		id: "TASK-9864",
 		title: "I'll reboot the 1080p FTP panel, that should matrix the HEX hard drive!",
+		titleZh: "重启 1080p FTP 面板以配置 HEX 硬盘矩阵。",
 		status: "done",
 		label: "bug",
 		priority: "high",
@@ -102,6 +116,7 @@ export const data = [
 	{
 		id: "TASK-8404",
 		title: "We need to generate the virtual HEX alarm!",
+		titleZh: "生成虚拟 HEX 告警。",
 		status: "in progress",
 		label: "bug",
 		priority: "low",
@@ -109,6 +124,7 @@ export const data = [
 	{
 		id: "TASK-5365",
 		title: "Backing up the pixel won't do anything, we need to transmit the primary IB array!",
+		titleZh: "传输主 IB 阵列，而不是备份像素。",
 		status: "in progress",
 		label: "documentation",
 		priority: "low",
@@ -117,6 +133,7 @@ export const data = [
 		id: "TASK-1780",
 		title:
 			"The CSS feed is down, index the bluetooth transmitter so we can compress the CLI protocol!",
+		titleZh: "CSS 数据流已中断，为蓝牙发射器建立索引以压缩 CLI 协议。",
 		status: "todo",
 		label: "documentation",
 		priority: "high",
@@ -124,6 +141,7 @@ export const data = [
 	{
 		id: "TASK-6938",
 		title: "Use the redundant SCSI application, then you can hack the optical alarm!",
+		titleZh: "使用冗余 SCSI 应用调试光学告警。",
 		status: "todo",
 		label: "documentation",
 		priority: "high",
@@ -131,6 +149,7 @@ export const data = [
 	{
 		id: "TASK-9885",
 		title: "We need to compress the auxiliary VGA driver!",
+		titleZh: "压缩辅助 VGA 驱动程序。",
 		status: "backlog",
 		label: "bug",
 		priority: "high",
@@ -139,6 +158,7 @@ export const data = [
 		id: "TASK-3216",
 		title:
 			"Transmitting the transmitter won't do anything, we need to compress the virtual HDD sensor!",
+		titleZh: "压缩虚拟 HDD 传感器数据，而不是传输发射器数据。",
 		status: "backlog",
 		label: "documentation",
 		priority: "medium",
@@ -146,6 +166,7 @@ export const data = [
 	{
 		id: "TASK-9285",
 		title: "The IP monitor is down, copy the haptic alarm so we can generate the HTTP transmitter!",
+		titleZh: "IP 监视器已中断，复制触觉告警以生成 HTTP 发射器。",
 		status: "todo",
 		label: "bug",
 		priority: "high",
@@ -154,6 +175,7 @@ export const data = [
 		id: "TASK-1024",
 		title:
 			"Overriding the microchip won't do anything, we need to transmit the digital OCR transmitter!",
+		titleZh: "传输数字 OCR 发射器数据，而不是覆盖微芯片。",
 		status: "in progress",
 		label: "documentation",
 		priority: "low",
@@ -161,6 +183,7 @@ export const data = [
 	{
 		id: "TASK-7068",
 		title: "You can't generate the capacitor without indexing the wireless HEX pixel!",
+		titleZh: "先为无线 HEX 像素建立索引，再生成电容。",
 		status: "canceled",
 		label: "bug",
 		priority: "low",
@@ -168,6 +191,7 @@ export const data = [
 	{
 		id: "TASK-6502",
 		title: "Navigating the microchip won't do anything, we need to bypass the back-end SQL bus!",
+		titleZh: "绕过后端 SQL 总线，而不是检查微芯片。",
 		status: "todo",
 		label: "bug",
 		priority: "high",
@@ -175,6 +199,7 @@ export const data = [
 	{
 		id: "TASK-5326",
 		title: "We need to hack the redundant UTF8 transmitter!",
+		titleZh: "调试冗余 UTF8 发射器。",
 		status: "todo",
 		label: "bug",
 		priority: "low",
@@ -182,6 +207,7 @@ export const data = [
 	{
 		id: "TASK-6274",
 		title: "Use the virtual PCI circuit, then you can parse the bluetooth alarm!",
+		titleZh: "使用虚拟 PCI 电路解析蓝牙告警。",
 		status: "canceled",
 		label: "documentation",
 		priority: "low",
@@ -189,6 +215,7 @@ export const data = [
 	{
 		id: "TASK-1571",
 		title: "I'll input the neural DRAM circuit, that should protocol the SMTP interface!",
+		titleZh: "输入神经网络 DRAM 电路数据以配置 SMTP 接口协议。",
 		status: "in progress",
 		label: "feature",
 		priority: "medium",
@@ -197,6 +224,7 @@ export const data = [
 		id: "TASK-9518",
 		title:
 			"Compressing the interface won't do anything, we need to compress the online SDD matrix!",
+		titleZh: "压缩在线 SDD 矩阵，而不是压缩接口。",
 		status: "canceled",
 		label: "documentation",
 		priority: "medium",
@@ -204,6 +232,7 @@ export const data = [
 	{
 		id: "TASK-5581",
 		title: "I'll synthesize the digital COM pixel, that should transmitter the UTF8 protocol!",
+		titleZh: "合成数字 COM 像素以传输 UTF8 协议。",
 		status: "backlog",
 		label: "documentation",
 		priority: "high",
@@ -211,6 +240,7 @@ export const data = [
 	{
 		id: "TASK-2197",
 		title: "Parsing the feed won't do anything, we need to copy the bluetooth DRAM bus!",
+		titleZh: "复制蓝牙 DRAM 总线，而不是解析数据流。",
 		status: "todo",
 		label: "documentation",
 		priority: "low",
@@ -218,6 +248,7 @@ export const data = [
 	{
 		id: "TASK-8484",
 		title: "We need to parse the solid state UDP firewall!",
+		titleZh: "解析固态 UDP 防火墙。",
 		status: "in progress",
 		label: "bug",
 		priority: "low",
@@ -226,6 +257,7 @@ export const data = [
 		id: "TASK-9892",
 		title:
 			"If we back up the application, we can get to the UDP application through the multi-byte THX capacitor!",
+		titleZh: "备份应用后，通过多字节 THX 电容访问 UDP 应用。",
 		status: "done",
 		label: "documentation",
 		priority: "high",
@@ -233,6 +265,7 @@ export const data = [
 	{
 		id: "TASK-9616",
 		title: "We need to synthesize the cross-platform ASCII pixel!",
+		titleZh: "合成跨平台 ASCII 像素。",
 		status: "in progress",
 		label: "feature",
 		priority: "medium",
@@ -240,6 +273,7 @@ export const data = [
 	{
 		id: "TASK-9744",
 		title: "Use the back-end IP card, then you can input the solid state hard drive!",
+		titleZh: "使用后端 IP 卡录入固态硬盘数据。",
 		status: "done",
 		label: "documentation",
 		priority: "low",
@@ -247,6 +281,7 @@ export const data = [
 	{
 		id: "TASK-1376",
 		title: "Generating the alarm won't do anything, we need to generate the mobile IP capacitor!",
+		titleZh: "生成移动 IP 电容，而不是生成告警。",
 		status: "backlog",
 		label: "documentation",
 		priority: "low",
@@ -255,6 +290,7 @@ export const data = [
 		id: "TASK-7382",
 		title:
 			"If we back up the firewall, we can get to the RAM alarm through the primary UTF8 pixel!",
+		titleZh: "备份防火墙后，通过主 UTF8 像素访问 RAM 告警。",
 		status: "todo",
 		label: "feature",
 		priority: "low",
@@ -262,6 +298,7 @@ export const data = [
 	{
 		id: "TASK-2290",
 		title: "I'll compress the virtual JSON panel, that should application the UTF8 bus!",
+		titleZh: "压缩虚拟 JSON 面板以启用 UTF8 总线。",
 		status: "canceled",
 		label: "documentation",
 		priority: "high",
@@ -269,6 +306,7 @@ export const data = [
 	{
 		id: "TASK-1533",
 		title: "You can't input the firewall without overriding the wireless TCP firewall!",
+		titleZh: "先覆盖无线 TCP 防火墙，再输入防火墙数据。",
 		status: "done",
 		label: "bug",
 		priority: "high",
@@ -277,6 +315,7 @@ export const data = [
 		id: "TASK-4920",
 		title:
 			"Bypassing the hard drive won't do anything, we need to input the bluetooth JSON program!",
+		titleZh: "输入蓝牙 JSON 程序，而不是绕过硬盘。",
 		status: "in progress",
 		label: "bug",
 		priority: "high",
@@ -284,6 +323,7 @@ export const data = [
 	{
 		id: "TASK-5168",
 		title: "If we synthesize the bus, we can get to the IP panel through the virtual TLS array!",
+		titleZh: "合成总线后，通过虚拟 TLS 阵列访问 IP 面板。",
 		status: "in progress",
 		label: "feature",
 		priority: "low",
@@ -291,6 +331,7 @@ export const data = [
 	{
 		id: "TASK-7103",
 		title: "We need to parse the multi-byte EXE bandwidth!",
+		titleZh: "解析多字节 EXE 带宽。",
 		status: "canceled",
 		label: "feature",
 		priority: "low",
@@ -299,6 +340,7 @@ export const data = [
 		id: "TASK-4314",
 		title:
 			"If we compress the program, we can get to the XML alarm through the multi-byte COM matrix!",
+		titleZh: "压缩程序后，通过多字节 COM 矩阵访问 XML 告警。",
 		status: "in progress",
 		label: "bug",
 		priority: "high",
@@ -306,6 +348,7 @@ export const data = [
 	{
 		id: "TASK-3415",
 		title: "Use the cross-platform XML application, then you can quantify the solid state feed!",
+		titleZh: "使用跨平台 XML 应用量化固态数据流。",
 		status: "todo",
 		label: "feature",
 		priority: "high",
@@ -313,6 +356,7 @@ export const data = [
 	{
 		id: "TASK-8339",
 		title: "Try to calculate the DNS interface, maybe it will input the bluetooth capacitor!",
+		titleZh: "计算 DNS 接口，尝试录入蓝牙电容数据。",
 		status: "in progress",
 		label: "feature",
 		priority: "low",
@@ -320,6 +364,7 @@ export const data = [
 	{
 		id: "TASK-6995",
 		title: "Try to hack the XSS bandwidth, maybe it will override the bluetooth matrix!",
+		titleZh: "调试 XSS 带宽，尝试覆盖蓝牙矩阵。",
 		status: "todo",
 		label: "feature",
 		priority: "high",
@@ -328,6 +373,7 @@ export const data = [
 		id: "TASK-8053",
 		title:
 			"If we connect the program, we can get to the UTF8 matrix through the digital UDP protocol!",
+		titleZh: "连接程序后，通过数字 UDP 协议访问 UTF8 矩阵。",
 		status: "todo",
 		label: "feature",
 		priority: "medium",
@@ -336,6 +382,7 @@ export const data = [
 		id: "TASK-4336",
 		title:
 			"If we synthesize the microchip, we can get to the SAS sensor through the optical UDP program!",
+		titleZh: "合成微芯片后，通过光学 UDP 程序访问 SAS 传感器。",
 		status: "todo",
 		label: "documentation",
 		priority: "low",
@@ -343,6 +390,7 @@ export const data = [
 	{
 		id: "TASK-8790",
 		title: "I'll back up the optical COM alarm, that should alarm the RSS capacitor!",
+		titleZh: "备份光学 COM 告警以触发 RSS 电容告警。",
 		status: "done",
 		label: "bug",
 		priority: "medium",
@@ -350,6 +398,7 @@ export const data = [
 	{
 		id: "TASK-8980",
 		title: "Try to navigate the SQL transmitter, maybe it will back up the virtual firewall!",
+		titleZh: "检查 SQL 发射器，尝试备份虚拟防火墙。",
 		status: "canceled",
 		label: "bug",
 		priority: "low",
@@ -357,6 +406,7 @@ export const data = [
 	{
 		id: "TASK-7342",
 		title: "Use the neural CLI card, then you can parse the online port!",
+		titleZh: "使用神经网络 CLI 卡解析在线端口。",
 		status: "backlog",
 		label: "documentation",
 		priority: "low",
@@ -364,6 +414,7 @@ export const data = [
 	{
 		id: "TASK-5608",
 		title: "I'll hack the haptic SSL program, that should bus the UDP transmitter!",
+		titleZh: "调试触觉 SSL 程序以连接 UDP 发射器总线。",
 		status: "canceled",
 		label: "documentation",
 		priority: "low",
@@ -371,6 +422,7 @@ export const data = [
 	{
 		id: "TASK-1606",
 		title: "I'll generate the bluetooth PNG firewall, that should pixel the SSL driver!",
+		titleZh: "生成蓝牙 PNG 防火墙以处理 SSL 驱动程序的像素。",
 		status: "done",
 		label: "feature",
 		priority: "medium",
@@ -378,6 +430,7 @@ export const data = [
 	{
 		id: "TASK-7872",
 		title: "Transmitting the circuit won't do anything, we need to reboot the 1080p RSS monitor!",
+		titleZh: "重启 1080p RSS 监视器，而不是传输电路数据。",
 		status: "canceled",
 		label: "feature",
 		priority: "medium",
@@ -385,6 +438,7 @@ export const data = [
 	{
 		id: "TASK-4167",
 		title: "Use the cross-platform SMS circuit, then you can synthesize the optical feed!",
+		titleZh: "使用跨平台 SMS 电路合成光学数据流。",
 		status: "canceled",
 		label: "bug",
 		priority: "medium",
@@ -392,6 +446,7 @@ export const data = [
 	{
 		id: "TASK-9581",
 		title: "You can't index the port without hacking the cross-platform XSS monitor!",
+		titleZh: "先调试跨平台 XSS 监视器，再为端口建立索引。",
 		status: "backlog",
 		label: "documentation",
 		priority: "low",
@@ -399,6 +454,7 @@ export const data = [
 	{
 		id: "TASK-8806",
 		title: "We need to bypass the back-end SSL panel!",
+		titleZh: "绕过后端 SSL 面板。",
 		status: "done",
 		label: "bug",
 		priority: "medium",
@@ -406,6 +462,7 @@ export const data = [
 	{
 		id: "TASK-6542",
 		title: "Try to quantify the RSS firewall, maybe it will quantify the open-source system!",
+		titleZh: "量化 RSS 防火墙，尝试测量开源系统。",
 		status: "done",
 		label: "feature",
 		priority: "low",
@@ -413,6 +470,7 @@ export const data = [
 	{
 		id: "TASK-6806",
 		title: "The VGA protocol is down, reboot the back-end matrix so we can parse the CSS panel!",
+		titleZh: "VGA 协议已中断，重启后端矩阵以解析 CSS 面板。",
 		status: "canceled",
 		label: "documentation",
 		priority: "low",
@@ -420,6 +478,7 @@ export const data = [
 	{
 		id: "TASK-9549",
 		title: "You can't bypass the bus without connecting the neural JBOD bus!",
+		titleZh: "先连接神经网络 JBOD 总线，再绕过总线。",
 		status: "todo",
 		label: "feature",
 		priority: "high",
@@ -427,6 +486,7 @@ export const data = [
 	{
 		id: "TASK-1075",
 		title: "Backing up the driver won't do anything, we need to parse the redundant RAM pixel!",
+		titleZh: "解析冗余 RAM 像素，而不是备份驱动程序。",
 		status: "done",
 		label: "feature",
 		priority: "medium",
@@ -434,6 +494,7 @@ export const data = [
 	{
 		id: "TASK-1427",
 		title: "Use the auxiliary PCI circuit, then you can calculate the cross-platform interface!",
+		titleZh: "使用辅助 PCI 电路计算跨平台接口。",
 		status: "done",
 		label: "documentation",
 		priority: "high",
@@ -441,6 +502,7 @@ export const data = [
 	{
 		id: "TASK-1907",
 		title: "Hacking the circuit won't do anything, we need to back up the online DRAM system!",
+		titleZh: "备份在线 DRAM 系统，而不是调试电路。",
 		status: "todo",
 		label: "documentation",
 		priority: "high",
@@ -448,6 +510,7 @@ export const data = [
 	{
 		id: "TASK-4309",
 		title: "If we generate the system, we can get to the TCP sensor through the optical GB pixel!",
+		titleZh: "生成系统后，通过光学 GB 像素访问 TCP 传感器。",
 		status: "backlog",
 		label: "bug",
 		priority: "medium",
@@ -455,6 +518,7 @@ export const data = [
 	{
 		id: "TASK-3973",
 		title: "I'll parse the back-end ADP array, that should bandwidth the RSS bandwidth!",
+		titleZh: "解析后端 ADP 阵列以配置 RSS 带宽。",
 		status: "todo",
 		label: "feature",
 		priority: "medium",
@@ -462,6 +526,7 @@ export const data = [
 	{
 		id: "TASK-7962",
 		title: "Use the wireless RAM program, then you can hack the cross-platform feed!",
+		titleZh: "使用无线 RAM 程序调试跨平台数据流。",
 		status: "canceled",
 		label: "bug",
 		priority: "low",
@@ -469,6 +534,7 @@ export const data = [
 	{
 		id: "TASK-3360",
 		title: "You can't quantify the program without synthesizing the neural OCR interface!",
+		titleZh: "先合成神经网络 OCR 接口，再量化程序。",
 		status: "done",
 		label: "feature",
 		priority: "medium",
@@ -476,6 +542,7 @@ export const data = [
 	{
 		id: "TASK-9887",
 		title: "Use the auxiliary ASCII sensor, then you can connect the solid state port!",
+		titleZh: "使用辅助 ASCII 传感器连接固态端口。",
 		status: "backlog",
 		label: "bug",
 		priority: "medium",
@@ -483,6 +550,7 @@ export const data = [
 	{
 		id: "TASK-3649",
 		title: "I'll input the virtual USB system, that should circuit the DNS monitor!",
+		titleZh: "输入虚拟 USB 系统数据以连接 DNS 监视器电路。",
 		status: "in progress",
 		label: "feature",
 		priority: "medium",
@@ -491,6 +559,7 @@ export const data = [
 		id: "TASK-3586",
 		title:
 			"If we quantify the circuit, we can get to the CLI feed through the mobile SMS hard drive!",
+		titleZh: "量化电路后，通过移动 SMS 硬盘访问 CLI 数据流。",
 		status: "in progress",
 		label: "bug",
 		priority: "low",
@@ -498,6 +567,7 @@ export const data = [
 	{
 		id: "TASK-5150",
 		title: "I'll hack the wireless XSS port, that should transmitter the IP interface!",
+		titleZh: "调试无线 XSS 端口以传输 IP 接口数据。",
 		status: "canceled",
 		label: "feature",
 		priority: "medium",
@@ -506,6 +576,7 @@ export const data = [
 		id: "TASK-3652",
 		title:
 			"The SQL interface is down, override the optical bus so we can program the ASCII interface!",
+		titleZh: "SQL 接口已中断，覆盖光学总线以编写 ASCII 接口程序。",
 		status: "backlog",
 		label: "feature",
 		priority: "low",
@@ -513,6 +584,7 @@ export const data = [
 	{
 		id: "TASK-6884",
 		title: "Use the digital PCI circuit, then you can synthesize the multi-byte microchip!",
+		titleZh: "使用数字 PCI 电路合成多字节微芯片。",
 		status: "canceled",
 		label: "feature",
 		priority: "high",
@@ -520,6 +592,7 @@ export const data = [
 	{
 		id: "TASK-1591",
 		title: "We need to connect the mobile XSS driver!",
+		titleZh: "连接移动 XSS 驱动程序。",
 		status: "in progress",
 		label: "feature",
 		priority: "high",
@@ -527,6 +600,7 @@ export const data = [
 	{
 		id: "TASK-3802",
 		title: "Try to override the ASCII protocol, maybe it will parse the virtual matrix!",
+		titleZh: "覆盖 ASCII 协议，尝试解析虚拟矩阵。",
 		status: "in progress",
 		label: "feature",
 		priority: "low",
@@ -535,6 +609,7 @@ export const data = [
 		id: "TASK-7253",
 		title:
 			"Programming the capacitor won't do anything, we need to bypass the neural IB hard drive!",
+		titleZh: "绕过神经网络 IB 硬盘，而不是为电容编程。",
 		status: "backlog",
 		label: "bug",
 		priority: "high",
@@ -542,6 +617,7 @@ export const data = [
 	{
 		id: "TASK-9739",
 		title: "We need to hack the multi-byte HDD bus!",
+		titleZh: "调试多字节 HDD 总线。",
 		status: "done",
 		label: "documentation",
 		priority: "medium",
@@ -549,6 +625,7 @@ export const data = [
 	{
 		id: "TASK-4424",
 		title: "Try to hack the HEX alarm, maybe it will connect the optical pixel!",
+		titleZh: "调试 HEX 告警，尝试连接光学像素。",
 		status: "in progress",
 		label: "documentation",
 		priority: "medium",
@@ -556,6 +633,7 @@ export const data = [
 	{
 		id: "TASK-3922",
 		title: "You can't back up the capacitor without generating the wireless PCI program!",
+		titleZh: "先生成无线 PCI 程序，再备份电容。",
 		status: "backlog",
 		label: "bug",
 		priority: "low",
@@ -563,6 +641,7 @@ export const data = [
 	{
 		id: "TASK-4921",
 		title: "I'll index the open-source IP feed, that should system the GB application!",
+		titleZh: "为开源 IP 数据流建立索引以配置 GB 应用。",
 		status: "canceled",
 		label: "bug",
 		priority: "low",
@@ -570,6 +649,7 @@ export const data = [
 	{
 		id: "TASK-5814",
 		title: "We need to calculate the 1080p AGP feed!",
+		titleZh: "计算 1080p AGP 数据流。",
 		status: "backlog",
 		label: "bug",
 		priority: "high",
@@ -578,6 +658,7 @@ export const data = [
 		id: "TASK-2645",
 		title:
 			"Synthesizing the system won't do anything, we need to navigate the multi-byte HDD firewall!",
+		titleZh: "检查多字节 HDD 防火墙，而不是合成系统。",
 		status: "todo",
 		label: "documentation",
 		priority: "medium",
@@ -585,6 +666,7 @@ export const data = [
 	{
 		id: "TASK-4535",
 		title: "Try to copy the JSON circuit, maybe it will connect the wireless feed!",
+		titleZh: "复制 JSON 电路，尝试连接无线数据流。",
 		status: "in progress",
 		label: "feature",
 		priority: "low",
@@ -592,6 +674,7 @@ export const data = [
 	{
 		id: "TASK-4463",
 		title: "We need to copy the solid state AGP monitor!",
+		titleZh: "复制固态 AGP 监视器。",
 		status: "done",
 		label: "documentation",
 		priority: "low",
@@ -600,6 +683,7 @@ export const data = [
 		id: "TASK-9745",
 		title:
 			"If we connect the protocol, we can get to the GB system through the bluetooth PCI microchip!",
+		titleZh: "连接协议后，通过蓝牙 PCI 微芯片访问 GB 系统。",
 		status: "canceled",
 		label: "feature",
 		priority: "high",
@@ -607,6 +691,7 @@ export const data = [
 	{
 		id: "TASK-2080",
 		title: "If we input the bus, we can get to the RAM matrix through the auxiliary RAM card!",
+		titleZh: "输入总线数据后，通过辅助 RAM 卡访问 RAM 矩阵。",
 		status: "todo",
 		label: "bug",
 		priority: "medium",
@@ -614,6 +699,7 @@ export const data = [
 	{
 		id: "TASK-3838",
 		title: "I'll bypass the online TCP application, that should panel the AGP system!",
+		titleZh: "绕过在线 TCP 应用以打开 AGP 系统面板。",
 		status: "backlog",
 		label: "bug",
 		priority: "high",
@@ -621,6 +707,7 @@ export const data = [
 	{
 		id: "TASK-1340",
 		title: "We need to navigate the virtual PNG circuit!",
+		titleZh: "检查虚拟 PNG 电路。",
 		status: "todo",
 		label: "bug",
 		priority: "medium",
@@ -629,6 +716,7 @@ export const data = [
 		id: "TASK-6665",
 		title:
 			"If we parse the monitor, we can get to the SSD hard drive through the cross-platform AGP alarm!",
+		titleZh: "解析监视器后，通过跨平台 AGP 告警访问 SSD 硬盘。",
 		status: "canceled",
 		label: "feature",
 		priority: "low",
@@ -637,6 +725,7 @@ export const data = [
 		id: "TASK-7585",
 		title:
 			"If we calculate the hard drive, we can get to the SSL program through the multi-byte CSS microchip!",
+		titleZh: "计算硬盘数据后，通过多字节 CSS 微芯片访问 SSL 程序。",
 		status: "backlog",
 		label: "feature",
 		priority: "low",
@@ -644,6 +733,7 @@ export const data = [
 	{
 		id: "TASK-6319",
 		title: "We need to copy the multi-byte SCSI program!",
+		titleZh: "复制多字节 SCSI 程序。",
 		status: "backlog",
 		label: "bug",
 		priority: "high",
@@ -651,6 +741,7 @@ export const data = [
 	{
 		id: "TASK-4369",
 		title: "Try to input the SCSI bus, maybe it will generate the 1080p pixel!",
+		titleZh: "输入 SCSI 总线数据，尝试生成 1080p 像素。",
 		status: "backlog",
 		label: "bug",
 		priority: "high",
@@ -658,6 +749,7 @@ export const data = [
 	{
 		id: "TASK-9035",
 		title: "We need to override the solid state PNG array!",
+		titleZh: "覆盖固态 PNG 阵列。",
 		status: "canceled",
 		label: "documentation",
 		priority: "low",
@@ -665,6 +757,7 @@ export const data = [
 	{
 		id: "TASK-3970",
 		title: "You can't index the transmitter without quantifying the haptic ASCII card!",
+		titleZh: "先量化触觉 ASCII 卡，再为发射器建立索引。",
 		status: "todo",
 		label: "documentation",
 		priority: "medium",
@@ -672,6 +765,7 @@ export const data = [
 	{
 		id: "TASK-4473",
 		title: "You can't bypass the protocol without overriding the neural RSS program!",
+		titleZh: "先覆盖神经网络 RSS 程序，再绕过协议。",
 		status: "todo",
 		label: "documentation",
 		priority: "low",
@@ -679,6 +773,7 @@ export const data = [
 	{
 		id: "TASK-4136",
 		title: "You can't hack the hard drive without hacking the primary JSON program!",
+		titleZh: "先调试主 JSON 程序，再调试硬盘。",
 		status: "canceled",
 		label: "bug",
 		priority: "medium",
@@ -686,6 +781,7 @@ export const data = [
 	{
 		id: "TASK-3939",
 		title: "Use the back-end SQL firewall, then you can connect the neural hard drive!",
+		titleZh: "使用后端 SQL 防火墙连接神经网络硬盘。",
 		status: "done",
 		label: "feature",
 		priority: "low",
@@ -693,6 +789,7 @@ export const data = [
 	{
 		id: "TASK-2007",
 		title: "I'll input the back-end USB protocol, that should bandwidth the PCI system!",
+		titleZh: "输入后端 USB 协议以配置 PCI 系统带宽。",
 		status: "backlog",
 		label: "bug",
 		priority: "high",
@@ -700,6 +797,7 @@ export const data = [
 	{
 		id: "TASK-7516",
 		title: "Use the primary SQL program, then you can generate the auxiliary transmitter!",
+		titleZh: "使用主 SQL 程序生成辅助发射器。",
 		status: "done",
 		label: "documentation",
 		priority: "medium",
@@ -707,6 +805,7 @@ export const data = [
 	{
 		id: "TASK-6906",
 		title: "Try to back up the DRAM system, maybe it will reboot the online transmitter!",
+		titleZh: "备份 DRAM 系统，尝试重启在线发射器。",
 		status: "done",
 		label: "feature",
 		priority: "high",
@@ -714,6 +813,7 @@ export const data = [
 	{
 		id: "TASK-5207",
 		title: "The SMS interface is down, copy the bluetooth bus so we can quantify the VGA card!",
+		titleZh: "SMS 接口已中断，复制蓝牙总线以量化 VGA 卡。",
 		status: "in progress",
 		label: "bug",
 		priority: "low",

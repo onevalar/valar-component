@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	type Props = {
@@ -24,7 +25,7 @@
 >
 	{#if title}
 		<div class="px-1.5 py-2 text-xs font-medium text-muted-foreground">
-			{title}
+			{editorLabel(title)}
 		</div>
 	{/if}
 	<div

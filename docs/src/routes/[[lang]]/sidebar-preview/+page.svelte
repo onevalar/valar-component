@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { onMount, tick, type Component } from "svelte";
 	import { z } from "zod";
 	import {
@@ -12,7 +13,7 @@
 	// avoids pretending that TypeScript resolves Vite's virtual .svelte?flattened module name.
 	const previews = import.meta.glob<Component>(
 		"/src/lib/features/workbench/sidebar-preview.svelte",
-		{ eager: true, import: "default", query: "?flattened=valar" }
+		{ eager: true, import: "default", query: "?flattened=valar" },
 	);
 	const SidebarPreview = previews["/src/lib/features/workbench/sidebar-preview.svelte"]!;
 	let state = $state<SidebarPreviewUpdate>();
@@ -24,7 +25,7 @@
 		function ready() {
 			window.parent.postMessage(
 				{ type: "valar-sidebar-preview", action: "ready" },
-				location.origin
+				location.origin,
 			);
 		}
 		async function receive(event: MessageEvent) {
@@ -41,7 +42,7 @@
 			if (state?.revision === parsed.data.revision) {
 				window.parent.postMessage(
 					{ type: "valar-sidebar-preview", action: "applied", revision: state.revision },
-					location.origin
+					location.origin,
 				);
 			}
 		}
@@ -51,7 +52,7 @@
 			event.preventDefault();
 			window.parent.postMessage(
 				{ type: "valar-sidebar-preview", action: "request-close" },
-				location.origin
+				location.origin,
 			);
 		}
 		window.addEventListener("message", receive);
@@ -80,7 +81,7 @@
 </script>
 
 <svelte:head>
-	<title>Sidebar 应用壳预览</title>
+	<title>{wb("Sidebar 应用壳预览", "Sidebar application shell preview")}</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -92,6 +93,8 @@
 	{#if state}
 		<SidebarPreview />
 	{:else}
-		<p role="status" class="p-6 text-sm text-muted-foreground">正在等待编辑器预览配置…</p>
+		<p role="status" class="p-6 text-sm text-muted-foreground">
+			{wb("正在等待编辑器预览配置…", "Waiting for the editor’s preview settings…")}
+		</p>
 	{/if}
 </div>

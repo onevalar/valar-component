@@ -72,7 +72,7 @@ import type { Component } from "svelte";
 
 interface ChartItem {
 	id: string;
-	component: Component;
+	component: Component<{ chinese?: boolean }>;
 	fullWidth?: boolean;
 }
 

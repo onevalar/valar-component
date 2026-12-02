@@ -8,6 +8,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { cn } from "$lib/utils.js";
+	import { copy } from "../../copy.js";
 	import type { TasksTableFeatures } from "./data-table-features.js";
 	import type { Column, RowData } from "@tanstack/svelte-table";
 	import type { Component } from "svelte";
@@ -47,7 +48,7 @@
 					<div class="hidden space-x-1 lg:flex">
 						{#if selectedValues.size > 2}
 							<Badge variant="secondary" class="rounded-sm px-1 font-normal">
-								{selectedValues.size} selected
+								{copy(`${selectedValues.size} selected`, `已选 ${selectedValues.size} 项`)}
 							</Badge>
 						{:else}
 							{#each options.filter((opt) => selectedValues.has(opt.value)) as option (option)}
@@ -65,11 +66,13 @@
 		<Command.Root>
 			<Command.Input placeholder={title} />
 			<Command.List>
-				<Command.Empty>No results found.</Command.Empty>
+				<Command.Empty>{copy("No results found.", "未找到匹配项。")}</Command.Empty>
 				<Command.Group>
 					{#each options as option (option)}
 						{@const isSelected = selectedValues.has(option.value)}
 						<Command.Item
+							value={option.value}
+							keywords={[option.label]}
 							onSelect={() => {
 								if (isSelected) {
 									selectedValues.delete(option.value);
@@ -109,7 +112,7 @@
 							onSelect={() => column?.setFilterValue(undefined)}
 							class="justify-center text-center"
 						>
-							Clear filters
+							{copy("Clear filters", "清除筛选")}
 						</Command.Item>
 					</Command.Group>
 				{/if}

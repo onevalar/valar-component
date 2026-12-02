@@ -1,6 +1,8 @@
 <script lang="ts">
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
+	import { copy } from "../../copy.js";
+	import { dashboardLabel } from "../labels.js";
 	import type { DashboardTableFeatures } from "./data-table-features.js";
 	import type { Schema } from "./schemas.js";
 	import type { Row } from "@tanstack/svelte-table";
@@ -14,7 +16,7 @@
 {#if isAssigned}
 	{row.original.reviewer}
 {:else}
-	<Label for="{row.original.id}-reviewer" class="sr-only">Reviewer</Label>
+	<Label for="{row.original.id}-reviewer" class="sr-only">{copy("Reviewer", "审核人")}</Label>
 	<Select.Root type="single" bind:value={reviewer}>
 		<Select.Trigger
 			class="w-38 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate"
@@ -22,7 +24,7 @@
 			id="{row.original.id}-reviewer"
 		>
 			<span data-slot="select-value">
-				{reviewer !== "" ? reviewer : "Assign reviewer"}
+				{reviewer !== "" ? reviewer : dashboardLabel("Assign reviewer")}
 			</span>
 		</Select.Trigger>
 		<Select.Content align="end">

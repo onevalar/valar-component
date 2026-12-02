@@ -6,7 +6,7 @@ import type { Component } from "svelte";
 
 export const prerender = true;
 
-export const entries: EntryGenerator = () => blocks.map((view) => ({ view }));
+export const entries: EntryGenerator = () => blocks.flatMap((view) => [{ view }, { lang: "zh", view }]);
 
 export async function load({ params }) {
 	let comp: { default: Component } | undefined;

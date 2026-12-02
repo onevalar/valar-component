@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import { mode, setMode } from "mode-watcher";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
+	import { t } from "$lib/i18n/index.js";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import { BASE_THEMES, type BaseColorName } from "$lib/registry/config.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import * as Picker from "./picker/index.js";
 	import LockButton from "./lock-button.svelte";
@@ -28,7 +30,7 @@
 			<div class="flex flex-col justify-start text-left">
 				<div class="text-xs text-muted-foreground">{t("create.baseColor")}</div>
 				<div class="text-sm font-medium text-foreground">
-					{currentBaseColor?.title}
+					{editorLabel(currentBaseColor?.title)}
 				</div>
 			</div>
 			<div
@@ -65,7 +67,7 @@
 										class="size-4 rounded-full bg-(--color)"
 									></div>
 								{/if}
-								{baseColor.title}
+								{editorLabel(baseColor.title)}
 							</div>
 						</Picker.RadioItem>
 					{/each}
@@ -80,10 +82,15 @@
 					>
 						<div class="flex flex-col justify-start pointer-coarse:gap-1">
 							<div>
-								Switch to {mode.current === "dark" ? "Light" : "Dark"} Mode
+								{mode.current === "dark"
+									? previewCopy("Switch to Light Mode", "切换到浅色模式")
+									: previewCopy("Switch to Dark Mode", "切换到深色模式")}
 							</div>
 							<div class="text-xs text-muted-foreground pointer-coarse:text-sm">
-								Base colors are easier to see in dark mode.
+								{previewCopy(
+									"Base colors are easier to see in dark mode.",
+									"在深色模式下更容易辨别基础色。"
+								)}
 							</div>
 						</div>
 					</Picker.Item>

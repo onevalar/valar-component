@@ -3,6 +3,7 @@
 	import TrendingUpIcon from "@tabler/icons-svelte/icons/trending-up";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import { copy, numberLabel } from "../../copy.js";
 </script>
 
 <div
@@ -10,82 +11,104 @@
 >
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>Total Revenue</Card.Description>
+			<Card.Description>{copy("Total Revenue", "总收入")}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-				$1,250.00
+				{numberLabel(1250, { style: "currency", currency: "USD" })}
 			</Card.Title>
 			<Card.Action>
 				<Badge variant="outline">
 					<TrendingUpIcon />
-					+12.5%
+					{numberLabel(0.125, {
+						style: "percent",
+						maximumFractionDigits: 1,
+						signDisplay: "always",
+					})}
 				</Badge>
 			</Card.Action>
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Trending up this month <TrendingUpIcon class="size-4" />
+				{copy("Trending up this month", "本月呈上升趋势")}
+				<TrendingUpIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Visitors for the last 6 months</div>
+			<div class="text-muted-foreground">
+				{copy("Visitors for the last 6 months", "最近 6 个月的访客数")}
+			</div>
 		</Card.Footer>
 	</Card.Root>
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>New Customers</Card.Description>
+			<Card.Description>{copy("New Customers", "新增客户")}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-				1,234
+				{numberLabel(1234)}
 			</Card.Title>
 			<Card.Action>
 				<Badge variant="outline">
 					<TrendingDownIcon />
-					-20%
+					{numberLabel(-0.2, { style: "percent", maximumFractionDigits: 1 })}
 				</Badge>
 			</Card.Action>
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Down 20% this period <TrendingDownIcon class="size-4" />
+				{copy("Down 20% this period", "本期下降 20%")}
+				<TrendingDownIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Acquisition needs attention</div>
+			<div class="text-muted-foreground">
+				{copy("Acquisition needs attention", "需关注新客获取情况")}
+			</div>
 		</Card.Footer>
 	</Card.Root>
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>Active Accounts</Card.Description>
+			<Card.Description>{copy("Active Accounts", "活跃账户")}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-				45,678
+				{numberLabel(45678)}
 			</Card.Title>
 			<Card.Action>
 				<Badge variant="outline">
 					<TrendingUpIcon />
-					+12.5%
+					{numberLabel(0.125, {
+						style: "percent",
+						maximumFractionDigits: 1,
+						signDisplay: "always",
+					})}
 				</Badge>
 			</Card.Action>
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Strong user retention <TrendingUpIcon class="size-4" />
+				{copy("Strong user retention", "用户留存表现良好")}
+				<TrendingUpIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Engagement exceed targets</div>
+			<div class="text-muted-foreground">
+				{copy("Engagement exceed targets", "用户参与度超出目标")}
+			</div>
 		</Card.Footer>
 	</Card.Root>
 	<Card.Root class="@container/card">
 		<Card.Header>
-			<Card.Description>Growth Rate</Card.Description>
+			<Card.Description>{copy("Growth Rate", "增长率")}</Card.Description>
 			<Card.Title class="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
-				4.5%
+				{numberLabel(0.045, { style: "percent", maximumFractionDigits: 1 })}
 			</Card.Title>
 			<Card.Action>
 				<Badge variant="outline">
 					<TrendingUpIcon />
-					+4.5%
+					{numberLabel(0.045, {
+						style: "percent",
+						maximumFractionDigits: 1,
+						signDisplay: "always",
+					})}
 				</Badge>
 			</Card.Action>
 		</Card.Header>
 		<Card.Footer class="flex-col items-start gap-1.5 text-sm">
 			<div class="line-clamp-1 flex gap-2 font-medium">
-				Steady performance increase <TrendingUpIcon class="size-4" />
+				{copy("Steady performance increase", "表现稳步提升")}
+				<TrendingUpIcon class="size-4" />
 			</div>
-			<div class="text-muted-foreground">Meets growth projections</div>
+			<div class="text-muted-foreground">{copy("Meets growth projections", "符合增长预期")}</div>
 		</Card.Footer>
 	</Card.Root>
 </div>

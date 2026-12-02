@@ -2,9 +2,11 @@
 	import Settings2Icon from "@lucide/svelte/icons/settings-2";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+	import { copy } from "../../copy.js";
 	import type { TasksTableFeatures } from "./data-table-features.js";
 	import type { RowData, SvelteTable } from "@tanstack/svelte-table";
 
+	const columnNames: Record<string, string> = { title: "标题", status: "状态", priority: "优先级" };
 	let { table }: { table: SvelteTable<TasksTableFeatures, TData> } = $props();
 </script>
 
@@ -17,11 +19,11 @@
 		})}
 	>
 		<Settings2Icon />
-		View
+		{copy("View", "视图")}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content>
 		<DropdownMenu.Group>
-			<DropdownMenu.Label>Toggle columns</DropdownMenu.Label>
+			<DropdownMenu.Label>{copy("Toggle columns", "选择显示的列")}</DropdownMenu.Label>
 			<DropdownMenu.Separator />
 			{#each table
 				.getAllColumns()
@@ -30,7 +32,7 @@
 					bind:checked={() => column.getIsVisible(), (v) => column.toggleVisibility(!!v)}
 					class="capitalize"
 				>
-					{column.id}
+					{copy(column.id, columnNames[column.id] ?? column.id)}
 				</DropdownMenu.CheckboxItem>
 			{/each}
 		</DropdownMenu.Group>

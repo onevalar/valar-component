@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
 	import { FONTS } from "$lib/fonts.js";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import * as Picker from "./picker/index.js";
 	import LockButton from "./lock-button.svelte";
@@ -34,7 +35,7 @@
 	const currentBodyFont = $derived(FONTS.find((font) => font.value === designSystem.font));
 	const inheritsBodyFont = $derived(param === "fontHeading" && currentValue === "inherit");
 	const displayFontName = $derived(inheritsBodyFont ? currentBodyFont?.name : currentFont?.name);
-	const inheritFontLabel = $derived(currentBodyFont ? currentBodyFont.name : "Body font");
+	const inheritFontLabel = $derived(currentBodyFont?.name ?? editorLabel("Body font"));
 
 	const groupedFonts = $derived.by(() => {
 		const pickerFonts =
@@ -96,7 +97,7 @@
 				{/if}
 				{#each groupedFonts as group (group.type)}
 					<Picker.Group>
-						<Picker.Label>{group.label}</Picker.Label>
+						<Picker.Label>{editorLabel(group.label)}</Picker.Label>
 						{#each group.items as font (font.value)}
 							<Picker.RadioItem value={font.value} closeOnSelect={isMobile.current}>
 								{font.name}

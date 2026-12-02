@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import { isPresetCode } from "@valar/svelte-cli/preset";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
+	import { t } from "$lib/i18n/index.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { cn } from "$lib/utils.js";
@@ -13,7 +14,7 @@
 		label?: string;
 	};
 
-	let { class: className, label = "Open Preset" }: Props = $props();
+	let { class: className, label }: Props = $props();
 
 	const designSystem = useDesignSystem();
 
@@ -51,14 +52,19 @@
 		)}
 	>
 		{#snippet child({ props })}
-			<Button {...props} variant="outline">{label}</Button>
+			<Button {...props} variant="outline">{label ?? t("create.openPreset")}</Button>
 		{/snippet}
 	</Dialog.Trigger>
 	<Dialog.Content class="dark">
 		<form onsubmit={handleSubmit}>
 			<Dialog.Header>
 				<Dialog.Title>{t("create.openPreset")}</Dialog.Title>
-				<Dialog.Description>Paste a preset code to load a saved configuration.</Dialog.Description>
+				<Dialog.Description
+					>{previewCopy(
+						"Paste a preset code to load a saved configuration.",
+						"粘贴预设代码，载入已保存的配置。"
+					)}</Dialog.Description
+				>
 			</Dialog.Header>
 			<div class="py-4">
 				<Field.Field data-invalid={isInvalid || undefined}>
@@ -67,7 +73,10 @@
 						<Input
 							id="preset-code"
 							bind:value={input}
-							placeholder="b2D0wqNxT or --preset b2D0wqNxT"
+							placeholder={previewCopy(
+								"b2D0wqNxT or --preset b2D0wqNxT",
+								"b2D0wqNxT 或 --preset b2D0wqNxT"
+							)}
 							autocapitalize="none"
 							autocorrect="off"
 							spellcheck={false}

@@ -6,7 +6,7 @@ export function load({ params }) {
 
 	const example = examples.find((example) => example.name === item);
 	if (!example) {
-		error(404, "Example not found");
+		error(404, params.lang === "zh" ? "未找到示例" : "Example not found");
 	}
 
 	return { example };

@@ -1,21 +1,21 @@
 <script lang="ts">
 	import ChartDisplay from "$lib/components/chart-display.svelte";
+	import { t, useLocale } from "$lib/i18n/index.js";
 	import { cn } from "$lib/utils.js";
 	import { charts } from "../charts.js";
 
 	let { data } = $props();
+	const locale = useLocale();
 
 	const chartList = $derived(charts[data.type]);
 </script>
 
 <div class="grid flex-1 gap-12 lg:gap-24">
-	<h2 class="sr-only">
-		{data.type.charAt(0).toUpperCase() + data.type.slice(1)} Charts
-	</h2>
+	<h2 class="sr-only">{t(`charts.${data.type}`)}</h2>
 	<div
 		class="grid flex-1 scroll-mt-20 items-stretch gap-10 md:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:gap-10"
 	>
-		{#each { length: 12 } as _, index (index)}
+		{#each { length: Math.max(chartList.length, 12) } as _, index (index)}
 			{@const chart = chartList[index]}
 			{#if chart}
 				<ChartDisplay
@@ -23,7 +23,7 @@
 					class={cn(chart.fullWidth && "md:col-span-2 lg:col-span-3")}
 					chartData={data.charts}
 				>
-					<chart.component />
+					<chart.component chinese={locale.isChinese} />
 				</ChartDisplay>
 			{:else}
 				<div class="hidden aspect-square w-full rounded-lg border border-dashed xl:block"></div>

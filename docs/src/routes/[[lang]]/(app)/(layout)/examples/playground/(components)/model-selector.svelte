@@ -8,6 +8,7 @@
 	import { buttonVariants } from "$lib/registry/ui/button/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
 	import ModelItem from "./model-item.svelte";
+	import { copy } from "../../copy.js";
 	import type { Model, ModelType } from "../(data)/models.js";
 
 	let { types, models }: { types: ModelType[]; models: Model[] } = $props();
@@ -18,7 +19,9 @@
 
 	let value = $state("");
 
-	const selectedValue = $derived(models.find((f) => f.id === value)?.name ?? "Select a model...");
+	const selectedValue = $derived(
+		models.find((f) => f.id === value)?.name ?? copy("Select a model...", "选择模型…")
+	);
 
 	// We want to refocus the trigger button when the user selects
 	// an item from the list so users can continue navigating the
@@ -60,13 +63,15 @@
 		<HoverCard.Trigger>
 			{#snippet child({ props })}
 				<div {...props}>
-					<Label for="model">Model</Label>
+					<Label for={triggerId}>{copy("Model", "模型")}</Label>
 				</div>
 			{/snippet}
 		</HoverCard.Trigger>
 		<HoverCard.Content class="w-[260px] text-sm" align="start" side="left">
-			The model which will generate the completion. Some models are suitable for natural language
-			tasks, others specialize in code. Learn more.
+			{copy(
+				"The model which will generate the completion. Some models are suitable for natural language tasks, others specialize in code. Learn more.",
+				"选择用于生成补全内容的模型。有些模型适合自然语言任务，另一些则专注于代码。"
+			)}
 		</HoverCard.Content>
 	</HoverCard.Root>
 
@@ -98,7 +103,7 @@
 							</div>
 							{#if peekedModel.strengths}
 								<div class="mt-4 grid gap-2">
-									<h5 class="text-sm leading-none font-medium">Strengths</h5>
+									<h5 class="text-sm leading-none font-medium">{copy("Strengths", "擅长领域")}</h5>
 									<ul class="text-sm text-muted-foreground">
 										{peekedModel.strengths}
 									</ul>
@@ -108,9 +113,9 @@
 					{/if}
 				</HoverCard.Content>
 				<Command.Root loop>
-					<Command.Input placeholder="Search Models...." />
+					<Command.Input placeholder={copy("Search Models....", "搜索模型…")} />
 					<Command.List class="h-(--bits-command-list-height) max-h-[400px]">
-						<Command.Empty>No models found.</Command.Empty>
+						<Command.Empty>{copy("No models found.", "未找到模型。")}</Command.Empty>
 						{#each types as type (type)}
 							<Command.Group heading={type}>
 								{#each models.filter((model) => model.type === type) as model (model.id)}

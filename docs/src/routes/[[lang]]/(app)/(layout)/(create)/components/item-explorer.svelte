@@ -4,6 +4,7 @@
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+	import { getLocale, localizeHref, t } from "$lib/i18n/index.js";
 	import { cn } from "$lib/utils.js";
 	import { groupItemsByType } from "../lib/utils.js";
 	import type { RegistryItem } from "@valar/svelte-cli/schema";
@@ -28,7 +29,7 @@
 						class="flex w-full items-center gap-1 py-1.5 text-[0.8rem] font-medium [&[data-state=open]>svg]:rotate-90"
 					>
 						<ChevronRightIcon class="size-3.5 text-muted-foreground transition-transform" />
-						<span>{group.title}</span>
+						<span>{group.type === "registry:block" ? t("nav.blocks") : t("nav.components")}</span>
 					</Collapsible.Trigger>
 					<Collapsible.Content>
 						<Sidebar.GroupContent>
@@ -45,21 +46,22 @@
 											<div class="absolute top-1/2 -bottom-1 -left-2.5 w-1 bg-sidebar"></div>
 										{/if}
 										<Sidebar.MenuButton
-											onclick={() => goto(`/create/${item.name}${page.url.search}`)}
+											onclick={() =>
+												goto(localizeHref(`/create/${item.name}${page.url.search}`, getLocale()))}
 											class="relative h-[26px] w-fit cursor-pointer overflow-visible border border-transparent text-[0.8rem] font-normal after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48"
 											data-active={item.name === page.params.item}
 											isActive={item.name === page.params.item}
 										>
-											{item.title}
+											{page.data.createTitles?.[item.name] ?? item.title}
 											<span class="absolute inset-0 flex w-(--sidebar-width) bg-transparent"></span>
 										</Sidebar.MenuButton>
 										<a
-											href={`/preview/${item.name}`}
+											href={localizeHref(`/preview/${item.name}${page.url.search}`, getLocale())}
 											data-sveltekit-preload-data="hover"
 											class="sr-only"
 											tabindex={-1}
 										>
-											{item.title}
+											{page.data.createTitles?.[item.name] ?? item.title}
 										</a>
 									</Sidebar.MenuItem>
 								{/each}

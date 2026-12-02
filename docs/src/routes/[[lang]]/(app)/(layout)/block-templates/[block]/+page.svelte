@@ -36,7 +36,7 @@
 			: "Interactive preview, copyable source, and installation instructions."
 	);
 	const usageProps = $derived(
-		`${data.template === data.block ? "" : ` block="${data.block}"`}${zh ? " chinese" : ""}`
+		data.template === data.block ? "" : ` block="${data.block}"`
 	);
 	const reactUsage = $derived(
 		`import Template from "./Example";\n\nexport default function Page() {\n  return <Template${usageProps} />;\n}`

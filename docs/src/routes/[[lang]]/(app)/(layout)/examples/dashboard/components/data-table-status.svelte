@@ -2,6 +2,7 @@
 	import CircleCheckFilledIcon from "@tabler/icons-svelte/icons/circle-check-filled";
 	import LoaderIcon from "@tabler/icons-svelte/icons/loader";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import { dashboardLabel } from "../labels.js";
 	import type { DashboardTableFeatures } from "./data-table-features.js";
 	import type { Schema } from "./schemas.js";
 	import type { Row } from "@tanstack/svelte-table";
@@ -15,5 +16,5 @@
 	{:else}
 		<LoaderIcon />
 	{/if}
-	{row.original.status}
+	{dashboardLabel(row.original.status)}
 </Badge>

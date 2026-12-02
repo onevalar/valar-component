@@ -6,63 +6,86 @@ import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
 import CircleHelpIcon from "@lucide/svelte/icons/circle-help";
 import CircleOffIcon from "@lucide/svelte/icons/circle-off";
 import TimerIcon from "@lucide/svelte/icons/timer";
+import { copy } from "../../copy.js";
 
 export const labels = [
 	{
 		value: "bug",
-		label: "Bug",
+		get label() {
+			return copy("Bug", "缺陷");
+		},
 	},
 	{
 		value: "feature",
-		label: "Feature",
+		get label() {
+			return copy("Feature", "功能");
+		},
 	},
 	{
 		value: "documentation",
-		label: "Documentation",
+		get label() {
+			return copy("Documentation", "文档");
+		},
 	},
 ];
 
 export const statuses = [
 	{
 		value: "backlog",
-		label: "Backlog",
+		get label() {
+			return copy("Backlog", "待安排");
+		},
 		icon: CircleHelpIcon,
 	},
 	{
 		value: "todo",
-		label: "Todo",
+		get label() {
+			return copy("Todo", "待办");
+		},
 		icon: CircleIcon,
 	},
 	{
 		value: "in progress",
-		label: "In Progress",
+		get label() {
+			return copy("In Progress", "进行中");
+		},
 		icon: TimerIcon,
 	},
 	{
 		value: "done",
-		label: "Done",
+		get label() {
+			return copy("Done", "已完成");
+		},
 		icon: CircleCheckIcon,
 	},
 	{
 		value: "canceled",
-		label: "Canceled",
+		get label() {
+			return copy("Canceled", "已取消");
+		},
 		icon: CircleOffIcon,
 	},
 ];
 
 export const priorities = [
 	{
-		label: "Low",
+		get label() {
+			return copy("Low", "低");
+		},
 		value: "low",
 		icon: ArrowDownIcon,
 	},
 	{
-		label: "Medium",
+		get label() {
+			return copy("Medium", "中");
+		},
 		value: "medium",
 		icon: ArrowRightIcon,
 	},
 	{
-		label: "High",
+		get label() {
+			return copy("High", "高");
+		},
 		value: "high",
 		icon: ArrowUpIcon,
 	},

@@ -1,5 +1,7 @@
 import { redirect } from "@sveltejs/kit";
+import { localizeHref, toLocale } from "$lib/i18n/config.js";
+import type { PageLoad } from "./$types.js";
 
-export function load() {
-	redirect(302, "/charts/area");
-}
+export const load: PageLoad = ({ params }) => {
+	redirect(302, localizeHref("/charts/area", toLocale(params.lang)));
+};

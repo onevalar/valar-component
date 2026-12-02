@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
 	import { t } from "$lib/i18n/index.js";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import { RADII, type RadiusValue } from "$lib/registry/config.js";
+	import { previewCopy } from "$lib/registry/examples/create/copy.js";
 	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import * as Picker from "./picker/index.js";
 	import LockButton from "./lock-button.svelte";
@@ -29,7 +31,7 @@
 			<div class="flex flex-col justify-start text-left">
 				<div class="text-xs text-muted-foreground">{t("create.radius")}</div>
 				<div class="text-sm font-medium text-foreground">
-					{currentRadius?.label}
+					{editorLabel(currentRadius?.label)}
 				</div>
 			</div>
 			<div
@@ -60,16 +62,16 @@
 						{#if radius.name === "default"}
 							<Picker.RadioItem value={radius.name} closeOnSelect={false}>
 								<div class="flex flex-col justify-start pointer-coarse:gap-1">
-									<div>{radius.label}</div>
+									<div>{editorLabel(radius.label)}</div>
 									<div class="text-xs text-muted-foreground pointer-coarse:text-sm">
-										Use radius from style
+										{previewCopy("Use radius from style", "使用风格的默认圆角")}
 									</div>
 								</div>
 							</Picker.RadioItem>
 							<Picker.Separator />
 						{:else}
 							<Picker.RadioItem value={radius.name} closeOnSelect={false}>
-								{radius.label}
+								{editorLabel(radius.label)}
 							</Picker.RadioItem>
 						{/if}
 					{/each}

@@ -2,6 +2,7 @@
 	import EllipsisIcon from "@lucide/svelte/icons/ellipsis";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
+	import { copy } from "../../copy.js";
 	import { labels } from "../data/data.js";
 	import { taskSchema, type Task } from "../data/schemas.js";
 	import type { TasksTableFeatures } from "./data-table-features.js";
@@ -17,17 +18,17 @@
 		{#snippet child({ props })}
 			<Button {...props} variant="ghost" class="flex h-8 w-8 p-0 data-[state=open]:bg-muted">
 				<EllipsisIcon />
-				<span class="sr-only">Open Menu</span>
+				<span class="sr-only">{copy("Open Menu", "打开菜单")}</span>
 			</Button>
 		{/snippet}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content class="w-[160px]" align="end">
-		<DropdownMenu.Item>Edit</DropdownMenu.Item>
-		<DropdownMenu.Item>Make a copy</DropdownMenu.Item>
-		<DropdownMenu.Item>Favorite</DropdownMenu.Item>
+		<DropdownMenu.Item>{copy("Edit", "编辑")}</DropdownMenu.Item>
+		<DropdownMenu.Item>{copy("Make a copy", "创建副本")}</DropdownMenu.Item>
+		<DropdownMenu.Item>{copy("Favorite", "收藏")}</DropdownMenu.Item>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Sub>
-			<DropdownMenu.SubTrigger>Labels</DropdownMenu.SubTrigger>
+			<DropdownMenu.SubTrigger>{copy("Labels", "标签")}</DropdownMenu.SubTrigger>
 			<DropdownMenu.SubContent>
 				<DropdownMenu.RadioGroup value={task.label}>
 					{#each labels as label (label.value)}
@@ -40,7 +41,7 @@
 		</DropdownMenu.Sub>
 		<DropdownMenu.Separator />
 		<DropdownMenu.Item>
-			Delete
+			{copy("Delete", "删除")}
 			<DropdownMenu.Shortcut>⌘⌫</DropdownMenu.Shortcut>
 		</DropdownMenu.Item>
 	</DropdownMenu.Content>
