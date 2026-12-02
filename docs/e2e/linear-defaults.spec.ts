@@ -35,7 +35,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			await surface("select-content", "12px");
 			await expect(slot("select-item")).toHaveCSS("min-height", "32px");
 			await page.keyboard.press("Enter");
-			await expect(select).toHaveText("Apple");
+			await expect(select).toHaveText("苹果");
 			await expect(select).toBeFocused();
 			await expect(select).toHaveCSS("outline-color", focusColor);
 
@@ -63,7 +63,8 @@ for (const colorScheme of ["light", "dark"] as const) {
 			await expect(menuTrigger).toBeFocused();
 
 			await visit("popover");
-			const popoverTrigger = page.getByRole("button", { name: "Open popover", exact: true });
+			const popoverTrigger = page.getByRole("region", { name: "Popover 样式调节", exact: true })
+				.getByRole("button", { name: "打开弹出层", exact: true });
 			await popoverTrigger.click();
 			await surface("popover-content", "12px");
 			await slot("popover-content").locator("input").first().fill("80%");
@@ -82,7 +83,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 		test("Kbd covers keycaps, menu shortcuts and tooltip shortcuts", async ({ page }) => {
 			await page.setViewportSize({ width: colorScheme === "light" ? 1200 : 390, height: 900 });
 			await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-			await page.goto("/zh/docs/components/kbd");
+			await page.goto("/docs/components/kbd");
 			const regular = page.locator('kbd[data-appearance="default"]').first();
 			await expect(regular).toHaveCSS("min-width", "20px");
 			await expect(regular).toHaveCSS("border-radius", "3px");
@@ -146,7 +147,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			const width = colorScheme === "light" ? 1200 : 390;
 			await page.setViewportSize({ width, height: 900 });
 			await page.emulateMedia({ colorScheme });
-			await page.goto("/zh/docs/components/tooltip");
+			await page.goto("/docs/components/tooltip");
 			const content = page.locator('[data-slot="tooltip-content"]');
 			const hover = page.getByRole("button", { name: "Hover", exact: true });
 			await hover.scrollIntoViewIfNeeded();

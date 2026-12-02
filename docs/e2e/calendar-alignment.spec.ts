@@ -13,7 +13,7 @@ for (const { colorScheme, width } of [
 		await page.goto("/zh/docs/components/calendar");
 		const project = page.locator('[data-slot="calendar"][data-appearance="project-date"]').first();
 		const grid = project.getByRole("grid");
-		await expect(grid.getByRole("columnheader").first()).toHaveText("Mo");
+		await expect(grid.getByRole("columnheader").first()).toHaveText("周一");
 		await expect(grid.locator("[data-calendar-grid-body] tr")).toHaveCount(6);
 		const chosen = project.locator("[data-calendar-day][data-selected]");
 		const today = project.locator("[data-calendar-day][data-today]");

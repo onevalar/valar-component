@@ -1,5 +1,56 @@
 import { expect, test } from "@playwright/test";
 
+test("the workspace sidebar loads in the localized usage example", async ({ page }) => {
+	for (const chinese of [true, false]) {
+		await page.goto(`${chinese ? "/zh" : ""}/docs/components/sidebar?framework=svelte`);
+		const preview = page.locator('[data-framework-usage="svelte"] [data-preview-name="sidebar-workspace"]');
+		const projects = preview.getByRole("button", { name: chinese ? "项目" : "Projects", exact: true });
+		await projects.click();
+		await expect(projects).toHaveAttribute("aria-current", "page");
+	}
+});
+
+test("the Markdown conversation uses the selected language after switching in place", async ({ page }) => {
+	await page.goto("/zh/docs/components/code-block");
+	const preview = page.locator('[data-preview-name="code-block-markdown"]:visible');
+	for (const chinese of [true, false, true]) {
+		await expect(preview.getByText(chinese ? "如何为 React 搜索输入框添加防抖？" : "How do I debounce a search input in React?", { exact: true })).toBeVisible();
+		await expect(preview.getByRole("button", { name: chinese ? "复制" : "Copy", exact: true })).toBeVisible();
+		await page.getByRole("button", { name: chinese ? "切换到English" : "Switch to 中文", exact: true }).first().click();
+	}
+});
+
+test("Alert translates expanded feedback while keeping the same copyable example", async ({ page }) => {
+	await page.addInitScript(() => {
+		Object.defineProperty(navigator, "clipboard", {
+			value: { writeText: async (text: string) => sessionStorage.setItem("copied-example", text) },
+		});
+	});
+	await page.goto("/zh/docs/components/alert?framework=svelte");
+	let source: string | undefined;
+	for (const chinese of [true, false]) {
+		const panel = page.getByRole("tabpanel", { name: chinese ? "使用组件" : "Use", exact: true });
+		const alert = panel.getByRole("group", { name: chinese ? "分流指引" : "Triage guidance", exact: true });
+		await alert.getByRole("button", { name: chinese ? "查看详情" : "View details" }).click();
+		await expect(alert.getByRole("button", { name: chinese ? "隐藏详情" : "Hide details" })).toHaveAttribute("aria-expanded", "true");
+		await expect(panel.getByText(chinese ? "新议题会留在分流队列中，等待审查。" : "Incoming issues stay in Triage until someone reviews them.", { exact: true }).first()).toBeVisible();
+		const code = panel.locator('[data-slot="code"] pre').filter({ hasText: "Review incoming requests" }).first();
+		await expect(code).toContainText("View details");
+		const controls = code.locator('xpath=ancestor::*[@data-slot="code"]');
+		await controls.getByRole("button", { name: chinese ? "查看代码" : "View Code", exact: true }).click();
+		await page.evaluate(() => sessionStorage.removeItem("copied-example"));
+		await controls.getByRole("button", { name: chinese ? "复制" : "Copy", exact: true }).click();
+		const copied = await page.evaluate(() => sessionStorage.getItem("copied-example"));
+		expect(copied).toContain("View details");
+		if (chinese) {
+			source = copied!;
+			await page.getByRole("button", { name: "切换到English", exact: true }).first().click();
+		} else {
+			expect(copied).toBe(source);
+		}
+	}
+});
+
 for (const tab of ["状态与调节", "使用组件"]) {
 	test(`Chinese Button examples in ${tab} use localized controls, names and feedback`, async ({
 		page,

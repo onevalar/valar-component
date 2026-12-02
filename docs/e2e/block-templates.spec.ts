@@ -38,20 +38,22 @@ test("the bilingual inventory links every installable template and Svelte remain
 });
 
 test("the Svelte week-number block rolls into ISO week 1 before January", async ({ page }) => {
-	await page.goto("/view/calendar-15");
-	await expect(page.getByRole("rowheader", { name: "第 23 周" })).toBeVisible();
+	await page.goto("/view/calendar-15", { waitUntil: "networkidle" });
+	await expect(page.getByRole("rowheader", { name: "Week 23", exact: true })).toBeVisible();
 	const next = page.getByRole("button", { name: "Next", exact: true });
-	for (let month = 7; month <= 12; month++) {
+	for (const month of ["July", "August", "September", "October", "November", "December"]) {
 		await next.click();
-		await expect(page.getByRole("application", { name: `Event 2025年${month}月` })).toBeVisible();
+		await expect(
+			page.getByRole("application", { name: `Event ${month} 2025`, exact: true })
+		).toBeVisible();
 	}
 	const rows = page.getByRole("rowheader");
-	await expect(rows.nth(-2)).toHaveAccessibleName("第 52 周");
-	await expect(rows.last()).toHaveAccessibleName("第 1 周");
+	await expect(rows.nth(-2)).toHaveAccessibleName("Week 52");
+	await expect(rows.last()).toHaveAccessibleName("Week 1");
 	const firstWeek = page
 		.getByRole("row")
-		.filter({ has: page.getByRole("rowheader", { name: "第 1 周" }) });
-	await expect(firstWeek.getByRole("gridcell", { name: /2025年12月29日/ })).toBeVisible();
+		.filter({ has: page.getByRole("rowheader", { name: "Week 1", exact: true }) });
+	await expect(firstWeek.getByRole("gridcell", { name: /December 29, 2025/ })).toBeVisible();
 });
 
 for (const framework of ["react", "vue"] as const) {

@@ -20,7 +20,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 		}) => {
 			await page.setViewportSize({ width, height: width === 320 ? 450 : 900 });
 			await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-			await page.goto("/zh/docs/components/popover");
+			await page.goto("/docs/components/popover");
 			await expect(page.locator("html")).toHaveCSS("color-scheme", colorScheme);
 
 			const trigger = page.getByRole("button", { name: "Display options", exact: true });

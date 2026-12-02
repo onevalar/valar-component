@@ -106,7 +106,7 @@ test("Slider names belong to focusable thumbs and keyboard values still change",
 test("Command dialog exposes the active option and returns focus after selection", async ({
 	page,
 }) => {
-	await page.goto("/zh/docs/components/command", { waitUntil: "networkidle" });
+	await page.goto("/docs/components/command", { waitUntil: "networkidle" });
 	const opener = page.getByRole("button", { name: "Open command menu", exact: true });
 	await opener.click();
 	const dialog = page.getByRole("dialog", { name: "Workspace commands", exact: true });
@@ -128,15 +128,15 @@ test("Command dialog exposes the active option and returns focus after selection
 test("native number reset and nonempty/empty tag Enter preserve form contracts", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/number-field", { waitUntil: "networkidle" });
-	const amount = page.getByRole("spinbutton", { name: "金额 / Amount（必填）" });
+	await page.goto("/zh/docs/components/number-field", { waitUntil: "networkidle" });
+	const amount = page.getByRole("spinbutton", { name: "金额（必填）", exact: true });
 	const form = page.locator("form").filter({ has: amount });
 	await amount.fill("1.234,56 €");
 	await form.getByRole("button", { name: "提交", exact: true }).click();
 	await expect(form.locator("output")).toHaveText('{"amount":"1234.56"}');
 	await form.getByRole("button", { name: "重置", exact: true }).click();
 	await expect(amount).toHaveValue("");
-	await page.goto("/docs/components/tags-input", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/tags-input", { waitUntil: "networkidle" });
 	const input = page.getByRole("textbox", { name: "主题（1–3 项，每项至少 2 字）" });
 	const tagsForm = page.locator("form").filter({ has: input });
 	await input.fill("Svelte");
@@ -147,7 +147,7 @@ test("native number reset and nonempty/empty tag Enter preserve form contracts",
 });
 
 test("Stepper rejects, retries and cancels obsolete forward navigation", async ({ page }) => {
-	await page.goto("/docs/components/stepper", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/stepper", { waitUntil: "networkidle" });
 	const flow = page.getByRole("group", { name: "异步失败与重试", exact: true });
 	await flow.getByRole("button", { name: "下一步 / 重试", exact: true }).click();
 	await expect(flow.locator('[aria-current="step"]')).toContainText("异步校验");
@@ -245,20 +245,19 @@ test.describe("phone layout and touch navigation", () => {
 	}
 	test("touch navigation and search survive a reduced viewport", async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
-		await page.goto("/docs/components/data-table", { waitUntil: "networkidle" });
-		await page.getByRole("button", { name: "Toggle menu Menu", exact: true }).tap();
-		const link = page.getByRole("link", { name: "Forms", exact: true });
+		await page.goto("/zh/docs/components/data-table", { waitUntil: "networkidle" });
+		const menu = page.getByRole("button", { name: "打开菜单 菜单", exact: true });
+		await menu.tap();
+		const link = page.getByRole("link", { name: "表单", exact: true });
 		const href = await link.getAttribute("href");
 		await link.scrollIntoViewIfNeeded();
 		await link.tap();
 		await page.waitForURL(`**${href}`);
+		await expect(menu).toHaveAttribute("aria-expanded", "false");
+		await page.getByRole("button", { name: "搜索文档", exact: true }).tap();
+		await page.getByRole("dialog").getByRole("combobox").fill("步骤流程");
 		await expect(
-			page.getByRole("button", { name: "Toggle menu Menu", exact: true })
-		).toHaveAttribute("aria-expanded", "false");
-		await page.getByRole("button", { name: "Search documentation", exact: true }).tap();
-		await page.getByRole("dialog").getByRole("combobox").fill("Stepper");
-		await expect(
-			page.getByRole("option", { name: /^Stepper .*\/docs\/components\/stepper Component$/ })
+			page.getByRole("option", { name: /^步骤流程 .*\/zh\/docs\/components\/stepper 组件$/ })
 		).toBeVisible();
 		await page.setViewportSize({ width: 390, height: 360 });
 		await expect
@@ -284,14 +283,14 @@ test("homepage exposes five-section nav and requires model configuration before 
 	page,
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
-	await page.goto("/", { waitUntil: "networkidle" });
+	await page.goto("/zh", { waitUntil: "networkidle" });
 	const nav = page.locator("header nav").first();
 	await expect(nav.getByRole("link")).toHaveText([
-		"AI Chat",
-		"Basic Components",
-		"Advanced Components",
-		"Design System",
-		"Docs",
+		"AI 对话",
+		"基础组件",
+		"高级组件",
+		"设计规范",
+		"说明文档",
 	]);
 	await expect(page.getByRole("heading", { level: 1, name: "想设计点什么？" })).toBeVisible();
 	const suggestion = page.getByRole("button", {

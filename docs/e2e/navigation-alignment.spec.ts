@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-const base = "/zh/docs/components";
+const base = "/docs/components";
 const slot = (scope: Locator | Page, name: string) => scope.locator(`[data-slot="${name}"]`);
 
 async function noPageOverflow(page: Page) {

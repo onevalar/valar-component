@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
-const zh = "/zh/docs/components";
+const base = "/docs/components";
 const slot = (target: Locator | Page, name: string) => target.locator(`[data-slot="${name}"]`);
 const rect = async (locator: Locator) => {
 	const box = await locator.boundingBox();
@@ -19,13 +19,13 @@ for (const colorScheme of ["light", "dark"] as const) {
 			test("Card preserves settings spacing and keeps header actions clear of the title", async ({
 				page,
 			}) => {
-				await page.goto(`${zh}/card`);
+				await page.goto(`/zh${base}/card`);
 				const demo = page.getByRole("region", { name: "Card 样式调节", exact: true });
 				const card = slot(demo, "card").filter({
-					has: page.getByText("Login to your account", { exact: true }),
+					has: page.getByText("登录账户", { exact: true }),
 				});
 				const title = slot(card, "card-title");
-				const action = card.getByRole("button", { name: "Sign Up", exact: true });
+				const action = card.getByRole("button", { name: "注册", exact: true });
 				await expect(action).toHaveCSS("height", "28px");
 				const [c, t, a] = await Promise.all([rect(card), rect(title), rect(action)]);
 				expect(a.x).toBeGreaterThanOrEqual(c.x + 12);
@@ -41,11 +41,11 @@ for (const colorScheme of ["light", "dark"] as const) {
 
 				const small = page.locator('[data-slot="card"][data-size="sm"]').first();
 				await expect(small).toHaveCSS("row-gap", "12px");
-				const eventTitle = page.getByText("Design systems meetup", { exact: true });
+				const eventTitle = page.getByText("设计系统交流会", { exact: true });
 				const event = slot(page, "card").filter({ has: eventTitle });
 				const [eventDescription, badge] = await Promise.all([
 					rect(slot(event, "card-description")),
-					rect(event.getByText("Featured", { exact: true })),
+					rect(event.getByText("精选", { exact: true })),
 				]);
 				if (width === 360) {
 					expect(badge.y).toBeGreaterThanOrEqual(eventDescription.y + eventDescription.height + 8);
@@ -61,15 +61,15 @@ for (const colorScheme of ["light", "dark"] as const) {
 				await expect(setting).toHaveCSS("padding-inline-start", "16px");
 				await expect(setting).toHaveCSS("gap", "12px");
 				const control = settings.getByRole("switch", {
-					name: "Desktop notifications",
+					name: "桌面通知",
 				});
-				const label = settings.getByText("Show updates when this workspace is open.");
+				const label = settings.getByText("工作区打开时显示更新。");
 				const [desc, toggle] = await Promise.all([rect(label), rect(control)]);
 				if (width === 360) expect(toggle.y - (desc.y + desc.height)).toBeGreaterThanOrEqual(12);
 				await control.press("Space");
 				await expect(control).toBeChecked();
 				const reset = settings.getByRole("button", {
-					name: "Reset preferences",
+					name: "重置偏好",
 				});
 				await reset.press("Enter");
 				await expect(control).not.toBeChecked();
@@ -79,7 +79,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			test("Hover Card respects viewport edges and the profile is available from its link", async ({
 				page,
 			}) => {
-				await page.goto(`${zh}/hover-card`);
+				await page.goto(`${base}/hover-card`);
 				const trigger = page.getByRole("link", {
 					name: "Jordan Lee",
 					exact: true,
@@ -115,7 +115,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			test("Table sorts, selects, handles an empty filter, and scrolls without widening the page", async ({
 				page,
 			}) => {
-				await page.goto(`${zh}/table`);
+				await page.goto(`${base}/table`);
 				const columns = page.getByRole("region", { name: "Label columns" });
 				const table = columns.getByRole("table", { name: "Issue labels" });
 				const name = table.getByRole("columnheader", { name: "Name" });
@@ -154,7 +154,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			test("Avatar separates member and subscriber sizes and restores the photo after initials", async ({
 				page,
 			}) => {
-				await page.goto(`${zh}/avatar`);
+				await page.goto(`${base}/avatar`);
 				const subscriber = page.locator('[data-slot="avatar"][data-appearance="subscriber"]');
 				const member = page.locator('[data-slot="avatar"][data-appearance="member"]');
 				await expect(subscriber).toHaveCSS("width", "18px");
@@ -168,15 +168,17 @@ for (const colorScheme of ["light", "dark"] as const) {
 				await expect(slot(subscriber, "avatar-fallback")).toHaveCSS("font-size", "9px");
 				await page.getByRole("button", { name: "Restore photo" }).press("Enter");
 				await expect(slot(subscriber, "avatar-image")).toBeVisible();
-				const group = page.getByRole("group", { name: "Collaborators" });
-				await expect(group.getByRole("img", { name: "3 more collaborators" })).toBeVisible();
+				const group = page.locator("section")
+					.filter({ has: page.getByRole("heading", { name: "Avatar Group Count", exact: true }) })
+					.getByRole("group", { name: "Collaborators", exact: true });
+				await expect(group.getByRole("img", { name: "3 more collaborators", exact: true })).toBeVisible();
 				await expect(group).toHaveCSS("flex-wrap", "wrap");
 			});
 
 			test("Scroll Area supports both axes, wheel, keyboard, and a draggable thin thumb", async ({
 				page,
 			}) => {
-				await page.goto(`${zh}/scroll-area`);
+				await page.goto(`${base}/scroll-area`);
 				const settings = page.getByRole("region", {
 					name: "Settings navigation",
 				});
@@ -241,7 +243,7 @@ test("a touch user can open the complete member profile from the link", async ({
 	});
 	try {
 		const page = await context.newPage();
-		await page.goto(`${zh}/hover-card`);
+		await page.goto(`${base}/hover-card`);
 		await page.getByRole("link", { name: "Jordan Lee", exact: true }).tap();
 		await expect(page.getByRole("region", { name: "Jordan Lee profile" })).toBeVisible();
 	} finally {
@@ -254,7 +256,7 @@ test("a profile card scrolls inside a short viewport instead of being clipped", 
 }) => {
 	await page.setViewportSize({ width: 360, height: 290 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.goto(`${zh}/hover-card`);
+	await page.goto(`${base}/hover-card`);
 	const trigger = page.getByRole("link", { name: "Jordan Lee", exact: true });
 	await trigger.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 	await trigger.hover();

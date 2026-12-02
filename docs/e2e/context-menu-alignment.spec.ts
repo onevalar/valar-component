@@ -20,7 +20,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 		}) => {
 			await page.setViewportSize({ width, height: width === 320 ? 600 : 900 });
 			await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-			await page.goto("/zh/docs/components/context-menu");
+			await page.goto("/docs/components/context-menu");
 			const trigger = page.getByRole("group", { name: "Issue VLR-12" });
 			const menu = page.getByRole("menu", { name: "Issue actions", exact: true });
 			const status = menu.getByRole("menuitem", { name: "Status", exact: true });

@@ -6,11 +6,11 @@ for (const colorScheme of ["light", "dark"] as const) {
 	}) => {
 		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
 		await page.setViewportSize({ width: 320, height: 420 });
-		await page.goto("/zh/docs/components/command");
+		await page.goto("/docs/components/command");
 
 		const opener = page.getByRole("button", { name: "Open Menu", exact: true }).last();
 		await opener.click();
-		const dialog = page.getByRole("dialog", { name: "命令面板", exact: true });
+		const dialog = page.getByRole("dialog", { name: "Command menu", exact: true });
 		const search = dialog.getByRole("combobox");
 		await expect(search).toBeFocused();
 		await expect(dialog).toHaveCSS("border-radius", "12px");
@@ -41,7 +41,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
 		await page.setViewportSize({ width: 320, height: 640 });
 		await page.clock.install();
-		await page.goto("/zh/docs/components/command");
+		await page.goto("/docs/components/command");
 
 		const opener = page.getByRole("button", { name: "Filter work", exact: true });
 		await opener.press("Enter");

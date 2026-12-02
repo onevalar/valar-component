@@ -81,7 +81,7 @@ test("keyboard focus remains visible inside buttons, inputs and compound control
 			outsideOutline: false,
 		});
 
-		await page.goto("/zh/docs/components/card");
+		await page.goto("/docs/components/card");
 		const link = page.getByRole("link", { name: "Forgot your password?" }).first();
 		await page.keyboard.press("Tab");
 		await link.focus();
@@ -91,7 +91,7 @@ test("keyboard focus remains visible inside buttons, inputs and compound control
 });
 
 test("toast actions place their focus shadow inside the button", async ({ page }) => {
-	await page.goto("/zh/docs/components/sonner");
+	await page.goto("/docs/components/sonner");
 	await page.getByRole("button", { name: "Show Toast", exact: true }).first().click();
 	const action = page.getByRole("button", { name: "Undo", exact: true });
 	await expect(action).toBeVisible();

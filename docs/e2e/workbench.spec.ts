@@ -14,9 +14,29 @@ async function setNumber(page: Page, label: string, value: number) {
 	const control = page.getByRole("slider", { name: label, exact: true });
 	await control.scrollIntoViewIfNeeded();
 	await control.press("Enter");
-	const input = page.getByRole("textbox", { name: `${label} value`, exact: true });
+	const input = page.getByRole("textbox", { name: `${label}数值`, exact: true });
 	await input.fill(String(value));
 	await input.press("Enter");
+}
+
+for (const [prefix, opener, label, inputName] of [
+	["/zh", "样式调节器", "横向留白（px）", "横向留白（px）数值"],
+	["", "Style tuner", "Horizontal padding (px)", "Horizontal padding (px) value"],
+] as const) {
+	test(`DialKit names the editable value “${inputName}”`, async ({ page }) => {
+		await page.goto(`${prefix}/docs/components/alert`);
+		await page.getByRole("button", { name: opener, exact: true }).first().click();
+		const editor = page.getByRole("dialog");
+		const slider = editor.getByRole("slider", { name: label, exact: true });
+		await slider.press("Enter");
+		const input = slider.getByRole("textbox");
+		await expect(input).toBeFocused();
+		await expect(input).toHaveAccessibleName(inputName);
+		await input.fill("18");
+		await input.press("Enter");
+		await expect(slider).toHaveAttribute("aria-valuenow", "18");
+		await expect(slider).toBeFocused();
+	});
 }
 
 for (const sample of [
@@ -108,7 +128,7 @@ for (const sample of [
 		test.setTimeout(60_000);
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
-		const route = sample.slug === "form" ? "/docs/forms" : `/docs/components/${sample.slug}`;
+		const route = sample.slug === "form" ? "/zh/docs/forms" : `/zh/docs/components/${sample.slug}`;
 		await page.goto(route, { waitUntil: "networkidle" });
 		const opener = tunerButton(page, `${sample.title}`).first();
 		await opener.click();
@@ -159,7 +179,7 @@ for (const sample of [
 test("E14 Aspect Ratio separates saved boundaries from temporary aspect ratios", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/aspect-ratio", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/aspect-ratio", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Aspect Ratio");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Aspect Ratio · 组件参数", exact: true });
@@ -199,7 +219,7 @@ test("E14 Aspect Ratio separates saved boundaries from temporary aspect ratios",
 test("E14 Form uses real local validation, accessible errors and independent resets", async ({
 	page,
 }) => {
-	await page.goto("/docs/forms", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/forms", { waitUntil: "networkidle" });
 	await tunerButton(page, "Form").click();
 	const editor = page.getByRole("dialog", { name: "Form · 组件参数", exact: true });
 	await editor.getByRole("radio", { name: "并排对比", exact: true }).click();
@@ -229,7 +249,7 @@ test("E14 Form uses real local validation, accessible errors and independent res
 test("E14 labels, collapsible state and separator semantics remain real and isolated", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/label", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/label", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Label 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true })
@@ -247,7 +267,7 @@ test("E14 labels, collapsible state and separator semantics remain real and isol
 		editor.locator("[data-tuning-before]").getByRole("checkbox").first()
 	).not.toBeChecked();
 	await page.keyboard.press("Escape");
-	await page.goto("/docs/components/collapsible", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/collapsible", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Collapsible 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true })
@@ -268,7 +288,7 @@ test("E14 labels, collapsible state and separator semantics remain real and isol
 	await current.getByRole("button", { name: "禁用折叠区", exact: true }).click();
 	await expect(current.getByRole("button", { name: "展开高级设置", exact: true })).toBeDisabled();
 	await page.keyboard.press("Escape");
-	await page.goto("/docs/components/separator", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/separator", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Separator 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true })
@@ -284,7 +304,7 @@ test("E14 labels, collapsible state and separator semantics remain real and isol
 test("E14 Resizable and Scroll Area preserve native keyboard interaction across panes", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/resizable", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/resizable", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Resizable 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true })
@@ -306,7 +326,7 @@ test("E14 Resizable and Scroll Area preserve native keyboard interaction across 
 	await setNumber(page, "上下分栏线宽（px）", 4);
 	await expect(handle).toHaveCSS("height", "4px");
 	await page.keyboard.press("Escape");
-	await page.goto("/docs/components/scroll-area", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/scroll-area", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Scroll Area 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true })
@@ -324,7 +344,7 @@ test("E14 Resizable and Scroll Area preserve native keyboard interaction across 
 });
 
 test("E14 message previews isolate history, streams, statuses and teardown", async ({ page }) => {
-	await page.goto("/docs/components/message-scroller", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/message-scroller", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Message Scroller");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Message Scroller · 组件参数", exact: true });
@@ -343,7 +363,7 @@ test("E14 message previews isolate history, streams, statuses and teardown", asy
 	await expect(current.locator('[data-slot="message-scroller-item"]')).toHaveCount(10);
 	await page.keyboard.press("Escape");
 	await expect(opener).toBeFocused();
-	await page.goto("/docs/components/marker", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/marker", { waitUntil: "networkidle" });
 	await tunerButton(page, "Marker").click();
 	const marker = page.getByRole("dialog", { name: "Marker · 组件参数", exact: true });
 	await marker.getByRole("radio", { name: "并排对比", exact: true }).click();
@@ -488,7 +508,7 @@ for (const sample of [
 		test.setTimeout(60_000);
 		const errors: string[] = [];
 		page.on("pageerror", (error) => errors.push(error.message));
-		await page.goto(`/docs/components/${sample.slug}`, { waitUntil: "networkidle" });
+		await page.goto(`/zh/docs/components/${sample.slug}`, { waitUntil: "networkidle" });
 		const opener = tunerButton(page, `${sample.title}`);
 		await opener.click();
 		const editor = page.getByRole("dialog", { name: `${sample.title} · 组件参数`, exact: true });
@@ -542,7 +562,7 @@ for (const sample of [
 test("Questionnaire editor preserves answers while tuning and isolates comparison forms", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/questionnaire", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/questionnaire", { waitUntil: "networkidle" });
 	await tunerButton(page, "Questionnaire").click();
 	const editor = page.getByRole("dialog", { name: "Questionnaire · 组件参数", exact: true });
 	const current = editor.locator("[data-tuning-current]");
@@ -594,7 +614,7 @@ test("Questionnaire editor preserves answers while tuning and isolates compariso
 test("Chart editor scopes real portaled tooltips and preserves accessible data", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/chart", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/chart", { waitUntil: "networkidle" });
 	const sample = page
 		.getByRole("region", { name: "Chart 样式调节", exact: true })
 		.locator("[data-tuning-current]");
@@ -602,7 +622,7 @@ test("Chart editor scopes real portaled tooltips and preserves accessible data",
 	await expect(chart).toBeVisible();
 	await expect.poll(async () => (await chart.boundingBox())!.width).toBeGreaterThan(200);
 	await expect.poll(() => sample.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
-	const mobileSeries = sample.getByRole("button", { name: /^Mobile / });
+	const mobileSeries = sample.getByRole("button", { name: /^移动端 / });
 	await mobileSeries.click();
 	await expect(mobileSeries).toHaveAttribute("data-active", "true");
 	await tunerButton(page, "Chart").click();
@@ -646,7 +666,7 @@ test("Chart keeps date labels inside the narrow plot without overlaps", async ({
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto("/docs/components/chart");
 	const chart = page
-		.getByRole("region", { name: "Chart 样式调节", exact: true })
+		.getByRole("region", { name: "Chart style settings", exact: true })
 		.locator("[data-chart]");
 	await expect
 		.poll(() =>
@@ -681,12 +701,13 @@ test("Sidebar editor isolates cookies, breakpoint portals and nested Escape", as
 			url: new URL(test.info().project.use.baseURL!).origin,
 		},
 	]);
-	await page.goto("/docs/components/sidebar", { waitUntil: "networkidle" });
-	const usage = page.getByRole("tab", { name: "Use", exact: true });
+	await page.goto("/zh/docs/components/sidebar", { waitUntil: "networkidle" });
+	const usage = page.getByRole("tab", { name: "使用组件", exact: true });
 	await usage.click();
 	await expect(usage).toHaveAttribute("aria-selected", "true");
 	const opener = tunerButton(page, "Sidebar");
-	const sample = page.frameLocator('iframe[data-preview-frame="sidebar"]');
+	const sample = page.getByRole("tabpanel", { name: "使用组件", exact: true })
+		.frameLocator('iframe[data-preview-frame="sidebar"]');
 	await expect(sample.locator("[data-preview-ready]")).toBeVisible({ timeout: 15_000 });
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Sidebar · 组件参数", exact: true });
@@ -744,9 +765,9 @@ test("Sonner editor isolates notification stores and leaves unstyled layout unto
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/sonner", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/sonner", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", { name: "Sonner 样式调节", exact: true });
-	const showToast = tuner.getByRole("button", { name: "Show Toast", exact: true });
+	const showToast = tuner.getByRole("button", { name: "显示通知", exact: true });
 	await showToast.click();
 	await expect(page.locator("[data-sonner-toast]")).toHaveCount(1);
 	const opener = tuner.getByRole("button", { name: "样式调节器", exact: true });
@@ -803,7 +824,7 @@ test("Sonner editor isolates notification stores and leaves unstyled layout unto
 test("Color Picker editor contains independent panels and applies saved width to the real page portal", async ({
 	page,
 }) => {
-	await page.goto("/docs/components/color-picker", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/color-picker", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Color Picker");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Color Picker · 组件参数", exact: true });
@@ -879,7 +900,7 @@ test("Avatar editor dev writeback refreshes the registry baseline and subsequent
 		},
 	});
 	try {
-		await page.goto("/docs/components/avatar", { waitUntil: "networkidle" });
+		await page.goto("/zh/docs/components/avatar", { waitUntil: "networkidle" });
 		await tunerButton(page, "Avatar").click();
 		await setNumber(page, "小 · 尺寸（px）", 28);
 		await setNumber(page, "默认 · 尺寸（px）", 44);
@@ -919,7 +940,7 @@ test("Number Field editor links outer height and buttons while preserving locali
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/number-field", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/number-field", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Number Field");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Number Field · 组件参数", exact: true });
@@ -989,7 +1010,7 @@ test("Slider Field editor changes layout without changing child geometry or nume
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/slider-field", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/slider-field", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Slider Field");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Slider Field · 组件参数", exact: true });
@@ -1048,7 +1069,7 @@ test("Avatar editor links asymmetric sizes to badges and mixed group counts and 
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/avatar", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/avatar", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Avatar");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Avatar · 组件参数" });
@@ -1116,7 +1137,7 @@ test("Item editor keeps independent size density and native list actions while c
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/item", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/item", { waitUntil: "networkidle" });
 	const opener = page
 		.getByRole("region", { name: "Item 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true });
@@ -1177,7 +1198,7 @@ test("Accordion editor keeps single and multiple keyboard behavior while alignin
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/accordion", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/accordion", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Accordion");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Accordion · 组件参数" });
@@ -1243,7 +1264,7 @@ test("Alert Dialog editor preserves size variants and real confirmation focus, c
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/alert-dialog", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/alert-dialog", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Alert Dialog");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Alert Dialog · 组件参数" });
@@ -1321,7 +1342,7 @@ test("Alert Dialog editor preserves size variants and real confirmation focus, c
 	await expect(opener).toBeFocused();
 	await page
 		.getByRole("region", { name: "Alert Dialog 样式调节", exact: true })
-		.getByRole("button", { name: "Close draft", exact: true })
+		.getByRole("button", { name: "关闭草稿", exact: true })
 		.click();
 	await expect(page.getByRole("alertdialog")).toHaveCSS("padding", "48px");
 	await page.keyboard.press("Escape");
@@ -1331,7 +1352,7 @@ test("Alert editor preserves icon and action columns without replaying static al
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/alert", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/alert", { waitUntil: "networkidle" });
 	const opener = page
 		.getByRole("region", { name: "Alert 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true });
@@ -1381,7 +1402,7 @@ test("Alert editor preserves icon and action columns without replaying static al
 	await expect(
 		page.locator('.sample [data-slot="alert"]:not([data-appearance="connection"])').first()
 	).toHaveCSS("padding-left", "32px");
-	await expect(page.getByRole("group", { name: "Connection", exact: true })).toHaveCSS(
+	await expect(page.getByRole("group", { name: "连接", exact: true })).toHaveCSS(
 		"height",
 		"24px"
 	);
@@ -1391,7 +1412,7 @@ test("Empty editor tunes only the root while keeping media, buttons and demo act
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/empty", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/empty", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Empty");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Empty · 组件参数" });
@@ -1447,7 +1468,7 @@ test("Badge editor preserves icon insets and native links while saving isolated 
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/badge", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/badge", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Badge");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Badge · 组件参数" });
@@ -1497,7 +1518,7 @@ test("Table editor retains semantic tables, embedded controls and local narrow s
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/table", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/table", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Table");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Table · 组件参数" });
@@ -1562,7 +1583,7 @@ test("Native Select editor preserves native selection, size alignment and isolat
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/native-select", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/native-select", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Native Select");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Native Select · 组件参数" });
@@ -1627,7 +1648,7 @@ test("Input Group editor changes inline geometry without compressing block addon
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/input-group", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/input-group", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Input Group");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Input Group · 组件参数" });
@@ -1704,7 +1725,7 @@ test("Input OTP editor retains actual paste, deletion, grouped endpoints and iso
 }) => {
 	test.setTimeout(60_000);
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-	await page.goto("/docs/components/input-otp", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/input-otp", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Input OTP");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Input OTP · 组件参数" });
@@ -1758,7 +1779,7 @@ test("Toggle Group editor preserves joined endpoints, selection and shared Toggl
 	page,
 }) => {
 	test.setTimeout(60_000);
-	await page.goto("/docs/components/toggle-group", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/toggle-group", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Toggle Group");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Toggle Group · 组件参数" });
@@ -1835,7 +1856,7 @@ test("Toggle editor shares geometry with Group while preserving joined and icon 
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/toggle", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/toggle", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Toggle");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Toggle · 组件参数" });
@@ -1906,7 +1927,7 @@ test("Slider editor preserves real directional ranges and keeps comparison value
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/slider", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/slider", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Slider");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Slider · 组件参数" });
@@ -2046,7 +2067,7 @@ test("Radio Group editor keeps roving keyboard focus and dark dots with independ
 }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/radio-group", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/radio-group", { waitUntil: "networkidle" });
 	const opener = tunerButton(page, "Radio Group");
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Radio Group · 组件参数" });
@@ -2107,7 +2128,7 @@ test("Switch editor links track and thumb dimensions while preserving small size
 }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/switch", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/switch", { waitUntil: "networkidle" });
 	const opener = page
 		.getByRole("region", { name: "Switch 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true });
@@ -2174,7 +2195,7 @@ test("Tabs editor tunes both orientations and variants without changing keyboard
 }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/tabs", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/tabs", { waitUntil: "networkidle" });
 	const openButton = tunerButton(page, "Tabs");
 	await openButton.click();
 	const editor = page.getByRole("dialog", { name: "Tabs · 组件参数" });
@@ -2262,7 +2283,7 @@ test("Card editor keeps both sizes, shared spacing, edge content and versions al
 }) => {
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/card", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/card", { waitUntil: "networkidle" });
 	const openButton = page
 		.getByRole("region", { name: "Card 样式调节", exact: true })
 		.getByRole("button", { name: "样式调节器", exact: true });
@@ -2327,7 +2348,7 @@ test("Button editor tunes every variant full screen, compares and restores versi
 	test.setTimeout(90_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/button", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/button", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", { name: "Button 样式调节", exact: true });
 	const pageSample = tuner.locator('[data-tuning-current] [data-size="default"]').first();
 	const editor = page.getByRole("dialog", { name: "Button · 组件参数" });
@@ -2360,7 +2381,7 @@ test("Button editor tunes every variant full screen, compares and restores versi
 	await page.getByRole("option", { name: "full · 胶囊", exact: true }).click();
 	// Global tokens are read-only and point to the token page.
 	await expect(editor.getByText("--radius", { exact: true })).toBeVisible();
-	await expect(editor.getByRole("link", { name: "全局设计规范页" })).toHaveAttribute("href", "/themes");
+	await expect(editor.getByRole("link", { name: "全局设计规范页" })).toHaveAttribute("href", "/zh/themes");
 	if (process.env.E2E_BASE_URL) {
 		await expect(editor.getByRole("button", { name: "写回组件库…" })).toBeVisible();
 	} else {
@@ -2417,7 +2438,7 @@ test("Button editor tunes every variant full screen, compares and restores versi
 	const context = await page.context().browser()!.newContext();
 	try {
 		const restored = await context.newPage();
-		await restored.goto(new URL("/docs/components/button", page.url()).href, {
+		await restored.goto(new URL("/zh/docs/components/button", page.url()).href, {
 			waitUntil: "networkidle",
 		});
 		await tunerButton(restored, "Button").click();
@@ -2449,7 +2470,7 @@ test("Button radius level follows the global radius and drafts survive storage f
 	page,
 }) => {
 	await page.emulateMedia({ colorScheme: "dark" });
-	await page.goto("/docs/components/button", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/button", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", { name: "Button 样式调节", exact: true });
 	const editor = page.getByRole("dialog", { name: "Button · 组件参数" });
 	const current = editor.locator(
@@ -2490,7 +2511,7 @@ test("Dialog editor reuses the shared shell and previews layout, overlay and mot
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/dialog", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/dialog", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", { name: "Dialog 样式调节", exact: true });
 	const editor = page.getByRole("dialog", { name: "Dialog · 组件参数" });
 	const part = (pane: string, slot: string) =>
@@ -2539,7 +2560,7 @@ test("Popover editor previews padding, slide distance and motion tier on a real 
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/popover", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/popover", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", {
 		name: "Popover 样式调节",
 		exact: true,
@@ -2603,7 +2624,7 @@ test("Sheet editor previews width, padding, overlay, slide distance and motion t
 	await page.emulateMedia({ reducedMotion: "no-preference" });
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/sheet", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/sheet", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", {
 		name: "Sheet 样式调节",
 		exact: true,
@@ -2726,7 +2747,7 @@ test("Select and Textarea editors share the shell and Button's levels", async ({
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/select", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/select", { waitUntil: "networkidle" });
 	let tuner = page.getByRole("region", { name: "Select 样式调节", exact: true });
 	let editor = page.getByRole("dialog", { name: "Select · 组件参数" });
 	const trigger = (pane: string, size: string) =>
@@ -2752,7 +2773,7 @@ test("Select and Textarea editors share the shell and Button's levels", async ({
 	await expect(editor).toHaveCount(0);
 	await expect(openButton).toBeFocused();
 
-	await page.goto("/docs/components/textarea", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/textarea", { waitUntil: "networkidle" });
 	tuner = page.getByRole("region", { name: "Textarea 样式调节", exact: true });
 	editor = page.getByRole("dialog", { name: "Textarea · 组件参数" });
 	const textarea = (pane: string) =>
@@ -2785,7 +2806,7 @@ test("Dropdown Menu editor previews panel, item spacing and motion tier on a rea
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/dropdown-menu", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/dropdown-menu", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", { name: "Dropdown Menu 样式调节", exact: true });
 	const editor = page.getByRole("dialog", { name: "Dropdown Menu · 组件参数" });
 	const part = (pane: string, slot: string) =>
@@ -2849,7 +2870,7 @@ test("Tooltip editor previews padding, motion tier and the real show delay", asy
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/tooltip", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/tooltip", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", { name: "Tooltip 样式调节", exact: true });
 	const editor = page.getByRole("dialog", { name: "Tooltip · 组件参数" });
 	const pinned = (pane: string) =>
@@ -2910,7 +2931,7 @@ test("Drawer editor previews real directional surfaces, drag, comparison and sav
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/drawer", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/drawer", { waitUntil: "networkidle" });
 	const openButton = tunerButton(page, "Drawer");
 	await openButton.click();
 	const editor = page.getByRole("dialog", { name: "Drawer · 组件参数" });
@@ -2972,7 +2993,7 @@ test("Hover Card editor keeps real hover behavior, previews motion and saves ind
 	test.setTimeout(60_000);
 	const errors: string[] = [];
 	page.on("pageerror", (error) => errors.push(error.message));
-	await page.goto("/docs/components/hover-card", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/hover-card", { waitUntil: "networkidle" });
 	const openButton = tunerButton(page, "Hover Card");
 	await openButton.click();
 	const editor = page.getByRole("dialog", { name: "Hover Card · 组件参数" });

@@ -9,7 +9,7 @@ async function setNumber(page: Page, label: string, value: number) {
 	const control = page.getByRole("slider", { name: label, exact: true });
 	await control.scrollIntoViewIfNeeded();
 	await control.press("Enter");
-	const input = page.getByRole("textbox", { name: `${label} value`, exact: true });
+	const input = page.getByRole("textbox", { name: `${label}数值`, exact: true });
 	await input.fill(String(value));
 	await input.press("Enter");
 }
@@ -36,7 +36,7 @@ for (const [slug, title, label, value, slot, property, result] of components) {
 		page,
 	}) => {
 		test.setTimeout(60_000);
-		await page.goto(`/docs/components/${slug}`, { waitUntil: "networkidle" });
+		await page.goto(`/zh/docs/components/${slug}`, { waitUntil: "networkidle" });
 		const opener = tunerButton(page, title);
 		await opener.click();
 		const editor = page.getByRole("dialog", { name: `${title} · 组件参数`, exact: true });
@@ -92,7 +92,7 @@ for (const [slug, title, label, value, slot, property, result] of components) {
 			await expect(page).toHaveURL(/#.*current-library$/);
 			await expect(current.locator('[aria-current="page"]')).toHaveCount(2);
 		} else if (slug === "pagination") {
-			await current.getByRole("button", { name: /下一页|next/i }).click();
+			await current.getByRole("button", { name: "下一页", exact: true }).click();
 			const heading = current.getByRole("heading", { name: "资源列表 · 第 2 页", exact: true });
 			await expect(heading).toBeFocused();
 			await expect(current.getByText("设计资源 006", { exact: true })).toBeVisible();
@@ -130,7 +130,7 @@ for (const [slug, title, label, value, slot, property, result] of components) {
 }
 
 test("Spinner default-size previews never replace explicit same-size callers", async ({ page }) => {
-	await page.goto("/docs/components/spinner", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/spinner", { waitUntil: "networkidle" });
 	await tunerButton(page, "Spinner").click();
 	const editor = page.getByRole("dialog", { name: "Spinner · 组件参数", exact: true });
 	const current = editor.locator("[data-tuning-current]");
@@ -150,7 +150,7 @@ test("Spinner default-size previews never replace explicit same-size callers", a
 });
 
 test("Skeleton adjusts only radius and keeps loading state isolated", async ({ page }) => {
-	await page.goto("/docs/components/skeleton", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/skeleton", { waitUntil: "networkidle" });
 	await tunerButton(page, "Skeleton").click();
 	const editor = page.getByRole("dialog", { name: "Skeleton · 组件参数", exact: true });
 	const current = editor.locator("[data-tuning-current]");
@@ -174,7 +174,7 @@ test("Menubar retains keyboard switching, choices, submenu and narrow Sheet acti
 }) => {
 	test.setTimeout(90_000);
 	await page.setViewportSize({ width: 1920, height: 1080 });
-	await page.goto("/docs/components/menubar", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/menubar", { waitUntil: "networkidle" });
 	await tunerButton(page, "Menubar").click();
 	const editor = page.getByRole("dialog", { name: "Menubar · 组件参数", exact: true });
 	const current = editor.locator("[data-tuning-current]");
@@ -222,7 +222,7 @@ test("Navigation Menu preserves viewport modes, local links and narrow site navi
 }) => {
 	test.setTimeout(60_000);
 	await page.setViewportSize({ width: 1920, height: 1080 });
-	await page.goto("/docs/components/navigation-menu", { waitUntil: "networkidle" });
+	await page.goto("/zh/docs/components/navigation-menu", { waitUntil: "networkidle" });
 	await tunerButton(page, "Navigation Menu").click();
 	const editor = page.getByRole("dialog", { name: "Navigation Menu · 组件参数", exact: true });
 	const current = editor.locator("[data-tuning-current]");
@@ -265,7 +265,7 @@ test("Tags Input writeback renders installed geometry in the reopened editor, no
 		classes: { "cn-tags-input": "p-3.5" },
 	});
 	try {
-		await page.goto("/docs/components/tags-input", { waitUntil: "networkidle" });
+		await page.goto("/zh/docs/components/tags-input", { waitUntil: "networkidle" });
 		const opener = tunerButton(page, "Tags Input");
 		await opener.click();
 		await setNumber(page, "外层留白（px）", 14);

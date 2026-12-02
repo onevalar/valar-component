@@ -7,8 +7,8 @@ test("Carousel pages with UI SDK and still delivers the real Embla API when requ
 	const carousel = page.getByRole("region", { name: "Numbered slides" });
 	const viewport = carousel.locator('[data-slot="carousel-content"]');
 	const slides = carousel.locator('[data-slot="carousel-item"]');
-	const previous = carousel.getByRole("button", { name: "上一张" });
-	const next = carousel.getByRole("button", { name: "下一张" });
+	const previous = carousel.getByRole("button", { name: "Previous slide", exact: true });
+	const next = carousel.getByRole("button", { name: "Next slide", exact: true });
 	await expect(previous).toHaveAttribute("aria-disabled", "true");
 	await expect(slides.nth(1)).toHaveAttribute("aria-hidden", "true");
 	await next.press("Enter");
@@ -24,12 +24,12 @@ test("Carousel pages with UI SDK and still delivers the real Embla API when requ
 
 	const legacy = page.getByRole("region", { name: "Embla API example" });
 	await expect(page.getByText("Slide 1 of 5", { exact: true })).toBeVisible();
-	await legacy.getByRole("button", { name: "下一张" }).click();
+	await legacy.getByRole("button", { name: "Next slide", exact: true }).click();
 	await expect(page.getByText("Slide 2 of 5", { exact: true })).toBeVisible();
 });
 
 test("Stepper keeps its current focus during a legacy IME key event", async ({ page }) => {
-	await page.goto("/docs/components/stepper");
+	await page.goto("/zh/docs/components/stepper");
 	const flow = page.getByRole("group", { name: "基础流程", exact: true });
 	const current = flow.locator('[aria-current="step"]');
 	const next = flow.getByRole("button", { name: /核对内容/ });

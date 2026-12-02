@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("the basic Date Picker keeps precision and enforces date bounds", async ({ page }) => {
-	await page.goto("/zh/docs/components/date-picker", { waitUntil: "networkidle" });
+	await page.goto("/docs/components/date-picker", { waitUntil: "networkidle" });
 	const start = page.getByRole("button", { name: "Start date", exact: true }).first();
 	const target = page.getByRole("button", { name: "Target date", exact: true }).first();
 	await start.click();
@@ -42,7 +42,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 		const width = colorScheme === "dark" ? 320 : 1280;
 		await page.setViewportSize({ width, height: 620 });
 		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-		await page.goto("/zh/docs/components/date-picker");
+		await page.goto("/docs/components/date-picker");
 		const trigger = page.getByRole("button", { name: "Target date", exact: true }).first();
 		await trigger.press("Enter");
 		const panel = page.getByRole("dialog", { name: "Target date", exact: true });
