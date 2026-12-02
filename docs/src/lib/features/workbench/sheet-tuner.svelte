@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { tick, type Snippet } from "svelte";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as Sheet from "$lib/registry/ui/sheet/index.js";
@@ -14,16 +15,16 @@
 	// Preview-only: which edge the panel slides from.
 	let side = $state<"right" | "left" | "bottom" | "top">("right");
 	const SIDES = [
-		["right", "右侧"],
-		["left", "左侧"],
-		["bottom", "底部"],
-		["top", "顶部"],
+		["right", wb("右侧", "Right")],
+		["left", wb("左侧", "Left")],
+		["bottom", wb("底部", "Bottom")],
+		["top", wb("顶部", "Top")],
 	] as const;
 
 	async function replay(pane: "current" | "before") {
 		open[pane] = false;
 		const content = document.querySelector<HTMLElement>(
-			`[data-tuning-${pane}] [data-slot="sheet-content"]`
+			`[data-tuning-${pane}] [data-slot="sheet-content"]`,
 		);
 		const duration = content ? parseFloat(getComputedStyle(content).animationDuration) * 1000 : 0;
 		await new Promise((resolve) => setTimeout(resolve, duration + 120));
@@ -40,13 +41,15 @@
 			size="sm"
 			value={side}
 			onValueChange={(value) => value && (side = value as typeof side)}
-			aria-label="滑出方向"
+			aria-label={wb("滑出方向", "Slide direction")}
 		>
 			{#each SIDES as [value, label] (value)}
 				<ToggleGroup.Item {value}>{label}</ToggleGroup.Item>
 			{/each}
 		</ToggleGroup.Root>
-		<Button size="sm" variant="outline" onclick={() => replay(pane)}>重播进入与退出</Button>
+		<Button size="sm" variant="outline" onclick={() => replay(pane)}
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
+		>
 	</div>
 	<!--
 		A real Sheet rendered inline: no portal, focus trap or scroll lock, ignores outside
@@ -56,6 +59,7 @@
 		<Sheet.Root bind:open={open[pane]}>
 			<Sheet.Content
 				{side}
+				closeLabel={wb("关闭", "Close")}
 				portalProps={{ disabled: true }}
 				trapFocus={false}
 				preventScroll={false}
@@ -65,18 +69,23 @@
 				onCloseAutoFocus={(event) => event.preventDefault()}
 			>
 				<Sheet.Header>
-					<Sheet.Title>编辑资料</Sheet.Title>
-					<Sheet.Description>修改后点击保存。这是 Sheet 的实时预览。</Sheet.Description>
+					<Sheet.Title>{wb("编辑资料", "Edit profile")}</Sheet.Title>
+					<Sheet.Description
+						>{wb(
+							"修改后点击保存。这是 Sheet 的实时预览。",
+							"Edit the fields and select Save in this live sheet preview.",
+						)}</Sheet.Description
+					>
 				</Sheet.Header>
 				<Field.Group class="px-4">
 					<Field.Field>
-						<Field.Label for={`sheet-preview-name-${pane}`}>姓名</Field.Label>
-						<Input id={`sheet-preview-name-${pane}`} value="林夕" />
+						<Field.Label for={`sheet-preview-name-${pane}`}>{wb("姓名", "Name")}</Field.Label>
+						<Input id={`sheet-preview-name-${pane}`} value={wb("林夕", "Xi Lin")} />
 					</Field.Field>
 				</Field.Group>
 				<Sheet.Footer>
-					<Button>保存</Button>
-					<Button variant="outline">取消</Button>
+					<Button>{wb("保存", "Save")}</Button>
+					<Button variant="outline">{wb("取消", "Cancel")}</Button>
 				</Sheet.Footer>
 			</Sheet.Content>
 		</Sheet.Root>

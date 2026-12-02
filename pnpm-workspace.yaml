@@ -27,6 +27,7 @@ catalog:
 
 patchedDependencies:
   bits-ui@2.20.0: patches/bits-ui@2.20.0.patch
+  dialkit@2.1.0: patches/dialkit@2.1.0.patch
   svelte-toolbelt@0.10.6: patches/svelte-toolbelt@0.10.6.patch
 
 packageExtensions:

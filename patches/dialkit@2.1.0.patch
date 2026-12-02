@@ -1,0 +1,72 @@
+diff --git a/dist/svelte/components/DialRoot.svelte b/dist/svelte/components/DialRoot.svelte
+index 30a8fd7e8ce8593875df49045209655b03cc44f5..84289f8f533ddf8932344377f8ac638532418774 100644
+--- a/dist/svelte/components/DialRoot.svelte
++++ b/dist/svelte/components/DialRoot.svelte
+@@ -1,5 +1,5 @@
+ <script lang="ts">
+-  import { untrack } from 'svelte';
++  import { setContext, untrack } from 'svelte';
+   import { DialStore } from 'dialkit/store';
+   import type { PanelConfig } from 'dialkit/store';
+   import { TimelineStore } from 'dialkit/timeline';
+@@ -38,7 +38,7 @@
+       ? viteMode !== 'production'
+       : true;
+ 
+-  let { position = 'top-right', defaultOpen = true, mode = 'popover', theme = 'system' as DialTheme, productionEnabled = isDevDefault, versions = 'thumbnails', onOpenChange } = $props<{
++  let { position = 'top-right', defaultOpen = true, mode = 'popover', theme = 'system' as DialTheme, productionEnabled = isDevDefault, versions = 'thumbnails', onOpenChange, valueInputLabel } = $props<{
+     position?: DialPosition;
+     defaultOpen?: boolean;
+     mode?: DialMode;
+@@ -47,8 +47,11 @@
+     /** How saved versions appear: captured thumbnails (default), or a menu. */
+     versions?: DialVersions;
+     onOpenChange?: (open: boolean) => void;
++    valueInputLabel?: (label: string) => string;
+   }>();
+ 
++  setContext('dialkit:valueInputLabel', (label: string) => valueInputLabel?.(label));
++
+   const inline = $derived(mode === 'inline');
+   let shellOpen = $state(untrack(() => mode === 'inline' || defaultOpen));
+ 
+diff --git a/dist/svelte/components/DialRoot.svelte.d.ts b/dist/svelte/components/DialRoot.svelte.d.ts
+index 984eeb2bc1806063310cfd4cde01aa1785856480..fb411c73f721ac267df50358d897e188edbe4498 100644
+--- a/dist/svelte/components/DialRoot.svelte.d.ts
++++ b/dist/svelte/components/DialRoot.svelte.d.ts
+@@ -11,6 +11,7 @@ type $$ComponentProps = {
+     /** How saved versions appear: captured thumbnails (default), or a menu. */
+     versions?: DialVersions;
+     onOpenChange?: (open: boolean) => void;
++    valueInputLabel?: (label: string) => string;
+ };
+ declare const DialRoot: import("svelte").Component<$$ComponentProps, {}, "">;
+ type DialRoot = ReturnType<typeof DialRoot>;
+diff --git a/dist/svelte/components/Slider.svelte b/dist/svelte/components/Slider.svelte
+index 40ef459f91c09ad9ef1bfc42a746baccfb41351c..cc08126eeed6e893979d6bd693839f6d028cd71a 100644
+--- a/dist/svelte/components/Slider.svelte
++++ b/dist/svelte/components/Slider.svelte
+@@ -1,11 +1,13 @@
+ <script lang="ts">
+   import { handleSliderKey } from '../../control-keyboard';
+ 
+-  import { tick } from 'svelte';
++  import { getContext, tick } from 'svelte';
+   import { Spring } from 'svelte/motion';
+   import type { ShortcutConfig } from 'dialkit/store';
+   import { decimalsForStep, roundValue, snapToDecile, formatSliderShortcut } from '../../shortcut-utils';
+ 
++  const valueInputLabel = getContext<((label: string) => string | undefined) | undefined>('dialkit:valueInputLabel');
++
+   let {
+     label,
+     value,
+@@ -324,7 +326,7 @@
+         bind:this={inputRef}
+         type="text"
+         class="dialkit-slider-input"
+-        aria-label={`${label} value`}
++        aria-label={valueInputLabel?.(label) ?? `${label} value`}
+         value={inputValue}
+         oninput={(e) => (inputValue = (e.currentTarget as HTMLInputElement).value)}
+         onkeydown={(e) => {

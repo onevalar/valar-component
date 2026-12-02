@@ -1,4 +1,6 @@
 <script lang="ts" generics="V extends TunerValues">
+	import { wb } from "$lib/features/workbench/copy.js";
+	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import { onMount, tick } from "svelte";
 	import { z } from "zod";
 	import { FRAME_TOKENS, frameTokensSchema } from "./tuner-frame.js";
@@ -62,7 +64,9 @@
 		if (!ready || !frame?.contentWindow) return;
 		const computed = getComputedStyle(frame);
 		const tokens = frameTokensSchema.parse(
-			Object.fromEntries(FRAME_TOKENS.map((name) => [name, computed.getPropertyValue(name).trim()]))
+			Object.fromEntries(
+				FRAME_TOKENS.map((name) => [name, computed.getPropertyValue(name).trim()]),
+			),
 		);
 		const next = {
 			style: canvasState.style,
@@ -76,7 +80,7 @@
 		frame.contentWindow.postMessage(
 			// JSON also unwraps Svelte state proxies before the structured-clone boundary.
 			{ type: messageType, action: "update", revision: ++revision, ...JSON.parse(serialized) },
-			location.origin
+			location.origin,
 		);
 	}
 
@@ -97,12 +101,16 @@
 </script>
 
 <div class="max-w-full overflow-x-auto">
-	{#if !ready}<p role="status" class="p-3 text-xs text-muted-foreground">正在载入独立预览…</p>{/if}
+	{#if !ready}<p role="status" class="p-3 text-xs text-muted-foreground">
+			{wb("正在载入独立预览…", "Loading standalone preview…")}
+		</p>{/if}
 	<iframe
 		bind:this={frame}
 		onload={connect}
-		src="/{component}-preview"
-		title="{component === 'sidebar' ? 'Sidebar 应用壳' : 'Sonner 通知'}独立预览"
+		src={localizeHref(`/${component}-preview`, getLocale())}
+		title={component === "sidebar"
+			? wb("Sidebar 应用壳独立预览", "Standalone sidebar application shell preview")
+			: wb("Sonner 通知独立预览", "Standalone Sonner notification preview")}
 		class="block h-[640px] max-w-none border-0"
 		style:width={width ? `${width}px` : "100%"}
 		data-preview-frame={component}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb, workbenchChinese } from "$lib/features/workbench/copy.js";
 	import { onDestroy, tick, untrack } from "svelte";
 	import { toast } from "svelte-sonner";
 	import { SvelteSet } from "svelte/reactivity";
@@ -13,7 +14,7 @@
 		state: SonnerPreviewUpdate;
 		onApplied: (revision: number) => void;
 	} = $props();
-	let result = $state("尚未执行通知操作");
+	let result = $state(wb("尚未执行通知操作", "No notification action yet"));
 	let sequence = 0;
 	let active = true;
 	const timers = new SvelteSet<ReturnType<typeof setTimeout>>();
@@ -32,16 +33,25 @@
 		toast.dismiss();
 	}
 	function example() {
-		toast.success("报告已保存", {
+		toast.success(wb("报告已保存", "Report saved"), {
 			id: nextId(),
-			description: "已保存到本地草稿，可在通知中撤销。",
+			description: wb(
+				"已保存到本地草稿，可在通知中撤销。",
+				"Saved to local drafts. Undo from this notification.",
+			),
 			duration: 30000,
-			action: { label: "撤销", onClick: () => (result = "已撤销本地演示操作") },
+			action: {
+				label: wb("撤销", "Undo"),
+				onClick: () => (result = wb("已撤销本地演示操作", "Local demo action undone")),
+			},
 		});
 	}
 	function replay(revision: number) {
 		clear();
-		result = "修改参数会重新播放通知示例";
+		result = wb(
+			"修改参数会重新播放通知示例",
+			"Changing a parameter replays the example notification",
+		);
 		// Let real Sonner finish dismiss/height removal before creating a different id.
 		later(() => {
 			example();
@@ -51,27 +61,42 @@
 		}, 380);
 	}
 	function promiseExample() {
-		const operation = new Promise<string>((resolve) => later(() => resolve("本地导出"), 900));
+		const operation = new Promise<string>((resolve) =>
+			later(() => resolve(wb("本地导出", "Local export")), 900),
+		);
 		toast.promise(operation, {
 			id: nextId(),
-			loading: "正在准备本地导出…",
-			success: (name) => `${name}已完成`,
-			error: "本地导出未完成",
+			loading: wb("正在准备本地导出…", "Preparing local export…"),
+			success: (name) => (workbenchChinese() ? `${name}已完成` : `${name} complete`),
+			error: wb("本地导出未完成", "Local export did not finish"),
 			duration: 30000,
 		});
 	}
 	function updateExample() {
 		const id = nextId();
-		toast.loading("正在检查本地草稿…", { id });
-		later(() => toast.success("草稿检查完成", { id, duration: 30000 }), 900);
+		toast.loading(wb("正在检查本地草稿…", "Checking local draft…"), { id });
+		later(
+			() => toast.success(wb("草稿检查完成", "Draft check complete"), { id, duration: 30000 }),
+			900,
+		);
 	}
 	function semanticExamples() {
-		toast.info("链接已复制", { id: nextId(), duration: 30000 });
-		toast.warning("离线草稿尚未同步", { id: nextId(), duration: 30000 });
-		toast.error("本地导出未完成", { id: nextId(), duration: 30000 });
+		toast.info(wb("链接已复制", "Link copied"), { id: nextId(), duration: 30000 });
+		toast.warning(wb("离线草稿尚未同步", "Offline draft not synced"), {
+			id: nextId(),
+			duration: 30000,
+		});
+		toast.error(wb("本地导出未完成", "Local export did not finish"), {
+			id: nextId(),
+			duration: 30000,
+		});
 	}
 	function unstyledExample() {
-		toast("无样式通知保留自身布局", { unstyled: true, id: nextId(), duration: 30000 });
+		toast(wb("无样式通知保留自身布局", "Unstyled notifications keep their own layout"), {
+			unstyled: true,
+			id: nextId(),
+			duration: 30000,
+		});
 	}
 	$effect(() => {
 		const revision = previewState.revision;
@@ -83,27 +108,41 @@
 	});
 </script>
 
-<section class="grid gap-3 p-4 text-sm" aria-label="真实通知演示">
-	<h1 class="font-medium">本地通知预览</h1>
+<section class="grid gap-3 p-4 text-sm" aria-label={wb("真实通知演示", "Live notification demo")}>
+	<h1 class="font-medium">{wb("本地通知预览", "Local notification preview")}</h1>
 	<p class="text-xs text-muted-foreground">
-		修改参数会重新播放通知示例。每侧使用独立通知环境，不影响站点通知；示例停留 30 秒。 Alt+T
-		聚焦并展开通知；悬停或展开时暂停计时，普通 Tab 聚焦不暂停。
+		{wb(
+			"修改参数会重新播放通知示例。每侧使用独立通知环境，不影响站点通知；示例停留 30 秒。 Alt+T 聚焦并展开通知；悬停或展开时暂停计时，普通 Tab 聚焦不暂停。",
+			"Changing a parameter replays the example. Each pane has its own notifications and does not affect the site. The example lasts 30 seconds. Alt+T focuses and expands the list; hovering or expanding pauses the timer, but ordinary Tab focus does not.",
+		)}
 	</p>
 	<div class="flex flex-wrap gap-2">
 		<Button variant="outline" size="sm" onclick={() => void replay(previewState.revision)}>
-			重播示例
+			{wb("重播示例", "Replay example")}
 		</Button>
-		<Button variant="outline" size="sm" onclick={semanticExamples}>语义通知</Button>
-		<Button variant="outline" size="sm" onclick={promiseExample}>本地 Promise</Button>
-		<Button variant="outline" size="sm" onclick={updateExample}>同 ID 更新</Button>
-		<Button variant="outline" size="sm" onclick={unstyledExample}>无样式通知</Button>
-		<Button variant="outline" size="sm" onclick={clear}>清空通知</Button>
+		<Button variant="outline" size="sm" onclick={semanticExamples}
+			>{wb("语义通知", "Semantic notifications")}</Button
+		>
+		<Button variant="outline" size="sm" onclick={promiseExample}
+			>{wb("本地 Promise", "Local promise")}</Button
+		>
+		<Button variant="outline" size="sm" onclick={updateExample}
+			>{wb("同 ID 更新", "Update by ID")}</Button
+		>
+		<Button variant="outline" size="sm" onclick={unstyledExample}
+			>{wb("无样式通知", "Unstyled notification")}</Button
+		>
+		<Button variant="outline" size="sm" onclick={clear}
+			>{wb("清空通知", "Clear notifications")}</Button
+		>
 	</div>
 	<p role="status" data-sonner-preview-result class="text-xs text-muted-foreground">{result}</p>
 </section>
 
 <Toaster
 	theme={previewState.dark ? "dark" : "light"}
+	containerAriaLabel={wb("通知", "Notifications")}
+	closeButtonAriaLabel={wb("关闭通知", "Close notification")}
 	position="bottom-center"
 	richColors
 	closeButton

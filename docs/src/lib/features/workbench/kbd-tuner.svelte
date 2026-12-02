@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import ArrowUpIcon from "@lucide/svelte/icons/arrow-up";
 	import * as Kbd from "$lib/registry/ui/kbd/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
@@ -10,8 +11,8 @@
 	let { children }: { children: Snippet } = $props();
 	const id = $props.id();
 	let states = $state({
-		current: { count: 0, last: "尚未执行" },
-		before: { count: 0, last: "尚未执行" },
+		current: { count: 0, last: wb("尚未执行", "Nothing run yet") },
+		before: { count: 0, last: wb("尚未执行", "Nothing run yet") },
 	});
 	function act(pane: "current" | "before", label: string) {
 		states[pane].count++;
@@ -33,23 +34,28 @@
 {#snippet canvas(pane: "current" | "before")}
 	<div class="grid min-w-0 gap-6 p-4 md:p-6">
 		<p id={`${id}-${pane}-help`} class="text-xs text-muted-foreground">
-			先聚焦“快捷键练习”按钮，再按 K、Shift + K 或
-			↑。这些局部快捷键只更新本画布的计数，不劫持系统快捷键；Enter／空格也可执行。
+			{wb(
+				"先聚焦“快捷键练习”按钮，再按 K、Shift + K 或 ↑。这些局部快捷键只更新本画布的计数，不劫持系统快捷键；Enter／空格也可执行。",
+				"Focus the shortcut practice button and press K, Shift+K, or ↑. These shortcuts only update this pane’s count and do not override system shortcuts. Enter and Space also work.",
+			)}
 		</p>
-		<section class="grid min-w-0 gap-3" aria-label="可用局部快捷键">
+		<section
+			class="grid min-w-0 gap-3"
+			aria-label={wb("可用局部快捷键", "Available local shortcuts")}
+		>
 			<div class="flex min-w-0 flex-wrap items-center gap-4">
 				<div class="flex items-center gap-2">
-					<Kbd.Root>K</Kbd.Root><span class="text-xs">单键执行</span>
+					<Kbd.Root>K</Kbd.Root><span class="text-xs">{wb("单键执行", "Single key")}</span>
 				</div>
 				<div class="flex items-center gap-2">
-					<Kbd.Group aria-label="Shift 加 K"
+					<Kbd.Group aria-label={wb("Shift 加 K", "Shift plus K")}
 						><Kbd.Root>Shift</Kbd.Root><Kbd.Root>K</Kbd.Root></Kbd.Group
-					><span class="text-xs">组合执行</span>
+					><span class="text-xs">{wb("组合执行", "Key combination")}</span>
 				</div>
 				<div class="flex items-center gap-2">
-					<Kbd.Root aria-label="向上方向键"><ArrowUpIcon aria-hidden="true" /></Kbd.Root><span
-						class="text-xs">图标按键执行</span
-					>
+					<Kbd.Root aria-label={wb("向上方向键", "Up arrow")}
+						><ArrowUpIcon aria-hidden="true" /></Kbd.Root
+					><span class="text-xs">{wb("图标按键执行", "Icon key")}</span>
 				</div>
 			</div>
 		</section>
@@ -62,20 +68,28 @@
 							variant="outline"
 							aria-describedby={`${id}-${pane}-help`}
 							onkeydown={(event) => keydown(event, pane)}
-							onclick={() => act(pane, "按钮执行")}
+							onclick={() => act(pane, wb("按钮执行", "Button activation"))}
 						>
-							快捷键练习 <Kbd.Root>K</Kbd.Root>
+							{wb("快捷键练习", "Shortcut practice")}
+							<Kbd.Root>K</Kbd.Root>
 						</Button>
 					{/snippet}
 				</Tooltip.Trigger>
 				<Tooltip.Content portalProps={{ disabled: true }}>
-					聚焦按钮后按 <Kbd.Group aria-label="Shift 加 K"
+					{wb("聚焦按钮后按", "Focus the button and press")}
+					<Kbd.Group aria-label={wb("Shift 加 K", "Shift plus K")}
 						><Kbd.Root>Shift</Kbd.Root><Kbd.Root>K</Kbd.Root></Kbd.Group
-					> 执行
+					>
+					{wb("执行", "to run")}
 				</Tooltip.Content>
 			</Tooltip.Root>
 		</Tooltip.Provider>
-		<p role="status" class="text-sm">已执行 {states[pane].count} 次 · {states[pane].last}</p>
+		<p role="status" class="text-sm">
+			{wb("已执行", "Executions:")}
+			{states[pane].count}
+			{wb("次 ·", "·")}
+			{states[pane].last}
+		</p>
 	</div>
 {/snippet}
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { type Snippet } from "svelte";
 	import * as HoverCard from "$lib/registry/ui/hover-card/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
@@ -16,10 +17,10 @@
 	let replaying = $state({ current: false, before: false });
 	let side = $state<"bottom" | "top" | "left" | "right">("bottom");
 	const SIDES = [
-		["bottom", "下方"],
-		["top", "上方"],
-		["left", "左侧"],
-		["right", "右侧"],
+		["bottom", wb("下方", "Below")],
+		["top", wb("上方", "Above")],
+		["left", wb("左侧", "Left")],
+		["right", wb("右侧", "Right")],
 	] as const;
 	const SAMPLES = ["pinned", "hover"] as const;
 
@@ -42,7 +43,7 @@
 	async function replay(pane: Pane) {
 		replaying[pane] = true;
 		const content = document.querySelector<HTMLElement>(
-			`[data-tuning-${pane}] [data-hover-card-sample="pinned"] [data-slot="hover-card-content"]`
+			`[data-tuning-${pane}] [data-hover-card-sample="pinned"] [data-slot="hover-card-content"]`,
 		);
 		const duration = content ? parseFloat(getComputedStyle(content).animationDuration) * 1000 : 0;
 		open[pane].pinned = false;
@@ -60,14 +61,14 @@
 			size="sm"
 			value={side}
 			onValueChange={(value) => value && (side = value as typeof side)}
-			aria-label="卡片方向"
+			aria-label={wb("卡片方向", "Card placement")}
 		>
 			{#each SIDES as [value, label] (value)}
 				<ToggleGroup.Item {value}>{label}</ToggleGroup.Item>
 			{/each}
 		</ToggleGroup.Root>
 		<Button size="sm" variant="outline" disabled={replaying[pane]} onclick={() => replay(pane)}
-			>重播进入与退出</Button
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
 		>
 	</div>
 	<div class="hover-card-canvas" use:pin={pane}>
@@ -81,7 +82,7 @@
 						class="preview-link rounded-sm text-sm font-medium underline underline-offset-4 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring focus-visible:outline-hidden"
 						tabindex={sample === "pinned" ? -1 : 0}
 					>
-						{sample === "pinned" ? "固定展开" : "悬停试试"}
+						{sample === "pinned" ? wb("固定展开", "Keep open") : wb("悬停试试", "Try hovering")}
 					</HoverCard.Trigger>
 					<!-- Real content stays inside its pane; Escape belongs to the editor shell. -->
 					<HoverCard.Content
@@ -92,16 +93,26 @@
 						interactOutsideBehavior={sample === "pinned" ? "ignore" : "close"}
 					>
 						<div class="space-y-2">
-							<p class="font-semibold">悬停卡片</p>
-							<p class="text-muted-foreground">为链接补充摘要，不放必须在卡片中完成的操作。</p>
-							<p class="text-muted-foreground">点击链接可查看完整说明。</p>
+							<p class="font-semibold">{wb("悬停卡片", "Hover card")}</p>
+							<p class="text-muted-foreground">
+								{wb(
+									"为链接补充摘要，不放必须在卡片中完成的操作。",
+									"Add a summary to the link. Do not put essential actions inside the hover card.",
+								)}
+							</p>
+							<p class="text-muted-foreground">
+								{wb("点击链接可查看完整说明。", "Follow the link for the full notes.")}
+							</p>
 						</div>
 					</HoverCard.Content>
 				</HoverCard.Root>
 			</div>
 		{/each}
 		<p class="px-4 pb-4 text-xs leading-relaxed text-muted-foreground">
-			固定展开用于比较样式；“悬停试试”保留组件当前的打开与关闭延迟。触屏可点击链接阅读说明。
+			{wb(
+				"固定展开用于比较样式；“悬停试试”保留组件当前的打开与关闭延迟。触屏可点击链接阅读说明。",
+				"Keep the card open to compare styles. Hover mode retains the component’s open and close delays. On touchscreens, tap the link to read the notes.",
+			)}
 		</p>
 	</div>
 {/snippet}

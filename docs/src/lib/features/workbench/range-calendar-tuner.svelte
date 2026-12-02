@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { CalendarDate, type DateValue } from "@internationalized/date";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
@@ -14,7 +15,7 @@
 	let states = $state({
 		current: {
 			value: { start, end: start.add({ days: 8 }) } as DateRange | undefined,
-			locale: "zh-CN",
+			locale: wb("zh-CN", "en-US"),
 			caption: "dropdown" as "dropdown" | "label",
 			bounded: true,
 			disabled: false,
@@ -22,7 +23,7 @@
 		},
 		before: {
 			value: { start, end: start.add({ days: 8 }) } as DateRange | undefined,
-			locale: "zh-CN",
+			locale: wb("zh-CN", "en-US"),
 			caption: "dropdown" as "dropdown" | "label",
 			bounded: true,
 			disabled: false,
@@ -35,38 +36,51 @@
 {#snippet canvas(pane: "current" | "before")}
 	<div class="range-calendar-canvas grid min-w-0 gap-5 p-2" bind:clientWidth={widths[pane]}>
 		<p class="text-xs text-muted-foreground">
-			真实起止选择、范围中段与端点。边界为11月5日至12月24日，25日不可选。双月只在当前画布足够宽时显示；方向键与Enter仍由
-			Bits UI 处理。
+			{wb(
+				"真实起止选择、范围中段与端点。边界为11月5日至12月24日，25日不可选。双月只在当前画布足够宽时显示；方向键与Enter仍由 Bits UI 处理。",
+				"Select a start and end date between November 5 and December 24. The 25th is unavailable. Two months appear only when this canvas is wide enough. Bits UI handles arrow keys and Enter.",
+			)}
 		</p>
 		<div class="flex flex-wrap items-center gap-3 text-xs">
 			<label for={`${id}-${pane}-locale`}
-				>语言
+				>{wb("语言", "Language")}
 				<select
 					id={`${id}-${pane}-locale`}
 					bind:value={states[pane].locale}
 					class="rounded border bg-background p-1"
 				>
-					<option value="zh-CN">中文 · 公历</option><option value="en-US">English</option><option
-						value="ar-EG">العربية</option
-					>
+					<option value="zh-CN">{wb("中文 · 公历", "Chinese · Gregorian")}</option><option
+						value="en-US">English</option
+					><option value="ar-EG">العربية</option>
 				</select>
 			</label>
 			<label for={`${id}-${pane}-caption`}
-				>标题
+				>{wb("标题", "Caption")}
 				<select
 					id={`${id}-${pane}-caption`}
 					bind:value={states[pane].caption}
 					class="rounded border bg-background p-1"
 				>
-					<option value="dropdown">年月选择</option><option value="label">文字</option>
+					<option value="dropdown">{wb("年月选择", "Month and year selectors")}</option><option
+						value="label">{wb("文字", "Text")}</option
+					>
 				</select>
 			</label>
-			<label><input type="checkbox" bind:checked={states[pane].bounded} /> 日期边界</label>
-			<label><input type="checkbox" bind:checked={states[pane].disabled} /> 禁用</label>
-			<label><input type="checkbox" bind:checked={states[pane].multi} /> 宽画布双月</label>
+			<label
+				><input type="checkbox" bind:checked={states[pane].bounded} />
+				{wb("日期边界", "Limit date range")}</label
+			>
+			<label
+				><input type="checkbox" bind:checked={states[pane].disabled} />
+				{wb("禁用", "Disabled")}</label
+			>
+			<label
+				><input type="checkbox" bind:checked={states[pane].multi} />
+				{wb("宽画布双月", "Two months on wide canvases")}</label
+			>
 		</div>
 		<section class="grid min-w-0 justify-items-start gap-3" aria-labelledby={`${id}-${pane}-range`}>
-			<h3 id={`${id}-${pane}-range`} class="text-sm">预订日期范围</h3>
+			<h3 id={`${id}-${pane}-range`} class="text-sm">{wb("预订日期范围", "Reservation dates")}</h3>
 			<RangeCalendar
 				bind:value={states[pane].value}
 				placeholder={start}
@@ -81,19 +95,19 @@
 				aria-labelledby={`${id}-${pane}-range`}
 			/>
 			<output aria-live="polite" class="text-xs text-muted-foreground"
-				>{states[pane].value?.start?.toString() ?? "选择开始日期"} → {states[
+				>{states[pane].value?.start?.toString() ?? wb("选择开始日期", "Choose start date")} → {states[
 					pane
-				].value?.end?.toString() ?? "选择结束日期"}</output
+				].value?.end?.toString() ?? wb("选择结束日期", "Choose end date")}</output
 			>
 		</section>
 		<div class="flex flex-wrap gap-2">
 			<Button variant="outline" onclick={() => (states[pane].value = undefined)}
-				>清空当前范围</Button
+				>{wb("清空当前范围", "Clear date range")}</Button
 			>
 			<Button
 				variant="outline"
 				onclick={() => (states[pane].value = { start, end: start.add({ days: 3 }) })}
-				>四天预设</Button
+				>{wb("四天预设", "Four-day preset")}</Button
 			>
 		</div>
 	</div>

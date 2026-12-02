@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { tick, type Snippet } from "svelte";
 	import * as Drawer from "$lib/registry/ui/drawer/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
@@ -11,10 +12,10 @@
 	let containers = $state<{ current?: HTMLDivElement; before?: HTMLDivElement }>({});
 	let direction = $state<"bottom" | "top" | "left" | "right">("bottom");
 	const DIRECTIONS = [
-		["bottom", "底部"],
-		["top", "顶部"],
-		["left", "左侧"],
-		["right", "右侧"],
+		["bottom", wb("底部", "Bottom")],
+		["top", wb("顶部", "Top")],
+		["left", wb("左侧", "Left")],
+		["right", wb("右侧", "Right")],
 	] as const;
 
 	async function replay(pane: "current" | "before") {
@@ -34,16 +35,21 @@
 			size="sm"
 			value={direction}
 			onValueChange={(value) => value && (direction = value as typeof direction)}
-			aria-label="抽屉方向"
+			aria-label={wb("抽屉方向", "Drawer direction")}
 		>
 			{#each DIRECTIONS as [value, label] (value)}
 				<ToggleGroup.Item {value}>{label}</ToggleGroup.Item>
 			{/each}
 		</ToggleGroup.Root>
-		<Button size="sm" variant="outline" onclick={() => replay(pane)}>重播进入与退出</Button>
+		<Button size="sm" variant="outline" onclick={() => replay(pane)}
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
+		>
 	</div>
 	<p class="px-4 py-2 text-xs text-muted-foreground">
-		可拖拽面板关闭；重播可再次打开。方向仅用于预览。
+		{wb(
+			"可拖拽面板关闭；重播可再次打开。方向仅用于预览。",
+			"Drag the panel to close it. Replay to reopen. Direction is a preview setting only.",
+		)}
 	</p>
 	<div class="drawer-canvas" bind:this={containers[pane]}>
 		{#key direction}
@@ -65,13 +71,22 @@
 					onCloseAutoFocus={(event) => event.preventDefault()}
 				>
 					<Drawer.Header>
-						<Drawer.Title>配送时间</Drawer.Title>
-						<Drawer.Description>选择适合你的时段。这是 Drawer 的实时预览。</Drawer.Description>
+						<Drawer.Title>{wb("配送时间", "Delivery time")}</Drawer.Title>
+						<Drawer.Description
+							>{wb(
+								"选择适合你的时段。这是 Drawer 的实时预览。",
+								"Choose a delivery window. This is a live drawer preview.",
+							)}</Drawer.Description
+						>
 					</Drawer.Header>
-					<div class="px-4 py-2 text-sm">今天 18:00–20:00 · 配送到家</div>
+					<div class="px-4 py-2 text-sm">
+						{wb("今天 18:00–20:00 · 配送到家", "Today, 18:00–20:00 · Home delivery")}
+					</div>
 					<Drawer.Footer>
-						<Button>确认时段</Button>
-						<Drawer.Close class="text-sm underline underline-offset-4">取消</Drawer.Close>
+						<Button>{wb("确认时段", "Confirm time")}</Button>
+						<Drawer.Close class="text-sm underline underline-offset-4"
+							>{wb("取消", "Cancel")}</Drawer.Close
+						>
 					</Drawer.Footer>
 				</Drawer.Content>
 			</Drawer.Root>

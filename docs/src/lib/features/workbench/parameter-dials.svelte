@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { createDialKit, DialRoot, type DialConfig } from "dialkit/svelte";
 	import { untrack } from "svelte";
+	import { wb } from "./copy.js";
 	import type { TunerParameter, TunerValues } from "./tuner.js";
 
 	let {
@@ -50,5 +51,10 @@
 </script>
 
 <div data-testid={testid}>
-	<DialRoot mode="inline" {theme} productionEnabled />
+	<DialRoot
+		mode="inline"
+		{theme}
+		productionEnabled
+		valueInputLabel={(label) => wb(`${label}数值`, `${label} value`)}
+	/>
 </div>

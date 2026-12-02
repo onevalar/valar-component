@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sizeLabel, wb, workbenchChinese } from "$lib/features/workbench/copy.js";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { NumberField } from "$lib/registry/ui/number-field/index.js";
@@ -22,11 +23,18 @@
 		disabled?: boolean;
 		invalid?: boolean;
 	}[] = [
-		{ id: "quantity", label: "数量", value: 3, min: 0, max: 7, step: 1 },
-		{ id: "decimal", label: "小数调整", value: -1.2, min: -2, max: 2, step: 0.1 },
+		{ id: "quantity", label: wb("数量", "Quantity"), value: 3, min: 0, max: 7, step: 1 },
+		{
+			id: "decimal",
+			label: wb("小数调整", "Decimal adjustment"),
+			value: -1.2,
+			min: -2,
+			max: 2,
+			step: 0.1,
+		},
 		{
 			id: "price",
-			label: "欧元金额",
+			label: wb("欧元金额", "Amount in euros"),
 			value: 1234.56,
 			min: 0,
 			max: 2000,
@@ -36,47 +44,78 @@
 		},
 		{
 			id: "rate",
-			label: "比例",
+			label: wb("比例", "Ratio"),
 			value: 0.37,
 			min: 0,
 			max: 1,
 			step: 0.01,
 			formatOptions: { style: "percent" },
 		},
-		{ id: "readonly", label: "只读数量", value: 4, min: 0, max: 7, step: 1, readonly: true },
-		{ id: "disabled", label: "禁用数量", value: 2, min: 0, max: 7, step: 1, disabled: true },
-		{ id: "invalid", label: "待确认数量", value: 5, min: 0, max: 7, step: 1, invalid: true },
+		{
+			id: "readonly",
+			label: wb("只读数量", "Read-only quantity"),
+			value: 4,
+			min: 0,
+			max: 7,
+			step: 1,
+			readonly: true,
+		},
+		{
+			id: "disabled",
+			label: wb("禁用数量", "Disabled quantity"),
+			value: 2,
+			min: 0,
+			max: 7,
+			step: 1,
+			disabled: true,
+		},
+		{
+			id: "invalid",
+			label: wb("待确认数量", "Quantity to confirm"),
+			value: 5,
+			min: 0,
+			max: 7,
+			step: 1,
+			invalid: true,
+		},
 	];
 	let values = $state({
 		current: examples.map((example) => example.value as number | undefined),
 		before: examples.map((example) => example.value as number | undefined),
 	});
-	let feedback = $state({ current: "尚未提交", before: "尚未提交" });
+	let feedback = $state({
+		current: wb("尚未提交", "Not submitted yet"),
+		before: wb("尚未提交", "Not submitted yet"),
+	});
 	function submit(event: SubmitEvent, pane: "current" | "before") {
 		event.preventDefault();
 		feedback[pane] = JSON.stringify(
-			Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement))
+			Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement)),
 		);
 	}
 </script>
 
 {#snippet probe()}
 	{#each BUTTON_SIZES as size (size.id)}
-		<Button variant="outline" size={size.id} data-probe-button={size.id}>{size.label}</Button>
+		<Button variant="outline" size={size.id} data-probe-button={size.id}
+			>{sizeLabel(size.label)}</Button
+		>
 	{/each}
-	<NumberField value={3} aria-label="Number Field 几何探针" />
+	<NumberField value={3} aria-label={wb("Number Field 几何探针", "Number Field geometry probe")} />
 {/snippet}
 
 {#snippet canvas(pane: "current" | "before")}
 	<div class="@container grid min-w-0 gap-6 p-4 md:p-6">
 		<p class="text-xs text-muted-foreground">
-			高度调整会同步外框、输入框与加减按钮；原样式的40px内部控件加边框形成42px外框，不匹配 Button
-			档位时保留“样式自带”。数值、范围、步长与本地化仅为真实交互示例，不作为样式写回。
+			{wb(
+				"高度调整会同步外框、输入框与加减按钮；原样式的40px内部控件加边框形成42px外框，不匹配 Button 档位时保留“样式自带”。数值、范围、步长与本地化仅为真实交互示例，不作为样式写回。",
+				"Height changes apply to the wrapper, input, and stepper buttons together. The original 40px controls plus border form a 42px wrapper; unmatched Button sizes keep the style default. Value, range, step, and locale are demo settings, not saved styles.",
+			)}
 		</p>
 		<form
 			class="grid min-w-0 gap-5"
 			onsubmit={(event) => submit(event, pane)}
-			onreset={() => (feedback[pane] = "尚未提交")}
+			onreset={() => (feedback[pane] = wb("尚未提交", "Not submitted yet"))}
 		>
 			<div class="grid min-w-0 gap-5 @[36rem]:grid-cols-2">
 				{#each examples as example, index (example.id)}
@@ -94,34 +133,54 @@
 							min={example.min}
 							max={example.max}
 							step={example.step}
-							locale={example.locale}
+							locale={example.locale ?? wb("zh-CN", "en-US")}
 							formatOptions={example.formatOptions}
 							readonly={example.readonly}
 							disabled={example.disabled}
-							decrementLabel={`减小${example.label}`}
-							incrementLabel={`增大${example.label}`}
+							decrementLabel={workbenchChinese()
+								? `减小${example.label}`
+								: `Decrease ${example.label}`}
+							incrementLabel={workbenchChinese()
+								? `增大${example.label}`
+								: `Increase ${example.label}`}
 							aria-invalid={example.invalid || undefined}
 							aria-describedby={`${fieldId}-help`}
 						/>
 						{#if example.invalid}
 							<Field.Error id={`${fieldId}-help`}
-								>这项数量需人工确认（外部校验状态演示）。</Field.Error
+								>{wb(
+									"这项数量需人工确认（外部校验状态演示）。",
+									"This quantity needs manual confirmation (external validation example).",
+								)}</Field.Error
 							>
 						{:else}
 							<Field.Description id={`${fieldId}-help`}
-								>范围 {example.min} 至 {example.max}，步长 {example.step}。{example.id === "price"
-									? "德语金额格式，提交仍为纯数字。"
+								>{wb("范围", "Range")}
+								{example.min}
+								{wb("至", "to")}
+								{example.max}{wb("，步长", ", step")}
+								{example.step}{wb("。", ".")}{example.id === "price"
+									? wb(
+											"德语金额格式，提交仍为纯数字。",
+											"German currency formatting; submitted as a number.",
+										)
 									: example.id === "rate"
-										? "显示百分比，提交0至1之间的数字。"
-										: "方向键调整，Home／End到达边界。"}</Field.Description
+										? wb(
+												"显示百分比，提交0至1之间的数字。",
+												"Displayed as a percentage; submitted as a number between 0 and 1.",
+											)
+										: wb(
+												"方向键调整，Home／End到达边界。",
+												"Use arrow keys to adjust, or Home and End to reach the limits.",
+											)}</Field.Description
 							>
 						{/if}
 					</Field.Field>
 				{/each}
 			</div>
 			<div class="flex flex-wrap gap-2">
-				<Button type="submit">查看数字提交值</Button>
-				<Button type="reset" variant="outline">重置演示数值</Button>
+				<Button type="submit">{wb("查看数字提交值", "Show submitted numbers")}</Button>
+				<Button type="reset" variant="outline">{wb("重置演示数值", "Reset demo values")}</Button>
 			</div>
 			<output aria-live="polite" class="min-w-0 text-sm break-words text-muted-foreground"
 				>{feedback[pane]}</output

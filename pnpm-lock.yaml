@@ -202,6 +202,7 @@ packageExtensionsChecksum: sha256-OPcwpWivKkj1SxWul5eGugc4ODTBjxcJI56Ur9b+EBc=
 
 patchedDependencies:
   bits-ui@2.20.0: 29985b95a8054ae3a75f53d5c5fc8eed54ff93c65a1d624489aee7b274fe471f
+  dialkit@2.1.0: ee03d506246ec5f77f02c1ec54f2798b721f16aedfc949847c9c3f9fac0f3fa4
   svelte-toolbelt@0.10.6: 65d697595e874e2d179e65ce840fe2fdc2ec720eed58b7bf44c45eea27ff63b2
 
 importers:
@@ -703,7 +704,7 @@ importers:
         version: 3.2.0
       dialkit:
         specifier: 2.1.0
-        version: 2.1.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.57.2(@typescript-eslint/types@8.65.0))(vue@3.5.45(typescript@5.9.3))
+        version: 2.1.0(patch_hash=ee03d506246ec5f77f02c1ec54f2798b721f16aedfc949847c9c3f9fac0f3fa4)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.57.2(@typescript-eslint/types@8.65.0))(vue@3.5.45(typescript@5.9.3))
       embla-carousel-autoplay:
         specifier: ^8.6.0
         version: 8.6.0(embla-carousel@8.6.0)
@@ -13489,7 +13490,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  dialkit@2.1.0(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.57.2(@typescript-eslint/types@8.65.0))(vue@3.5.45(typescript@5.9.3)):
+  dialkit@2.1.0(patch_hash=ee03d506246ec5f77f02c1ec54f2798b721f16aedfc949847c9c3f9fac0f3fa4)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(svelte@5.57.2(@typescript-eslint/types@8.65.0))(vue@3.5.45(typescript@5.9.3)):
     optionalDependencies:
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)

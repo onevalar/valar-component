@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { tick, type Snippet } from "svelte";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
@@ -15,7 +16,7 @@
 	async function replay(pane: "current" | "before") {
 		open[pane] = false;
 		const content = document.querySelector<HTMLElement>(
-			`[data-tuning-${pane}] [data-slot="dropdown-menu-content"]`
+			`[data-tuning-${pane}] [data-slot="dropdown-menu-content"]`,
 		);
 		const duration = content ? parseFloat(getComputedStyle(content).animationDuration) * 1000 : 0;
 		await new Promise((resolve) => setTimeout(resolve, duration + 120));
@@ -26,7 +27,9 @@
 
 {#snippet canvas(pane: "current" | "before")}
 	<div class="flex items-center justify-end gap-2 border-b px-4 py-2">
-		<Button size="sm" variant="outline" onclick={() => replay(pane)}>重播进入与退出</Button>
+		<Button size="sm" variant="outline" onclick={() => replay(pane)}
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
+		>
 	</div>
 	<!--
 		A real Dropdown Menu rendered inline: no portal, no focus trap or scroll lock, ignores
@@ -37,7 +40,7 @@
 	<div class="menu-canvas" data-menu-canvas>
 		<DropdownMenu.Root bind:open={open[pane]}>
 			<DropdownMenu.Trigger class={buttonVariants({ variant: "outline" })}
-				>账户</DropdownMenu.Trigger
+				>{wb("账户", "Account")}</DropdownMenu.Trigger
 			>
 			<DropdownMenu.Content
 				portalProps={{ disabled: true }}
@@ -51,31 +54,35 @@
 				onCloseAutoFocus={keep}
 			>
 				<DropdownMenu.Group>
-					<DropdownMenu.Label>我的账户</DropdownMenu.Label>
+					<DropdownMenu.Label>{wb("我的账户", "My account")}</DropdownMenu.Label>
 					<DropdownMenu.Item onSelect={keep}>
-						个人资料<DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
+						{wb("个人资料", "Profile")}<DropdownMenu.Shortcut>⇧⌘P</DropdownMenu.Shortcut>
 					</DropdownMenu.Item>
 					<DropdownMenu.Item onSelect={keep}>
-						账单<DropdownMenu.Shortcut>⌘B</DropdownMenu.Shortcut>
+						{wb("账单", "Billing")}<DropdownMenu.Shortcut>⌘B</DropdownMenu.Shortcut>
 					</DropdownMenu.Item>
 					<DropdownMenu.Sub>
-						<DropdownMenu.SubTrigger>邀请成员</DropdownMenu.SubTrigger>
+						<DropdownMenu.SubTrigger>{wb("邀请成员", "Invite members")}</DropdownMenu.SubTrigger>
 						<DropdownMenu.SubContent portalProps={{ disabled: true }}>
-							<DropdownMenu.Item onSelect={keep}>邮件</DropdownMenu.Item>
-							<DropdownMenu.Item onSelect={keep}>消息</DropdownMenu.Item>
+							<DropdownMenu.Item onSelect={keep}>{wb("邮件", "Mail")}</DropdownMenu.Item>
+							<DropdownMenu.Item onSelect={keep}>{wb("消息", "Messages")}</DropdownMenu.Item>
 						</DropdownMenu.SubContent>
 					</DropdownMenu.Sub>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
 				<DropdownMenu.Group>
 					<DropdownMenu.CheckboxItem bind:checked={statusBar} onSelect={keep}>
-						显示状态栏
+						{wb("显示状态栏", "Show status bar")}
 					</DropdownMenu.CheckboxItem>
-					<DropdownMenu.Item inset onSelect={keep}>对齐的缩进项</DropdownMenu.Item>
-					<DropdownMenu.Item disabled>API（禁用）</DropdownMenu.Item>
+					<DropdownMenu.Item inset onSelect={keep}
+						>{wb("对齐的缩进项", "Aligned, indented item")}</DropdownMenu.Item
+					>
+					<DropdownMenu.Item disabled>{wb("API（禁用）", "API (disabled)")}</DropdownMenu.Item>
 				</DropdownMenu.Group>
 				<DropdownMenu.Separator />
-				<DropdownMenu.Item variant="destructive" onSelect={keep}>退出登录</DropdownMenu.Item>
+				<DropdownMenu.Item variant="destructive" onSelect={keep}
+					>{wb("退出登录", "Sign out")}</DropdownMenu.Item
+				>
 			</DropdownMenu.Content>
 		</DropdownMenu.Root>
 	</div>

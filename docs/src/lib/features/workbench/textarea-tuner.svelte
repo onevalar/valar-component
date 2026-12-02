@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Textarea } from "$lib/registry/ui/textarea/index.js";
@@ -17,23 +18,42 @@
 	<div class="grid gap-6 p-4 md:p-6">
 		<Field.Group class="max-w-md">
 			<Field.Field>
-				<Field.Label for={`textarea-preview-title-${pane}`}>标题</Field.Label>
-				<Input id={`textarea-preview-title-${pane}`} value="周报" />
+				<Field.Label for={`textarea-preview-title-${pane}`}>{wb("标题", "Caption")}</Field.Label>
+				<Input id={`textarea-preview-title-${pane}`} value={wb("周报", "Weekly report")} />
 			</Field.Field>
 			<Field.Field>
-				<Field.Label for={`textarea-preview-body-${pane}`}>内容</Field.Label>
+				<Field.Label for={`textarea-preview-body-${pane}`}>{wb("内容", "Content")}</Field.Label>
 				<Textarea
 					id={`textarea-preview-body-${pane}`}
-					placeholder="写下本周进展…"
-					value={"完成了表单组件的参数接入。\n下周计划：补充说明卡。"}
+					placeholder={wb("写下本周进展…", "Write this week’s progress…")}
+					value={wb(
+						"完成了表单组件的参数接入。\n下周计划：补充说明卡。",
+						"Finished adding form component parameters.\nNext week: add an explanatory card.",
+					)}
 				/>
-				<Field.Description>高度随内容增长；与上方 Input 对照圆角和留白。</Field.Description>
+				<Field.Description
+					>{wb(
+						"高度随内容增长；与上方 Input 对照圆角和留白。",
+						"Height grows with content. Compare radius and padding with the Input above.",
+					)}</Field.Description
+				>
 			</Field.Field>
 		</Field.Group>
 		<div class="grid max-w-2xl gap-3 sm:grid-cols-3">
-			<Textarea aria-label="占位文字" placeholder="占位文字" />
-			<Textarea aria-label="禁用" value="不可编辑" disabled />
-			<Textarea aria-label="错误" value="内容过短" aria-invalid="true" />
+			<Textarea
+				aria-label={wb("占位文字", "Placeholder")}
+				placeholder={wb("占位文字", "Placeholder")}
+			/>
+			<Textarea
+				aria-label={wb("禁用", "Disabled")}
+				value={wb("不可编辑", "Not editable")}
+				disabled
+			/>
+			<Textarea
+				aria-label={wb("错误", "Error")}
+				value={wb("内容过短", "Content too short")}
+				aria-invalid="true"
+			/>
 		</div>
 	</div>
 {/snippet}

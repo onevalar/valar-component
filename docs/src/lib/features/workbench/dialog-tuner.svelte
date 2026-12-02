@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { tick, type Snippet } from "svelte";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import * as Field from "$lib/registry/ui/field/index.js";
@@ -15,7 +16,7 @@
 		open[pane] = false;
 		// Let the exit animation play (slow tier is 300ms by default) before reopening.
 		const content = document.querySelector<HTMLElement>(
-			`[data-tuning-${pane}] [data-slot="dialog-content"]`
+			`[data-tuning-${pane}] [data-slot="dialog-content"]`,
 		);
 		const duration = content ? parseFloat(getComputedStyle(content).animationDuration) * 1000 : 0;
 		await new Promise((resolve) => setTimeout(resolve, duration + 120));
@@ -26,7 +27,9 @@
 
 {#snippet canvas(pane: "current" | "before")}
 	<div class="flex items-center justify-end gap-2 border-b px-4 py-2">
-		<Button size="sm" variant="outline" onclick={() => replay(pane)}>重播进入与退出</Button>
+		<Button size="sm" variant="outline" onclick={() => replay(pane)}
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
+		>
 	</div>
 	<!--
 		A real Dialog rendered inline: no portal, no focus trap or scroll lock, ignores outside
@@ -45,18 +48,23 @@
 				showCloseButton={false}
 			>
 				<Dialog.Header>
-					<Dialog.Title>编辑资料</Dialog.Title>
-					<Dialog.Description>修改后点击保存。这是 Dialog 的实时预览。</Dialog.Description>
+					<Dialog.Title>{wb("编辑资料", "Edit profile")}</Dialog.Title>
+					<Dialog.Description
+						>{wb(
+							"修改后点击保存。这是 Dialog 的实时预览。",
+							"Make your changes and select Save. This is a live dialog preview.",
+						)}</Dialog.Description
+					>
 				</Dialog.Header>
 				<Field.Group>
 					<Field.Field>
-						<Field.Label for={`dialog-preview-name-${pane}`}>姓名</Field.Label>
-						<Input id={`dialog-preview-name-${pane}`} value="林夕" />
+						<Field.Label for={`dialog-preview-name-${pane}`}>{wb("姓名", "Name")}</Field.Label>
+						<Input id={`dialog-preview-name-${pane}`} value={wb("林夕", "Xi Lin")} />
 					</Field.Field>
 				</Field.Group>
 				<Dialog.Footer>
-					<Button variant="outline">取消</Button>
-					<Button>保存</Button>
+					<Button variant="outline">{wb("取消", "Cancel")}</Button>
+					<Button>{wb("保存", "Save")}</Button>
 				</Dialog.Footer>
 			</Dialog.Content>
 		</Dialog.Root>

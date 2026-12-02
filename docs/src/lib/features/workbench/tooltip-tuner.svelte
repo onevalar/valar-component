@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { onMount, tick, type Snippet } from "svelte";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
@@ -43,7 +44,7 @@
 	async function replay(pane: "current" | "before") {
 		open[pane] = false;
 		const content = document.querySelector<HTMLElement>(
-			`[data-tuning-${pane}] [data-tooltip-pinned] [data-slot="tooltip-content"]`
+			`[data-tuning-${pane}] [data-tooltip-pinned] [data-slot="tooltip-content"]`,
 		);
 		const duration = content ? parseFloat(getComputedStyle(content).animationDuration) * 1000 : 0;
 		await new Promise((resolve) => setTimeout(resolve, duration + 120));
@@ -54,7 +55,9 @@
 
 {#snippet canvas(pane: "current" | "before")}
 	<div class="flex items-center justify-end gap-2 border-b px-4 py-2">
-		<Button size="sm" variant="outline" onclick={() => replay(pane)}>重播进入与退出</Button>
+		<Button size="sm" variant="outline" onclick={() => replay(pane)}
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
+		>
 	</div>
 	<!--
 		Real Tooltips rendered inline (no portal) so the pane's preview CSS reaches them. Each
@@ -67,14 +70,14 @@
 				<!-- Ignores closes from Bits (any scroll around the trigger closes a tooltip); only replay closes it. -->
 				<Tooltip.Root bind:open={() => open[pane], (value) => keepOpen(pane, value)}>
 					<Tooltip.Trigger class={buttonVariants({ variant: "outline" })} tabindex={-1}
-						>固定展开</Tooltip.Trigger
+						>{wb("固定展开", "Keep open")}</Tooltip.Trigger
 					>
 					<Tooltip.Content
 						portalProps={{ disabled: true }}
 						escapeKeydownBehavior="defer-otherwise-ignore"
 						interactOutsideBehavior="ignore"
 					>
-						添加到资料库
+						{wb("添加到资料库", "Add to library")}
 					</Tooltip.Content>
 				</Tooltip.Root>
 			</Tooltip.Provider>
@@ -88,13 +91,19 @@
 		>
 			<Tooltip.Provider delayDuration={delay[pane]}>
 				<Tooltip.Root>
-					<Tooltip.Trigger class={buttonVariants({ variant: "outline" })}>悬停试试</Tooltip.Trigger>
+					<Tooltip.Trigger class={buttonVariants({ variant: "outline" })}
+						>{wb("悬停试试", "Try hovering")}</Tooltip.Trigger
+					>
 					<Tooltip.Content portalProps={{ disabled: true }}>
-						显示延迟 {delay[pane]}ms
+						{wb("显示延迟", "Show delay")}
+						{delay[pane]}ms
 					</Tooltip.Content>
 				</Tooltip.Root>
 			</Tooltip.Provider>
-			<p class="text-xs text-muted-foreground">悬停或聚焦后 {delay[pane]}ms 出现</p>
+			<p class="text-xs text-muted-foreground">
+				{wb("悬停或聚焦后", "Shown after hovering or focusing for")}
+				{delay[pane]}{wb("ms 出现", "ms")}
+			</p>
 		</div>
 	</div>
 {/snippet}

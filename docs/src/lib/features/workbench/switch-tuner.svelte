@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 	import ComponentTuner from "./component-tuner.svelte";
@@ -13,14 +14,21 @@
 {#snippet canvas(pane: "current" | "before")}
 	<div class="@container grid min-w-0 gap-8 p-4 md:p-6">
 		<p class="text-xs text-muted-foreground">
-			点击标签或用空格键切换；尺寸变化同步轨道与滑块，不改变各样式的端点留白。
+			{wb(
+				"点击标签或用空格键切换；尺寸变化同步轨道与滑块，不改变各样式的端点留白。",
+				"Click the label or press Space to toggle. Resizing updates the track and thumb together while preserving the style’s end padding.",
+			)}
 		</p>
 		<div class="grid min-w-0 gap-8 @[40rem]:grid-cols-2">
 			{#each ["default", "sm"] as size, index (size)}
 				<Field.Set class="min-w-0">
-					<Field.Legend>{size === "default" ? "默认尺寸" : "小尺寸"}</Field.Legend>
+					<Field.Legend
+						>{size === "default"
+							? wb("默认尺寸", "Default size")
+							: wb("小尺寸", "Small size")}</Field.Legend
+					>
 					<Field.Group>
-						{#each ["邮件通知", "自动同步"] as label, item (label)}
+						{#each [wb("邮件通知", "Email notifications"), wb("自动同步", "Automatic sync")] as label, item (label)}
 							<Field.Field orientation="horizontal">
 								<Field.Label for={`${id}-${pane}-${size}-${item}`}>{label}</Field.Label>
 								<Switch
@@ -32,7 +40,7 @@
 						{/each}
 						<Field.Field orientation="horizontal" data-disabled>
 							<Field.Label for={`${id}-${pane}-${size}-disabled-off`}
-								>工作区通知（禁用）</Field.Label
+								>{wb("工作区通知（禁用）", "Workspace notifications (disabled)")}</Field.Label
 							>
 							<Switch
 								id={`${id}-${pane}-${size}-disabled-off`}
@@ -41,7 +49,9 @@
 							/>
 						</Field.Field>
 						<Field.Field orientation="horizontal" data-disabled>
-							<Field.Label for={`${id}-${pane}-${size}-disabled-on`}>安全提醒（禁用）</Field.Label>
+							<Field.Label for={`${id}-${pane}-${size}-disabled-on`}
+								>{wb("安全提醒（禁用）", "Security alerts (disabled)")}</Field.Label
+							>
 							<Switch
 								id={`${id}-${pane}-${size}-disabled-on`}
 								size={size as "default" | "sm"}
@@ -54,16 +64,23 @@
 			{/each}
 		</div>
 		<Field.Set class="min-w-0">
-			<Field.Legend>错误状态</Field.Legend>
+			<Field.Legend>{wb("错误状态", "Error state")}</Field.Legend>
 			<Field.Field orientation="horizontal" data-invalid>
-				<Field.Label for={`${id}-${pane}-invalid`}>外部集成</Field.Label>
+				<Field.Label for={`${id}-${pane}-invalid`}
+					>{wb("外部集成", "External integrations")}</Field.Label
+				>
 				<Switch
 					id={`${id}-${pane}-invalid`}
 					aria-invalid="true"
 					aria-describedby={`${id}-${pane}-error`}
 				/>
 			</Field.Field>
-			<Field.Error id={`${id}-${pane}-error`}>当前工作区没有启用此功能的权限。</Field.Error>
+			<Field.Error id={`${id}-${pane}-error`}
+				>{wb(
+					"当前工作区没有启用此功能的权限。",
+					"This workspace does not have permission to enable this feature.",
+				)}</Field.Error
+			>
 		</Field.Set>
 	</div>
 {/snippet}

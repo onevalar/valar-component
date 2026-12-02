@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { tick, type Snippet } from "svelte";
 	import * as Field from "$lib/registry/ui/field/index.js";
 	import * as Popover from "$lib/registry/ui/popover/index.js";
@@ -14,16 +15,16 @@
 	// Preview-only: the slide direction depends on the side the panel opens on.
 	let side = $state<"bottom" | "top" | "left" | "right">("bottom");
 	const SIDES = [
-		["bottom", "下方"],
-		["top", "上方"],
-		["left", "左侧"],
-		["right", "右侧"],
+		["bottom", wb("下方", "Below")],
+		["top", wb("上方", "Above")],
+		["left", wb("左侧", "Left")],
+		["right", wb("右侧", "Right")],
 	] as const;
 
 	async function replay(pane: "current" | "before") {
 		open[pane] = false;
 		const content = document.querySelector<HTMLElement>(
-			`[data-tuning-${pane}] [data-slot="popover-content"]`
+			`[data-tuning-${pane}] [data-slot="popover-content"]`,
 		);
 		const duration = content ? parseFloat(getComputedStyle(content).animationDuration) * 1000 : 0;
 		await new Promise((resolve) => setTimeout(resolve, duration + 120));
@@ -40,13 +41,15 @@
 			size="sm"
 			value={side}
 			onValueChange={(value) => value && (side = value as typeof side)}
-			aria-label="弹出方向"
+			aria-label={wb("弹出方向", "Popover placement")}
 		>
 			{#each SIDES as [value, label] (value)}
 				<ToggleGroup.Item {value}>{label}</ToggleGroup.Item>
 			{/each}
 		</ToggleGroup.Root>
-		<Button size="sm" variant="outline" onclick={() => replay(pane)}>重播进入与退出</Button>
+		<Button size="sm" variant="outline" onclick={() => replay(pane)}
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
+		>
 	</div>
 	<!--
 		A real Popover rendered inline next to its trigger: no portal or focus trap, ignores
@@ -54,7 +57,9 @@
 	-->
 	<div class="popover-canvas" data-side={side}>
 		<Popover.Root bind:open={open[pane]}>
-			<Popover.Trigger class={buttonVariants({ variant: "outline" })}>打开浮层</Popover.Trigger>
+			<Popover.Trigger class={buttonVariants({ variant: "outline" })}
+				>{wb("打开浮层", "Open popover")}</Popover.Trigger
+			>
 			<Popover.Content
 				{side}
 				avoidCollisions={false}
@@ -66,16 +71,25 @@
 				onCloseAutoFocus={(event) => event.preventDefault()}
 			>
 				<Popover.Header>
-					<Popover.Title>图层尺寸</Popover.Title>
-					<Popover.Description>设置图层的宽高。这是 Popover 的实时预览。</Popover.Description>
+					<Popover.Title>{wb("图层尺寸", "Layer dimensions")}</Popover.Title>
+					<Popover.Description
+						>{wb(
+							"设置图层的宽高。这是 Popover 的实时预览。",
+							"Set the layer width and height in this live popover preview.",
+						)}</Popover.Description
+					>
 				</Popover.Header>
 				<Field.Group class="gap-3">
 					<Field.Field orientation="horizontal">
-						<Field.Label for={`popover-preview-width-${pane}`} class="w-16">宽度</Field.Label>
+						<Field.Label for={`popover-preview-width-${pane}`} class="w-16"
+							>{wb("宽度", "Width")}</Field.Label
+						>
 						<Input id={`popover-preview-width-${pane}`} value="100%" class="h-8" />
 					</Field.Field>
 					<Field.Field orientation="horizontal">
-						<Field.Label for={`popover-preview-height-${pane}`} class="w-16">高度</Field.Label>
+						<Field.Label for={`popover-preview-height-${pane}`} class="w-16"
+							>{wb("高度", "Height")}</Field.Label
+						>
 						<Input id={`popover-preview-height-${pane}`} value="25px" class="h-8" />
 					</Field.Field>
 				</Field.Group>

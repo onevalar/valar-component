@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { sizeLabel, wb, workbenchChinese } from "$lib/features/workbench/copy.js";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import BoldIcon from "@lucide/svelte/icons/bold";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
@@ -17,9 +18,9 @@
 					["text", "start", "end", "icon"].map((kind) => [
 						`${id}-${variant}-${kind}`,
 						kind === "start",
-					])
-				)
-			)
+					]),
+				),
+			),
 		);
 	}
 	let states = $state({ current: initial(), before: initial() });
@@ -32,11 +33,19 @@
 {#snippet canvas(pane: "current" | "before")}
 	<div class="grid min-w-0 gap-6 p-4 md:p-6">
 		<p class="text-sm text-muted-foreground">
-			按空格或回车切换按下状态；横向内边距只调整没有图标的一侧。
+			{wb(
+				"按空格或回车切换按下状态；横向内边距只调整没有图标的一侧。",
+				"Press Space or Enter to toggle the pressed state. Horizontal padding changes only the side without an icon.",
+			)}
 		</p>
 		{#each TOGGLE_SIZES as size (size.id)}
-			<section class="grid min-w-0 gap-3" aria-label={`${size.label}尺寸`}>
-				<h3 class="text-sm font-medium">{size.label}尺寸</h3>
+			<section
+				class="grid min-w-0 gap-3"
+				aria-label={workbenchChinese()
+					? `${sizeLabel(size.label)}尺寸`
+					: `${sizeLabel(size.label)} size`}
+			>
+				<h3 class="text-sm font-medium">{sizeLabel(size.label)}{wb("尺寸", " size")}</h3>
 				{#each variants as variant (variant)}
 					<div
 						data-toggle-sample={`${size.id}-${variant}`}
@@ -45,47 +54,61 @@
 						<Toggle
 							size={size.id}
 							{variant}
-							bind:pressed={states[pane][`${size.id}-${variant}-text`]}>文字</Toggle
+							bind:pressed={states[pane][`${size.id}-${variant}-text`]}>{wb("文字", "Text")}</Toggle
 						>
 						<Toggle
 							size={size.id}
 							{variant}
 							bind:pressed={states[pane][`${size.id}-${variant}-start`]}
-							><BoldIcon data-icon="inline-start" />加粗</Toggle
+							><BoldIcon data-icon="inline-start" />{wb("加粗", "Bold")}</Toggle
 						>
 						<Toggle
 							size={size.id}
 							{variant}
 							bind:pressed={states[pane][`${size.id}-${variant}-end`]}
-							>继续<ArrowRightIcon data-icon="inline-end" /></Toggle
+							>{wb("继续", "Continue")}<ArrowRightIcon data-icon="inline-end" /></Toggle
 						>
 						<Toggle
 							size={size.id}
 							{variant}
-							aria-label="仅图标加粗"
+							aria-label={wb("仅图标加粗", "Icon-only bold")}
 							bind:pressed={states[pane][`${size.id}-${variant}-icon`]}><BoldIcon /></Toggle
 						>
 					</div>
 				{/each}
 			</section>
 		{/each}
-		<section class="grid min-w-0 gap-3" aria-label="禁用与错误示例">
-			<h3 class="text-sm font-medium">禁用与错误</h3>
+		<section
+			class="grid min-w-0 gap-3"
+			aria-label={wb("禁用与错误示例", "Disabled and invalid examples")}
+		>
+			<h3 class="text-sm font-medium">{wb("禁用与错误", "Disabled and invalid")}</h3>
 			<div class="flex flex-wrap gap-3">
-				<Toggle disabled>禁用未按下</Toggle>
-				<Toggle disabled pressed variant="outline">禁用已按下</Toggle>
+				<Toggle disabled>{wb("禁用未按下", "Disabled, unpressed")}</Toggle>
+				<Toggle disabled pressed variant="outline">{wb("禁用已按下", "Disabled, pressed")}</Toggle>
 				<Toggle variant="outline" aria-invalid="true" aria-describedby={`${id}-${pane}-error`}
-					>错误外观</Toggle
+					>{wb("错误外观", "Invalid appearance")}</Toggle
 				>
 			</div>
 			<p id={`${id}-${pane}-error`} class="text-sm text-destructive">
-				固定校验外观示例，不改变按钮的切换行为。
+				{wb(
+					"固定校验外观示例，不改变按钮的切换行为。",
+					"Fixed validation styling does not change toggle behavior.",
+				)}
 			</p>
 		</section>
-		<section class="grid min-w-0 gap-3" aria-label="共享尺寸的 Toggle Group">
-			<h3 class="text-sm font-medium">共同尺寸如何影响按钮组</h3>
+		<section
+			class="grid min-w-0 gap-3"
+			aria-label={wb("共享尺寸的 Toggle Group", "Toggle Group with shared sizing")}
+		>
+			<h3 class="text-sm font-medium">
+				{wb("共同尺寸如何影响按钮组", "How shared sizes affect a group")}
+			</h3>
 			<p class="text-sm text-muted-foreground">
-				两组均继承默认高度和图文间距；拼接组保留自己的留白与端点圆角。
+				{wb(
+					"两组均继承默认高度和图文间距；拼接组保留自己的留白与端点圆角。",
+					"Both groups inherit the default height and icon gap. The joined group keeps its own padding and end radii.",
+				)}
 			</p>
 			{#each ["joined", "spaced"] as sample (sample)}
 				<div class="min-w-0 overflow-x-auto p-1">
@@ -94,11 +117,13 @@
 						variant="outline"
 						spacing={sample === "joined" ? 0 : 2}
 						bind:value={groups[pane][sample as "joined" | "spaced"]}
-						aria-label={sample === "joined" ? "拼接对齐" : "分离对齐"}
+						aria-label={sample === "joined"
+							? wb("拼接对齐", "Joined alignment")
+							: wb("分离对齐", "Separate alignment")}
 					>
-						<ToggleGroup.Item value="left">左对齐</ToggleGroup.Item>
-						<ToggleGroup.Item value="center" disabled>居中</ToggleGroup.Item>
-						<ToggleGroup.Item value="right">右对齐</ToggleGroup.Item>
+						<ToggleGroup.Item value="left">{wb("左对齐", "Align left")}</ToggleGroup.Item>
+						<ToggleGroup.Item value="center" disabled>{wb("居中", "Center")}</ToggleGroup.Item>
+						<ToggleGroup.Item value="right">{wb("右对齐", "Align right")}</ToggleGroup.Item>
 					</ToggleGroup.Root>
 				</div>
 			{/each}

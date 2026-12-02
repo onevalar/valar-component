@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { tick, type Snippet } from "svelte";
 	import * as ContextMenu from "$lib/registry/ui/context-menu/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
@@ -42,7 +43,7 @@
 				button: 2,
 				clientX: rect.left + 16,
 				clientY: rect.bottom - 8,
-			})
+			}),
 		);
 		await tick();
 		contents[pane]?.focus({ preventScroll: true });
@@ -51,7 +52,9 @@
 
 {#snippet canvas(pane: Pane)}
 	<div class="flex flex-wrap items-center justify-end gap-2 border-b px-4 py-2">
-		<Button size="sm" variant="outline" onclick={() => replay(pane)}>重播进入与退出</Button>
+		<Button size="sm" variant="outline" onclick={() => replay(pane)}
+			>{wb("重播进入与退出", "Replay enter and exit")}</Button
+		>
 	</div>
 	<div
 		class="context-canvas"
@@ -67,7 +70,10 @@
 				oncontextmenu={() => (pinned[pane] = false)}
 				onkeydown={(event) => keyboardMenu(event, pane)}
 			>
-				在此右键，或聚焦后按 Shift+F10／菜单键
+				{wb(
+					"在此右键，或聚焦后按 Shift+F10／菜单键",
+					"Right-click here, or focus and press Shift+F10 or the Menu key",
+				)}
 			</ContextMenu.Trigger>
 			<!--
 				Bits' virtual anchor begins at viewport (0, 0); open=true alone is not enough.
@@ -94,14 +100,16 @@
 				onCloseAutoFocus={keep}
 			>
 				<ContextMenu.Group>
-					<ContextMenu.GroupHeading>文件操作</ContextMenu.GroupHeading>
+					<ContextMenu.GroupHeading>{wb("文件操作", "File actions")}</ContextMenu.GroupHeading>
 					<ContextMenu.Item onSelect={keep}>
-						打开<ContextMenu.Shortcut>↵</ContextMenu.Shortcut>
+						{wb("打开", "Open")}<ContextMenu.Shortcut>↵</ContextMenu.Shortcut>
 					</ContextMenu.Item>
-					<ContextMenu.Item inset onSelect={keep}>在新窗口中打开</ContextMenu.Item>
-					<ContextMenu.Item disabled>共享（禁用）</ContextMenu.Item>
+					<ContextMenu.Item inset onSelect={keep}
+						>{wb("在新窗口中打开", "Open in new window")}</ContextMenu.Item
+					>
+					<ContextMenu.Item disabled>{wb("共享（禁用）", "Share (disabled)")}</ContextMenu.Item>
 					<ContextMenu.Sub>
-						<ContextMenu.SubTrigger>发送到</ContextMenu.SubTrigger>
+						<ContextMenu.SubTrigger>{wb("发送到", "Send to")}</ContextMenu.SubTrigger>
 						<!-- A 320px main menu leaves no room on either side in a narrow canvas. -->
 						<ContextMenu.SubContent
 							portalProps={{ disabled: true }}
@@ -115,21 +123,27 @@
 							escapeKeydownBehavior="defer-otherwise-ignore"
 							onCloseAutoFocus={keep}
 						>
-							<ContextMenu.Item onSelect={keep}>邮件</ContextMenu.Item>
-							<ContextMenu.Item onSelect={keep}>桌面快捷方式</ContextMenu.Item>
+							<ContextMenu.Item onSelect={keep}>{wb("邮件", "Mail")}</ContextMenu.Item>
+							<ContextMenu.Item onSelect={keep}
+								>{wb("桌面快捷方式", "Desktop shortcut")}</ContextMenu.Item
+							>
 						</ContextMenu.SubContent>
 					</ContextMenu.Sub>
 				</ContextMenu.Group>
 				<ContextMenu.Separator />
 				<ContextMenu.CheckboxItem bind:checked={statusBar[pane]}
-					>显示状态栏</ContextMenu.CheckboxItem
+					>{wb("显示状态栏", "Show status bar")}</ContextMenu.CheckboxItem
 				>
 				<ContextMenu.Separator />
 				<ContextMenu.RadioGroup bind:value={sorting[pane]}>
-					<ContextMenu.GroupHeading inset>排序方式</ContextMenu.GroupHeading>
-					<ContextMenu.RadioItem value="name">名称</ContextMenu.RadioItem>
-					<ContextMenu.RadioItem value="date">修改日期</ContextMenu.RadioItem>
-					<ContextMenu.RadioItem value="size" disabled>大小（禁用）</ContextMenu.RadioItem>
+					<ContextMenu.GroupHeading inset>{wb("排序方式", "Sort by")}</ContextMenu.GroupHeading>
+					<ContextMenu.RadioItem value="name">{wb("名称", "Name")}</ContextMenu.RadioItem>
+					<ContextMenu.RadioItem value="date"
+						>{wb("修改日期", "Date modified")}</ContextMenu.RadioItem
+					>
+					<ContextMenu.RadioItem value="size" disabled
+						>{wb("大小（禁用）", "Size (disabled)")}</ContextMenu.RadioItem
+					>
 				</ContextMenu.RadioGroup>
 			</ContextMenu.Content>
 		</ContextMenu.Root>
