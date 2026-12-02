@@ -164,7 +164,7 @@ function CalendarDemo({ block, chinese = false }: Props) {
 	const t = (en: string, zh: string) => (chinese ? zh : en);
 	const locale = chinese ? zhCN : enUS;
 	const language = chinese ? "zh-CN" : "en-US";
-	const [appointmentLanguage, setAppointmentLanguage] = useState<"es" | "en">("es");
+	const [appointmentLanguage, setAppointmentLanguage] = useState(chinese ? "zh-CN" : "en");
 	const [caption, setCaption] = useState<(typeof captionOptions)[number]>("dropdown");
 	const [selected, setSelected] = useState<Date | undefined>(() => {
 		if (block === "calendar-28") return date(1);
@@ -402,24 +402,30 @@ function CalendarDemo({ block, chinese = false }: Props) {
 			break;
 		case "calendar-12": {
 			const spanish = appointmentLanguage === "es";
+			const mandarin = appointmentLanguage === "zh-CN";
 			demo = (
-				<Card className="w-fit max-w-full">
+				<Card className="w-fit max-w-full" lang={appointmentLanguage}>
 					<CardHeader>
-						<CardTitle>{spanish ? "Reserva una cita" : "Book an appointment"}</CardTitle>
+						<CardTitle>
+							{spanish ? "Reserva una cita" : mandarin ? "预约" : "Book an appointment"}
+						</CardTitle>
 						<CardDescription>
 							{spanish
 								? "Selecciona las fechas para tu cita"
-								: "Select the dates for your appointment"}
+								: mandarin
+									? "选择预约日期"
+									: "Select the dates for your appointment"}
 						</CardDescription>
 						<CardAction>
-							<Select
-								value={appointmentLanguage}
-								onValueChange={(value) => setAppointmentLanguage(value === "es" ? "es" : "en")}
-							>
-								<SelectTrigger className="w-[100px]" aria-label={t("Select language", "选择语言")}>
-									{spanish ? "Español" : "English"}
+							<Select value={appointmentLanguage} onValueChange={setAppointmentLanguage}>
+								<SelectTrigger
+									className="w-[100px]"
+									aria-label={spanish ? "Elegir idioma" : mandarin ? "选择语言" : "Select language"}
+								>
+									{spanish ? "Español" : mandarin ? "简体中文" : "English"}
 								</SelectTrigger>
 								<SelectContent align="end">
+									<SelectItem value="zh-CN">简体中文</SelectItem>
 									<SelectItem value="en">English</SelectItem>
 									<SelectItem value="es">Español</SelectItem>
 								</SelectContent>
@@ -429,7 +435,7 @@ function CalendarDemo({ block, chinese = false }: Props) {
 					<CardContent>
 						{rangeCalendar({
 							className: plain,
-							locale: spanish ? es : enUS,
+							locale: spanish ? es : mandarin ? zhCN : enUS,
 							numberOfMonths: 2,
 							buttonVariant: "outline",
 						})}

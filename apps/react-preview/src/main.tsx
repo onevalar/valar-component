@@ -14,6 +14,7 @@ const chinese = params.get("lang") === "zh";
 const template = example && blockTemplate(example);
 if (template || example?.startsWith("ai-") || example?.endsWith("-01")) {
 	document.documentElement.lang = chinese ? "zh-CN" : "en";
+	document.title = chinese ? "Valar React 预览" : "Valar React Preview";
 }
 const examples = import.meta.glob<
 	React.ComponentType<{
@@ -43,7 +44,7 @@ async function mount() {
 			{Template && example ? (
 				<Template block={example} chinese={chinese} />
 			) : template ? (
-				<p role="alert">Template unavailable</p>
+				<p role="alert">{chinese ? "模板暂不可用" : "Template unavailable"}</p>
 			) : Fixture ? (
 				<Fixture
 					chinese={chinese}

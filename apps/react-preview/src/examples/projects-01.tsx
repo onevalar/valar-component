@@ -1,6 +1,6 @@
 "use client";
 
-// Standalone English preview of the Valar Projects scene; use with the Valar theme.
+// Standalone preview of the Valar Projects scene; use with the Valar theme.
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -59,13 +59,55 @@ import {
 	type ReactNode,
 } from "react";
 
-const statuses = {
-	backlog: "Backlog",
-	planned: "Planned",
-	active: "In Progress",
-	completed: "Completed",
-	canceled: "Canceled",
-} as const;
+type Translate = (en: string, zh: string) => string;
+function projectLabels(t: Translate) {
+	const statuses = {
+		backlog: t("Backlog", "待规划"),
+		planned: t("Planned", "已计划"),
+		active: t("In Progress", "进行中"),
+		completed: t("Completed", "已完成"),
+		canceled: t("Canceled", "已取消"),
+	} as const;
+	const priorities = {
+		urgent: t("Urgent", "紧急"),
+		high: t("High", "高"),
+		medium: t("Medium", "中"),
+		low: t("Low", "低"),
+		none: t("No priority", "无优先级"),
+	};
+	const teams = { design: t("Design", "设计"), engineering: t("Engineering", "工程") };
+	const modes = {
+		list: t("List", "列表"),
+		board: t("Board", "看板"),
+		timeline: t("Timeline", "时间线"),
+	};
+	const labels = {
+		name: t("Name", "名称"),
+		health: t("Health", "健康度"),
+		priority: t("Priority", "优先级"),
+		lead: t("Lead", "负责人"),
+		target: t("Target date", "目标日期"),
+		issues: t("Issues", "问题"),
+		status: t("Status", "状态"),
+		team: t("Lead team", "所属团队"),
+	};
+	const scales = {
+		week: { label: t("Week", "周"), pixels: 42, months: 2 },
+		month: { label: t("Month", "月"), pixels: 11, months: 6 },
+		quarter: { label: t("Quarter", "季度"), pixels: 3.4, months: 18 },
+		year: { label: t("Year", "年"), pixels: 1.45, months: 36 },
+	} as const;
+	const switches = {
+		emptyColumns: t("Show empty columns", "显示空列"),
+		projectList: t("Show project list", "显示项目列表"),
+		weekNumbers: t("Show week numbers", "显示周数"),
+		milestones: t("Show milestones", "显示里程碑"),
+		dependencies: t("Show dependencies", "显示依赖线"),
+	} as const;
+
+	return { statuses, priorities, teams, modes, labels, scales, switches };
+}
+const { statuses, priorities, modes, scales, switches } = projectLabels((en) => en);
 const colors = {
 	backlog: "border-dashed border-warning",
 	planned: "border-muted-foreground",
@@ -73,38 +115,13 @@ const colors = {
 	completed: "border-success bg-success",
 	canceled: "border-muted-foreground bg-muted-foreground/40",
 };
-const priorities = {
-	urgent: "Urgent",
-	high: "High",
-	medium: "Medium",
-	low: "Low",
-	none: "No priority",
-};
-const teams = { design: "Design", engineering: "Engineering" };
 const people = [
 	{ id: "mira", team: "design", name: "Mira Chen", initials: "MC" },
 	{ id: "alex", team: "engineering", name: "Alex Rivera", initials: "AR" },
 ];
-const modes = { list: "List", board: "Board", timeline: "Timeline" };
-const labels = {
-	name: "Name",
-	health: "Health",
-	priority: "Priority",
-	lead: "Lead",
-	target: "Target date",
-	issues: "Issues",
-	status: "Status",
-	team: "Lead team",
-};
 const fields = ["status", "priority", "lead", "team"] as const;
 const columns = ["name", "health", "priority", "lead", "target", "issues", "status"] as const;
 const orders = ["name", "priority", "target", "status"] as const;
-const scales = {
-	week: { label: "Week", pixels: 42, months: 2 },
-	month: { label: "Month", pixels: 11, months: 6 },
-	quarter: { label: "Quarter", pixels: 3.4, months: 18 },
-	year: { label: "Year", pixels: 1.45, months: 36 },
-} as const;
 const scaleKeys = { w: "week", m: "month", q: "quarter", y: "year" } as const;
 type Status = keyof typeof statuses;
 type Scale = keyof typeof scales;
@@ -162,13 +179,6 @@ const defaults: Options = {
 	milestones: true,
 	dependencies: true,
 };
-const switches = {
-	emptyColumns: "Show empty columns",
-	projectList: "Show project list",
-	weekNumbers: "Show week numbers",
-	milestones: "Show milestones",
-	dependencies: "Show dependencies",
-} as const;
 const modeSwitches = {
 	list: [],
 	board: ["emptyColumns"],
@@ -180,7 +190,6 @@ const AXIS = 44;
 const controlClass = "min-h-7 rounded-full text-xs";
 const focusClass =
 	"focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
-const monthLabel = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
 const entries = (record: Record<string, string>): Choice[] =>
 	Object.entries(record).map(([id, label]) => ({ id, label }));
 const day = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / DAY;
@@ -207,28 +216,38 @@ function emptyDraft(status: Status = "backlog", team = "design"): Draft {
 		lead: "",
 	};
 }
-function samples(today: number): Project[] {
+function samples(today: number, t: Translate): Project[] {
 	return [
 		{
 			...emptyDraft(),
 			id: "sample-1",
-			name: "Component documentation",
-			summary: "Align examples and usage notes.",
+			name: t("Component documentation", "组件文档整理"),
+			summary: t("Align examples and usage notes.", "统一组件示例与使用说明。"),
 			issues: 0,
 			progress: 0,
 		},
 		{
 			...emptyDraft("backlog", "engineering"),
 			id: "sample-2",
-			name: "Preview performance",
-			summary: "Reduce load time for component previews.",
+			name: t("Preview performance", "预览性能优化"),
+			summary: t("Reduce load time for component previews.", "缩短组件预览加载时间。"),
 			issues: 0,
 			progress: 0,
 			start: { date: iso(today - 9), grain: "day" },
 			target: { date: iso(today + 26), grain: "day" },
 			milestones: [
-				{ id: "audit", name: "Baseline measurement", date: iso(today - 4), progress: 100 },
-				{ id: "review", name: "Preview review", date: iso(today + 10), progress: 40 },
+				{
+					id: "audit",
+					name: t("Baseline measurement", "基线测量"),
+					date: iso(today - 4),
+					progress: 100,
+				},
+				{
+					id: "review",
+					name: t("Preview review", "预览验收"),
+					date: iso(today + 10),
+					progress: 40,
+				},
 			],
 		},
 	];
@@ -332,10 +351,12 @@ function Choices({
 	options,
 	selected,
 	onSelect,
-	search = "Search values",
-	empty = "No matching options",
+	t,
+	search = t("Search values", "搜索选项"),
+	empty = t("No matching options", "没有匹配的选项"),
 }: {
 	options: Choice[];
+	t: Translate;
 	selected?: string[];
 	onSelect: (id: string) => void;
 	search?: string;
@@ -413,11 +434,18 @@ function Picker({
 export default function ProjectsExample({
 	empty = false,
 	singleTeam = false,
-}: { empty?: boolean; singleTeam?: boolean } = {}) {
+	chinese = false,
+}: { chinese?: boolean; empty?: boolean; singleTeam?: boolean } = {}) {
+	const t = (en: string, zh: string) => (chinese ? zh : en);
+	const { statuses, priorities, teams, modes, labels, scales, switches } = projectLabels(t);
+	const locale = chinese ? "zh-CN" : "en-US";
+	const formatDate = (value: Timeframe) => dateLabel(value, locale);
+	const monthLabel = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+
 	const id = useId();
 	const [today] = useState(() => Math.floor(Date.now() / DAY));
 	const [projects, setProjects] = useState(() =>
-		empty ? [] : samples(today).slice(0, singleTeam ? 1 : 2)
+		empty ? [] : samples(today, t).slice(0, singleTeam ? 1 : 2)
 	);
 	const [options, setOptions] = useState(defaults);
 	const [graph, setGraph] = useState<Graph>({});
@@ -462,7 +490,7 @@ export default function ProjectsExample({
 		priority: priorityChoices,
 		team: teamChoices,
 		lead: [
-			{ id: "", label: "No lead" },
+			{ id: "", label: t("No lead", "无负责人") },
 			...people
 				.filter((p) => teamChoices.some((team) => team.id === p.team))
 				.map((p) => ({ id: p.id, label: p.name })),
@@ -512,11 +540,15 @@ export default function ProjectsExample({
 		const name = viewName.trim();
 		if (
 			!name ||
-			["All projects", ...saved.map((v) => v.name)].some(
+			[t("All projects", "所有项目"), ...saved.map((v) => v.name)].some(
 				(v) => v.toLowerCase() === name.toLowerCase()
 			)
 		) {
-			setSaveError(name ? "A view already uses this name." : "Enter a view name.");
+			setSaveError(
+				name
+					? t("A view already uses this name.", "已有同名视图。")
+					: t("Enter a view name.", "请输入视图名称。")
+			);
 			return;
 		}
 		const viewId = globalThis.crypto?.randomUUID?.() ?? `view-${Date.now()}`;
@@ -650,7 +682,9 @@ export default function ProjectsExample({
 	function move(project: Project, target: Status, control: "open" | "move") {
 		if (project.status === target) return;
 		updateProject(project.id, { status: target });
-		setAnnouncement(`${project.name} moved to ${statuses[target]}`);
+		setAnnouncement(
+			t(`${project.name} moved to ${statuses[target]}`, `${project.name} 已移至${statuses[target]}`)
+		);
 		requestAnimationFrame(() => {
 			const card = board.current?.querySelector<HTMLElement>(
 				`[data-project-card="${project.id}"] [data-project-card-${control}]`
@@ -850,12 +884,17 @@ export default function ProjectsExample({
 	const emptyState = (
 		<div className="grid min-h-[310px] place-content-center gap-3 p-4 text-center">
 			<h3 className="font-medium">
-				{activeFields.length ? "No projects matching the filters" : "No projects yet"}
+				{activeFields.length
+					? t("No projects matching the filters", "没有符合筛选条件的项目")
+					: t("No projects yet", "还没有项目")}
 			</h3>
 			<p className="text-xs text-muted-foreground">
 				{activeFields.length
-					? `${projects.length} projects hidden by filters`
-					: "Create a project to organize your team's work."}
+					? t(
+							`${projects.length} projects hidden by filters`,
+							`筛选条件隐藏了 ${projects.length} 个项目`
+						)
+					: t("Create a project to organize your team's work.", "创建第一个项目来组织团队的工作。")}
 			</p>
 			<div>
 				{activeFields.length ? (
@@ -867,11 +906,11 @@ export default function ProjectsExample({
 							filterButton.current?.focus();
 						}}
 					>
-						Clear filters
+						{t("Clear filters", "清除筛选")}
 					</Button>
 				) : (
 					<Button size="sm" variant="outline" onClick={(e) => openDraft(e.currentTarget)}>
-						Create first project
+						{t("Create first project", "创建第一个项目")}
 					</Button>
 				)}
 			</div>
@@ -880,13 +919,13 @@ export default function ProjectsExample({
 
 	return (
 		<section
-			aria-label="Projects"
+			aria-label={t("Projects", "项目")}
 			className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-muted/20 text-sm text-foreground"
 		>
 			<PageLayout width="full" className="min-w-0 gap-0 p-0">
 				<PageLayoutHeader className="flex min-h-11 flex-row items-center justify-between gap-2 border-b border-border px-4 py-1.5">
 					<PageLayoutTitle tag="h2" className="text-[13px] font-medium">
-						Projects
+						{t("Projects", "项目")}
 					</PageLayoutTitle>
 					<Button
 						ref={mainCreate}
@@ -894,7 +933,7 @@ export default function ProjectsExample({
 						variant="ghost"
 						onClick={(e) => openDraft(e.currentTarget)}
 					>
-						<span aria-hidden="true">+</span> New project
+						<span aria-hidden="true">+</span> {t("New project", "新建项目")}
 					</Button>
 				</PageLayoutHeader>
 				<PageLayoutToolbar
@@ -903,13 +942,13 @@ export default function ProjectsExample({
 					onKeyDown={toolbarKeys}
 				>
 					<NativeSelect
-						aria-label="Saved project views"
+						aria-label={t("Saved project views", "保存的项目视图")}
 						size="sm"
 						value={selectedView}
 						onChange={(e) => applyView(e.target.value)}
 						className="max-w-36 truncate rounded-full"
 					>
-						<NativeSelectOption value="all">All projects</NativeSelectOption>
+						<NativeSelectOption value="all">{t("All projects", "所有项目")}</NativeSelectOption>
 						{saved.map((view) => (
 							<NativeSelectOption key={view.id} value={view.id}>
 								{view.name}
@@ -929,17 +968,17 @@ export default function ProjectsExample({
 									ref={filterButton}
 									size="sm"
 									variant="ghost"
-									aria-label="Add filter"
+									aria-label={t("Add filter", "添加筛选")}
 									aria-keyshortcuts="F"
 								>
-									Filter
+									{t("Filter", "筛选")}
 								</Button>
 							</PopoverTrigger>
 							<PopoverContent
 								ref={filterPanel}
 								appearance="surface"
 								align="end"
-								aria-label="Project filters"
+								aria-label={t("Project filters", "项目筛选")}
 								className="w-60 gap-0 p-1.5"
 								onOpenAutoFocus={(e) => {
 									e.preventDefault();
@@ -952,8 +991,9 @@ export default function ProjectsExample({
 									</Button>
 								)}
 								<Choices
+									t={t}
 									key={filterField ?? "fields"}
-									search="Search filters"
+									search={t("Search filters", "搜索筛选项")}
 									options={
 										filterField
 											? choices[filterField]
@@ -973,12 +1013,16 @@ export default function ProjectsExample({
 									size="sm"
 									variant="ghost"
 									aria-keyshortcuts="Shift+V"
-									aria-label="Display options"
+									aria-label={t("Display options", "显示选项")}
 								>
-									Display
+									{t("Display", "显示")}
 								</Button>
 							</PopoverTrigger>
-							<PopoverContent appearance="options" align="end" aria-label="Display options">
+							<PopoverContent
+								appearance="options"
+								align="end"
+								aria-label={t("Display options", "显示选项")}
+							>
 								<Tabs
 									value={options.view}
 									activationMode="manual"
@@ -988,7 +1032,7 @@ export default function ProjectsExample({
 									}}
 								>
 									<div className="border-b border-border px-4 py-2">
-										<TabsList aria-label="Project view" variant="capsule">
+										<TabsList aria-label={t("Project view", "项目视图")} variant="capsule">
 											{entries(modes).map(({ id: mode, label }) => (
 												<TabsTrigger key={mode} value={mode}>
 													{label}
@@ -999,11 +1043,14 @@ export default function ProjectsExample({
 									{(Object.keys(modes) as Mode[]).map((mode) => (
 										<TabsContent key={mode} value={mode} className="grid gap-2 px-4 pt-2">
 											{mode === "list" && (
-												<p className="text-muted-foreground">Show projects in a sortable table.</p>
+												<p className="text-muted-foreground">
+													{t("Show projects in a sortable table.", "用可排序的表格显示项目。")}
+												</p>
 											)}
 											{mode === "board" && (
 												<p className="flex justify-between">
-													Columns <span className="text-muted-foreground">Status</span>
+													{t("Columns", "列分组")}{" "}
+													<span className="text-muted-foreground">{t("Status", "状态")}</span>
 												</p>
 											)}
 											{modeSwitches[mode].map((key) => (
@@ -1026,7 +1073,7 @@ export default function ProjectsExample({
 								</Tabs>
 								<div className="grid gap-2 px-4 py-2">
 									<label className="flex items-center justify-between gap-2">
-										Sort by{" "}
+										{t("Sort by", "排序依据")}{" "}
 										<NativeSelect
 											size="sm"
 											value={options.order ?? ""}
@@ -1034,7 +1081,7 @@ export default function ProjectsExample({
 												patchOptions({ order: (e.target.value || undefined) as Order | undefined })
 											}
 										>
-											<NativeSelectOption value="">Default</NativeSelectOption>
+											<NativeSelectOption value="">{t("Default", "默认")}</NativeSelectOption>
 											{orders.map((key) => (
 												<NativeSelectOption key={key} value={key}>
 													{labels[key]}
@@ -1044,9 +1091,9 @@ export default function ProjectsExample({
 									</label>
 									{options.order && (
 										<div className="flex justify-between gap-2">
-											<span>Descending</span>
+											<span>{t("Descending", "降序")}</span>
 											<Switch
-												aria-label="Descending"
+												aria-label={t("Descending", "降序")}
 												size="sm"
 												checked={options.descending}
 												onCheckedChange={(descending) => patchOptions({ descending })}
@@ -1065,7 +1112,7 @@ export default function ProjectsExample({
 											setSaveOpen(true);
 										}}
 									>
-										Save current view
+										{t("Save current view", "保存当前视图")}
 									</Button>
 									{selectedView !== "all" && (
 										<Button
@@ -1078,7 +1125,7 @@ export default function ProjectsExample({
 												setDisplayOpen(false);
 											}}
 										>
-											Delete saved view
+											{t("Delete saved view", "删除保存的视图")}
 										</Button>
 									)}
 								</div>
@@ -1088,26 +1135,27 @@ export default function ProjectsExample({
 				</PageLayoutToolbar>
 				{activeFields.length > 0 && (
 					<div
-						aria-label="Active filters"
+						aria-label={t("Active filters", "生效的筛选")}
 						className="mx-2 mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-accent/50 p-2"
 					>
 						{activeFields.map((field) => (
 							<div key={field} className="flex max-w-full items-center gap-1">
 								<Picker
-									label={`Edit ${labels[field]}`}
+									t={t}
+									label={t(`Edit ${labels[field]}`, `编辑${labels[field]}`)}
 									options={choices[field]}
 									selected={options.filters[field]}
 									onSelect={(value) => toggleFilter(field, value)}
 								>
 									<span className="max-w-52 truncate">
-										{labels[field]} is{" "}
+										{labels[field]} {t("is", "是")}{" "}
 										{options.filters[field]?.map((value) => projectLabel(field, value)).join(", ")}
 									</span>
 								</Picker>
 								<Button
 									size="icon-xs"
 									variant="ghost"
-									aria-label={`Remove ${labels[field]}`}
+									aria-label={t(`Remove ${labels[field]}`, `移除${labels[field]}`)}
 									onClick={() => {
 										patchOptions({ filters: { ...options.filters, [field]: [] } });
 										filterButton.current?.focus();
@@ -1126,7 +1174,7 @@ export default function ProjectsExample({
 								filterButton.current?.focus();
 							}}
 						>
-							Clear filters
+							{t("Clear filters", "清除筛选")}
 						</Button>
 					</div>
 				)}
@@ -1134,8 +1182,8 @@ export default function ProjectsExample({
 					(visible.length ? (
 						<div className="min-h-[400px] min-w-0">
 							<Table
-								aria-label="Projects list"
-								scrollLabel="Scroll projects list"
+								aria-label={t("Projects list", "项目列表")}
+								scrollLabel={t("Scroll projects list", "滚动项目列表")}
 								className="min-w-[710px] table-fixed text-[13px]"
 							>
 								<TableHeader>
@@ -1200,7 +1248,7 @@ export default function ProjectsExample({
 											<TableCell>
 												<span
 													role="img"
-													aria-label="No updates"
+													aria-label={t("No updates", "暂无更新")}
 													className="inline-block size-3.5 rounded-full border border-dashed border-muted-foreground/60"
 												/>
 											</TableCell>
@@ -1215,7 +1263,7 @@ export default function ProjectsExample({
 													</span>
 												</span>
 											</TableCell>
-											<TableCell>{project.target && dateLabel(project.target)}</TableCell>
+											<TableCell>{project.target && formatDate(project.target)}</TableCell>
 											<TableCell>{project.issues}</TableCell>
 											<TableCell>
 												<span className="inline-flex items-center gap-1.5">
@@ -1237,7 +1285,7 @@ export default function ProjectsExample({
 						<div
 							ref={board}
 							role="region"
-							aria-label="Projects board"
+							aria-label={t("Projects board", "项目看板")}
 							tabIndex={0}
 							className={`flex min-h-[400px] min-w-0 gap-2 overflow-x-auto px-2 pb-3 ${focusClass}`}
 							onPointerMove={dragMove}
@@ -1266,7 +1314,7 @@ export default function ProjectsExample({
 												size="icon-xs"
 												variant="ghost"
 												className="ms-auto"
-												aria-label={`New project in ${label}`}
+												aria-label={t(`New project in ${label}`, `在${label}中新建项目`)}
 												onClick={(e) => openDraft(e.currentTarget, status)}
 											>
 												+
@@ -1319,18 +1367,21 @@ export default function ProjectsExample({
 														</span>
 														{project.target && (
 															<span className="mt-2 block text-xs text-muted-foreground">
-																{dateLabel(project.target)}
+																{formatDate(project.target)}
 															</span>
 														)}
 														<span className="mt-2 block text-xs text-muted-foreground">
-															{project.issues} issues
+															{project.issues} {t("issues", "个问题")}
 														</span>
 													</button>
 													<DropdownMenu>
 														<DropdownMenuTrigger asChild>
 															<Button
 																data-project-card-move
-																aria-label={`Move project: ${project.name}`}
+																aria-label={t(
+																	`Move project: ${project.name}`,
+																	`移动项目：${project.name}`
+																)}
 																size="icon-xs"
 																variant="ghost"
 																className="absolute end-2 top-2"
@@ -1363,7 +1414,7 @@ export default function ProjectsExample({
 					))}
 				{options.view === "timeline" && (
 					<section
-						aria-label="Projects timeline"
+						aria-label={t("Projects timeline", "项目时间线")}
 						data-scale={options.scale}
 						className="min-w-0 border-t border-border"
 						onKeyDown={timelineKeys}
@@ -1372,7 +1423,7 @@ export default function ProjectsExample({
 							<Button
 								size="icon-xs"
 								variant="outline"
-								aria-label="Previous period"
+								aria-label={t("Previous period", "上一时间段")}
 								onClick={() => centerOn(stepDate(centeredDate(), options.scale, -1))}
 							>
 								‹
@@ -1380,7 +1431,7 @@ export default function ProjectsExample({
 							<Button
 								size="icon-xs"
 								variant="outline"
-								aria-label="Next period"
+								aria-label={t("Next period", "下一时间段")}
 								onClick={() => centerOn(stepDate(centeredDate(), options.scale, 1))}
 							>
 								›
@@ -1391,11 +1442,11 @@ export default function ProjectsExample({
 								aria-keyshortcuts="T"
 								onClick={() => centerOn(today)}
 							>
-								Today
+								{t("Today", "今天")}
 							</Button>
 							<NativeSelect
 								size="sm"
-								aria-label="Timeline zoom"
+								aria-label={t("Timeline zoom", "时间线缩放")}
 								value={options.scale}
 								onChange={(e) => zoom(e.target.value as Scale)}
 							>
@@ -1409,7 +1460,7 @@ export default function ProjectsExample({
 						<div
 							ref={scrollport}
 							role="region"
-							aria-label="Scroll project dates"
+							aria-label={t("Scroll project dates", "滚动查看项目日期")}
 							tabIndex={0}
 							className={`min-w-0 overflow-x-auto ${focusClass}`}
 						>
@@ -1499,7 +1550,7 @@ export default function ProjectsExample({
 											className="absolute bottom-1 -translate-x-1/2 rounded-full bg-primary px-1.5 text-[10px] whitespace-nowrap text-primary-foreground"
 											style={{ left: offset(today) }}
 										>
-											{dateLabel({ date: iso(today), grain: "day" })}
+											{formatDate({ date: iso(today), grain: "day" })}
 										</span>
 									)}
 								</div>
@@ -1544,7 +1595,7 @@ export default function ProjectsExample({
 															type="button"
 															data-project-bar={project.id}
 															data-dated={dated}
-															aria-label={`${project.name} · ${dated ? `${project.start ? dateLabel(project.start) : "No start date"} – ${project.target ? dateLabel(project.target) : "No target date"}` : "Unscheduled"}`}
+															aria-label={`${project.name} · ${dated ? `${project.start ? formatDate(project.start) : t("No start date", "开始未定")} – ${project.target ? formatDate(project.target) : t("No target date", "目标未定")}` : t("Unscheduled", "未排期")}`}
 															className={`absolute top-7 h-[26px] overflow-hidden rounded-md border border-border bg-card hover:border-primary/65 ${!dated ? "border-dashed" : ""} ${focusClass}`}
 															style={{
 																left,
@@ -1581,7 +1632,7 @@ export default function ProjectsExample({
 																		<Button
 																			size="icon-xs"
 																			variant="ghost"
-																			aria-label={`Milestone: ${m.name}`}
+																			aria-label={t(`Milestone: ${m.name}`, `里程碑：${m.name}`)}
 																			title={`${m.name} · ${m.date}`}
 																		>
 																			<span
@@ -1597,11 +1648,12 @@ export default function ProjectsExample({
 																	>
 																		<strong>{m.name}</strong>
 																		<span className="text-muted-foreground">
-																			{dateLabel({ date: m.date, grain: "day" })} · {m.progress}%
-																			complete
+																			{formatDate({ date: m.date, grain: "day" })} · {m.progress}
+																			{t("% complete", "% 完成")}
 																		</span>
 																		<DatePicker
-																			label="Edit milestone date"
+																			locale={locale}
+																			label={t("Edit milestone date", "编辑里程碑日期")}
 																			value={{ date: m.date, grain: "day" }}
 																			precisions={["day"]}
 																			allowClear={false}
@@ -1638,7 +1690,7 @@ export default function ProjectsExample({
 				)}
 				{detail && (
 					<aside
-						aria-label="Project details"
+						aria-label={t("Project details", "项目详情")}
 						className="min-w-0 border-t border-border bg-card px-4 py-3"
 					>
 						<div className="flex items-center justify-between gap-2">
@@ -1646,7 +1698,7 @@ export default function ProjectsExample({
 							<Button
 								size="icon-xs"
 								variant="ghost"
-								aria-label="Close project details"
+								aria-label={t("Close project details", "关闭项目详情")}
 								onClick={() => {
 									setDetailId(undefined);
 									(detailOpener.current?.isConnected
@@ -1665,7 +1717,7 @@ export default function ProjectsExample({
 							<p className="mt-2 break-words whitespace-pre-wrap">{detail.description}</p>
 						)}
 						<Collapsible key={detail.id} appearance="properties" defaultOpen className="mt-2">
-							<CollapsibleTrigger>Properties</CollapsibleTrigger>
+							<CollapsibleTrigger>{t("Properties", "属性")}</CollapsibleTrigger>
 							<CollapsibleContent className="space-y-3 px-2 py-2">
 								<p className="text-xs text-muted-foreground">
 									{statuses[detail.status]} ·{" "}
@@ -1674,15 +1726,17 @@ export default function ProjectsExample({
 								</p>
 								<div className="flex flex-wrap gap-2">
 									<DatePicker
-										label="Edit start date"
-										placeholder="Set start date"
+										locale={locale}
+										label={t("Edit start date", "编辑开始日期")}
+										placeholder={t("Set start date", "设置开始日期")}
 										value={detail.start}
 										max={detail.target}
 										onValueChange={(start) => updateProject(detail.id, { start })}
 									/>
 									<DatePicker
-										label="Edit target date"
-										placeholder="Set target date"
+										locale={locale}
+										label={t("Edit target date", "编辑目标日期")}
+										placeholder={t("Set target date", "设置目标日期")}
 										value={detail.target}
 										min={detail.start}
 										onValueChange={(target) => updateProject(detail.id, { target })}
@@ -1690,16 +1744,18 @@ export default function ProjectsExample({
 								</div>
 								<div className="space-y-1 text-xs">
 									<Picker
-										label="Edit blocking projects"
-										search="Search projects"
+										t={t}
+										label={t("Edit blocking projects", "编辑前置项目")}
+										search={t("Search projects", "搜索项目")}
 										options={projects
 											.filter((p) => canAdd(graph, detail.id, p.id))
 											.map((p) => ({ id: p.id, label: p.name }))}
-										empty="No available blockers"
+										empty={t("No available blockers", "没有可用的前置项目")}
 										selected={graph[detail.id] ?? []}
 										onSelect={(blocker) => toggleDependency(detail.id, blocker)}
 									>
-										Blocked by{graph[detail.id]?.length ? ` · ${graph[detail.id]?.length}` : ""}
+										{t("Blocked by", "前置项目")}
+										{graph[detail.id]?.length ? ` · ${graph[detail.id]?.length}` : ""}
 									</Picker>
 									{projects
 										.filter((p) => graph[detail.id]?.includes(p.id))
@@ -1709,14 +1765,17 @@ export default function ProjectsExample({
 												<p key={p.id} className="text-muted-foreground">
 													{p.name}
 													{dates && dates.end > dates.start && (
-														<span className="text-destructive"> · Schedule conflict</span>
+														<span className="text-destructive">
+															{" "}
+															{t("· Schedule conflict", "· 排期冲突")}
+														</span>
 													)}
 												</p>
 											);
 										})}
 									{projects.some((p) => graph[p.id]?.includes(detail.id)) && (
 										<p className="text-muted-foreground">
-											Blocking ·{" "}
+											{t("Blocking ·", "阻塞 ·")}{" "}
 											{projects
 												.filter((p) => graph[p.id]?.includes(detail.id))
 												.map((p) => p.name)
@@ -1734,19 +1793,22 @@ export default function ProjectsExample({
 			</span>
 			<Dialog open={saveOpen} onOpenChange={setSaveOpen}>
 				<DialogContent
-					closeLabel="Close saved view form"
+					closeLabel={t("Close saved view form", "关闭视图表单")}
 					className="max-w-[min(24rem,calc(100vw-2rem))]"
 					onCloseAutoFocus={(event) => {
 						event.preventDefault();
 						displayButton.current?.focus();
 					}}
 				>
-					<DialogTitle>Save project view</DialogTitle>
+					<DialogTitle>{t("Save project view", "保存项目视图")}</DialogTitle>
 					<DialogDescription>
-						Save the current filters, sort, and display options.
+						{t(
+							"Save the current filters, sort, and display options.",
+							"保存当前筛选、排序和显示选项。"
+						)}
 					</DialogDescription>
 					<form className="space-y-3" onSubmit={saveView}>
-						<label htmlFor={`${id}-view`}>View name</label>
+						<label htmlFor={`${id}-view`}>{t("View name", "视图名称")}</label>
 						<Input
 							id={`${id}-view`}
 							value={viewName}
@@ -1765,9 +1827,9 @@ export default function ProjectsExample({
 						)}
 						<div className="flex justify-end gap-2">
 							<Button type="button" variant="outline" onClick={() => setSaveOpen(false)}>
-								Cancel
+								{t("Cancel", "取消")}
 							</Button>
-							<Button type="submit">Save view</Button>
+							<Button type="submit">{t("Save view", "保存视图")}</Button>
 						</div>
 					</form>
 				</DialogContent>
@@ -1794,8 +1856,9 @@ export default function ProjectsExample({
 						<form className="flex min-h-0 flex-col" onSubmit={submitProject}>
 							<header className="flex min-h-14 shrink-0 items-center gap-2 px-4 sm:px-6">
 								<Picker
-									label="Project teams"
-									search="Search teams"
+									t={t}
+									label={t("Project teams", "项目团队")}
+									search={t("Search teams", "搜索团队")}
 									options={teamChoices}
 									selected={draft.teams}
 									disabled={singleTeam}
@@ -1808,16 +1871,18 @@ export default function ProjectsExample({
 								<span aria-hidden="true" className="text-muted-foreground">
 									›
 								</span>
-								<DialogTitle className="text-[13px] font-medium">New project</DialogTitle>
+								<DialogTitle className="text-[13px] font-medium">
+									{t("New project", "新建项目")}
+								</DialogTitle>
 								<DialogDescription className="sr-only">
-									Set the project name, properties, and dates.
+									{t("Set the project name, properties, and dates.", "设置项目名称、属性和日期。")}
 								</DialogDescription>
 								<Button
 									type="button"
 									size="icon-sm"
 									variant="ghost"
 									className="ms-auto"
-									aria-label="Close project form"
+									aria-label={t("Close project form", "关闭项目表单")}
 									onClick={closeDraft}
 								>
 									×
@@ -1828,8 +1893,8 @@ export default function ProjectsExample({
 								<Input
 									id={nameInputId}
 									value={draft.name}
-									aria-label="Project name"
-									placeholder="Project name"
+									aria-label={t("Project name", "项目名称")}
+									placeholder={t("Project name", "项目名称")}
 									aria-required="true"
 									aria-invalid={invalidName}
 									aria-describedby={invalidName ? `${id}-name-error` : undefined}
@@ -1842,20 +1907,20 @@ export default function ProjectsExample({
 								/>
 								{invalidName && (
 									<p id={`${id}-name-error`} role="alert" className="text-xs text-destructive">
-										Enter a project name.
+										{t("Enter a project name.", "请输入项目名称。")}
 									</p>
 								)}
 								<Input
 									value={draft.summary}
-									aria-label="Project summary"
-									placeholder="Add a short summary…"
+									aria-label={t("Project summary", "项目摘要")}
+									placeholder={t("Add a short summary…", "添加简短摘要…")}
 									maxLength={240}
 									onChange={(e) => patchDraft({ summary: e.target.value })}
 								/>
 								<div className="flex flex-wrap items-center gap-2 border-b border-border pb-4">
 									<NativeSelect
 										size="sm"
-										aria-label="Project status"
+										aria-label={t("Project status", "项目状态")}
 										value={draft.status}
 										onChange={(e) => patchDraft({ status: e.target.value as Status })}
 									>
@@ -1867,7 +1932,7 @@ export default function ProjectsExample({
 									</NativeSelect>
 									<NativeSelect
 										size="sm"
-										aria-label="Project priority"
+										aria-label={t("Project priority", "项目优先级")}
 										value={draft.priority}
 										onChange={(e) => patchDraft({ priority: e.target.value as Draft["priority"] })}
 									>
@@ -1879,11 +1944,11 @@ export default function ProjectsExample({
 									</NativeSelect>
 									<NativeSelect
 										size="sm"
-										aria-label="Project lead"
+										aria-label={t("Project lead", "项目负责人")}
 										value={draft.lead}
 										onChange={(e) => patchDraft({ lead: e.target.value })}
 									>
-										<NativeSelectOption value="">No lead</NativeSelectOption>
+										<NativeSelectOption value="">{t("No lead", "无负责人")}</NativeSelectOption>
 										{people
 											.filter((p) => draft.teams.includes(p.team))
 											.map((p) => (
@@ -1893,16 +1958,18 @@ export default function ProjectsExample({
 											))}
 									</NativeSelect>
 									<DatePicker
-										label="Start date"
-										placeholder="Start"
+										locale={locale}
+										label={t("Start date", "开始日期")}
+										placeholder={t("Start", "开始")}
 										value={draft.start}
 										max={draft.target}
 										portalProps={{ container: draftPortal }}
 										onValueChange={(start) => patchDraft({ start })}
 									/>
 									<DatePicker
-										label="Target date"
-										placeholder="Target"
+										locale={locale}
+										label={t("Target date", "目标日期")}
+										placeholder={t("Target", "目标")}
 										value={draft.target}
 										min={draft.start}
 										portalProps={{ container: draftPortal }}
@@ -1911,8 +1978,11 @@ export default function ProjectsExample({
 								</div>
 								<Textarea
 									value={draft.description}
-									aria-label="Project description"
-									placeholder="Write a description, a project brief, or collect ideas…"
+									aria-label={t("Project description", "项目描述")}
+									placeholder={t(
+										"Write a description, a project brief, or collect ideas…",
+										"写下项目描述、简报或想法…"
+									)}
 									className="min-h-28 flex-1 resize-none"
 									onChange={(e) => patchDraft({ description: e.target.value })}
 								/>
@@ -1920,11 +1990,11 @@ export default function ProjectsExample({
 							<footer className="flex min-h-[60px] shrink-0 flex-wrap items-center justify-end gap-3 border-t border-border px-4 sm:px-6">
 								{invalidRange && (
 									<p role="alert" className="text-xs text-destructive">
-										Target date cannot precede the start date.
+										{t("Target date cannot precede the start date.", "目标日期不能早于开始日期。")}
 									</p>
 								)}
 								<Button type="submit" size="sm" disabled={!!invalidRange}>
-									Create project
+									{t("Create project", "创建项目")}
 								</Button>
 							</footer>
 						</form>
@@ -1945,17 +2015,19 @@ export default function ProjectsExample({
 									)?.focus();
 							}}
 						>
-							<AlertDialogTitle>Discard changes?</AlertDialogTitle>
-							<AlertDialogDescription>Your project draft will be cleared.</AlertDialogDescription>
+							<AlertDialogTitle>{t("Discard changes?", "丢弃修改？")}</AlertDialogTitle>
+							<AlertDialogDescription>
+								{t("Your project draft will be cleared.", "已输入的项目内容将被清除。")}
+							</AlertDialogDescription>
 							<div className="flex flex-wrap justify-end gap-2">
-								<AlertDialogCancel>Keep editing</AlertDialogCancel>
+								<AlertDialogCancel>{t("Keep editing", "继续编辑")}</AlertDialogCancel>
 								<AlertDialogAction
 									onClick={() => {
 										discardConfirmed.current = true;
 										setDiscardOpen(false);
 									}}
 								>
-									Discard
+									{t("Discard", "丢弃")}
 								</AlertDialogAction>
 							</div>
 						</AlertDialogContent>

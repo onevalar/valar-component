@@ -30,6 +30,7 @@ const props = withDefaults(
 			layout?: LayoutTypes;
 			captionLayout?: "dropdown" | "dropdown-months" | "dropdown-years" | "label";
 			yearRange?: DateValue[];
+			navigationLabels?: { previous: string; next: string };
 		}
 	>(),
 	{
@@ -47,6 +48,7 @@ const delegatedProps = reactiveOmit(
 	"layout",
 	"captionLayout",
 	"yearRange",
+	"navigationLabels",
 	"placeholder"
 );
 const effectiveLayout = computed(
@@ -165,10 +167,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits);
 			<nav
 				class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-1"
 			>
-				<CalendarPrevButton>
+				<CalendarPrevButton
+					v-bind="navigationLabels && { 'aria-label': navigationLabels.previous }"
+				>
 					<slot name="calendar-prev-icon" />
 				</CalendarPrevButton>
-				<CalendarNextButton>
+				<CalendarNextButton v-bind="navigationLabels && { 'aria-label': navigationLabels.next }">
 					<slot name="calendar-next-icon" />
 				</CalendarNextButton>
 			</nav>

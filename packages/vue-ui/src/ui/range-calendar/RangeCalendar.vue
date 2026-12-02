@@ -28,6 +28,7 @@ const props = withDefaults(
 			class?: HTMLAttributes["class"];
 			captionLayout?: "dropdown" | "dropdown-months" | "dropdown-years" | "label";
 			yearRange?: DateValue[];
+			navigationLabels?: { previous: string; next: string };
 		}
 	>(),
 	{ locale: "zh-CN", weekdayFormat: "short" }
@@ -35,7 +36,14 @@ const props = withDefaults(
 
 const emits = defineEmits<RangeCalendarRootEmits>();
 
-const delegatedProps = reactiveOmit(props, "class", "captionLayout", "yearRange", "placeholder");
+const delegatedProps = reactiveOmit(
+	props,
+	"class",
+	"captionLayout",
+	"yearRange",
+	"navigationLabels",
+	"placeholder"
+);
 const placeholder = useVModel(props, "placeholder", emits, {
 	passive: true,
 	defaultValue: props.defaultPlaceholder ?? today(getLocalTimeZone()),
@@ -67,15 +75,19 @@ const hasCaptionSelect = computed(() => props.captionLayout && props.captionLayo
 	<RangeCalendarRoot
 		v-slot="{ grid, weekDays, date }"
 		data-slot="range-calendar"
-		:class="cn('cn-calendar cn-range-calendar-geometry relative p-3', props.class)"
+		:class="cn('cn-calendar cn-range-calendar-geometry relative isolate p-3', props.class)"
 		v-bind="forwarded"
 		v-model:placeholder="placeholder"
 	>
 		<nav
-			class="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-1"
+			class="pointer-events-none absolute inset-x-3 top-3 z-1 flex items-center justify-between gap-1"
 		>
-			<RangeCalendarPrevButton />
-			<RangeCalendarNextButton />
+			<RangeCalendarPrevButton
+				v-bind="navigationLabels && { 'aria-label': navigationLabels.previous }"
+			/>
+			<RangeCalendarNextButton
+				v-bind="navigationLabels && { 'aria-label': navigationLabels.next }"
+			/>
 		</nav>
 		<div :class="hasCaptionSelect && '@container/range w-[calc(var(--cell-size)*7)] max-w-full'">
 			<RangeCalendarHeader

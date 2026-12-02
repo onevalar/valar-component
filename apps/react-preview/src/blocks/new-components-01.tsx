@@ -598,6 +598,7 @@ export default function NewComponents01({ chinese = false }: { chinese?: boolean
 		["Agent", "代理"],
 		["Manual", "手动"],
 	];
+	const modeLabel = modes.find(([key]) => key === quickMode)?.[chinese ? 1 : 0] ?? quickMode;
 	const mailActions = [
 		["Mark as Read", "标为已读"],
 		["Archive", "归档"],
@@ -769,7 +770,7 @@ export default function NewComponents01({ chinese = false }: { chinese?: boolean
 									event.preventDefault();
 									if (quickText.trim()) {
 										setQuickStatus(
-											`${t("Message sent locally", "消息已在本地发送")} · ${quickMode}`
+											`${t("Message sent locally", "消息已在本地发送")} · ${modeLabel}`
 										);
 										setQuickText("");
 									}
@@ -795,9 +796,7 @@ export default function NewComponents01({ chinese = false }: { chinese?: boolean
 										</InputGroupButton>
 										<DropdownMenu>
 											<DropdownMenuTrigger asChild>
-												<InputGroupButton size="sm">
-													{modes.find(([key]) => key === quickMode)?.[chinese ? 1 : 0]}
-												</InputGroupButton>
+												<InputGroupButton size="sm">{modeLabel}</InputGroupButton>
 											</DropdownMenuTrigger>
 											<DropdownMenuContent side="top" appearance="surface">
 												<DropdownMenuRadioGroup value={quickMode} onValueChange={setQuickMode}>

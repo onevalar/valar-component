@@ -119,6 +119,9 @@ const modes = [
 	["Agent", "代理"],
 	["Manual", "手动"],
 ];
+const modeLabel = computed(
+	() => modes.find(([key]) => key === quickMode.value)?.[props.chinese ? 1 : 0] ?? quickMode.value
+);
 const mailActions = [
 	["Mark as Read", "标为已读"],
 	["Archive", "归档"],
@@ -187,7 +190,7 @@ function resetPayment() {
 }
 function submitQuick() {
 	if (!quickText.value.trim()) return;
-	quickStatus.value = `${t("Message sent locally", "消息已在本地发送")} · ${quickMode.value}`;
+	quickStatus.value = `${t("Message sent locally", "消息已在本地发送")} · ${modeLabel.value}`;
 	quickText.value = "";
 }
 function submitPrompt() {
@@ -465,7 +468,7 @@ function saveTask() {
 									<DropdownMenu
 										><DropdownMenuTrigger as-child
 											><InputGroupButton size="sm">{{
-												modes.find(([key]) => key === quickMode)?.[chinese ? 1 : 0]
+												modeLabel
 											}}</InputGroupButton></DropdownMenuTrigger
 										><DropdownMenuContent side="top" appearance="surface"
 											><DropdownMenuRadioGroup v-model="quickMode"

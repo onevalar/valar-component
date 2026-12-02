@@ -1190,6 +1190,11 @@ const SidebarLayout = defineComponent({
 					h("div", { class: "flex justify-center px-2 py-2" }, [
 						h(Calendar, {
 							locale: t("en-US", "zh-CN"),
+							calendarLabel: t("Calendar", "日历"),
+							navigationLabels: {
+								previous: t("Previous month", "上个月"),
+								next: t("Next month", "下个月"),
+							},
 							class: "w-auto! bg-transparent p-0",
 							modelValue: selectedDate.value,
 							"onUpdate:modelValue": (value) => {
@@ -1700,7 +1705,7 @@ const SidebarLayout = defineComponent({
 						"section",
 						{
 							lang: t("en", "zh-CN"),
-							"aria-label": props.block,
+							"aria-label": t("Sidebar preview", "侧边栏预览"),
 							style: { "--sidebar-width-default": sidebarWidth },
 						},
 						[
@@ -1741,7 +1746,12 @@ const SidebarLayout = defineComponent({
 													{ default: calendarSidebar }
 												),
 										]),
-										is("group-action") && h(Toaster, { id, appearance: "workspace" }),
+										is("group-action") &&
+											h(Toaster, {
+												id,
+												appearance: "workspace",
+												containerAriaLabel: t("Notifications", "通知"),
+											}),
 									],
 								}
 							),

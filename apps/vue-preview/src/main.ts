@@ -1,4 +1,4 @@
-import { createApp, defineAsyncComponent, type Component } from "vue";
+import { createApp, defineAsyncComponent, h, type Component } from "vue";
 import "@fontsource-variable/geist";
 import "./style.css";
 import App from "./App.vue";
@@ -12,7 +12,10 @@ const example = query.get("example");
 const template = example && blockTemplate(example);
 const composition = template || example?.startsWith("ai-") || example?.endsWith("-01");
 const chinese = query.get("lang") === "zh";
-if (composition) document.documentElement.lang = chinese ? "zh-CN" : "en";
+if (composition) {
+	document.documentElement.lang = chinese ? "zh-CN" : "en";
+	document.title = chinese ? "Valar Vue 预览" : "Valar Vue Preview";
+}
 const examples = import.meta.glob<Component>("./examples/*.vue", { import: "default" });
 const templates = import.meta.glob<Component>("./blocks/*.vue", { import: "default" });
 const loadTemplate = template && templates[`./blocks/${template}.vue`];
@@ -20,7 +23,7 @@ const loadExample = examples[`./examples/${example}.vue`];
 const Preview = loadTemplate
 	? defineAsyncComponent(loadTemplate)
 	: template
-		? { template: '<p role="alert">Template unavailable</p>' }
+		? () => h("p", { role: "alert" }, chinese ? "模板暂不可用" : "Template unavailable")
 		: example === "popover"
 			? PopoverExample
 			: example === "separator"

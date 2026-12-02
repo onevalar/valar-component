@@ -81,59 +81,94 @@ function Icon({ name }: { name: keyof typeof icons }) {
 	);
 }
 
-const examples = [
-	{
-		id: "project",
-		title: "Create a new project",
-		description: "Turn an idea into a well-scoped project",
-		reply: [
-			"Let's start with the outcome. What problem should this project solve, and who will use it?",
-			"Share a goal and rough timeline, and I can lay out scope, milestones, and acceptance criteria.",
-		],
-	},
-	{
-		id: "research",
-		title: "Research a topic",
-		description: "Research a topic across the issue backlog",
-		reply: [
-			"What feature, problem, or keyword should I look for? You can specify a team or search across the workspace.",
-			"I can group the results by theme and flag what needs further verification.",
-		],
-	},
-	{
-		id: "team",
-		title: "Set up a new team",
-		description: "Create a team that matches how you work",
-		reply: [
-			"What will this team own? Start with members, responsibilities, and workflow, then set up statuses and projects.",
-			"Describe how the team collaborates today and I can outline a proposed setup.",
-		],
-	},
-] as const;
-const checklist = [
-	"Confirm that the page title matches the current view.",
-	"Make the primary action easy to find.",
-	"Check default, hover, pressed, and disabled states.",
-	"Complete the flow using only a keyboard.",
-	"Verify where focus goes after changing views.",
-	"Check how long titles and filenames truncate.",
-	"Verify that the empty state offers a next step.",
-	"Make loading states easy to recognize.",
-	"Check that users can edit or retry after an error.",
-	"Compare text contrast in both color schemes.",
-	"Check wrapping and control access on narrow screens.",
-	"Verify reading position and jumping to the latest item.",
-	"Verify controls with reduced motion enabled.",
-	"Check accessible names for icon-only buttons.",
-	"Check that assistive technology receives status updates.",
-	"Record any interactions or environments that need another pass.",
-];
-const checklistIntro =
-	"Here is an interface review checklist. Start with the primary flow, then check the edge states.";
-const attachmentIntro =
-	"The attachment is ready. Here is a checklist for reviewing this interface.";
+type Translate = (en: string, zh: string) => string;
+function agentMessages(t: Translate) {
+	const examples = [
+		{
+			id: "project",
+			title: t("Create a new project", "创建新项目"),
+			description: t("Turn an idea into a well-scoped project", "把一个想法整理成范围明确的项目"),
+			reply: [
+				t(
+					"Let's start with the outcome. What problem should this project solve, and who will use it?",
+					"先从预期结果开始。这个项目想解决什么问题，谁会使用它？"
+				),
+				t(
+					"Share a goal and rough timeline, and I can lay out scope, milestones, and acceptance criteria.",
+					"给我一个目标和大致时间，我可以把它整理成范围、里程碑和验收标准。"
+				),
+			],
+		},
+		{
+			id: "research",
+			title: t("Research a topic", "研究一个主题"),
+			description: t("Research a topic across the issue backlog", "在待办问题中查找相关信息"),
+			reply: [
+				t(
+					"What feature, problem, or keyword should I look for? You can specify a team or search across the workspace.",
+					"你想查找哪个功能、问题或关键词？可以指定一个团队，也可以查看整个工作区。"
+				),
+				t(
+					"I can group the results by theme and flag what needs further verification.",
+					"我可以按主题归纳结果，并指出需要进一步验证的地方。"
+				),
+			],
+		},
+		{
+			id: "team",
+			title: t("Set up a new team", "建立新团队"),
+			description: t("Create a team that matches how you work", "创建符合协作方式的团队"),
+			reply: [
+				t(
+					"What will this team own? Start with members, responsibilities, and workflow, then set up statuses and projects.",
+					"这个团队负责什么？先定下成员、职责和工作流，再配置状态与项目。"
+				),
+				t(
+					"Describe how the team collaborates today and I can outline a proposed setup.",
+					"如果你描述目前的协作方式，我可以给出一份可讨论的团队设置草案。"
+				),
+			],
+		},
+	] as const;
+	const checklist = [
+		t("Confirm that the page title matches the current view.", "确认页面标题与当前场景一致。"),
+		t("Make the primary action easy to find.", "让主操作在第一眼就容易找到。"),
+		t("Check default, hover, pressed, and disabled states.", "检查普通、悬停、按下和禁用状态。"),
+		t("Complete the flow using only a keyboard.", "用键盘完成一次完整流程。"),
+		t("Verify where focus goes after changing views.", "确认切换视图后焦点有明确去向。"),
+		t("Check how long titles and filenames truncate.", "检查长标题和文件名的截断方式。"),
+		t("Verify that the empty state offers a next step.", "验证空状态能引导下一步操作。"),
+		t("Make loading states easy to recognize.", "确保加载中的状态可辨认。"),
+		t("Check that users can edit or retry after an error.", "检查失败后能否继续编辑或重试。"),
+		t("Compare text contrast in both color schemes.", "对照浅色和深色下的文字对比度。"),
+		t("Check wrapping and control access on narrow screens.", "在窄屏上检查换行和按钮触达。"),
+		t(
+			"Verify reading position and jumping to the latest item.",
+			"验证长列表的阅读位置和回到最新。"
+		),
+		t("Verify controls with reduced motion enabled.", "确认减少动态效果时控件仍易于理解。"),
+		t("Check accessible names for icon-only buttons.", "检查图标按钮都有清晰的可访问名称。"),
+		t(
+			"Check that assistive technology receives status updates.",
+			"核对状态更新能否被辅助技术感知。"
+		),
+		t(
+			"Record any interactions or environments that need another pass.",
+			"记录仍需复测的交互和环境。"
+		),
+	];
+	const checklistIntro = t(
+		"Here is an interface review checklist. Start with the primary flow, then check the edge states.",
+		"这里有一份界面评审清单。可以从主流程开始，再检查边界状态。"
+	);
+	const attachmentIntro = t(
+		"The attachment is ready. Here is a checklist for reviewing this interface.",
+		"已收到附件。下面是一份界面评审清单，可以用来逐项检查这个场景。"
+	);
 
-type Example = (typeof examples)[number];
+	return { examples, checklist, checklistIntro, attachmentIntro };
+}
+type Example = ReturnType<typeof agentMessages>["examples"][number];
 type ChatFile = { id: number; file: File; state: "uploading" | "done" | "error"; url?: string };
 type Draft = { text: string; files: ChatFile[] };
 type Turn = {
@@ -149,24 +184,6 @@ type Turn = {
 };
 type Chat = { id: string; title: string; date?: string; turns: Turn[] };
 const emptyDraft: Draft = { text: "", files: [] };
-const sample: Chat = {
-	id: "sample",
-	title: "Interface review checklist",
-	turns: [
-		{
-			id: "sample-turn",
-			prompt: "Give me an interface review checklist.",
-			files: [],
-			phase: "done",
-			tool: "search",
-			seconds: 3,
-			reply: [checklistIntro],
-			items: checklist.length,
-		},
-	],
-};
-const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" });
-const label = (chat: Chat) => (chat.date ? "Just now" : "Sample");
 const sizeLabel = (size: number) =>
 	size < 1024
 		? `${size} B`
@@ -193,12 +210,20 @@ const tokens = {
 	"--ring": "var(--agent-send)",
 } as CSSProperties;
 
-function Attachments({ files, onRemove }: { files: ChatFile[]; onRemove?: (id: number) => void }) {
+function Attachments({
+	files,
+	onRemove,
+	t,
+}: {
+	t: Translate;
+	files: ChatFile[];
+	onRemove?: (id: number) => void;
+}) {
 	if (!files.length) return null;
 	return (
 		<AttachmentGroup
 			role="group"
-			aria-label="Attachments"
+			aria-label={t("Attachments", "附件")}
 			className="w-full flex-col items-stretch gap-1.5 overflow-x-hidden"
 		>
 			{files.map(({ id, file, state, url }) => (
@@ -221,9 +246,9 @@ function Attachments({ files, onRemove }: { files: ChatFile[]; onRemove?: (id: n
 						<AttachmentTitle title={file.name}>{file.name}</AttachmentTitle>
 						<AttachmentDescription>
 							{state === "uploading" ? (
-								<span role="status">Preparing attachment…</span>
+								<span role="status">{t("Preparing attachment…", "正在准备附件…")}</span>
 							) : state === "error" ? (
-								<span role="alert">File exceeds 10 MB</span>
+								<span role="alert">{t("File exceeds 10 MB", "文件超过 10 MB")}</span>
 							) : (
 								sizeLabel(file.size)
 							)}
@@ -232,8 +257,8 @@ function Attachments({ files, onRemove }: { files: ChatFile[]; onRemove?: (id: n
 					{onRemove ? (
 						<AttachmentActions className="relative! inset-auto!">
 							<AttachmentAction
-								aria-label={`Remove ${file.name}`}
-								title="Remove attachment"
+								aria-label={t(`Remove ${file.name}`, `移除 ${file.name}`)}
+								title={t("Remove attachment", "移除附件")}
 								onClick={() => onRemove(id)}
 							>
 								<Icon name="close" />
@@ -245,9 +270,9 @@ function Attachments({ files, onRemove }: { files: ChatFile[]; onRemove?: (id: n
 								className="shrink-0 rounded-md p-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
 								href={url}
 								download={file.name}
-								aria-label={`Download ${file.name}`}
+								aria-label={t(`Download ${file.name}`, `下载 ${file.name}`)}
 							>
-								Download
+								{t("Download", "下载")}
 							</a>
 						)
 					)}
@@ -257,7 +282,7 @@ function Attachments({ files, onRemove }: { files: ChatFile[]; onRemove?: (id: n
 	);
 }
 
-function Reply({ turn }: { turn: Turn }) {
+function Reply({ turn, checklist, t }: { turn: Turn; checklist: string[]; t: Translate }) {
 	const [copied, setCopied] = useState("");
 	const items = checklist.slice(0, turn.items);
 	const stopped = turn.phase === "stopped";
@@ -266,17 +291,17 @@ function Reply({ turn }: { turn: Turn }) {
 			await navigator.clipboard.writeText(
 				[...turn.reply, ...items.map((item, index) => `${index + 1}. ${item}`)].join("\n\n")
 			);
-			setCopied("Copied");
+			setCopied(t("Copied", "已复制"));
 		} catch {
-			setCopied("Could not copy");
+			setCopied(t("Could not copy", "无法复制"));
 		}
 	}
 	return (
-		<Message role="group" aria-label="Agent reply">
+		<Message role="group" aria-label={t("Agent reply", "Agent 回复")}>
 			<MessageContent className="gap-2">
 				{turn.phase === "thinking" && (
 					<Marker className="text-[13px] text-muted-foreground motion-safe:animate-pulse">
-						Thinking…
+						{t("Thinking…", "思考中…")}
 					</Marker>
 				)}
 				{turn.tool && turn.phase !== "thinking" && (!stopped || turn.seconds) && (
@@ -284,8 +309,11 @@ function Reply({ turn }: { turn: Turn }) {
 						<TraceCollapsible>
 							<TraceCollapsibleTrigger className="rounded-sm py-0.5 text-[13px]">
 								{turn.seconds
-									? `Worked for ${turn.seconds} ${turn.seconds === 1 ? "second" : "seconds"}`
-									: "Working…"}
+									? t(
+											`Worked for ${turn.seconds} ${turn.seconds === 1 ? "second" : "seconds"}`,
+											`用时 ${turn.seconds} 秒`
+										)
+									: t("Working…", "处理中…")}
 							</TraceCollapsibleTrigger>
 							<TraceCollapsibleContent className="space-y-2 ps-2 pt-1 motion-reduce:animate-none">
 								<TraceLine status={turn.seconds ? undefined : "running"}>
@@ -295,24 +323,26 @@ function Reply({ turn }: { turn: Turn }) {
 									<TraceTitle>
 										{turn.tool === "file"
 											? turn.seconds
-												? "Checked attachments"
-												: "Checking attachments…"
+												? t("Checked attachments", "已检查附件")
+												: t("Checking attachments…", "正在检查附件…")
 											: turn.seconds
-												? "Searched sample issues"
-												: "Searching sample issues…"}
+												? t("Searched sample issues", "已搜索示例问题")
+												: t("Searching sample issues…", "正在搜索示例问题…")}
 									</TraceTitle>
 									{turn.seconds && turn.tool === "search" && (
-										<TraceDescription>Review checklist</TraceDescription>
+										<TraceDescription>{t("Review checklist", "评审清单")}</TraceDescription>
 									)}
 								</TraceLine>
 								{turn.seconds && turn.tool === "file" && (
 									<CodeBlock>
 										<CodeBlockHeader>
-											<CodeBlockTitle>Local attachment metadata</CodeBlockTitle>
+											<CodeBlockTitle>
+												{t("Local attachment metadata", "本地附件信息")}
+											</CodeBlockTitle>
 										</CodeBlockHeader>
 										<CodeBlockContent
 											className="focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
-											aria-label="Attachment metadata"
+											aria-label={t("Attachment metadata", "附件元数据")}
 											wrap
 											code={turn.files
 												.map(({ file }) => `${file.name} · ${sizeLabel(file.size)}`)
@@ -344,7 +374,7 @@ function Reply({ turn }: { turn: Turn }) {
 				)}
 				{stopped && (
 					<p role="status" className="text-xs text-muted-foreground">
-						Response stopped
+						{t("Response stopped", "已停止回复")}
 					</p>
 				)}
 				{(turn.phase === "done" || (stopped && turn.reply.length > 0)) && (
@@ -352,8 +382,8 @@ function Reply({ turn }: { turn: Turn }) {
 						<Button
 							variant="ghost"
 							size="icon-xs"
-							aria-label="Copy reply"
-							title="Copy reply"
+							aria-label={t("Copy reply", "复制回复")}
+							title={t("Copy reply", "复制回复")}
 							onClick={copy}
 						>
 							<Icon name="copy" />
@@ -368,7 +398,31 @@ function Reply({ turn }: { turn: Turn }) {
 	);
 }
 
-export default function AgentExample() {
+export default function AgentExample({ chinese = false }: { chinese?: boolean } = {}) {
+	const t = (en: string, zh: string) => (chinese ? zh : en);
+	const { examples, checklist, checklistIntro, attachmentIntro } = agentMessages(t);
+	const sample: Chat = {
+		id: "sample",
+		title: t("Interface review checklist", "界面评审清单"),
+		turns: [
+			{
+				id: "sample-turn",
+				prompt: t("Give me an interface review checklist.", "给我一份界面评审清单。"),
+				files: [],
+				phase: "done",
+				tool: "search",
+				seconds: 3,
+				reply: [checklistIntro],
+				items: checklist.length,
+			},
+		],
+	};
+	const dateFormat = new Intl.DateTimeFormat(chinese ? "zh-CN" : "en-US", {
+		dateStyle: "medium",
+		timeStyle: "short",
+	});
+	const label = (chat: Chat) => (chat.date ? t("Just now", "刚刚") : t("Sample", "示例"));
+
 	const [chats, setChats] = useState([sample]);
 	const [drafts, setDrafts] = useState<Record<string, Draft>>({});
 	const [activeId, setActiveId] = useState("new");
@@ -482,7 +536,7 @@ export default function AgentExample() {
 		function advance() {
 			if (paragraph < paragraphs.length) {
 				const text = paragraphs[paragraph];
-				offset += 18;
+				offset += chinese ? 7 : 18;
 				reply[paragraph] = text.slice(0, offset);
 				if (offset >= text.length) {
 					paragraph++;
@@ -564,19 +618,19 @@ export default function AgentExample() {
 	return (
 		<section
 			ref={section}
-			aria-label="Agent chat"
+			aria-label={t("Agent chat", "Agent 对话")}
 			style={tokens}
 			className="@container/agent flex h-[min(79svh,860px)] min-h-[480px] min-w-0 flex-col overflow-hidden rounded-[10px] border border-border bg-(--agent-panel) text-foreground [color-scheme:light] dark:[color-scheme:dark]"
 		>
 			<header className="flex h-11 shrink-0 items-center border-b border-border px-2.5">
-				<h2 className="max-w-full min-w-0" aria-label={chat?.title ?? "New chat"}>
+				<h2 className="max-w-full min-w-0" aria-label={chat?.title ?? t("New chat", "新对话")}>
 					<Popover open={historyOpen} onOpenChange={setHistoryOpen}>
 						<PopoverTrigger
-							aria-label="Switch chat"
-							title="Switch chat"
+							aria-label={t("Switch chat", "切换对话")}
+							title={t("Switch chat", "切换对话")}
 							className="flex h-7 max-w-full items-center gap-1.5 rounded-full px-2 text-[13px] font-medium hover:bg-accent focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring aria-expanded:bg-accent"
 						>
-							<span className="truncate">{chat?.title ?? "New chat"}</span>
+							<span className="truncate">{chat?.title ?? t("New chat", "新对话")}</span>
 							<span className="text-muted-foreground">
 								<Icon name="chevron" />
 							</span>
@@ -585,7 +639,7 @@ export default function AgentExample() {
 							appearance="surface"
 							align="start"
 							portalProps={{ container: section.current }}
-							aria-label="Chat history"
+							aria-label={t("Chat history", "对话历史")}
 							className="w-[264px] max-w-[calc(100vw-2rem)] gap-0 p-0"
 							onOpenAutoFocus={(event) => {
 								event.preventDefault();
@@ -600,21 +654,25 @@ export default function AgentExample() {
 							}}
 						>
 							<Command className="rounded-xl bg-transparent">
-								<CommandInput ref={search} aria-label="Search chats" placeholder="Search chats…" />
-								<CommandList aria-label="Chat results">
-									<CommandEmpty>No matching chats</CommandEmpty>
+								<CommandInput
+									ref={search}
+									aria-label={t("Search chats", "搜索对话")}
+									placeholder={t("Search chats…", "搜索对话…")}
+								/>
+								<CommandList aria-label={t("Chat results", "对话搜索结果")}>
+									<CommandEmpty>{t("No matching chats", "没有匹配的对话")}</CommandEmpty>
 									<CommandGroup>
 										<CommandItem
 											value="new"
-											keywords={["New chat"]}
+											keywords={[t("New chat", "新对话")]}
 											onSelect={() => selectChat("new", true)}
 										>
 											<Icon name="plus" />
-											New chat
+											{t("New chat", "新对话")}
 										</CommandItem>
 									</CommandGroup>
 									<CommandSeparator />
-									<CommandGroup heading="Recent chats">
+									<CommandGroup heading={t("Recent chats", "最近对话")}>
 										{chats.map((item) => (
 											<CommandItem
 												key={item.id}
@@ -653,7 +711,7 @@ export default function AgentExample() {
 					{chat && (
 						<MessageScroller.Provider key={chat.id} defaultScrollPosition="start">
 							<MessageScroller.Root className="min-h-0 flex-1">
-								<MessageScroller.Viewport aria-label="Conversation messages">
+								<MessageScroller.Viewport aria-label={t("Conversation messages", "对话消息")}>
 									<MessageScroller.Content
 										aria-busy={running}
 										className="mx-auto w-full max-w-[824px] gap-6 px-3 pt-4 pb-8 sm:px-4"
@@ -671,7 +729,11 @@ export default function AgentExample() {
 										{chat.turns.map((turn) => (
 											<Fragment key={turn.id}>
 												<MessageScroller.Item messageId={`${turn.id}-user`} scrollAnchor>
-													<Message align="end" role="group" aria-label="Your message">
+													<Message
+														align="end"
+														role="group"
+														aria-label={t("Your message", "你的消息")}
+													>
 														<MessageContent className="items-end">
 															<Bubble
 																variant="muted"
@@ -679,7 +741,7 @@ export default function AgentExample() {
 																className="max-w-[92%] sm:max-w-[77%]"
 															>
 																<BubbleContent className="space-y-2 rounded-lg border-0 bg-(--agent-bubble) px-3 py-2 text-[15px] leading-6">
-																	<Attachments files={turn.files} />
+																	<Attachments t={t} files={turn.files} />
 																	{turn.example ? (
 																		<span className="inline-flex items-center gap-1 rounded border border-border px-1">
 																			<Icon name={turn.example.id} />
@@ -698,25 +760,25 @@ export default function AgentExample() {
 													</Message>
 												</MessageScroller.Item>
 												<MessageScroller.Item messageId={`${turn.id}-reply`}>
-													<Reply turn={turn} />
+													<Reply t={t} checklist={checklist} turn={turn} />
 												</MessageScroller.Item>
 											</Fragment>
 										))}
 									</MessageScroller.Content>
 								</MessageScroller.Viewport>
 								<MessageScroller.Button
-									aria-label="Scroll to latest"
+									aria-label={t("Scroll to latest", "跳到最新消息")}
 									size="xs"
 									className="h-7 w-auto gap-1 rounded-full border bg-(--agent-bubble) px-2.5 text-xs shadow-sm data-[direction=end]:bottom-2"
 								>
 									<Icon name="down" />
-									Latest
+									{t("Latest", "最新")}
 								</MessageScroller.Button>
 							</MessageScroller.Root>
 						</MessageScroller.Provider>
 					)}
 					<form
-						aria-label="Chat composer"
+						aria-label={t("Chat composer", "对话输入")}
 						className={chat ? "mx-auto w-full max-w-[848px] shrink-0 px-3 pb-3 sm:px-4" : "w-full"}
 						onSubmit={(event) => {
 							event.preventDefault();
@@ -737,19 +799,19 @@ export default function AgentExample() {
 						}}
 					>
 						<span className="sr-only" role="status">
-							{running ? "Agent is responding" : ""}
+							{running ? t("Agent is responding", "Agent 正在回复") : ""}
 						</span>
 						<InputGroup
 							appearance="composer"
 							className={`flex h-auto flex-col items-stretch gap-2 rounded-xl border border-border px-3 pt-4 pb-2.5 shadow-none sm:px-4 ${chat ? "bg-(--agent-reply)" : "bg-(--agent-composer)"}`}
 						>
 							<div className="flex max-h-[min(35svh,17rem)] min-w-0 flex-col gap-2 overflow-y-auto">
-								<Attachments files={draft.files} onRemove={removeFile} />
+								<Attachments t={t} files={draft.files} onRemove={removeFile} />
 								<InputGroupTextarea
 									ref={compose}
 									value={draft.text}
-									aria-label="Message Agent"
-									placeholder={chat ? "Reply…" : "Ask Agent…"}
+									aria-label={t("Message Agent", "发送消息给 Agent")}
+									placeholder={chat ? t("Reply…", "回复…") : t("Ask Agent…", "问问 Agent…")}
 									rows={1}
 									className={`field-sizing-content max-h-36 w-full flex-none rounded-none border-0 bg-transparent p-0 text-[15px] leading-6 shadow-none outline-none placeholder:text-(--agent-placeholder) focus-visible:ring-0 md:text-[15px] ${chat ? "min-h-[68px]" : "min-h-11"}`}
 									onChange={(event) => {
@@ -791,8 +853,8 @@ export default function AgentExample() {
 										<Button
 											variant="ghost"
 											size="icon-xs"
-											aria-label="Add files"
-											title="Add files"
+											aria-label={t("Add files", "添加附件")}
+											title={t("Add files", "添加附件")}
 											className={`${smallButton} text-muted-foreground`}
 										>
 											<Icon name="plus" />
@@ -806,11 +868,11 @@ export default function AgentExample() {
 									>
 										<DropdownMenuItem
 											aria-keyshortcuts="Meta+Shift+U Control+Shift+U"
-											aria-label="File"
+											aria-label={t("File", "文件")}
 											onSelect={() => picker.current?.click()}
 										>
 											<Icon name="file" />
-											File
+											{t("File", "文件")}
 											<DropdownMenuShortcut aria-hidden="true" className="tracking-normal">
 												Ctrl/⌘ Shift U
 											</DropdownMenuShortcut>
@@ -822,8 +884,8 @@ export default function AgentExample() {
 										type="button"
 										size="icon-xs"
 										className={`${smallButton} bg-(--agent-send) text-white hover:bg-(--agent-send)/85`}
-										aria-label="Stop responding"
-										title="Stop responding"
+										aria-label={t("Stop responding", "停止回复")}
+										title={t("Stop responding", "停止回复")}
 										onClick={stop}
 									>
 										<span aria-hidden="true" className="size-2 rounded-[2px] bg-current" />
@@ -834,8 +896,8 @@ export default function AgentExample() {
 										size="icon-xs"
 										disabled={!ready}
 										className={`${smallButton} bg-(--agent-send) text-white hover:bg-(--agent-send)/85 ${chat ? "disabled:bg-accent disabled:text-muted-foreground disabled:opacity-100" : "disabled:opacity-80"}`}
-										aria-label="Send message"
-										title="Send message"
+										aria-label={t("Send message", "发送消息")}
+										title={t("Send message", "发送消息")}
 									>
 										<Icon name="up" />
 									</Button>
@@ -848,11 +910,13 @@ export default function AgentExample() {
 							{showExamples && (
 								<>
 									<div className="mt-2 flex items-center justify-between px-2">
-										<p className="text-xs text-muted-foreground">Get started with some examples</p>
+										<p className="text-xs text-muted-foreground">
+											{t("Get started with some examples", "从这些示例开始")}
+										</p>
 										<Button
 											variant="ghost"
 											size="icon-xs"
-											aria-label="Dismiss examples"
+											aria-label={t("Dismiss examples", "隐藏示例")}
 											onClick={() => {
 												setShowExamples(false);
 												focus();
@@ -890,7 +954,7 @@ export default function AgentExample() {
 									</div>
 								</>
 							)}
-							<nav aria-label="Recent chats" className="flex flex-col">
+							<nav aria-label={t("Recent chats", "最近对话")} className="flex flex-col">
 								{chats.slice(0, 4).map((item) => (
 									<Button
 										key={item.id}

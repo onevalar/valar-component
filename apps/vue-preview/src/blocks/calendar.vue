@@ -119,7 +119,25 @@ const rangeSamples: Record<string, DateRange | undefined> = {
 	"calendar-27": { start: date(5), end: date(20) },
 	"calendar-30": { start: date(4), end: date(10) },
 };
-const appointmentLanguage = ref<"es" | "en">("es");
+const appointmentLanguage = ref<"es" | "en" | "zh-CN">(props.chinese ? "zh-CN" : "en");
+const appointmentCopy = {
+	en: [
+		"English",
+		"Book an appointment",
+		"Select the dates for your appointment",
+		"Select language",
+		"Appointment dates",
+	],
+	"zh-CN": ["简体中文", "预约", "选择预约日期", "选择语言", "预约日期"],
+	es: [
+		"Español",
+		"Reserva una cita",
+		"Selecciona las fechas para tu cita",
+		"Elegir idioma",
+		"Fechas de la cita",
+	],
+} as const;
+const appointment = computed(() => appointmentCopy[appointmentLanguage.value]);
 const caption = ref<(typeof captionOptions)[number]>("dropdown");
 const selected = shallowRef<DateValue>();
 const placeholder = shallowRef<DateValue>(date(12));
@@ -155,7 +173,7 @@ watch(
 		endDate.value = undefined;
 		caption.value = "dropdown";
 		time.value = "10:00";
-		appointmentLanguage.value = "es";
+		appointmentLanguage.value = props.chinese ? "zh-CN" : "en";
 	},
 	{ immediate: true }
 );
@@ -165,7 +183,20 @@ const from = computed(() => t("From", "开始时间"));
 const to = computed(() => t("To", "结束时间"));
 const birthday = computed(() => t("Date of birth", "出生日期"));
 const stay = computed(() => t("Select your stay", "选择入住日期"));
-const common = computed(() => ({ locale: language.value, weekStartsOn: 1 as const }));
+const monthNavigation = {
+	en: { previous: "Previous month", next: "Next month" },
+	"zh-CN": { previous: "上个月", next: "下个月" },
+	es: { previous: "Mes anterior", next: "Mes siguiente" },
+};
+const rootProps = computed(() => ({
+	locale: language.value,
+	calendarLabel: t("Calendar", "日历"),
+	weekStartsOn: 1 as const,
+}));
+const common = computed(() => ({
+	...rootProps.value,
+	navigationLabels: monthNavigation[props.chinese ? "zh-CN" : "en"],
+}));
 const note = computed(
 	() =>
 		(
@@ -483,24 +514,23 @@ const tooltip = componentToString(chartConfig.value, ChartTooltipContent, {
 				/></CardContent>
 			</Card>
 
-			<Card v-else-if="block === 'calendar-12'" class="w-fit max-w-full">
+			<Card
+				v-else-if="block === 'calendar-12'"
+				class="w-fit max-w-full"
+				:lang="appointmentLanguage"
+			>
 				<CardHeader
-					><CardTitle>{{
-						appointmentLanguage === "es" ? "Reserva una cita" : "Book an appointment"
-					}}</CardTitle
-					><CardDescription>{{
-						appointmentLanguage === "es"
-							? "Selecciona las fechas para tu cita"
-							: "Select the dates for your appointment"
-					}}</CardDescription
+					><CardTitle>{{ appointment[1] }}</CardTitle
+					><CardDescription>{{ appointment[2] }}</CardDescription
 					><CardAction
 						><Select v-model="appointmentLanguage"
-							><SelectTrigger class="w-[100px]" :aria-label="t('Select language', '选择语言')">{{
-								appointmentLanguage === "es" ? "Español" : "English"
+							><SelectTrigger class="w-[100px]" :aria-label="appointment[3]">{{
+								appointment[0]
 							}}</SelectTrigger
 							><SelectContent align="end"
-								><SelectItem value="en">English</SelectItem
-								><SelectItem value="es">Español</SelectItem></SelectContent
+								><SelectItem v-for="(copy, lang) in appointmentCopy" :key="lang" :value="lang">{{
+									copy[0]
+								}}</SelectItem></SelectContent
 							></Select
 						></CardAction
 					></CardHeader
@@ -509,7 +539,10 @@ const tooltip = componentToString(chartConfig.value, ChartTooltipContent, {
 					><RangeCalendar
 						v-model="range"
 						v-bind="common"
+						:key="appointmentLanguage"
+						:calendar-label="appointment[4]"
 						:locale="appointmentLanguage"
+						:navigation-labels="monthNavigation[appointmentLanguage]"
 						:number-of-months="2"
 						:default-placeholder="date(9, 9)"
 						:class="[plain, '[&_nav_button]:border-[0.5px] [&_nav_button]:border-border']"
@@ -544,7 +577,7 @@ const tooltip = componentToString(chartConfig.value, ChartTooltipContent, {
 				v-slot="{ grid, weekDays }"
 				v-model="selected"
 				v-model:placeholder="placeholder"
-				v-bind="common"
+				v-bind="rootProps"
 				weekday-format="short"
 				data-slot="calendar"
 				:class="['relative bg-background p-2', framed, calendarTokens]"
@@ -552,7 +585,9 @@ const tooltip = componentToString(chartConfig.value, ChartTooltipContent, {
 				<CalendarHeader
 					><CalendarHeading />
 					<nav class="pointer-events-none absolute inset-x-0 top-0 flex justify-between">
-						<CalendarPrevButton /><CalendarNextButton /></nav
+						<CalendarPrevButton :aria-label="t('Previous month', '上个月')" /><CalendarNextButton
+							:aria-label="t('Next month', '下个月')"
+						/></nav
 				></CalendarHeader>
 				<CalendarGrid v-for="month in grid" :key="month.value.toString()" class="mt-4">
 					<CalendarGridHead
@@ -693,13 +728,15 @@ const tooltip = componentToString(chartConfig.value, ChartTooltipContent, {
 				v-slot="{ grid, weekDays, date: visible }"
 				v-model="range"
 				v-model:placeholder="placeholder"
-				v-bind="common"
+				v-bind="rootProps"
 				weekday-format="short"
 				data-slot="range-calendar"
 				:class="['relative bg-background p-3', framed, calendarTokens, priceCells]"
 			>
 				<nav class="pointer-events-none absolute inset-x-3 top-3 flex justify-between">
-					<RangeCalendarPrevButton /><RangeCalendarNextButton />
+					<RangeCalendarPrevButton
+						:aria-label="t('Previous month', '上个月')"
+					/><RangeCalendarNextButton :aria-label="t('Next month', '下个月')" />
 				</nav>
 				<div class="@container/range w-[calc(var(--cell-size)*7)] max-w-full">
 					<RangeCalendarHeader class="@max-[286px]/range:mt-[calc(var(--cell-size)+0.5rem)]"

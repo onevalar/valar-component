@@ -958,6 +958,7 @@ function SidebarLayout({ block, chinese = false }: Props) {
 				<div className="flex justify-center px-2 py-2">
 					<Calendar
 						mode="single"
+						locale={chinese ? undefined : { code: "en-US" }}
 						selected={selectedDate}
 						onSelect={setSelectedDate}
 						className="!w-auto bg-transparent p-0"
@@ -1361,7 +1362,7 @@ function SidebarLayout({ block, chinese = false }: Props) {
 	return (
 		<section
 			lang={t("en", "zh-CN")}
-			aria-label={block}
+			aria-label={t("Sidebar preview", "侧边栏预览")}
 			style={{ "--sidebar-width-default": sidebarWidth } as CSSProperties}
 		>
 			<SidebarProvider
@@ -1394,7 +1395,9 @@ function SidebarLayout({ block, chinese = false }: Props) {
 						</Sidebar>
 					)}
 				</div>
-				{is("group-action") && <Toaster id={id} appearance="workspace" />}
+				{is("group-action") && (
+					<Toaster id={id} appearance="workspace" containerAriaLabel={t("Notifications", "通知")} />
+				)}
 			</SidebarProvider>
 		</section>
 	);

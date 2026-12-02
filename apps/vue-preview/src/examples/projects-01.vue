@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Standalone English preview of the Valar Projects scene; use with the Valar theme.
+// Standalone preview of the Valar Projects scene; use with the Valar theme.
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -51,13 +51,16 @@ import {
 	type PropType,
 } from "vue";
 
-const props = defineProps<{ empty?: boolean; singleTeam?: boolean }>();
+const props = defineProps<{ chinese?: boolean; empty?: boolean; singleTeam?: boolean }>();
+const chinese = !!props.chinese;
+const t = (en: string, zh: string) => (chinese ? zh : en);
+const locale = chinese ? "zh-CN" : "en-US";
 const statuses = {
-	backlog: "Backlog",
-	planned: "Planned",
-	active: "In Progress",
-	completed: "Completed",
-	canceled: "Canceled",
+	backlog: t("Backlog", "待规划"),
+	planned: t("Planned", "已计划"),
+	active: t("In Progress", "进行中"),
+	completed: t("Completed", "已完成"),
+	canceled: t("Canceled", "已取消"),
 } as const;
 const colors = {
 	backlog: "border-dashed border-warning",
@@ -67,36 +70,40 @@ const colors = {
 	canceled: "border-muted-foreground bg-muted-foreground/40",
 };
 const priorities = {
-	urgent: "Urgent",
-	high: "High",
-	medium: "Medium",
-	low: "Low",
-	none: "No priority",
+	urgent: t("Urgent", "紧急"),
+	high: t("High", "高"),
+	medium: t("Medium", "中"),
+	low: t("Low", "低"),
+	none: t("No priority", "无优先级"),
 };
-const teams = { design: "Design", engineering: "Engineering" };
+const teams = { design: t("Design", "设计"), engineering: t("Engineering", "工程") };
 const people = [
 	{ id: "mira", team: "design", name: "Mira Chen", initials: "MC" },
 	{ id: "alex", team: "engineering", name: "Alex Rivera", initials: "AR" },
 ];
-const modes = { list: "List", board: "Board", timeline: "Timeline" };
+const modes = {
+	list: t("List", "列表"),
+	board: t("Board", "看板"),
+	timeline: t("Timeline", "时间线"),
+};
 const labels = {
-	name: "Name",
-	health: "Health",
-	priority: "Priority",
-	lead: "Lead",
-	target: "Target date",
-	issues: "Issues",
-	status: "Status",
-	team: "Lead team",
+	name: t("Name", "名称"),
+	health: t("Health", "健康度"),
+	priority: t("Priority", "优先级"),
+	lead: t("Lead", "负责人"),
+	target: t("Target date", "目标日期"),
+	issues: t("Issues", "问题"),
+	status: t("Status", "状态"),
+	team: t("Lead team", "所属团队"),
 };
 const fields = ["status", "priority", "lead", "team"] as const;
 const columns = ["name", "health", "priority", "lead", "target", "issues", "status"] as const;
 const orders = ["name", "priority", "target", "status"] as const;
 const scales = {
-	week: { label: "Week", pixels: 42, months: 2 },
-	month: { label: "Month", pixels: 11, months: 6 },
-	quarter: { label: "Quarter", pixels: 3.4, months: 18 },
-	year: { label: "Year", pixels: 1.45, months: 36 },
+	week: { label: t("Week", "周"), pixels: 42, months: 2 },
+	month: { label: t("Month", "月"), pixels: 11, months: 6 },
+	quarter: { label: t("Quarter", "季度"), pixels: 3.4, months: 18 },
+	year: { label: t("Year", "年"), pixels: 1.45, months: 36 },
 } as const;
 const scaleKeys = { w: "week", m: "month", q: "quarter", y: "year" } as const;
 type Status = keyof typeof statuses;
@@ -156,11 +163,11 @@ const defaults: Options = {
 	dependencies: true,
 };
 const switches = {
-	emptyColumns: "Show empty columns",
-	projectList: "Show project list",
-	weekNumbers: "Show week numbers",
-	milestones: "Show milestones",
-	dependencies: "Show dependencies",
+	emptyColumns: t("Show empty columns", "显示空列"),
+	projectList: t("Show project list", "显示项目列表"),
+	weekNumbers: t("Show week numbers", "显示周数"),
+	milestones: t("Show milestones", "显示里程碑"),
+	dependencies: t("Show dependencies", "显示依赖线"),
 } as const;
 const modeSwitches = {
 	list: [],
@@ -173,7 +180,8 @@ const AXIS = 44;
 const controlClass = "min-h-7 rounded-full text-xs";
 const focusClass =
 	"focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
-const monthLabel = new Intl.DateTimeFormat("en", { month: "short", timeZone: "UTC" });
+const formatDate = (value: Timeframe) => dateLabel(value, locale);
+const monthLabel = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
 const entries = (record: Record<string, string>): Choice[] =>
 	Object.entries(record).map(([id, label]) => ({ id, label }));
 const day = (iso: string) => Date.parse(`${iso}T00:00:00Z`) / DAY;
@@ -205,23 +213,33 @@ function samples(today: number): Project[] {
 		{
 			...emptyDraft(),
 			id: "sample-1",
-			name: "Component documentation",
-			summary: "Align examples and usage notes.",
+			name: t("Component documentation", "组件文档整理"),
+			summary: t("Align examples and usage notes.", "统一组件示例与使用说明。"),
 			issues: 0,
 			progress: 0,
 		},
 		{
 			...emptyDraft("backlog", "engineering"),
 			id: "sample-2",
-			name: "Preview performance",
-			summary: "Reduce load time for component previews.",
+			name: t("Preview performance", "预览性能优化"),
+			summary: t("Reduce load time for component previews.", "缩短组件预览加载时间。"),
 			issues: 0,
 			progress: 0,
 			start: { date: iso(today - 9), grain: "day" },
 			target: { date: iso(today + 26), grain: "day" },
 			milestones: [
-				{ id: "audit", name: "Baseline measurement", date: iso(today - 4), progress: 100 },
-				{ id: "review", name: "Preview review", date: iso(today + 10), progress: 40 },
+				{
+					id: "audit",
+					name: t("Baseline measurement", "基线测量"),
+					date: iso(today - 4),
+					progress: 100,
+				},
+				{
+					id: "review",
+					name: t("Preview review", "预览验收"),
+					date: iso(today + 10),
+					progress: 40,
+				},
 			],
 		},
 	];
@@ -331,8 +349,8 @@ const ProjectIcon = defineComponent({
 const choiceProps = {
 	choices: { type: Array as PropType<Choice[]>, required: true },
 	selected: Array as PropType<string[]>,
-	search: { type: String, default: "Search values" },
-	empty: { type: String, default: "No matching options" },
+	search: { type: String, default: t("Search values", "搜索选项") },
+	empty: { type: String, default: t("No matching options", "没有匹配的选项") },
 } as const;
 const Choices = defineComponent({
 	props: choiceProps,
@@ -461,7 +479,7 @@ const choices = computed(() => ({
 	priority: priorityChoices,
 	team: teamChoices.value,
 	lead: [
-		{ id: "", label: "No lead" },
+		{ id: "", label: t("No lead", "无负责人") },
 		...people
 			.filter((p) => teamChoices.value.some((team) => team.id === p.team))
 			.map((p) => ({ id: p.id, label: p.name })),
@@ -533,11 +551,13 @@ function saveView() {
 	const name = viewName.value.trim();
 	if (
 		!name ||
-		["All projects", ...saved.value.map((v) => v.name)].some(
+		[t("All projects", "所有项目"), ...saved.value.map((v) => v.name)].some(
 			(v) => v.toLowerCase() === name.toLowerCase()
 		)
 	) {
-		saveError.value = name ? "A view already uses this name." : "Enter a view name.";
+		saveError.value = name
+			? t("A view already uses this name.", "已有同名视图。")
+			: t("Enter a view name.", "请输入视图名称。");
 		return;
 	}
 	const viewId = globalThis.crypto?.randomUUID?.() ?? `view-${Date.now()}`;
@@ -709,7 +729,10 @@ function closeDetail() {
 async function move(project: Project, target: Status, control: "open" | "move") {
 	if (project.status === target) return;
 	updateProject(project.id, { status: target });
-	announcement.value = `${project.name} moved to ${statuses[target]}`;
+	announcement.value = t(
+		`${project.name} moved to ${statuses[target]}`,
+		`${project.name} 已移至${statuses[target]}`
+	);
 	await nextTick();
 	requestAnimationFrame(() => {
 		const card = board.value?.querySelector<HTMLElement>(
@@ -972,16 +995,18 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 
 <template>
 	<section
-		aria-label="Projects"
+		:aria-label="t('Projects', '项目')"
 		class="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-muted/20 text-sm text-foreground"
 	>
 		<PageLayout width="full" class="min-w-0 gap-0 p-0">
 			<PageLayoutHeader
 				class="flex min-h-11 flex-row items-center justify-between gap-2 border-b border-border px-4 py-1.5"
 			>
-				<PageLayoutTitle tag="h2" class="text-[13px] font-medium">Projects</PageLayoutTitle>
+				<PageLayoutTitle tag="h2" class="text-[13px] font-medium">{{
+					t("Projects", "项目")
+				}}</PageLayoutTitle>
 				<Button :id="`${id}-create`" size="sm" variant="ghost" @click="openDraft($event)"
-					><span aria-hidden="true">+</span> New project</Button
+					><span aria-hidden="true">+</span> {{ t("New project", "新建项目") }}</Button
 				>
 			</PageLayoutHeader>
 			<PageLayoutToolbar
@@ -989,13 +1014,13 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 				@keydown="toolbarKeys"
 			>
 				<NativeSelect
-					aria-label="Saved project views"
+					:aria-label="t('Saved project views', '保存的项目视图')"
 					size="sm"
 					:model-value="selectedView"
 					class="max-w-36 truncate rounded-full"
 					@update:model-value="applyView"
 				>
-					<NativeSelectOption value="all">All projects</NativeSelectOption>
+					<NativeSelectOption value="all">{{ t("All projects", "所有项目") }}</NativeSelectOption>
 					<NativeSelectOption v-for="view in saved" :key="view.id" :value="view.id">{{
 						view.name
 					}}</NativeSelectOption>
@@ -1007,16 +1032,16 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 								:id="`${id}-filter`"
 								size="sm"
 								variant="ghost"
-								aria-label="Add filter"
+								:aria-label="t('Add filter', '添加筛选')"
 								aria-keyshortcuts="F"
-								>Filter</Button
+								>{{ t("Filter", "筛选") }}</Button
 							></PopoverTrigger
 						>
 						<PopoverContent
 							:id="`${id}-filter-panel`"
 							appearance="surface"
 							align="end"
-							aria-label="Project filters"
+							:aria-label="t('Project filters', '项目筛选')"
 							class="w-60 gap-0 p-1.5"
 							@open-auto-focus="focusSearch"
 						>
@@ -1025,7 +1050,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 							>
 							<Choices
 								:key="filterField ?? 'fields'"
-								search="Search filters"
+								:search="t('Search filters', '搜索筛选项')"
 								:choices="
 									filterField
 										? choices[filterField]
@@ -1046,11 +1071,15 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 								size="sm"
 								variant="ghost"
 								aria-keyshortcuts="Shift+V"
-								aria-label="Display options"
-								>Display</Button
+								:aria-label="t('Display options', '显示选项')"
+								>{{ t("Display", "显示") }}</Button
 							></PopoverTrigger
 						>
-						<PopoverContent appearance="options" align="end" aria-label="Display options">
+						<PopoverContent
+							appearance="options"
+							align="end"
+							:aria-label="t('Display options', '显示选项')"
+						>
 							<Tabs
 								:model-value="options.view"
 								activation-mode="manual"
@@ -1058,7 +1087,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 								@update:model-value="chooseMode"
 							>
 								<div class="border-b border-border px-4 py-2">
-									<TabsList aria-label="Project view" variant="capsule"
+									<TabsList :aria-label="t('Project view', '项目视图')" variant="capsule"
 										><TabsTrigger v-for="(label, mode) in modes" :key="mode" :value="mode">{{
 											label
 										}}</TabsTrigger></TabsList
@@ -1071,10 +1100,11 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 									class="grid gap-2 px-4 pt-2"
 								>
 									<p v-if="mode === 'list'" class="text-muted-foreground">
-										Show projects in a sortable table.
+										{{ t("Show projects in a sortable table.", "用可排序的表格显示项目。") }}
 									</p>
 									<p v-if="mode === 'board'" class="flex justify-between">
-										Columns <span class="text-muted-foreground">Status</span>
+										{{ t("Columns", "列分组") }}
+										<span class="text-muted-foreground">{{ t("Status", "状态") }}</span>
 									</p>
 									<div
 										v-for="key in keys"
@@ -1094,21 +1124,21 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 							</Tabs>
 							<div class="grid gap-2 px-4 py-2">
 								<label class="flex items-center justify-between gap-2"
-									>Sort by
+									>{{ t("Sort by", "排序依据") }}
 									<NativeSelect
 										size="sm"
 										:model-value="options.order ?? ''"
 										@update:model-value="patchOptions({ order: $event || undefined })"
-										><NativeSelectOption value="">Default</NativeSelectOption
+										><NativeSelectOption value="">{{ t("Default", "默认") }}</NativeSelectOption
 										><NativeSelectOption v-for="key in orders" :key="key" :value="key">{{
 											labels[key]
 										}}</NativeSelectOption></NativeSelect
 									></label
 								>
 								<div v-if="options.order" class="flex justify-between gap-2">
-									<span>Descending</span
+									<span>{{ t("Descending", "降序") }}</span
 									><Switch
-										aria-label="Descending"
+										:aria-label="t('Descending', '降序')"
 										size="sm"
 										:model-value="options.descending"
 										@update:model-value="patchOptions({ descending: $event })"
@@ -1116,9 +1146,15 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 								</div>
 							</div>
 							<div class="flex flex-wrap gap-2 border-t border-border px-4 py-2">
-								<Button size="sm" variant="outline" @click="openSave">Save current view</Button
-								><Button v-if="selectedView !== 'all'" size="sm" variant="ghost" @click="deleteView"
-									>Delete saved view</Button
+								<Button size="sm" variant="outline" @click="openSave">{{
+									t("Save current view", "保存当前视图")
+								}}</Button
+								><Button
+									v-if="selectedView !== 'all'"
+									size="sm"
+									variant="ghost"
+									@click="deleteView"
+									>{{ t("Delete saved view", "删除保存的视图") }}</Button
 								>
 							</div>
 						</PopoverContent>
@@ -1127,17 +1163,17 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 			</PageLayoutToolbar>
 			<div
 				v-if="activeFields.length"
-				aria-label="Active filters"
+				:aria-label="t('Active filters', '生效的筛选')"
 				class="mx-2 mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-border bg-accent/50 p-2"
 			>
 				<div v-for="field in activeFields" :key="field" class="flex max-w-full items-center gap-1">
 					<Picker
-						:label="`Edit ${labels[field]}`"
+						:label="t(`Edit ${labels[field]}`, `编辑${labels[field]}`)"
 						:choices="choices[field]"
 						:selected="options.filters[field]"
 						@choose="toggleFilter(field, $event)"
 						><span class="max-w-52 truncate"
-							>{{ labels[field] }} is
+							>{{ labels[field] }} {{ t("is", "是") }}
 							{{
 								options.filters[field]?.map((value) => projectLabel(field, value)).join(", ")
 							}}</span
@@ -1145,19 +1181,19 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 					><Button
 						size="icon-xs"
 						variant="ghost"
-						:aria-label="`Remove ${labels[field]}`"
+						:aria-label="t(`Remove ${labels[field]}`, `移除${labels[field]}`)"
 						@click="clearFilters(field)"
 						>×</Button
 					>
 				</div>
-				<Button size="xs" variant="ghost" class="ms-auto" @click="clearFilters()"
-					>Clear filters</Button
-				>
+				<Button size="xs" variant="ghost" class="ms-auto" @click="clearFilters()">{{
+					t("Clear filters", "清除筛选")
+				}}</Button>
 			</div>
 			<div v-if="options.view === 'list' && visible.length" class="min-h-[400px] min-w-0">
 				<Table
-					aria-label="Projects list"
-					scroll-label="Scroll projects list"
+					:aria-label="t('Projects list', '项目列表')"
+					:scroll-label="t('Scroll projects list', '滚动项目列表')"
 					class="min-w-[710px] table-fixed text-[13px]"
 				>
 					<TableHeader
@@ -1214,7 +1250,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 							<TableCell
 								><span
 									role="img"
-									aria-label="No updates"
+									:aria-label="t('No updates', '暂无更新')"
 									class="inline-block size-3.5 rounded-full border border-dashed border-muted-foreground/60"
 							/></TableCell>
 							<TableCell>{{
@@ -1228,7 +1264,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 									}}</span></span
 								></TableCell
 							>
-							<TableCell>{{ project.target && dateLabel(project.target) }}</TableCell
+							<TableCell>{{ project.target && formatDate(project.target) }}</TableCell
 							><TableCell>{{ project.issues }}</TableCell>
 							<TableCell
 								><span class="inline-flex items-center gap-1.5"
@@ -1245,7 +1281,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 				v-if="options.view === 'board' && visible.length"
 				ref="board"
 				role="region"
-				aria-label="Projects board"
+				:aria-label="t('Projects board', '项目看板')"
 				tabindex="0"
 				:class="['flex min-h-[400px] min-w-0 gap-2 overflow-x-auto px-2 pb-3', focusClass]"
 				@pointermove="dragMove"
@@ -1269,7 +1305,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 							size="icon-xs"
 							variant="ghost"
 							class="ms-auto"
-							:aria-label="`New project in ${label}`"
+							:aria-label="t(`New project in ${label}`, `在${label}中新建项目`)"
 							@click="openDraft($event, status)"
 							>+</Button
 						>
@@ -1304,17 +1340,17 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 									></span
 								>
 								<span v-if="project.target" class="mt-2 block text-xs text-muted-foreground">{{
-									dateLabel(project.target)
+									formatDate(project.target)
 								}}</span
 								><span class="mt-2 block text-xs text-muted-foreground"
-									>{{ project.issues }} issues</span
+									>{{ project.issues }} {{ t("issues", "个问题") }}</span
 								>
 							</button>
 							<DropdownMenu
 								><DropdownMenuTrigger as-child
 									><Button
 										data-project-card-move
-										:aria-label="`Move project: ${project.name}`"
+										:aria-label="t(`Move project: ${project.name}`, `移动项目：${project.name}`)"
 										size="icon-xs"
 										variant="ghost"
 										class="absolute end-2 top-2"
@@ -1337,7 +1373,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 			</div>
 			<section
 				v-if="options.view === 'timeline' || !visible.length"
-				:aria-label="options.view === 'timeline' ? 'Projects timeline' : undefined"
+				:aria-label="options.view === 'timeline' ? t('Projects timeline', '项目时间线') : undefined"
 				:data-scale="options.view === 'timeline' ? options.scale : undefined"
 				class="min-w-0 border-t border-border"
 				@keydown="options.view === 'timeline' && timelineKeys($event)"
@@ -1349,21 +1385,21 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 					<Button
 						size="icon-xs"
 						variant="outline"
-						aria-label="Previous period"
+						:aria-label="t('Previous period', '上一时间段')"
 						@click="centerOn(stepDate(centeredDate(), options.scale, -1))"
 						>‹</Button
 					><Button
 						size="icon-xs"
 						variant="outline"
-						aria-label="Next period"
+						:aria-label="t('Next period', '下一时间段')"
 						@click="centerOn(stepDate(centeredDate(), options.scale, 1))"
 						>›</Button
-					><Button size="xs" variant="outline" aria-keyshortcuts="T" @click="centerOn(today)"
-						>Today</Button
-					>
+					><Button size="xs" variant="outline" aria-keyshortcuts="T" @click="centerOn(today)">{{
+						t("Today", "今天")
+					}}</Button>
 					<NativeSelect
 						size="sm"
-						aria-label="Timeline zoom"
+						:aria-label="t('Timeline zoom', '时间线缩放')"
 						:model-value="options.scale"
 						@update:model-value="zoom"
 						><NativeSelectOption v-for="(item, key) in scales" :key="key" :value="key">{{
@@ -1375,7 +1411,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 					v-if="options.view === 'timeline'"
 					ref="scrollport"
 					role="region"
-					aria-label="Scroll project dates"
+					:aria-label="t('Scroll project dates', '滚动查看项目日期')"
 					tabindex="0"
 					:class="['min-w-0 overflow-x-auto', focusClass]"
 				>
@@ -1447,7 +1483,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 								v-if="inRange(today)"
 								class="absolute bottom-1 -translate-x-1/2 rounded-full bg-primary px-1.5 text-[10px] whitespace-nowrap text-primary-foreground"
 								:style="{ left: `${offset(today)}px` }"
-								>{{ dateLabel({ date: iso(today), grain: "day" }) }}</span
+								>{{ formatDate({ date: iso(today), grain: "day" }) }}</span
 							>
 						</div>
 						<template v-for="{ project, left, right, dated } in timelineRows" :key="project.id">
@@ -1482,7 +1518,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 										type="button"
 										:data-project-bar="project.id"
 										:data-dated="dated"
-										:aria-label="`${project.name} · ${dated ? `${project.start ? dateLabel(project.start) : 'No start date'} – ${project.target ? dateLabel(project.target) : 'No target date'}` : 'Unscheduled'}`"
+										:aria-label="`${project.name} · ${dated ? `${project.start ? formatDate(project.start) : t('No start date', '开始未定')} – ${project.target ? formatDate(project.target) : t('No target date', '目标未定')}` : t('Unscheduled', '未排期')}`"
 										:class="[
 											'absolute top-7 h-[26px] overflow-hidden rounded-md border border-border bg-card hover:border-primary/65',
 											!dated && 'border-dashed',
@@ -1519,7 +1555,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 												><Button
 													size="icon-xs"
 													variant="ghost"
-													:aria-label="`Milestone: ${m.name}`"
+													:aria-label="t(`Milestone: ${m.name}`, `里程碑：${m.name}`)"
 													:title="`${m.name} · ${m.date}`"
 													><span
 														aria-hidden="true"
@@ -1536,10 +1572,11 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 												class="w-52 gap-1 p-3 text-xs"
 												><strong :id="`${id}-milestone-${project.id}-${m.id}`">{{ m.name }}</strong
 												><span class="text-muted-foreground"
-													>{{ dateLabel({ date: m.date, grain: "day" }) }} · {{ m.progress }}%
-													complete</span
+													>{{ formatDate({ date: m.date, grain: "day" }) }} · {{ m.progress
+													}}{{ t("% complete", "% 完成") }}</span
 												><DatePicker
-													label="Edit milestone date"
+													:locale="locale"
+													:label="t('Edit milestone date', '编辑里程碑日期')"
 													:model-value="{ date: m.date, grain: 'day' }"
 													:precisions="['day']"
 													:allow-clear="false"
@@ -1562,27 +1599,41 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 					class="grid min-h-[310px] place-content-center gap-3 p-4 text-center"
 				>
 					<h3 class="font-medium">
-						{{ activeFields.length ? "No projects matching the filters" : "No projects yet" }}
+						{{
+							activeFields.length
+								? t("No projects matching the filters", "没有符合筛选条件的项目")
+								: t("No projects yet", "还没有项目")
+						}}
 					</h3>
 					<p class="text-xs text-muted-foreground">
 						{{
 							activeFields.length
-								? `${projects.length} projects hidden by filters`
-								: "Create a project to organize your team's work."
+								? t(
+										`${projects.length} projects hidden by filters`,
+										`筛选条件隐藏了 ${projects.length} 个项目`
+									)
+								: t(
+										"Create a project to organize your team's work.",
+										"创建第一个项目来组织团队的工作。"
+									)
 						}}
 					</p>
 					<div>
-						<Button v-if="activeFields.length" size="sm" variant="outline" @click="clearFilters()"
-							>Clear filters</Button
-						><Button v-else size="sm" variant="outline" @click="openDraft($event)"
-							>Create first project</Button
-						>
+						<Button
+							v-if="activeFields.length"
+							size="sm"
+							variant="outline"
+							@click="clearFilters()"
+							>{{ t("Clear filters", "清除筛选") }}</Button
+						><Button v-else size="sm" variant="outline" @click="openDraft($event)">{{
+							t("Create first project", "创建第一个项目")
+						}}</Button>
 					</div>
 				</div>
 			</section>
 			<aside
 				v-if="detail"
-				aria-label="Project details"
+				:aria-label="t('Project details', '项目详情')"
 				class="min-w-0 border-t border-border bg-card px-4 py-3"
 			>
 				<div class="flex items-center justify-between gap-2">
@@ -1590,7 +1641,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 					<Button
 						size="icon-xs"
 						variant="ghost"
-						aria-label="Close project details"
+						:aria-label="t('Close project details', '关闭项目详情')"
 						@click="closeDetail"
 						>×</Button
 					>
@@ -1600,7 +1651,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 					{{ detail.description }}
 				</p>
 				<Collapsible :key="detail.id" appearance="properties" default-open class="mt-2"
-					><CollapsibleTrigger>Properties</CollapsibleTrigger
+					><CollapsibleTrigger>{{ t("Properties", "属性") }}</CollapsibleTrigger
 					><CollapsibleContent class="space-y-3 px-2 py-2">
 						<p class="text-xs text-muted-foreground">
 							{{ statuses[detail.status] }} ·
@@ -1609,14 +1660,16 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 						</p>
 						<div class="flex flex-wrap gap-2">
 							<DatePicker
-								label="Edit start date"
-								placeholder="Set start date"
+								:locale="locale"
+								:label="t('Edit start date', '编辑开始日期')"
+								:placeholder="t('Set start date', '设置开始日期')"
 								:model-value="detail.start"
 								:max="detail.target"
 								@update:model-value="updateProject(detail.id, { start: $event })"
 							/><DatePicker
-								label="Edit target date"
-								placeholder="Set target date"
+								:locale="locale"
+								:label="t('Edit target date', '编辑目标日期')"
+								:placeholder="t('Set target date', '设置目标日期')"
 								:model-value="detail.target"
 								:min="detail.start"
 								@update:model-value="updateProject(detail.id, { target: $event })"
@@ -1624,26 +1677,27 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 						</div>
 						<div class="space-y-1 text-xs">
 							<Picker
-								label="Edit blocking projects"
-								search="Search projects"
+								:label="t('Edit blocking projects', '编辑前置项目')"
+								:search="t('Search projects', '搜索项目')"
 								:choices="
 									projects
 										.filter((p) => canAdd(graph, detail!.id, p.id))
 										.map((p) => ({ id: p.id, label: p.name }))
 								"
-								empty="No available blockers"
+								:empty="t('No available blockers', '没有可用的前置项目')"
 								:selected="graph[detail.id] ?? []"
 								@choose="toggleDependency(detail.id, $event)"
-								>Blocked by{{ blockers.length ? ` · ${blockers.length}` : "" }}</Picker
+								>{{ t("Blocked by", "前置项目")
+								}}{{ blockers.length ? ` · ${blockers.length}` : "" }}</Picker
 							>
 							<p v-for="blocker in blockers" :key="blocker.id" class="text-muted-foreground">
 								{{ blocker.name
 								}}<span v-if="conflict(blocker, detail)" class="text-destructive">
-									· Schedule conflict</span
+									{{ t("· Schedule conflict", "· 排期冲突") }}</span
 								>
 							</p>
 							<p v-if="blocking.length" class="text-muted-foreground">
-								Blocking · {{ blocking.map((p) => p.name).join(", ") }}
+								{{ t("Blocking ·", "阻塞 ·") }} {{ blocking.map((p) => p.name).join(", ") }}
 							</p>
 						</div>
 					</CollapsibleContent></Collapsible
@@ -1653,7 +1707,7 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 		<span role="status" class="sr-only">{{ announcement }}</span>
 		<Dialog v-model:open="saveOpen"
 			><DialogContent
-				close-label="Close saved view form"
+				:close-label="t('Close saved view form', '关闭视图表单')"
 				class="max-w-[min(24rem,calc(100vw-2rem))]"
 				@close-auto-focus="
 					(event) => {
@@ -1662,17 +1716,22 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 					}
 				"
 			>
-				<DialogTitle>Save project view</DialogTitle
-				><DialogDescription>Save the current filters, sort, and display options.</DialogDescription>
+				<DialogTitle>{{ t("Save project view", "保存项目视图") }}</DialogTitle
+				><DialogDescription>{{
+					t(
+						"Save the current filters, sort, and display options.",
+						"保存当前筛选、排序和显示选项。"
+					)
+				}}</DialogDescription>
 				<form class="space-y-3" @submit.prevent="saveView">
-					<label :for="`${id}-view`">View name</label
+					<label :for="`${id}-view`">{{ t("View name", "视图名称") }}</label
 					><Input
 						:id="`${id}-view`"
 						v-model="viewName"
 						:maxlength="60"
 						:aria-invalid="!!saveError"
 						:aria-describedby="saveError ? `${id}-view-error` : undefined"
-						@input="saveError = ''"
+						@update:model-value="saveError = ''"
 					/>
 					<p
 						v-if="saveError"
@@ -1683,8 +1742,10 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 						{{ saveError }}
 					</p>
 					<div class="flex justify-end gap-2">
-						<Button type="button" variant="outline" @click="saveOpen = false">Cancel</Button
-						><Button type="submit">Save view</Button>
+						<Button type="button" variant="outline" @click="saveOpen = false">{{
+							t("Cancel", "取消")
+						}}</Button
+						><Button type="submit">{{ t("Save view", "保存视图") }}</Button>
 					</div>
 				</form>
 			</DialogContent></Dialog
@@ -1705,8 +1766,8 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 				<form v-if="draft" class="flex min-h-0 flex-col" @submit.prevent="submitProject">
 					<header class="flex min-h-14 shrink-0 items-center gap-2 px-4 sm:px-6">
 						<Picker
-							label="Project teams"
-							search="Search teams"
+							:label="t('Project teams', '项目团队')"
+							:search="t('Search teams', '搜索团队')"
 							:choices="teamChoices"
 							:selected="draft.teams"
 							:disabled="singleTeam"
@@ -1715,15 +1776,18 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 							>{{ projectLabel("team", draft.teams[0])
 							}}{{ draft.teams.length > 1 ? ` +${draft.teams.length - 1}` : "" }}</Picker
 						><span aria-hidden="true" class="text-muted-foreground">›</span
-						><DialogTitle class="text-[13px] font-medium">New project</DialogTitle
-						><DialogDescription class="sr-only"
-							>Set the project name, properties, and dates.</DialogDescription
+						><DialogTitle class="text-[13px] font-medium">{{
+							t("New project", "新建项目")
+						}}</DialogTitle
+						><DialogDescription class="sr-only">{{
+							t("Set the project name, properties, and dates.", "设置项目名称、属性和日期。")
+						}}</DialogDescription
 						><Button
 							type="button"
 							size="icon-sm"
 							variant="ghost"
 							class="ms-auto"
-							aria-label="Close project form"
+							:aria-label="t('Close project form', '关闭项目表单')"
 							@click="closeDraft"
 							>×</Button
 						>
@@ -1732,14 +1796,14 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 						<ProjectIcon /><Input
 							:id="nameInputId"
 							v-model="draft.name"
-							aria-label="Project name"
-							placeholder="Project name"
+							:aria-label="t('Project name', '项目名称')"
+							:placeholder="t('Project name', '项目名称')"
 							aria-required="true"
 							:aria-invalid="invalidName"
 							:aria-describedby="invalidName ? `${id}-name-error` : undefined"
 							:maxlength="120"
 							class="shrink-0 text-2xl md:text-2xl"
-							@input="invalidName = false"
+							@update:model-value="invalidName = false"
 						/>
 						<p
 							v-if="invalidName"
@@ -1747,16 +1811,19 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 							role="alert"
 							class="text-xs text-destructive"
 						>
-							Enter a project name.
+							{{ t("Enter a project name.", "请输入项目名称。") }}
 						</p>
 						<Input
 							v-model="draft.summary"
-							aria-label="Project summary"
-							placeholder="Add a short summary…"
+							:aria-label="t('Project summary', '项目摘要')"
+							:placeholder="t('Add a short summary…', '添加简短摘要…')"
 							:maxlength="240"
 						/>
 						<div class="flex flex-wrap items-center gap-2 border-b border-border pb-4">
-							<NativeSelect size="sm" aria-label="Project status" v-model="draft.status"
+							<NativeSelect
+								size="sm"
+								:aria-label="t('Project status', '项目状态')"
+								v-model="draft.status"
 								><NativeSelectOption
 									v-for="choice in statusChoices"
 									:key="choice.id"
@@ -1764,7 +1831,10 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 									>{{ choice.label }}</NativeSelectOption
 								></NativeSelect
 							>
-							<NativeSelect size="sm" aria-label="Project priority" v-model="draft.priority"
+							<NativeSelect
+								size="sm"
+								:aria-label="t('Project priority', '项目优先级')"
+								v-model="draft.priority"
 								><NativeSelectOption
 									v-for="choice in priorityChoices"
 									:key="choice.id"
@@ -1772,8 +1842,11 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 									>{{ choice.label }}</NativeSelectOption
 								></NativeSelect
 							>
-							<NativeSelect size="sm" aria-label="Project lead" v-model="draft.lead"
-								><NativeSelectOption value="">No lead</NativeSelectOption
+							<NativeSelect
+								size="sm"
+								:aria-label="t('Project lead', '项目负责人')"
+								v-model="draft.lead"
+								><NativeSelectOption value="">{{ t("No lead", "无负责人") }}</NativeSelectOption
 								><NativeSelectOption
 									v-for="p in people.filter((person) => draft!.teams.includes(person.team))"
 									:key="p.id"
@@ -1782,15 +1855,17 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 								></NativeSelect
 							>
 							<DatePicker
-								label="Start date"
-								placeholder="Start"
+								:locale="locale"
+								:label="t('Start date', '开始日期')"
+								:placeholder="t('Start', '开始')"
 								:model-value="draft.start"
 								:max="draft.target"
 								:portal-props="{ to: draftPortal }"
 								@update:model-value="patchDraft({ start: $event })"
 							/><DatePicker
-								label="Target date"
-								placeholder="Target"
+								:locale="locale"
+								:label="t('Target date', '目标日期')"
+								:placeholder="t('Target', '目标')"
 								:model-value="draft.target"
 								:min="draft.start"
 								:portal-props="{ to: draftPortal }"
@@ -1799,8 +1874,13 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 						</div>
 						<Textarea
 							v-model="draft.description"
-							aria-label="Project description"
-							placeholder="Write a description, a project brief, or collect ideas…"
+							:aria-label="t('Project description', '项目描述')"
+							:placeholder="
+								t(
+									'Write a description, a project brief, or collect ideas…',
+									'写下项目描述、简报或想法…'
+								)
+							"
 							class="min-h-28 flex-1 resize-none"
 						/>
 					</div>
@@ -1808,24 +1888,28 @@ function changeMilestone(project: Project, milestone: Milestone, value?: Timefra
 						class="flex min-h-[60px] shrink-0 flex-wrap items-center justify-end gap-3 border-t border-border px-4 sm:px-6"
 					>
 						<p v-if="invalidRange" role="alert" class="text-xs text-destructive">
-							Target date cannot precede the start date.
+							{{ t("Target date cannot precede the start date.", "目标日期不能早于开始日期。") }}
 						</p>
-						<Button type="submit" size="sm" :disabled="!!invalidRange">Create project</Button>
+						<Button type="submit" size="sm" :disabled="!!invalidRange">{{
+							t("Create project", "创建项目")
+						}}</Button>
 					</footer>
 				</form>
 				<div ref="draftPortal" />
 				<AlertDialog v-model:open="discardOpen"
 					><AlertDialogContent class="z-[60]" focus-cancel @close-auto-focus="returnDiscardFocus"
-						><AlertDialogTitle>Discard changes?</AlertDialogTitle
-						><AlertDialogDescription>Your project draft will be cleared.</AlertDialogDescription>
+						><AlertDialogTitle>{{ t("Discard changes?", "丢弃修改？") }}</AlertDialogTitle
+						><AlertDialogDescription>{{
+							t("Your project draft will be cleared.", "已输入的项目内容将被清除。")
+						}}</AlertDialogDescription>
 						<div class="flex flex-wrap justify-end gap-2">
-							<AlertDialogCancel>Keep editing</AlertDialogCancel
+							<AlertDialogCancel>{{ t("Keep editing", "继续编辑") }}</AlertDialogCancel
 							><AlertDialogAction
 								@click="
 									discardConfirmed = true;
 									discardOpen = false;
 								"
-								>Discard</AlertDialogAction
+								>{{ t("Discard", "丢弃") }}</AlertDialogAction
 							>
 						</div></AlertDialogContent
 					></AlertDialog
