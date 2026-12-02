@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import { MediaQuery } from "svelte/reactivity";
 	import * as Drawer from "$lib/registry/ui/drawer/index.js";
 	import * as Sheet from "$lib/registry/ui/sheet/index.js";
+	import { t, useLocale } from "$lib/i18n/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import ChartCopyButton from "./chart-copy-button.svelte";
@@ -11,6 +11,10 @@
 	import type { HTMLAttributes } from "svelte/elements";
 
 	const isDesktop = new MediaQuery("min-width: 768px");
+	const locale = useLocale();
+	const description = $derived(
+		locale.isChinese ? "查看此图表的源代码。" : "View the code for the chart."
+	);
 
 	let {
 		chart,
@@ -76,7 +80,7 @@
 		>
 			<Drawer.Header class="sr-only">
 				<Drawer.Title>{t("docs.code")}</Drawer.Title>
-				<Drawer.Description>View the code for the chart.</Drawer.Description>
+				<Drawer.Description>{description}</Drawer.Description>
 			</Drawer.Header>
 
 			<div class="flex h-full flex-col overflow-auto">
@@ -93,6 +97,7 @@
 		</Sheet.Trigger>
 		<Sheet.Content
 			side="right"
+			closeLabel={t("common.close")}
 			class={cn(
 				"flex flex-col gap-0 border-s-0 p-0 sm:max-w-sm md:w-[700px] md:max-w-[700px] dark:border-s",
 				className
@@ -100,7 +105,7 @@
 		>
 			<Sheet.Header class="sr-only">
 				<Sheet.Title>{t("docs.code")}</Sheet.Title>
-				<Sheet.Description>View the code for the chart.</Sheet.Description>
+				<Sheet.Description>{description}</Sheet.Description>
 			</Sheet.Header>
 			{@render Content()}
 		</Sheet.Content>

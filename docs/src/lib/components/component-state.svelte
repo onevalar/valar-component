@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { t } from "$lib/i18n/index.js";
 	import { Skeleton } from "$lib/registry/ui/skeleton/index.js";
+	import ComponentPreview from "./component-preview.svelte";
 	import ComponentPreviewTabs from "./component-preview-tabs.svelte";
 	import type { Component } from "svelte";
 
@@ -19,12 +21,14 @@
 	);
 </script>
 
-{#if loader}
+{#if name === "demo-sidebar-icon"}
+	<ComponentPreview type="block" {name} />
+{:else if loader}
 	{#await loader()}
 		<Skeleton class="h-48 rounded-xl" />
 	{:then module}
 		<ComponentPreviewTabs {name} component={module.default} hideCode bare />
 	{/await}
 {:else}
-	<p class="text-sm text-muted-foreground">无预览</p>
+	<p class="text-sm text-muted-foreground">{t("docs.noPreview")}</p>
 {/if}

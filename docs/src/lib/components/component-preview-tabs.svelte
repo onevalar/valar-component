@@ -141,6 +141,7 @@
 
 <div
 	data-slot="component-preview"
+	data-preview-name={name}
 	class={cn(
 		bare
 			? "relative flex flex-col"

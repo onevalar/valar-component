@@ -24,6 +24,7 @@
 
 <script lang="ts">
 	import { page } from "$app/state";
+	import { blockDescription } from "$lib/i18n/block-descriptions.js";
 	import { localeFromPathname, localizeHref } from "$lib/i18n/config.js";
 	import { blockTemplate } from "../../../../apps/block-template.js";
 
@@ -55,10 +56,11 @@
 	let iframeKey = $state<number>(0);
 	let activeFileCodeToCopy = $state<string>("");
 	const locale = $derived(localeFromPathname(page.url.pathname));
+	const localizedItem = $derived({ ...item, description: blockDescription(item.name, locale, item.description) });
 
 	BlockViewerContext.set({
 		get item() {
-			return item;
+			return localizedItem;
 		},
 		get iframeKey() {
 			return iframeKey;

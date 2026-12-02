@@ -6,6 +6,7 @@
 	import MousePointer2Icon from "@lucide/svelte/icons/mouse-pointer-2";
 	import PieChartIcon from "@lucide/svelte/icons/pie-chart";
 	import RadarIcon from "@lucide/svelte/icons/radar";
+	import { useLocale } from "$lib/i18n/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { cn } from "$lib/utils.js";
 	import ChartCodeViewer from "./chart-code-viewer.svelte";
@@ -20,6 +21,7 @@
 	}: HTMLAttributes<HTMLDivElement> & { chart: HighlightedBlock } = $props();
 
 	let code = $state("");
+	const locale = useLocale();
 
 	$effect(() => {
 		const file = chart?.files?.[0];
@@ -38,19 +40,19 @@
 
 {#snippet ChartTitle(chart: HighlightedBlock)}
 	{#if chart.name.includes("chart-line")}
-		<LineChartIcon /> Line Chart
+		<LineChartIcon /> {locale.isChinese ? "折线图" : "Line Chart"}
 	{:else if chart.name.includes("chart-bar")}
-		<BarChartBigIcon /> Bar Chart
+		<BarChartBigIcon /> {locale.isChinese ? "条形图" : "Bar Chart"}
 	{:else if chart.name.includes("chart-pie")}
-		<PieChartIcon /> Pie Chart
+		<PieChartIcon /> {locale.isChinese ? "饼图" : "Pie Chart"}
 	{:else if chart.name.includes("chart-area")}
-		<AreaChartIcon /> Area Chart
+		<AreaChartIcon /> {locale.isChinese ? "面积图" : "Area Chart"}
 	{:else if chart.name.includes("chart-radar")}
-		<HexagonIcon /> Radar Chart
+		<HexagonIcon /> {locale.isChinese ? "雷达图" : "Radar Chart"}
 	{:else if chart.name.includes("chart-radial")}
-		<RadarIcon /> Radial Chart
+		<RadarIcon /> {locale.isChinese ? "径向图" : "Radial Chart"}
 	{:else if chart.name.includes("chart-tooltip")}
-		<MousePointer2Icon /> Tooltip
+		<MousePointer2Icon /> {locale.isChinese ? "工具提示" : "Tooltip"}
 	{:else}
 		{chart.name}
 	{/if}

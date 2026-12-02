@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BlockViewerIframe from "./block-viewer-iframe.svelte";
 	import { BlockViewerContext } from "./block-viewer.svelte";
 	import type { Snippet } from "svelte";
 
@@ -19,22 +20,7 @@
 		{@render children?.()}
 	{:else}
 		<div class="overflow-hidden rounded-xl border">
-			<img
-				src="/img/registry/{ctx.item.name}-light.png"
-				alt={ctx.item.name}
-				data-block={ctx.item.name}
-				width={1440}
-				height={900}
-				class="object-cover dark:hidden"
-			/>
-			<img
-				src="/img/registry/{ctx.item.name}-dark.png"
-				alt={ctx.item.name}
-				data-block={ctx.item.name}
-				width={1440}
-				height={900}
-				class="hidden object-cover dark:block"
-			/>
+			<BlockViewerIframe class="aspect-[4/3] h-auto" />
 		</div>
 	{/if}
 </div>

@@ -1,14 +1,15 @@
 <script lang="ts">
 	import * as HoverCard from "$lib/registry/ui/hover-card/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
 	import { getMessageText } from "$lib/ai-sdk.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
 	import {
 		useMessageScroller,
 		useMessageScrollerVisibility,
 	} from "$lib/registry/ui/message-scroller/index.js";
 	import type { UIMessage } from "ai";
 
-	let { userMessages }: { userMessages: UIMessage[] } = $props();
+	let { userMessages, outlineLabel }: { userMessages: UIMessage[]; outlineLabel: string } =
+		$props();
 
 	const { scrollToMessage } = useMessageScroller();
 	const visibility = useMessageScrollerVisibility();
@@ -26,8 +27,8 @@
 			<button
 				{...props}
 				type="button"
-				aria-label="Open transcript outline"
-				class="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md transition-colors outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring/50"
+				aria-label={outlineLabel}
+				class="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring/50 focus-visible:ring-inset"
 			>
 				{#each userMessages as message (message.id)}
 					<span

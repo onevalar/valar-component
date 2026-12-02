@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { getLocale, t } from "$lib/i18n/index.js";
+	import { previewProps } from "$lib/i18n/preview-props.js";
 	import { Skeleton } from "$lib/registry/ui/skeleton/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { Component } from "svelte";
@@ -46,7 +48,7 @@
 	aria-hidden={interactive ? undefined : "true"}
 >
 	{#if !loader || failed}
-		<span class="text-xs text-muted-foreground">无预览</span>
+		<span class="text-xs text-muted-foreground">{t("docs.noPreview")}</span>
 	{:else if loaded}
 		{#await loaded}
 			<Skeleton class="size-3/4" />
@@ -54,11 +56,13 @@
 			{@const Demo = module.default}
 			<svelte:boundary onerror={() => (failed = true)}>
 				<div style:zoom style:width="{100 / zoom}%" class="flex items-center justify-center">
-					<Demo />
+					{#key getLocale()}
+						<Demo {...previewProps(name, getLocale())} />
+					{/key}
 				</div>
 			</svelte:boundary>
 		{:catch}
-			<span class="text-xs text-muted-foreground">无预览</span>
+			<span class="text-xs text-muted-foreground">{t("docs.noPreview")}</span>
 		{/await}
 	{:else}
 		<Skeleton class="size-3/4" />

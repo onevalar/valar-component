@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { t } from "$lib/i18n/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import Label from "$lib/registry/ui/label/label.svelte";
+	import { t } from "$lib/i18n/index.js";
+	import { editorLabel } from "$lib/i18n/preview-labels.js";
 	import { THEMES } from "$lib/registry/themes.js";
 	import { UserConfigContext } from "$lib/user-config.svelte.js";
 	import { cn } from "$lib/utils.js";
@@ -19,7 +20,7 @@
 	const value = $derived(
 		userConfig.current.activeTheme === "default" ? "neutral" : userConfig.current.activeTheme
 	);
-	const label = $derived(themesList.find((t) => t.value === value)?.name ?? "Neutral");
+	const label = $derived(editorLabel(themesList.find((t) => t.value === value)?.name ?? "Neutral"));
 </script>
 
 <div class={cn("flex items-center gap-2", className)} {...restProps}>
@@ -37,7 +38,7 @@
 			class="justify-start border-secondary bg-secondary text-secondary-foreground shadow-none"
 			id="theme-selector"
 		>
-			<span class="font-medium"> Theme: </span>
+			<span class="font-medium">{editorLabel("Theme:")}</span>
 			<span class="w-12">
 				{label}
 			</span>
@@ -45,8 +46,9 @@
 		<Select.Content align="end" class="max-h-80">
 			<Select.Group>
 				{#each themesList as theme (theme.value)}
-					<Select.Item value={theme.value} label={theme.name} class="data-[selected]:opacity-50"
-						>{theme.name}</Select.Item
+					{@const name = editorLabel(theme.name)}
+					<Select.Item value={theme.value} label={name} class="data-[selected]:opacity-50"
+						>{name}</Select.Item
 					>
 				{/each}
 			</Select.Group>

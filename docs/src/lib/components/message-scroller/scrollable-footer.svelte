@@ -2,23 +2,35 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import { useMessageScrollerScrollable } from "$lib/registry/ui/message-scroller/index.js";
 
+	let {
+		bothWays,
+		atTop,
+		atBottom,
+		allFit,
+	}: {
+		bothWays: string;
+		atTop: string;
+		atBottom: string;
+		allFit: string;
+	} = $props();
+
 	const scrollable = useMessageScrollerScrollable();
 	const status = $derived(getScrollStatus({ start: scrollable.start, end: scrollable.end }));
 
 	function getScrollStatus({ start, end }: { start: boolean; end: boolean }) {
 		if (start && end) {
-			return "You can scroll both ways.";
+			return bothWays;
 		}
 
 		if (end) {
-			return "You are at the top. You can only scroll down.";
+			return atTop;
 		}
 
 		if (start) {
-			return "You are at the bottom. You can only scroll up.";
+			return atBottom;
 		}
 
-		return "All messages fit in the viewport.";
+		return allFit;
 	}
 </script>
 

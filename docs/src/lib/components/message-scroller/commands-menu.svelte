@@ -5,7 +5,15 @@
 	import { useMessageScroller } from "$lib/registry/ui/message-scroller/index.js";
 	import type { UIMessage } from "ai";
 
-	let { userMessages }: { userMessages: UIMessage[] } = $props();
+	let {
+		userMessages,
+		jumpLabel,
+		conversationsLabel,
+	}: {
+		userMessages: UIMessage[];
+		jumpLabel: string;
+		conversationsLabel: string;
+	} = $props();
 
 	const { scrollToMessage } = useMessageScroller();
 
@@ -19,11 +27,11 @@
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
-			<Button {...props} type="button" variant="secondary">Jump to...</Button>
+			<Button {...props} type="button" variant="secondary">{jumpLabel}</Button>
 		{/snippet}
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content align="end" side="bottom" class="w-64">
-		<DropdownMenu.Label>Conversations</DropdownMenu.Label>
+		<DropdownMenu.Label>{conversationsLabel}</DropdownMenu.Label>
 		{#each userMessages as message (message.id)}
 			<DropdownMenu.Item
 				onSelect={() =>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from "$lib/i18n/index.js";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
 
@@ -23,7 +24,7 @@
 	<CodeBlock.Header>
 		<CodeBlock.Title>{language || "text"}</CodeBlock.Title>
 		<CodeBlock.Actions>
-			<CodeBlock.CopyButton value={token.text} disabled={incomplete} />
+			<CodeBlock.CopyButton copyLabel={t("docs.copy")} copiedLabel={t("docs.copied")} value={token.text} disabled={incomplete} />
 		</CodeBlock.Actions>
 	</CodeBlock.Header>
 	<CodeBlock.Content>

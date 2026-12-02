@@ -1,5 +1,6 @@
 <script lang="ts">
 	import SidebarTuner from "$lib/features/workbench/sidebar-tuner.svelte";
+	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import ComponentPreviewTabs from "./component-preview-tabs.svelte";
 	import type { PresetConfig } from "@valar/svelte-cli/preset";
 	import type { Component } from "svelte";
@@ -29,31 +30,16 @@
 </script>
 
 {#if type === "block" && name === "demo-sidebar-icon" && tunable}
-	<div class="my-4 w-full overflow-hidden rounded-2xl border" data-llm-ignore>
+	<div class="my-4 w-full overflow-hidden rounded-2xl border" data-preview-name={name} data-llm-ignore>
 		<SidebarTuner />
 	</div>
 {:else if type === "block"}
 	<div
 		class="relative aspect-[4/2.5] w-full overflow-hidden rounded-md border md:-mx-4"
+		data-preview-name={name}
 		data-llm-ignore
 	>
-		<img
-			src="/img/registry/{name}-light.png"
-			alt={name}
-			width={1440}
-			height={900}
-			class="absolute start-0 top-0 z-20 w-[970px] max-w-none bg-background sm:w-7xl md:hidden dark:hidden md:dark:hidden"
-		/>
-		<img
-			src="/img/registry/{name}-dark.png"
-			alt={name}
-			width={1440}
-			height={900}
-			class="absolute start-0 top-0 z-20 hidden w-[970px] max-w-none bg-background sm:w-7xl md:hidden dark:block md:dark:hidden"
-		/>
-		<div class="absolute inset-0 hidden w-[1600px] bg-background md:block">
-			<iframe src="/view/{name}" class="size-full" title={name}></iframe>
-		</div>
+		<iframe src={localizeHref(`/view/${name}`, getLocale())} loading="lazy" class="absolute inset-0 size-full bg-background md:w-[1600px]" title={name}></iframe>
 	</div>
 {:else if type === "component" || type === "example"}
 	<ComponentPreviewTabs

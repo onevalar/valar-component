@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import { cn } from "$lib/utils.js";
 	import { BlockViewerContext } from "./block-viewer.svelte";
 
@@ -12,7 +13,7 @@
 {#key ctx.iframeKey}
 	<iframe
 		title={ctx.item.name}
-		src="/view/{ctx.item.name}"
+		src={localizeHref(`/view/${ctx.item.name}`, getLocale())}
 		height={typeof ctx.item.meta?.iframeHeight === "number" ? ctx.item.meta.iframeHeight : 930}
 		class={cn("relative z-20 no-scrollbar w-full bg-background", className)}
 		loading="lazy"

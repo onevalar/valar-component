@@ -3,8 +3,8 @@
 	import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
 	import XIcon from "@lucide/svelte/icons/x";
 	import * as Accordion from "$lib/registry/ui/accordion/index.js";
-	import * as Alert from "$lib/registry/ui/alert/index.js";
 	import * as AlertDialog from "$lib/registry/ui/alert-dialog/index.js";
+	import * as Alert from "$lib/registry/ui/alert/index.js";
 	import * as Avatar from "$lib/registry/ui/avatar/index.js";
 	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
@@ -26,6 +26,7 @@
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
 	import type { UiNode } from "$lib/agent/ui-catalog.js";
+	import { localeTags, type Locale } from "$lib/i18n/config.js";
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Checkbox } from "$lib/registry/ui/checkbox/index.js";
@@ -51,7 +52,8 @@
 	 * and they only use spacing and type steps from the design tokens. Every node sits in its own
 	 * error boundary, so one bad node shows a notice instead of blanking the whole answer.
 	 */
-	let { root }: { root: UiNode } = $props();
+	let { root, locale = "zh" }: { root: UiNode; locale?: Locale } = $props();
+	const zh = $derived(locale === "zh");
 
 	const uid = $props.id();
 	let comboValues = $state<Record<string, string[]>>({});
@@ -79,7 +81,11 @@
 		"1:1": "@2xl:grid-cols-2",
 	} as const;
 	const ALIGN = { start: "items-start", center: "items-center", end: "items-end" } as const;
-	const JUSTIFY = { start: "justify-start", between: "justify-between", end: "justify-end" } as const;
+	const JUSTIFY = {
+		start: "justify-start",
+		between: "justify-between",
+		end: "justify-end",
+	} as const;
 	const TOP_LABELED_FIELDS = new Set([
 		"InputField",
 		"TextareaField",
@@ -142,10 +148,10 @@
 	{@const rowLayout =
 		p.layout === "detail" || p.layout === "settings"
 			? p.layout
-			: inheritedLayout ??
+			: (inheritedLayout ??
 				(p.value !== undefined && !children.length && typeof p.checked !== "boolean"
 					? "detail"
-					: "settings")}
+					: "settings"))}
 	<PageLayout.PropertyRow label={p.label} description={p.description} layout={rowLayout}>
 		{#if children.length}
 			{@render nodes(children, path)}
@@ -164,9 +170,7 @@
 	{@const fallback = String(p.avatar ?? p.sender ?? "?").slice(0, 2)}
 	{@const parts = splitHighlight(String(p.content ?? ""), p.highlight ?? inheritedHighlight)}
 	<div
-		class={p.active
-			? "rounded-lg bg-accent/55 p-2.5 ring-1 ring-inset ring-primary/35"
-			: undefined}
+		class={p.active ? "rounded-lg bg-accent/55 p-2.5 ring-1 ring-primary/35 ring-inset" : undefined}
 		data-active-message={p.active ? "true" : undefined}
 	>
 		<Message.Root {align}>
@@ -210,7 +214,9 @@
 		{#snippet failed()}
 			<Alert.Root variant="destructive">
 				<TriangleAlertIcon />
-				<Alert.Title>这个组件无法显示</Alert.Title>
+				<Alert.Title
+					>{zh ? "这个组件无法显示" : "This component could not be displayed"}</Alert.Title
+				>
 				<Alert.Description>{n.type}</Alert.Description>
 			</Alert.Root>
 		{/snippet}
@@ -277,9 +283,8 @@
 			{@const isRow = p.direction === "row"}
 			{@const defaultRowAlign = hasTopLabeledField(children) ? "items-end" : "items-center"}
 			<div
-				class="flex {isRow ? 'flex-row flex-wrap' : 'flex-col'} {GAP[
-					p.gap as keyof typeof GAP
-				] ?? GAP.md} {isRow
+				class="flex {isRow ? 'flex-row flex-wrap' : 'flex-col'} {GAP[p.gap as keyof typeof GAP] ??
+					GAP.md} {isRow
 					? (ALIGN[p.align as keyof typeof ALIGN] ?? defaultRowAlign)
 					: (ALIGN[p.align as keyof typeof ALIGN] ?? '')} {isRow && p.justify
 					? (JUSTIFY[p.justify as keyof typeof JUSTIFY] ?? '')
@@ -291,8 +296,7 @@
 			</div>
 		{:else if n.type === "SplitLayout"}
 			{@const children = list(n)}
-			{@const ratioCls =
-				SPLIT_RATIO[p.ratio as keyof typeof SPLIT_RATIO] ?? SPLIT_RATIO["1:2"]}
+			{@const ratioCls = SPLIT_RATIO[p.ratio as keyof typeof SPLIT_RATIO] ?? SPLIT_RATIO["1:2"]}
 			{#if p.divided}
 				<div
 					class="grid grid-cols-1 items-start divide-y-[0.5px] divide-border {ratioCls} @2xl:divide-x-[0.5px] @2xl:divide-y-0"
@@ -369,7 +373,7 @@
 							<InputGroup.Button
 								size="icon-xs"
 								variant="ghost"
-								aria-label="清除搜索"
+								aria-label={zh ? "清除搜索" : "Clear search"}
 								onclick={() => (searchValues[path] = "")}
 							>
 								<XIcon />
@@ -412,7 +416,7 @@
 		{:else if n.type === "Progress"}
 			<Progress value={p.value} max={p.max ?? 100} aria-label={p.label} />
 		{:else if n.type === "Spinner"}
-			<Spinner />
+			<Spinner aria-label={zh ? "加载中" : "Loading"} />
 		{:else if n.type === "Kbd"}
 			<Kbd.Root>{str(n)}</Kbd.Root>
 		{:else if n.type === "Avatar"}
@@ -429,7 +433,7 @@
 				{#if list(n).length}<Empty.Content>{@render nodes(list(n), path)}</Empty.Content>{/if}
 			</Empty.Root>
 		{:else if n.type === "Breadcrumb"}
-			<Breadcrumb.Root>
+			<Breadcrumb.Root aria-label={zh ? "面包屑导航" : "Breadcrumb"}>
 				<Breadcrumb.List>
 					{#each p.items as item, i (i)}
 						{#if i > 0}<Breadcrumb.Separator />{/if}
@@ -499,7 +503,7 @@
 				<Field.Label for={id}>{p.label}</Field.Label>
 				<Select.Root type="single" value={p.value} items={p.options} disabled={p.disabled}>
 					<Select.Trigger {id} aria-invalid={p.error ? true : undefined}>
-						<Select.Value placeholder={p.placeholder ?? "请选择"} />
+						<Select.Value placeholder={p.placeholder ?? (zh ? "请选择" : "Select an option")} />
 					</Select.Trigger>
 					<Select.Content>
 						{#each p.options as option (option.value)}
@@ -530,6 +534,8 @@
 		{:else if n.type === "SliderField"}
 			<SliderField
 				label={p.label}
+				decrementLabel={zh ? undefined : `Decrease ${p.label}`}
+				incrementLabel={zh ? undefined : `Increase ${p.label}`}
 				min={p.min}
 				max={p.max}
 				step={p.step}
@@ -562,6 +568,10 @@
 				<Field.Label for={id}>{p.label}</Field.Label>
 				<NumberField
 					{id}
+					locale={localeTags[locale]}
+					decrementLabel={zh ? undefined : "Decrease"}
+					incrementLabel={zh ? undefined : "Increase"}
+					invalidMessage={zh ? undefined : "Enter a valid number."}
 					defaultValue={p.defaultValue}
 					min={p.min}
 					max={p.max}
@@ -576,6 +586,20 @@
 				<Field.Label for={id}>{p.label}</Field.Label>
 				<TagsInput
 					{id}
+					listLabel={zh ? undefined : "Tags"}
+					removeLabel={zh ? undefined : (tag) => `Remove ${tag}`}
+					requiredMessage={zh ? undefined : "Add at least one tag."}
+					messages={zh
+						? undefined
+						: {
+								empty: "A tag cannot be empty.",
+								duplicate: "This tag already exists.",
+								max: (count) => `Add up to ${count} tags.`,
+								invalid: "Invalid tag.",
+								added: (tag) => `Added ${tag}`,
+								removed: (tag) => `Removed ${tag}`,
+								selected: (tag) => `${tag} selected. Press Delete to remove it.`,
+							}}
 					defaultValue={p.defaultValue}
 					placeholder={p.placeholder}
 					max={p.max}
@@ -586,7 +610,11 @@
 		{:else if n.type === "DatePickerField"}
 			<Field.Field data-invalid={p.error ? true : undefined}>
 				<Field.Label>{p.label}</Field.Label>
-				<DatePicker label={p.label} placeholder={p.placeholder ?? p.label} locale="zh-CN" />
+				<DatePicker
+					label={p.label}
+					placeholder={p.placeholder ?? p.label}
+					locale={localeTags[locale]}
+				/>
 				{@render notes(p)}
 			</Field.Field>
 		{:else if n.type === "ComboboxField"}
@@ -594,7 +622,9 @@
 				<Field.Label>{p.label}</Field.Label>
 				<Combobox
 					label={p.label}
-					placeholder={p.placeholder ?? "搜索并选择…"}
+					placeholder={p.placeholder ?? (zh ? "搜索并选择…" : "Search and select…")}
+					empty={zh ? undefined : "No matching options"}
+					loadingLabel={zh ? undefined : "Loading…"}
 					options={p.options}
 					multiple={p.multiple}
 					disabled={p.disabled}
@@ -667,16 +697,12 @@
 			<Dialog.Root>
 				<Dialog.Trigger>
 					{#snippet child({ props })}
-						<Button
-							{...props}
-							variant={p.triggerVariant ?? "outline"}
-							size={p.triggerSize ?? "sm"}
-						>
+						<Button {...props} variant={p.triggerVariant ?? "outline"} size={p.triggerSize ?? "sm"}>
 							{p.triggerLabel}
 						</Button>
 					{/snippet}
 				</Dialog.Trigger>
-				<Dialog.Content>
+				<Dialog.Content closeLabel={zh ? "关闭" : "Close"}>
 					<Dialog.Header>
 						<Dialog.Title>{p.title}</Dialog.Title>
 						{#if p.description}<Dialog.Description>{p.description}</Dialog.Description>{/if}
@@ -699,7 +725,7 @@
 						<AlertDialog.Description>{p.description}</AlertDialog.Description>
 					</AlertDialog.Header>
 					<AlertDialog.Footer>
-						<AlertDialog.Cancel>{p.cancelLabel ?? "取消"}</AlertDialog.Cancel>
+						<AlertDialog.Cancel>{p.cancelLabel ?? (zh ? "取消" : "Cancel")}</AlertDialog.Cancel>
 						<AlertDialog.Action variant={isDestructive ? "destructive" : "default"}>
 							{p.confirmLabel}
 						</AlertDialog.Action>
@@ -715,7 +741,7 @@
 						</Button>
 					{/snippet}
 				</Sheet.Trigger>
-				<Sheet.Content side={p.side ?? "right"}>
+				<Sheet.Content side={p.side ?? "right"} closeLabel={zh ? "关闭" : "Close"}>
 					<Sheet.Header>
 						<Sheet.Title>{p.title}</Sheet.Title>
 						{#if p.description}<Sheet.Description>{p.description}</Sheet.Description>{/if}
@@ -726,7 +752,10 @@
 				</Sheet.Content>
 			</Sheet.Root>
 		{:else if n.type === "ItemList"}
-			<Item.Group aria-label={p.label} class="divide-y-[0.5px] divide-border border-y-[0.5px] border-border">
+			<Item.Group
+				aria-label={p.label}
+				class="divide-y-[0.5px] divide-border border-y-[0.5px] border-border"
+			>
 				{@render nodes(list(n), path)}
 			</Item.Group>
 		{:else if n.type === "ItemRow"}
@@ -740,7 +769,7 @@
 					<Item.Content>
 						<div class="flex min-w-0 items-center gap-2">
 							{#if p.meta}
-								<span class="shrink-0 text-xs tabular-nums text-muted-foreground">{p.meta}</span>
+								<span class="shrink-0 text-xs text-muted-foreground tabular-nums">{p.meta}</span>
 							{/if}
 							<Item.Title class="truncate">{p.title}</Item.Title>
 						</div>
@@ -752,7 +781,11 @@
 				</Item.Root>
 			</div>
 		{:else if n.type === "MessageList"}
-			<div role="log" aria-label={p.label ?? "对话记录"} class="flex flex-col gap-4">
+			<div
+				role="log"
+				aria-label={p.label ?? (zh ? "对话记录" : "Conversation history")}
+				class="flex flex-col gap-4"
+			>
 				{#each list(n) as child, i (i)}
 					{#if child.type === "ChatMessage"}
 						{@render chatMessage(child, p.highlight)}
@@ -765,7 +798,9 @@
 			{@render chatMessage(n)}
 		{:else if n.type === "Gauge"}
 			{@const gaugeTone = p.tone ?? (Number(p.value) > 100 ? "danger" : "accent")}
-			{@const gaugeValueText = p.valueText ?? `已使用 ${Math.round(Number(p.value))}%`}
+			{@const gaugeValueText =
+				p.valueText ??
+				(zh ? `已使用 ${Math.round(Number(p.value))}%` : `${Math.round(Number(p.value))}% used`)}
 			<div class="flex flex-wrap items-center gap-3">
 				<Gauge
 					value={p.value}
@@ -776,7 +811,7 @@
 				/>
 				<div class="flex min-w-0 flex-col gap-0.5">
 					<span class="text-sm font-medium text-foreground">{p.label}</span>
-					<span class="text-xs tabular-nums text-muted-foreground">{gaugeValueText}</span>
+					<span class="text-xs text-muted-foreground tabular-nums">{gaugeValueText}</span>
 				</div>
 			</div>
 		{:else if n.type === "Sparkline"}
@@ -785,7 +820,7 @@
 				<div class="flex min-w-0 flex-col gap-0.5">
 					<span class="text-xs text-muted-foreground">{p.label}</span>
 					{#if p.value}
-						<span class="text-sm font-medium tabular-nums text-foreground">{p.value}</span>
+						<span class="text-sm font-medium text-foreground tabular-nums">{p.value}</span>
 					{/if}
 				</div>
 			</div>
@@ -811,7 +846,19 @@
 				</div>
 			{/if}
 		{:else if n.type === "Stepper"}
-			<Stepper steps={p.steps} orientation={p.orientation} />
+			<Stepper
+				steps={p.steps}
+				orientation={p.orientation}
+				aria-label={zh ? "步骤进度" : "Step progress"}
+				messages={zh
+					? undefined
+					: {
+							incomplete: "Complete this step before continuing.",
+							failed: "Unable to continue. Try again.",
+							validating: "Validating this step",
+							progress: (current, total) => `Step ${current} of ${total}`,
+						}}
+			/>
 		{:else if n.type === "ToggleGroup"}
 			<ToggleGroup.Root
 				type="single"
@@ -826,8 +873,12 @@
 		{:else}
 			<Alert.Root>
 				<TriangleAlertIcon />
-				<Alert.Title>暂时无法显示</Alert.Title>
-				<Alert.Description>这个版本还不认识组件类型 {n.type}。</Alert.Description>
+				<Alert.Title>{zh ? "暂时无法显示" : "Component unavailable"}</Alert.Title>
+				<Alert.Description
+					>{zh
+						? `这个版本还不认识组件类型 ${n.type}。`
+						: `This version does not support the ${n.type} component.`}</Alert.Description
+				>
 			</Alert.Root>
 		{/if}
 	</svelte:boundary>

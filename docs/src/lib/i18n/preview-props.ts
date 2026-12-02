@@ -1,9 +1,15 @@
 import type { Locale } from "./config.js";
+import { isBlock } from "$lib/blocks.js";
+import { chineseAF } from "./preview-af.js";
+import { chineseGR } from "./preview-gr.js";
+import { chineseSZ } from "./preview-sz.js";
 
 // The examples have standalone English defaults. Only the docs preview supplies translated
 // copy; copied code and installed components do not depend on the site locale.
-type AccordionItem = { value: string; trigger: string; content: string };
-const chinese: Readonly<Record<string, Record<string, string | AccordionItem[]>>> = {
+const chinese: Readonly<Record<string, Record<string, unknown>>> = {
+	...chineseAF,
+	...chineseGR,
+	...chineseSZ,
 	"accordion-demo": {
 		items: [
 			{
@@ -259,5 +265,6 @@ const chinese: Readonly<Record<string, Record<string, string | AccordionItem[]>>
 };
 
 export function previewProps(name: string, locale: Locale) {
+	if (name === "chart-bar-interactive" || isBlock(name)) return { chinese: locale === "zh" };
 	return locale === "zh" ? chinese[name] : undefined;
 }

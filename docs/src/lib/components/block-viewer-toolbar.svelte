@@ -13,7 +13,7 @@
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { UserConfigContext } from "$lib/user-config.svelte.js";
-	import { t } from "$lib/i18n/index.js";
+	import { getLocale, localizeHref, t } from "$lib/i18n/index.js";
 	import { BlockViewerContext } from "./block-viewer.svelte";
 
 	const ctx = BlockViewerContext.get();
@@ -75,7 +75,7 @@
 					variant="ghost"
 					class="size-6 rounded-sm p-0"
 					title={t("common.openInNewTab")}
-					href="/view/{ctx.item.name}"
+					href={localizeHref(`/view/${ctx.item.name}`, getLocale())}
 					target="_blank"
 				>
 					<span class="sr-only">{t("common.openInNewTab")}</span>

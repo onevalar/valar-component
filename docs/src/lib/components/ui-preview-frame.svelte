@@ -6,6 +6,7 @@
 	import MonitorIcon from "@lucide/svelte/icons/monitor";
 	import SmartphoneIcon from "@lucide/svelte/icons/smartphone";
 	import { onDestroy } from "svelte";
+	import { getLocale, t } from "$lib/i18n/index.js";
 	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import type { UiNode } from "$lib/agent/ui-catalog.js";
@@ -26,6 +27,7 @@
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 	const generated = $derived(uiNodeToSvelte(root));
+	const zh = $derived(getLocale() === "zh");
 
 	function copyCode() {
 		navigator.clipboard
@@ -46,32 +48,32 @@
 		class="flex flex-wrap items-center justify-between gap-2 border-b-[0.5px] border-border bg-muted/25 px-3 py-1.5"
 	>
 		<span class="min-w-0 truncate text-xs font-medium text-muted-foreground">
-			{title || "界面预览"}
+			{title || (zh ? "界面预览" : "Interface preview")}
 		</span>
 
 		<div class="flex shrink-0 flex-wrap items-center gap-1.5">
 			{#if mode === "preview"}
 				<div
 					role="group"
-					aria-label="预览宽度"
+					aria-label={zh ? "预览宽度" : "Preview width"}
 					class="flex items-center rounded-md border-[0.5px] border-border bg-background p-0.5"
 				>
 					<Button
 						size="xs"
 						shape="square"
 						variant={viewport === "desktop" ? "secondary" : "ghost"}
-						aria-label="桌面宽度"
+						aria-label={zh ? "桌面宽度" : "Desktop width"}
 						aria-pressed={viewport === "desktop"}
 						onclick={() => (viewport = "desktop")}
 					>
 						<MonitorIcon />
-						<span class="hidden sm:inline">桌面</span>
+						<span class="hidden sm:inline">{t("docs.desktop")}</span>
 					</Button>
 					<Button
 						size="xs"
 						shape="square"
 						variant={viewport === "mobile" ? "secondary" : "ghost"}
-						aria-label="窄屏宽度（390px）"
+						aria-label={zh ? "窄屏宽度（390px）" : "Narrow width (390px)"}
 						aria-pressed={viewport === "mobile"}
 						onclick={() => (viewport = "mobile")}
 					>
@@ -83,7 +85,7 @@
 
 			<div
 				role="group"
-				aria-label="查看模式"
+				aria-label={zh ? "查看模式" : "View mode"}
 				class="flex items-center rounded-md border-[0.5px] border-border bg-background p-0.5"
 			>
 				<Button
@@ -94,7 +96,7 @@
 					onclick={() => (mode = "preview")}
 				>
 					<EyeIcon />
-					预览
+					{t("docs.preview")}
 				</Button>
 				<Button
 					size="xs"
@@ -104,7 +106,7 @@
 					onclick={() => (mode = "code")}
 				>
 					<CodeIcon />
-					代码
+					{t("docs.code")}
 				</Button>
 			</div>
 
@@ -112,14 +114,14 @@
 				size="xs"
 				variant="outline"
 				onclick={copyCode}
-				aria-label={copiedCode ? "已复制 Svelte 代码" : "复制 Svelte 代码"}
+				aria-label={copiedCode ? (zh ? "已复制 Svelte 代码" : "Svelte code copied") : (zh ? "复制 Svelte 代码" : "Copy Svelte code")}
 			>
 				{#if copiedCode}
 					<CheckIcon />
-					已复制
+					{t("docs.copied")}
 				{:else}
 					<CopyIcon />
-					复制代码
+					{t("docs.copyCode")}
 				{/if}
 			</Button>
 		</div>
@@ -145,12 +147,12 @@
 			{#if generated.installCommand}
 				<CodeBlock.Root size="sm">
 					<CodeBlock.Header>
-						<CodeBlock.Title>安装所需组件</CodeBlock.Title>
+						<CodeBlock.Title>{zh ? "安装所需组件" : "Install required components"}</CodeBlock.Title>
 						<CodeBlock.Actions>
 							<CodeBlock.CopyButton
 								value={generated.installCommand}
-								copyLabel="复制安装命令"
-								copiedLabel="已复制安装命令"
+								copyLabel={zh ? "复制安装命令" : "Copy install command"}
+								copiedLabel={zh ? "已复制安装命令" : "Install command copied"}
 							/>
 						</CodeBlock.Actions>
 					</CodeBlock.Header>
@@ -160,12 +162,12 @@
 
 			<CodeBlock.Root size="sm">
 				<CodeBlock.Header>
-					<CodeBlock.Title>Svelte 5 源码</CodeBlock.Title>
+					<CodeBlock.Title>{zh ? "Svelte 5 源码" : "Svelte 5 source"}</CodeBlock.Title>
 					<CodeBlock.Actions>
 						<CodeBlock.CopyButton
 							value={generated.code}
-							copyLabel="复制源码"
-							copiedLabel="已复制源码"
+							copyLabel={zh ? "复制源码" : "Copy source code"}
+							copiedLabel={zh ? "已复制源码" : "Source code copied"}
 						/>
 					</CodeBlock.Actions>
 				</CodeBlock.Header>

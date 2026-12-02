@@ -72,7 +72,7 @@ function componentPreviews() {
 				// `component=`, which the old `name=`-first regex missed; skip those tags.
 				if (/\bcomponent=/.test(attrs)) continue;
 				const name = attrs.match(/\bname=["']([^"'\s]+)["']/)?.[1];
-				if (!name || name.includes("sidebar")) continue;
+				if (!name || /\btype=["']block["']/.test(attrs)) continue;
 				const insertIndex = exec.index + TARGET.length;
 				const identifier = camelize(name);
 				ms.appendRight(insertIndex, ` component={${identifier}}`);
@@ -86,8 +86,6 @@ function componentPreviews() {
 				let importStatement;
 				if (name.startsWith("chart") && !name.includes("demo")) {
 					importStatement = `import ${identifier} from "$lib/registry/blocks/${name}.svelte${query}";`;
-				} else if (name.includes("sidebar") || name.includes("Sidebar")) {
-					continue;
 				} else if (/^calendar-\d+$/.test(name)) {
 					importStatement = `import ${identifier} from "$lib/registry/blocks/${name}.svelte${query}";`;
 				} else {

@@ -159,7 +159,7 @@ function rehypeLocalizeLinks() {
 			if (typeof href !== "string") return;
 			if (!href.startsWith("/") || href.startsWith("//") || href.startsWith("/zh")) return;
 			// Endpoints and static assets that only exist once for the whole site.
-			if (/^\/(llms\.txt|rss\.xml|api|registry|og|view|preview|schema|img|avatars|fonts)\b/.test(href))
+			if (/^\/(llms\.txt|rss\.xml|api|registry|og|schema|img|avatars|fonts)\b/.test(href))
 				return;
 			if (/\.[a-z0-9]+$/i.test(href)) return;
 
