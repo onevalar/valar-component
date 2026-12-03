@@ -64,8 +64,9 @@ for (const colorScheme of ["light", "dark"] as const) {
 		await page.goto("/docs/components/select");
 		const settings = page.getByRole("combobox", { name: "Font size" });
 		const normal = page.getByRole("combobox", { name: "Favorite fruit" });
+		await expect(settings).toHaveCSS("height", "30px");
+		await expect(normal).toHaveCSS("height", "32px");
 		for (const trigger of [settings, normal]) {
-			await expect(trigger).toHaveCSS("height", "30px");
 			await expect(trigger).toHaveCSS("border-radius", "8px");
 			await expect(trigger).toHaveCSS("gap", "6px");
 		}

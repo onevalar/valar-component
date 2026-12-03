@@ -79,6 +79,14 @@ Copy and paste the following code into your project.
 - Use the `ButtonGroup` component when you want to group buttons that perform an action.
 - Use the `ToggleGroup` component when you want to group buttons that toggle a state.
 
+## Shape
+
+Button Group follows the Button shape rule. Joined inner corners are always square; the outer ends depend on the content:
+
+- Horizontal groups that contain a text button use pill ends, matching standalone text buttons. A trailing icon button is fine, such as "Remind me later" with "More".
+- Icon-only groups, groups containing an input, select or `ButtonGroup.Text`, and vertical groups use the theme radius.
+- If any button in the group sets `shape="square"`, the whole group uses the theme radius.
+
 ## Orientation
 
 Set the `orientation` prop to change the button group layout.

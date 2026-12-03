@@ -54,24 +54,26 @@ for (const zh of [false, true]) {
 		await expect(text).toBeHidden();
 	});
 
-	test(`Global token editor names every increment and decrement control in ${zh ? "Chinese" : "English"}`, async ({
+	test(`Global token editor opens full-screen workbench with localized controls in ${zh ? "Chinese" : "English"}`, async ({
 		page,
 	}) => {
 		await page.goto(`${prefix}/themes`, { waitUntil: "networkidle" });
-		await page.getByRole("tab", { name: zh ? "全局 Token 调节器" : "Global Token Editor" }).click();
+		await page
+			.getByRole("button", {
+				name: zh ? "全局样式调节器" : "Global style tuner",
+				exact: true,
+			})
+			.click();
 		const aside = page.getByRole("complementary", { name: zh ? "全局 token" : "Global tokens" });
-		const sliders = aside.getByRole("slider");
-		await expect(sliders.first()).toBeVisible();
-		for (const slider of await sliders.all()) {
-			const label = await slider.getAttribute("aria-label");
-			expect(label).toBeTruthy();
-			await expect(
-				aside.getByRole("button", { name: `${zh ? "增大" : "Increase "}${label}`, exact: true }),
-			).toHaveCount(1);
-			await expect(
-				aside.getByRole("button", { name: `${zh ? "减小" : "Decrease "}${label}`, exact: true }),
-			).toHaveCount(1);
-		}
+		const slider = aside.getByRole("slider", {
+			name: zh ? "基础圆角（px）" : "Base radius (px)",
+			exact: true,
+		});
+		await expect(slider).toBeVisible();
+		await slider.press("Enter");
+		await expect(slider.getByRole("textbox")).toHaveAccessibleName(
+			zh ? "基础圆角（px）数值" : "Base radius (px) value",
+		);
 	});
 
 	test(`Alert tuner uses ${zh ? "Chinese" : "English"} in controls and independent comparison panes`, async ({
@@ -101,7 +103,7 @@ for (const zh of [false, true]) {
 		).toBeVisible();
 		await expect(
 			editor.getByRole("link", { name: zh ? "全局设计规范页" : "global design guidelines page" }),
-		).toHaveAttribute("href", `${prefix}/themes`);
+		).toHaveAttribute("href", `${prefix}/themes?edit=tokens`);
 	});
 	for (const example of ["sonner", "sidebar"] as const) {
 		test(`${example} preview inherits the ${zh ? "Chinese" : "English"} route`, async ({

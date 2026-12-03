@@ -164,6 +164,8 @@ Use `align="block-end"` to position the addon below the input.
 
 ## Button
 
+Text buttons keep the pill shape. Use `icon-xs` or `icon-sm` for icon-only buttons so they keep the rounded rectangle.
+
 <ComponentPreview name="input-group-button-demo">
 
 <div></div>

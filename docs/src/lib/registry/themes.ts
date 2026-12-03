@@ -592,7 +592,7 @@ const LINEAR_NEUTRAL_OVERRIDE = {
 		destructive: "oklch(0.655 0.201 23.348)",
 		border: "oklch(0.272 0.006 272)",
 		input: "oklch(0.328 0.007 272)",
-		ring: "oklch(0.628 0.204 254.618)",
+		ring: "oklch(0.587 0.197 255.457)",
 		"chart-1": "oklch(0.628 0.202 257.401)",
 		"chart-2": "oklch(0.773 0.105 202.253)",
 		"chart-3": "oklch(0.705 0.176 146.508)",
@@ -605,7 +605,7 @@ const LINEAR_NEUTRAL_OVERRIDE = {
 		"sidebar-accent": "oklch(0.258 0.006 272)",
 		"sidebar-accent-foreground": "oklch(1 0 0)",
 		"sidebar-border": "oklch(0.248 0.005 272)",
-		"sidebar-ring": "oklch(0.628 0.204 254.618)",
+		"sidebar-ring": "oklch(0.587 0.197 255.457)",
 		...VALAR_COLOR_DEFAULTS.dark,
 	},
 };

@@ -4,10 +4,10 @@
 	import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
-	import CopyIcon from "@lucide/svelte/icons/copy";
+	import SlidersHorizontalIcon from "@lucide/svelte/icons/sliders-horizontal";
 	import { tick } from "svelte";
-	import { toast } from "svelte-sonner";
 	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
+	import * as NativeSelect from "$lib/registry/ui/native-select/index.js";
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import ComponentCodeViewer from "$lib/components/component-code-viewer/component-code-viewer.svelte";
 	import ComponentGuide from "$lib/components/component-guide.svelte";
@@ -17,13 +17,13 @@
 	import FrameworkUsage from "$lib/components/framework-usage.svelte";
 	import Metadata from "$lib/components/metadata.svelte";
 	import NativeFrameworkPreview from "$lib/components/native-framework-preview.svelte";
+	import TunerHostScope from "$lib/features/workbench/tuner-host-scope.svelte";
+	import { createTunerHost } from "$lib/features/workbench/tuner-host.svelte.js";
 	import {
 		basicComponentAlignment,
 		isAdvancedModuleSlug,
 	} from "$lib/basic-component-visibility.js";
-	import { buildComponentAiSpec } from "$lib/component-ai-spec.js";
 	import { categoryOf } from "$lib/component-categories.js";
-	import { copyText } from "$lib/hooks/use-clipboard.svelte.js";
 	import { localeFromPathname, localizeHref } from "$lib/i18n/config.js";
 	import { t } from "$lib/i18n/index.js";
 	import { findNeighbors } from "$lib/navigation.js";
@@ -61,7 +61,12 @@
 	const requestedFramework = $derived(browser ? page.url.searchParams.get("framework") : null);
 	const hasFramework = $derived(["svelte", "react", "vue"].includes(requestedFramework ?? ""));
 	let tab = $state("states");
-	let copyingAiSpec = $state(false);
+	const tunerHost = createTunerHost();
+	const hostedTuner = $derived(tunerHost.active);
+	let headerTunerButton = $state<HTMLElement | null>(null);
+	$effect(() => {
+		hostedTuner?.setOpenButton(headerTunerButton);
+	});
 	$effect(() => {
 		path;
 		const hash = page.url.hash;
@@ -88,29 +93,6 @@
 			!(isFormsGuide && (requestedFramework === "react" || requestedFramework === "vue"))
 	);
 	const isChangelog = $derived(page.url.pathname.startsWith("/docs/changelog"));
-
-	async function copyAiSpec() {
-		if (copyingAiSpec) return;
-		copyingAiSpec = true;
-		try {
-			const spec = await buildComponentAiSpec({
-				review: data.review,
-				slug,
-				title: doc.title,
-				description: doc.description,
-				sourceDir: isBasicPath ? "components" : "ai-elements",
-				locale,
-			});
-			const result = await copyText(spec);
-			if (result === "success") {
-				toast.success(locale === "zh" ? "已复制 AI 组件规范" : "Copied AI component spec");
-			} else {
-				toast.error(locale === "zh" ? "复制失败，请手动复制" : "Copy failed");
-			}
-		} finally {
-			copyingAiSpec = false;
-		}
-	}
 </script>
 
 {#snippet aiPreview(framework: "react" | "vue")}
@@ -133,16 +115,22 @@
 
 {#if isComponent}
 	<!--
-		A single component is its own level: workspace breadcrumb -> title row with a single
-		restrained AI spec action -> dedicated tab row cleanly separating the three views.
+		A single component is its own level: workspace breadcrumb -> title row with the single
+		component-level style tuner action -> sticky full-width underline tabs separating the
+		three primary views. Saved style versions surface only when present, above all states.
 	-->
-	<div
+	<section
 		data-slot="docs"
 		id="main-content"
+		aria-label={hostedTuner
+			? locale === "zh"
+				? `${hostedTuner.title} 样式调节`
+				: `${hostedTuner.title} style settings`
+			: undefined}
 		class="mx-auto w-full max-w-4xl px-4 py-6 md:px-6 lg:py-8"
 	>
-		<Tabs.Root bind:value={tab} class="gap-6">
-			<div class="flex flex-col gap-4">
+		<Tabs.Root bind:value={tab} class="gap-0">
+			<div class="flex flex-col gap-4 pb-5">
 				<div data-llm-ignore>
 					<Breadcrumb.Root
 						appearance="workspace"
@@ -188,42 +176,134 @@
 							<p class="text-sm text-muted-foreground sm:text-base">{doc.description}</p>
 						{/if}
 					</div>
-					<Button
-						variant="outline"
-						size="sm"
-						class="shrink-0"
-						disabled={copyingAiSpec}
-						onclick={copyAiSpec}
-					>
-						<CopyIcon />
-						{locale === "zh" ? "复制 AI 组件规范" : "Copy AI Spec"}
-					</Button>
+					{#if hostedTuner}
+						<Button
+							variant="outline"
+							size="sm"
+							class="shrink-0"
+							bind:ref={headerTunerButton}
+							disabled={!hostedTuner.mounted || hostedTuner.loading}
+							onclick={() => hostedTuner.begin()}
+						>
+							<SlidersHorizontalIcon aria-hidden="true" />
+							{hostedTuner.loading
+								? locale === "zh"
+									? "加载中…"
+									: "Loading…"
+								: locale === "zh"
+									? "样式调节器"
+									: "Style tuner"}
+						</Button>
+					{/if}
 				</div>
+			</div>
 
-				<div class="border-b-[0.5px] border-border pb-3">
-					<Tabs.List>
-						{#if showStates}
-							<Tabs.Trigger value="states">{t("components.states")}</Tabs.Trigger>
-						{/if}
-						<Tabs.Trigger value="guide">{t("components.docsAndCode")}</Tabs.Trigger>
-						<Tabs.Trigger value="usage">{t("usage.tab")}</Tabs.Trigger>
-					</Tabs.List>
-				</div>
+			<div
+				class="sticky top-0 z-20 -mx-4 mb-6 border-b-[0.5px] border-border bg-background/95 px-4 backdrop-blur-xs md:-mx-6 md:px-6"
+			>
+				<Tabs.List
+					variant="line"
+					class="-mb-[0.5px] h-11 w-full justify-start gap-6 rounded-none p-0 group-data-horizontal/tabs:h-11 group-data-horizontal/tabs:py-0"
+				>
+					{#if showStates}
+						<Tabs.Trigger
+							value="states"
+							class="flex-none rounded-none border-0 px-0.5 py-2.5 text-sm font-medium after:bottom-0 after:h-0.5"
+						>
+							{t("components.states")}
+						</Tabs.Trigger>
+					{/if}
+					<Tabs.Trigger
+						value="guide"
+						class="flex-none rounded-none border-0 px-0.5 py-2.5 text-sm font-medium after:bottom-0 after:h-0.5"
+					>
+						{t("components.docsAndCode")}
+					</Tabs.Trigger>
+					<Tabs.Trigger
+						value="usage"
+						class="flex-none rounded-none border-0 px-0.5 py-2.5 text-sm font-medium after:bottom-0 after:h-0.5"
+					>
+						{t("usage.tab")}
+					</Tabs.Trigger>
+				</Tabs.List>
 			</div>
 
 			{#if showStates}
 				<Tabs.Content value="states">
-					<div class="flex flex-col gap-8">
-						{#each previews as preview (`${locale}:${preview.name}`)}
-							<section class="flex flex-col gap-2">
-								<h2 class="text-lg font-semibold">{preview.title || t("components.default")}</h2>
-								{#if preview.text}
-									<p class="text-sm text-muted-foreground">{preview.text}</p>
-								{/if}
-								<ComponentState name={preview.name} />
-							</section>
-						{/each}
-					</div>
+					<TunerHostScope host={tunerHost}>
+						<div class="flex flex-col gap-8">
+							{#if hostedTuner && (hostedTuner.versions.length > 0 || (!hostedTuner.editing && hostedTuner.message))}
+								<div class="flex flex-col gap-2" data-llm-ignore>
+									{#if hostedTuner.versions.length > 0}
+										<div
+											class="flex flex-wrap items-center justify-between gap-3 rounded-xl border-[0.5px] border-border bg-muted/40 px-3.5 py-2.5"
+										>
+											<div class="flex flex-wrap items-center gap-2.5">
+												<span class="text-xs font-medium text-muted-foreground">
+													{locale === "zh" ? "当前样式版本" : "Style version"}
+												</span>
+												<NativeSelect.Root
+													size="sm"
+													aria-label={locale === "zh"
+														? `${hostedTuner.title} 使用版本`
+														: `${hostedTuner.title} active version`}
+													bind:value={
+														() => hostedTuner.selected,
+														(value) => hostedTuner.selectVersion(value ?? "")
+													}
+													disabled={hostedTuner.editing}
+												>
+													<NativeSelect.Option value="">
+														{locale === "zh" ? "默认样式" : "Default style"}
+													</NativeSelect.Option>
+													{#each hostedTuner.versions as version (version.id)}
+														<NativeSelect.Option value={version.id}>
+															{version.name}
+														</NativeSelect.Option>
+													{/each}
+												</NativeSelect.Root>
+											</div>
+											{#if hostedTuner.active}
+												<div class="flex flex-wrap items-center gap-1.5">
+													<Button
+														variant="ghost"
+														size="sm"
+														onclick={() => hostedTuner.download()}
+													>
+														{locale === "zh" ? "导出当前版本" : "Export current version"}
+													</Button>
+													<Button
+														variant="ghost"
+														size="sm"
+														onclick={() => hostedTuner.selectVersion("")}
+													>
+														{locale === "zh" ? "恢复默认" : "Reset to default"}
+													</Button>
+												</div>
+											{/if}
+										</div>
+									{/if}
+									{#if !hostedTuner.editing && hostedTuner.message}
+										<p
+											role="status"
+											class="rounded-lg border-[0.5px] border-border px-3 py-2 text-xs text-muted-foreground"
+										>
+											{hostedTuner.message}
+										</p>
+									{/if}
+								</div>
+							{/if}
+							{#each previews as preview (`${locale}:${preview.name}`)}
+								<section class="flex flex-col gap-2">
+									<h2 class="text-lg font-semibold">{preview.title || t("components.default")}</h2>
+									{#if preview.text}
+										<p class="text-sm text-muted-foreground">{preview.text}</p>
+									{/if}
+									<ComponentState name={preview.name} />
+								</section>
+							{/each}
+						</div>
+					</TunerHostScope>
 				</Tabs.Content>
 			{/if}
 			<Tabs.Content value="guide">
@@ -232,6 +312,8 @@
 						<ComponentGuide
 							review={data.review}
 							{slug}
+							title={doc.title}
+							description={doc.description}
 							sourceDir={isBasicPath ? "components" : "ai-elements"}
 							{locale}
 						/>
@@ -251,12 +333,14 @@
 								{/key}
 							{/if}
 						{/snippet}
-						<Markdown viewerData={data.viewerData} />
+						<TunerHostScope suppressInlineTuner={Boolean(hostedTuner)}>
+							<Markdown viewerData={data.viewerData} />
+						</TunerHostScope>
 					</FrameworkUsage>
 				{/if}
 			</Tabs.Content>
 		</Tabs.Root>
-	</div>
+	</section>
 {:else}
 	<!--
 NOTE: The TOC needs to come first in the DOM order to prevent CLS, so we flex-row-reverse

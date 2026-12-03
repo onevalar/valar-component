@@ -99,13 +99,13 @@ function Calendar({
 					defaultClassNames.nav
 				),
 				button_previous: cn(
-					buttonVariants({ variant: buttonVariant }),
-					"size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+					buttonVariants({ variant: buttonVariant, shape: "square" }),
+					"size-(--cell-size) rounded-md p-0 select-none aria-disabled:opacity-50",
 					defaultClassNames.button_previous
 				),
 				button_next: cn(
-					buttonVariants({ variant: buttonVariant }),
-					"size-(--cell-size) p-0 select-none aria-disabled:opacity-50",
+					buttonVariants({ variant: buttonVariant, shape: "square" }),
+					"size-(--cell-size) rounded-md p-0 select-none aria-disabled:opacity-50",
 					defaultClassNames.button_next
 				),
 				month_caption: cn(

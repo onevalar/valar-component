@@ -23,7 +23,7 @@
 		<InputGroup.Addon align="block-end">
 			<Spinner aria-label={loadingLabel} />
 			{validating}
-			<InputGroup.Button class="ms-auto" variant="default">
+			<InputGroup.Button class="ms-auto" variant="default" size="icon-xs">
 				<ArrowUpIcon />
 				<span class="sr-only">{send}</span>
 			</InputGroup.Button>

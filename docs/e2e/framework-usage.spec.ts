@@ -8,7 +8,7 @@ test("Svelte remains the default; framework selection, focus, copy and refresh a
 	page.on("pageerror", (error) => errors.push(error.message));
 	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 	await page.goto("/zh/docs/components/button?ref=usage", { waitUntil: "networkidle" });
-	await expect(page.getByRole("tab", { name: "状态与调节", exact: true })).toHaveAttribute(
+	await expect(page.getByRole("tab", { name: "状态预览", exact: true })).toHaveAttribute(
 		"aria-selected",
 		"true"
 	);
@@ -60,7 +60,7 @@ test("Svelte remains the default; framework selection, focus, copy and refresh a
 	);
 	await expect(page.getByRole("link", { name: "API 参考", exact: true })).toHaveCount(0);
 	await expect(page.getByRole("button", { name: "查看源码", exact: true })).toBeVisible();
-	await page.getByRole("tab", { name: "状态与调节", exact: true }).click();
+	await page.getByRole("tab", { name: "状态预览", exact: true }).click();
 	await expect(page.getByRole("region", { name: "Button 样式调节", exact: true })).toBeVisible();
 	expect(errors).toEqual([]);
 });
@@ -313,7 +313,7 @@ test("the existing language switch preserves the framework and invalid choices r
 		"Private, unpublished package"
 	);
 	await page.goto("/docs/components/button?framework=unknown", { waitUntil: "networkidle" });
-	await expect(page.getByRole("tab", { name: "States & tuning", exact: true })).toHaveAttribute(
+	await expect(page.getByRole("tab", { name: "States", exact: true })).toHaveAttribute(
 		"aria-selected",
 		"true"
 	);

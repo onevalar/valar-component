@@ -81,19 +81,8 @@ for (const zh of [false, true]) {
 				exact: true,
 			})
 		).toBeVisible();
-		await page.goto(`${zh ? "/zh" : ""}/themes`);
-		const tokensTab = page.getByRole("tab", {
-			name: zh ? "全局 Token 调节器" : "Global Token Editor",
-		});
-		// The tab is server-rendered; it may be visible before hydration attaches its handler.
-		await expect(async () => {
-			await tokensTab.click();
-			await expect(tokensTab).toHaveAttribute("aria-selected", "true", { timeout: 1000 });
-		}).toPass({ timeout: 15000 });
-		await page.getByRole("button", { name: /^background #/ }).click();
-		await expect(
-			panel.getByRole("slider", { name: zh ? "background：色相" : "background: Hue", exact: true })
-		).toBeVisible();
+		await page.reload({ waitUntil: "networkidle" });
+		await page.getByRole("button", { name: zh ? /^品牌色 #/ : /^Brand color #/ }).first().click();
 		await expect(panel.getByRole("button", { name: "#aabbcc", exact: true })).toBeVisible();
 	});
 }

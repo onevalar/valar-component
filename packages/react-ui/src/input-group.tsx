@@ -112,7 +112,7 @@ export function InputGroupButton({
 			type={type}
 			variant={variant}
 			size={size}
-			shape={shape === "auto" ? "square" : shape}
+			shape={shape}
 			className={cn(buttonVariants({ size }), className)}
 			{...props}
 		/>

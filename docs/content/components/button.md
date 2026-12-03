@@ -150,7 +150,7 @@ Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` attri
 
 ## Radius
 
-Standalone text buttons use a pill by default across all visual variants. Use `shape="square"` for the theme's rounded rectangle. Icon sizes use the theme radius by default and can opt into `shape="pill"`. Button Group controls its joined corners. The Button editor lets you adjust the default radius.
+Standalone text buttons use a pill by default across all visual variants. Use `shape="square"` for the theme's rounded rectangle. Icon sizes use the theme radius by default and can opt into `shape="pill"`. Button Group controls its joined corners: horizontal groups with text buttons keep pill ends, see [Button Group shape](/docs/components/button-group#shape). The Button editor lets you adjust the default radius.
 
 ## Spinner
 

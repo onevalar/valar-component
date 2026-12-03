@@ -4,6 +4,23 @@
 
 逐项使用[组件设计规范](DESIGN.md)中的场景、状态、搭配、间距和验收规则。下表按开发顺序列出完整库存。组内每个组件独立记录状态，已测组中的其他成员仍需各自实测。
 
+## 2026-12-02 · 按钮形状规则统一
+
+- 问题：同一个文字按钮单独摆放是胶囊，进入默认按钮组后变成 10 px 矩形；小号图标按钮进组后从 8 px 变成 10 px；输入框与按钮并排时两端分别是 8 px 和 10 px。形状随位置变化，没有语义依据。
+- 规则：在[设计规范的形状规则](DESIGN.md#形状规则)中按控件类型给出形状。横向按钮组含文字按钮时两端为胶囊；纯图标组、竖向组以主题圆角收尾；含输入或选择控件的组两端统一为 8 px；任一按钮写 `shape="square"` 时整组退回矩形。按钮组 `pill` 变体不受影响。
+- 入口：文档 `/zh/docs/components/button-group` 新增「形状」说明，Button 圆角说明同步；注册表 `button-group`、`button` 与共享样式同步。React、Vue 按钮补充 `data-shape` 以便同一规则识别。
+- 验收：本地开发站逐个读取按钮组示例首尾圆角（23 组），浅深主题截图复核；新增 `docs/e2e/button-group-shape.spec.ts`，修复前失败、修复后与 Button 既有对齐测试一并通过。React／Vue 预览未重新构建实测。
+- 同日第二批：审计列出的其余偏差全部修正，见下一节。
+
+## 2026-12-02 · 形状、尺寸与状态色统一（第二批）
+
+- 选择类：Select 常规触发器 30 → 32 px（`settings` 保留 30 px）；Combobox 默认触发器由 28 px 胶囊改为 32 px、8 px 矩形；按钮组末尾的 Select 圆角与自身一致。Issue 元数据的 24 px 属性胶囊作为规范例外保留。
+- 按钮类：Input Group 的文字按钮恢复胶囊，纯图标仍为矩形；`.cn-toolbar-icon`、两种日历的翻月键、窄屏只剩箭头的分页按钮改为圆角矩形。一个示例的纯图标按钮改用 `icon-xs`。
+- 圆角：Native Select、Textarea 默认外观、Input OTP 改为 8 px；Kbd 在 Input Group 内保持 3 px；Menubar、Navigation Menu 浮层改为 12 px，Hover Card 默认 8 px；Command 在弹窗内与紧凑浮层的行高亮统一 8 px；命令输入框 8 px。Combobox 已选标签样式改为 Badge `label` 胶囊（当前无示例使用该样式）。
+- 状态色：Toggle 去掉写死色值与阴影，按下底色与幽灵按钮共用 `--valar-pressed`；深色 `--ring`、`--sidebar-ring` 对齐按钮强调色（文档主题与注册表主题同步）；Checkbox 只保留内收轮廓。
+- 三端：Combobox 触发器、日历翻月键、Input Group 按钮的形状改动同步到 React、Vue 源码；两包构建、类型检查与单测通过，预览页未单独实看。
+- 验收：新增 `docs/e2e/shape-consistency.spec.ts`（浅深各 7 项）覆盖以上规则；更新 Select 高度的既有断言；按钮组、Projects 工具栏、Combobox 页实测读取尺寸与圆角。
+
 ## 2026-12-02 · 文档示例随页面切换语言
 
 - 在本地生产构建上分别打开中英文的 **106 个含示例文档页**；539 个不同示例均能显示。另检查了 100 个带「状态与调节」的页面。24 个保留原样的示例只演示图形、姓名、代码、路径或特定书写方向；豁免逐项列在 `docs/scripts/i18n/check-i18n.ts`。本次语言验收不改变下表的 Linear 对齐等级。

@@ -19,8 +19,8 @@ const forwardedProps = useForwardProps(delegatedProps);
 		data-slot="calendar-prev-button"
 		:class="
 			cn(
-				buttonVariants({ variant: 'ghost' }),
-				'pointer-events-auto size-(--cell-size) bg-transparent p-0 select-none disabled:opacity-50',
+				buttonVariants({ variant: 'ghost', shape: 'square' }),
+				'pointer-events-auto size-(--cell-size) rounded-md bg-transparent p-0 select-none disabled:opacity-50',
 				props.class
 			)
 		"

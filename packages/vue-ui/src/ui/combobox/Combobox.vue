@@ -174,7 +174,7 @@ function focusSearch(event: Event) {
 				data-slot="combobox-trigger"
 				:class="
 					props.class ??
-					cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'cn-combobox-button')
+					cn(buttonVariants({ variant: 'outline', size: 'default', shape: 'square' }), 'cn-combobox-button')
 				"
 			>
 				<slot :label="selectedLabel" :value="value">

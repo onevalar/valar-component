@@ -2,10 +2,10 @@
 	import { page } from "$app/state";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import CopyIcon from "@lucide/svelte/icons/copy";
+	import PlayIcon from "@lucide/svelte/icons/play";
+	import RotateCcwIcon from "@lucide/svelte/icons/rotate-ccw";
 	import { mode } from "mode-watcher";
 	import { toast } from "svelte-sonner";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Table from "$lib/registry/ui/table/index.js";
 	import {
 		COLOR_TOKENS,
 		DURATION_TOKENS,
@@ -20,9 +20,14 @@
 	import { Badge } from "$lib/registry/ui/badge/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 	import { GLOBAL_RULES } from "../../../../packages/cli/src/utils/design-rules-core.js";
+
+	let {
+		section = "colors",
+	}: {
+		section?: "colors" | "sizing" | "motion" | "ai";
+	} = $props();
 
 	const locale = $derived(localeFromPathname(page.url.pathname));
 	const zh = $derived(locale === "zh");
@@ -147,34 +152,33 @@
 		},
 	] as const;
 
-	function swatchReadout(token: string): string {
+	function swatchHex(token: string): string {
 		const raw = activeVars[token] ?? lightVars[token] ?? darkVars[token];
-		if (!raw) return "token";
-		const hex = oklchToHex(raw);
-		return hex ? `${hex.toUpperCase()} · ${raw}` : raw;
+		if (!raw) return "";
+		return oklchToHex(raw)?.toUpperCase() ?? raw;
 	}
 
 	const TYPE_STEPS = [
-		{ key: "text-xs", cls: "text-xs", zh: "辅助说明 / 徽标", en: "Captions & badges" },
-		{ key: "text-sm", cls: "text-sm", zh: "默认正文 / 控件", en: "Body & controls" },
-		{ key: "text-base", cls: "text-base", zh: "卡片标题 / 强调正文", en: "Card titles" },
-		{ key: "text-lg", cls: "text-lg", zh: "区块标题", en: "Section headings" },
-		{ key: "text-xl", cls: "text-xl", zh: "页面副标题", en: "Subheadings" },
+		{ key: "text-xl", cls: "text-xl", px: "20 px", zh: "页面副标题与大模块标题", en: "Subheadings & major titles" },
+		{ key: "text-lg", cls: "text-lg", px: "18 px", zh: "区块标题", en: "Section headings" },
+		{ key: "text-base", cls: "text-base", px: "16 px", zh: "卡片标题与强调正文", en: "Card titles & emphasized body" },
+		{ key: "text-sm", cls: "text-sm", px: "14 px", zh: "默认正文与表单控件", en: "Default body & form controls" },
+		{ key: "text-xs", cls: "text-xs", px: "12 px", zh: "辅助说明、标签与徽标", en: "Captions, labels & badges" },
 	] as const;
 
 	const RADIUS_STEPS = [
-		{ name: "rounded-sm", expr: "radius × 0.6", cls: "rounded-sm" },
-		{ name: "rounded-md", expr: "radius × 0.8", cls: "rounded-md" },
-		{ name: "rounded-lg", expr: "var(--radius)", cls: "rounded-lg" },
-		{ name: "rounded-xl", expr: "radius × 1.4", cls: "rounded-xl" },
-		{ name: "rounded-full", expr: "9999px", cls: "rounded-full" },
+		{ name: "rounded-sm", expr: "0.6 × 基数", cls: "rounded-sm", usageZh: "键帽、微标签", usageEn: "Keycaps & tiny badges" },
+		{ name: "rounded-md", expr: "0.8 × 基数", cls: "rounded-md", usageZh: "输入框、常规控件", usageEn: "Inputs & standard controls" },
+		{ name: "rounded-lg", expr: "1.0 × 基数", cls: "rounded-lg", usageZh: "卡片、设置面板", usageEn: "Cards & panels" },
+		{ name: "rounded-xl", expr: "1.4 × 基数", cls: "rounded-xl", usageZh: "弹窗、浮层菜单", usageEn: "Dialogs & menus" },
+		{ name: "rounded-full", expr: "9999px", cls: "rounded-full", usageZh: "文字按钮、状态胶囊", usageEn: "Text buttons & pills" },
 	] as const;
 
 	const HEIGHT_ROWS = [
-		{ size: "xs", px: "24 px", usageZh: "紧凑工具栏 / 表格内操作", usageEn: "Compact toolbar / inline actions" },
-		{ size: "sm", px: "28 px", usageZh: "导航胶囊 / 次级工具栏", usageEn: "Header actions / compact pills" },
-		{ size: "default", px: "32 px", usageZh: "标准按钮与单行输入框", usageEn: "Default buttons & inputs" },
-		{ size: "lg", px: "36 px", usageZh: "表单主操作 / 搜索框", usageEn: "Primary CTAs" },
+		{ size: "xs" as const, px: "24 px", usageZh: "紧凑工具栏、表格行内操作", usageEn: "Compact toolbars & inline actions" },
+		{ size: "sm" as const, px: "28 px", usageZh: "页头次级操作、导航胶囊", usageEn: "Header actions & compact pills" },
+		{ size: "default" as const, px: "32 px", usageZh: "标准按钮与单行输入框", usageEn: "Standard buttons & single-line inputs" },
+		{ size: "lg" as const, px: "36 px", usageZh: "主操作按钮与搜索入口", usageEn: "Primary CTAs & search inputs" },
 	] as const;
 
 	const globalRuleLines = $derived(
@@ -220,225 +224,233 @@
 	}
 </script>
 
-<div class="flex flex-col gap-6">
-	<Card.Root>
-		<Card.Header class="flex flex-row flex-wrap items-center justify-between gap-3">
-			<div>
-				<Card.Title>{zh ? "表面与语义色彩体系" : "Surfaces & semantic colors"}</Card.Title>
-				<Card.Description>
-					{zh
-						? "全站统一读取全局语义变量；点击色卡可复制对应的 CSS 变量名。"
-						: "All components read semantic tokens. Select any swatch to copy its CSS variable."}
-				</Card.Description>
-			</div>
-			<Button href={localizeHref("/themes/palette", locale)} variant="outline" size="sm">
+{#if section === "colors"}
+	<div class="flex flex-col gap-8">
+		<div class="flex flex-wrap items-center justify-between gap-3">
+			<p class="text-sm text-muted-foreground">
+				{zh
+					? "所有组件统一读取语义色彩变量，随浅深色主题自动切换；点击任意色卡可复制变量名。"
+					: "All components read semantic color tokens that adapt to light and dark modes. Click any swatch to copy its variable."}
+			</p>
+			<Button href={localizeHref("/themes/palette", locale)} variant="outline" size="sm" class="shrink-0">
 				{zh ? "Linear 完整色板对照表" : "Full Linear palette"}
-				<ArrowRightIcon />
+				<ArrowRightIcon class="size-3.5" aria-hidden="true" />
 			</Button>
-		</Card.Header>
-		<Card.Content class="space-y-5">
-			{#each COLOR_GROUPS as group (group.key)}
-				<div class="space-y-2.5">
-					<h3 class="text-xs font-semibold text-muted-foreground">
-						{zh ? group.zh : group.en}
-					</h3>
-					<div class="grid gap-2.5 sm:grid-cols-2 md:grid-cols-3">
-						{#each group.tokens as token (token)}
-							{@const role = COLOR_ROLES[token]}
-							<Button
-								type="button"
-								variant="outline"
-								shape="square"
-								class="h-auto justify-start gap-3 rounded-lg p-2.5 text-left font-normal"
-								onclick={() => copyToken(`var(--${token})`)}
-							>
-								<span
-									aria-hidden="true"
-									class="size-7 shrink-0 rounded-md border-[0.5px] border-border"
-									style:background-color={`var(--${token})`}
-								></span>
-								<span class="min-w-0 flex-1">
-									<span class="flex items-baseline justify-between gap-2">
-										<span class="truncate font-mono text-xs font-medium text-foreground">
-											--{token}
-										</span>
-										{#if role}
-											<span class="shrink-0 text-[11px] text-muted-foreground">
-												{zh ? role.zh : role.en}
-											</span>
-										{/if}
-									</span>
-									<span class="block truncate font-mono text-[11px] text-muted-foreground">
-										{swatchReadout(token)}
-									</span>
-								</span>
-							</Button>
-						{/each}
-					</div>
-				</div>
-			{/each}
-		</Card.Content>
-	</Card.Root>
+		</div>
 
-	<div class="grid gap-6 lg:grid-cols-2">
-		<Card.Root>
-			<Card.Header>
-				<Card.Title>{zh ? "排版与字号阶梯" : "Typography scale"}</Card.Title>
-				<Card.Description>
+		{#each COLOR_GROUPS as group (group.key)}
+			<section class="flex flex-col gap-3">
+				<h2 class="text-sm font-semibold text-foreground">
+					{zh ? group.zh : group.en}
+				</h2>
+				<div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+					{#each group.tokens as token (token)}
+						{@const role = COLOR_ROLES[token]}
+						<button
+							type="button"
+							onclick={() => copyToken(`var(--${token})`)}
+							class="group flex items-center gap-3 rounded-xl border-[0.5px] border-border bg-card p-3 text-left transition-colors hover:border-foreground/20 hover:bg-accent/40 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
+						>
+							<span
+								aria-hidden="true"
+								class="size-8 shrink-0 rounded-lg border-[0.5px] border-black/10 dark:border-white/15"
+								style:background-color={`var(--${token})`}
+							></span>
+							<span class="min-w-0 flex-1">
+								<span class="block truncate text-sm font-medium text-foreground">
+									{role ? (zh ? role.zh : role.en) : token}
+								</span>
+								<span class="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+									<span class="truncate">--{token}</span>
+									<span aria-hidden="true">·</span>
+									<span class="shrink-0 tabular-nums">{swatchHex(token)}</span>
+								</span>
+							</span>
+						</button>
+					{/each}
+				</div>
+			</section>
+		{/each}
+	</div>
+{:else if section === "sizing"}
+	<div class="flex flex-col gap-10">
+		<section class="flex flex-col gap-4">
+			<div>
+				<h2 class="text-base font-semibold text-foreground">{zh ? "排版与字号阶梯" : "Typography scale"}</h2>
+				<p class="mt-1 text-sm text-muted-foreground">
 					{zh
-						? "全站优先使用 Inter Variable 与 Geist Mono Variable；正文与控件默认 13–14 px，字重采用 400 / 450 / 500 / 600，数字列表强制等宽对齐。"
-						: "Inter Variable & Geist Mono Variable; consistent scale from text-xs to text-xl with tabular-nums."}
-				</Card.Description>
-			</Card.Header>
-			<Card.Content class="space-y-4">
+						? "优先使用 Inter Variable 与 Geist Mono Variable；数据列表统一等宽数字对齐，确保信息扫描平稳。"
+						: "Inter Variable and Geist Mono Variable with tabular numerals across data-dense surfaces."}
+				</p>
+			</div>
+			<div class="divide-y divide-border overflow-hidden rounded-xl border-[0.5px] border-border bg-card">
 				{#each TYPE_STEPS as step (step.key)}
-					<div class="flex items-baseline justify-between gap-3 border-b-[0.5px] border-border pb-2.5 last:border-b-0 last:pb-0">
-						<div class="min-w-0">
-							<p class="{step.cls} font-medium truncate">
+					<div class="flex flex-wrap items-baseline justify-between gap-4 px-5 py-3.5">
+						<div class="min-w-0 flex-1">
+							<p class="{step.cls} truncate font-medium text-foreground">
 								{zh ? step.zh : step.en}
 							</p>
-							<p class="font-mono text-[11px] text-muted-foreground">
-								.{step.cls} · {themeVars[step.key] ?? TYPE_SCALE_DEFAULTS[step.key]}
+							<p class="mt-0.5 font-mono text-xs text-muted-foreground">
+								.{step.cls} · {themeVars[step.key] ?? TYPE_SCALE_DEFAULTS[step.key]} ({step.px})
 							</p>
 						</div>
-						<span class="font-mono text-xs text-muted-foreground tabular-nums">1,280</span>
+						<span class="font-mono text-xs text-muted-foreground tabular-nums">12,480.00</span>
 					</div>
 				{/each}
-			</Card.Content>
-		</Card.Root>
+			</div>
+		</section>
 
-		<Card.Root>
-			<Card.Header>
-				<Card.Title>{zh ? "圆角与标准控件高度" : "Radius & control heights"}</Card.Title>
-				<Card.Description>
+		<section class="flex flex-col gap-4">
+			<div>
+				<h2 class="text-base font-semibold text-foreground">{zh ? "圆角派生体系" : "Radius scale"}</h2>
+				<p class="mt-1 text-sm text-muted-foreground">
 					{zh
-						? "所有圆角均基于全局 --radius 派生，按钮与表单输入沿用统一的 24 / 28 / 32 / 36 px 四档高度。"
-						: "Radii derive from --radius; buttons and inputs share 24 / 28 / 32 / 36 px tiers."}
-				</Card.Description>
-			</Card.Header>
-			<Card.Content class="space-y-5">
-				<div class="flex flex-wrap gap-2.5">
-					{#each RADIUS_STEPS as item (item.name)}
-						<div class="flex items-center gap-2 rounded-lg border-[0.5px] border-border px-2.5 py-1.5">
-							<span class="size-5 border-[0.5px] border-border bg-muted {item.cls}" aria-hidden="true"></span>
-							<div class="text-xs">
-								<div class="font-mono font-medium">{item.name}</div>
-								<div class="text-[11px] text-muted-foreground">{item.expr}</div>
-							</div>
+						? "所有容器圆角均基于全局基础圆角按比例派生，按钮与被动标签使用胶囊形态。"
+						: "Container radii derive proportionally from the global base radius; action buttons and tags stay pill-shaped."}
+				</p>
+			</div>
+			<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+				{#each RADIUS_STEPS as item (item.name)}
+					<div class="flex flex-col gap-3 rounded-xl border-[0.5px] border-border bg-card p-4">
+						<div
+							class="h-11 w-full border-[0.5px] border-border bg-muted/60 {item.cls}"
+							aria-hidden="true"
+						></div>
+						<div>
+							<p class="font-mono text-xs font-medium text-foreground">{item.name}</p>
+							<p class="mt-0.5 text-xs text-muted-foreground">{zh ? item.usageZh : item.usageEn}</p>
+							<p class="mt-1 font-mono text-[11px] text-muted-foreground/80">{item.expr}</p>
 						</div>
-					{/each}
-				</div>
-				<Separator />
-				<Table.Root>
-					<Table.Header>
-						<Table.Row>
-							<Table.Head>{zh ? "档位" : "Tier"}</Table.Head>
-							<Table.Head>{zh ? "高度" : "Height"}</Table.Head>
-							<Table.Head>{zh ? "适用场景" : "Usage"}</Table.Head>
-						</Table.Row>
-					</Table.Header>
-					<Table.Body>
-						{#each HEIGHT_ROWS as row (row.size)}
-							<Table.Row>
-								<Table.Cell class="font-mono text-xs">{row.size}</Table.Cell>
-								<Table.Cell class="font-mono text-xs tabular-nums">{row.px}</Table.Cell>
-								<Table.Cell class="text-xs text-muted-foreground">
-									{zh ? row.usageZh : row.usageEn}
-								</Table.Cell>
-							</Table.Row>
-						{/each}
-					</Table.Body>
-				</Table.Root>
-			</Card.Content>
-		</Card.Root>
-	</div>
-
-	<div class="grid gap-6 lg:grid-cols-2">
-		<Card.Root>
-			<Card.Header>
-				<Card.Title>{zh ? "内侧焦点与动效规则" : "Inner focus & motion"}</Card.Title>
-				<Card.Description>
-					{zh
-						? "全库禁止在组件外部绘制扩散聚焦环；焦点通过边框变色或内描边表达，可直接 Tab 测试。"
-						: "Focus indicators stay inside component bounds via border color or inset outline."}
-				</Card.Description>
-			</Card.Header>
-			<Card.Content class="space-y-4">
-				<div class="flex flex-wrap items-center gap-3 rounded-lg border-[0.5px] border-border p-3">
-					<Input
-						class="max-w-48"
-						placeholder={zh ? "聚焦查看边框变色" : "Focus to see border highlight"}
-						aria-label={zh ? "焦点示例输入框" : "Focus sample input"}
-					/>
-					<Button size="sm">{zh ? "内描边按钮" : "Inner focus"}</Button>
-					<Switch
-						bind:checked={focusSwitch}
-						aria-label={zh ? "焦点示例开关" : "Focus sample switch"}
-					/>
-				</div>
-				<div class="space-y-2">
-					<div class="flex items-center justify-between gap-2">
-						<span class="text-xs font-medium text-muted-foreground">
-							{zh ? "全局动效档位预览" : "Motion tier preview"}
-						</span>
-						<Button
-							size="xs"
-							variant="outline"
-							aria-pressed={motionPlayed}
-							onclick={() => (motionPlayed = !motionPlayed)}
-						>
-							{motionPlayed ? (zh ? "收回" : "Reset") : zh ? "播放曲线" : "Play"}
-						</Button>
 					</div>
-					{#each [
-						{ label: "fast", cls: "duration-fast" },
-						{ label: "normal", cls: "duration-normal" },
-						{ label: "slow", cls: "duration-slow" },
-					] as row (row.label)}
-						<div class="flex items-center gap-3 text-xs">
-							<span class="w-14 font-mono text-muted-foreground">{row.label}</span>
-							<div class="relative h-5 flex-1 rounded-md border-[0.5px] border-border bg-muted">
-								<div
-									class={[
-										"absolute top-1/2 size-3 -translate-y-1/2 rounded-sm bg-primary transition-[left]",
-										row.cls,
-										motionPlayed ? "left-[calc(100%-1rem)] ease-enter" : "left-1 ease-exit",
-									]}
-								></div>
-							</div>
-						</div>
-					{/each}
-				</div>
-			</Card.Content>
-		</Card.Root>
+				{/each}
+			</div>
+		</section>
 
-		<Card.Root>
-			<Card.Header class="flex flex-row flex-wrap items-center justify-between gap-2">
-				<div>
-					<Card.Title>{zh ? "全局 AI 设计总则" : "Global AI design rules"}</Card.Title>
-					<Card.Description>
-						{zh
-							? "AI 生成与校验界面时自动遵循的底层约束，可一键复制给外部工具。"
-							: "Shared rules enforced by the assistant and CLI lint checks."}
-					</Card.Description>
-				</div>
-				<Button variant="outline" size="sm" onclick={copyAiRules}>
-					<CopyIcon />
-					{zh ? "复制全局设计规范（给 AI）" : "Copy AI Guidelines"}
-				</Button>
-			</Card.Header>
-			<Card.Content>
-				<ul class="space-y-2.5 text-xs leading-relaxed text-muted-foreground">
-					{#each globalRuleLines as line, index (index)}
-						<li class="flex items-start gap-2">
-							<Badge variant="secondary" class="mt-0.5 shrink-0 font-mono text-[10px]">
-								{index + 1}
-							</Badge>
-							<span class="text-foreground">{line}</span>
-						</li>
-					{/each}
-				</ul>
-			</Card.Content>
-		</Card.Root>
+		<section class="flex flex-col gap-4">
+			<div>
+				<h2 class="text-base font-semibold text-foreground">{zh ? "标准控件高度档位" : "Control height tiers"}</h2>
+				<p class="mt-1 text-sm text-muted-foreground">
+					{zh
+						? "按钮、输入框、下拉选择器共享同一套 24 / 28 / 32 / 36 px 高度阶梯，并排组合天然对齐。"
+						: "Buttons, inputs, and selects share 24 / 28 / 32 / 36 px height tiers for clean inline alignment."}
+				</p>
+			</div>
+			<div class="divide-y divide-border overflow-hidden rounded-xl border-[0.5px] border-border bg-card">
+				{#each HEIGHT_ROWS as row (row.size)}
+					<div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5">
+						<div class="flex items-center gap-3">
+							<Badge variant="secondary" class="w-16 justify-center font-mono text-xs">{row.size}</Badge>
+							<span class="w-12 font-mono text-xs text-muted-foreground tabular-nums">{row.px}</span>
+							<span class="text-sm text-foreground">{zh ? row.usageZh : row.usageEn}</span>
+						</div>
+						<Button size={row.size} variant="outline">{zh ? "示例按钮" : "Sample"}</Button>
+					</div>
+				{/each}
+			</div>
+		</section>
 	</div>
-</div>
+{:else if section === "motion"}
+	<div class="flex flex-col gap-10">
+		<section class="flex flex-col gap-4">
+			<div>
+				<h2 class="text-base font-semibold text-foreground">{zh ? "内侧焦点规范" : "Inset focus rules"}</h2>
+				<p class="mt-1 text-sm text-muted-foreground">
+					{zh
+						? "全库禁止在组件边界外绘制扩散聚焦环；焦点通过边框变色或内描边清晰表达。可按 Tab 键在下方实测。"
+						: "Focus indicators stay strictly inside component bounds using border highlights or inset outlines. Press Tab below to test."}
+				</p>
+			</div>
+			<div class="flex flex-wrap items-center gap-4 rounded-xl border-[0.5px] border-border bg-card p-6">
+				<Input
+					class="max-w-56"
+					placeholder={zh ? "聚焦查看内侧边框高亮" : "Focus for inset border highlight"}
+					aria-label={zh ? "焦点示例输入框" : "Focus sample input"}
+				/>
+				<Button size="sm">{zh ? "主操作内描边" : "Primary inset focus"}</Button>
+				<Button size="sm" variant="outline">{zh ? "次操作内描边" : "Outline inset focus"}</Button>
+				<Switch
+					bind:checked={focusSwitch}
+					aria-label={zh ? "焦点示例开关" : "Focus sample switch"}
+				/>
+			</div>
+		</section>
+
+		<section class="flex flex-col gap-4">
+			<div class="flex flex-wrap items-center justify-between gap-3">
+				<div>
+					<h2 class="text-base font-semibold text-foreground">{zh ? "全局动效档位与曲线" : "Motion tiers & easing"}</h2>
+					<p class="mt-1 text-sm text-muted-foreground">
+						{zh
+							? "显式选用动效档位的浮层与面板共享三档时长与进入/退出曲线，并自动尊重系统“减少动态效果”设置。"
+							: "Motion tiers share fast, normal, and slow durations with enter/exit easing while respecting reduced-motion preferences."}
+					</p>
+				</div>
+				<Button
+					size="sm"
+					variant="outline"
+					aria-pressed={motionPlayed}
+					onclick={() => (motionPlayed = !motionPlayed)}
+				>
+					{#if motionPlayed}
+						<RotateCcwIcon class="size-3.5" aria-hidden="true" />
+						{zh ? "收回（退出曲线）" : "Reset (exit)"}
+					{:else}
+						<PlayIcon class="size-3.5" aria-hidden="true" />
+						{zh ? "播放（进入曲线）" : "Play (enter)"}
+					{/if}
+				</Button>
+			</div>
+
+			<div class="flex flex-col gap-3 rounded-xl border-[0.5px] border-border bg-card p-5">
+				{#each [
+					{ label: zh ? "快 · 提示与菜单" : "Fast · Menus", token: "fast", cls: "duration-fast", ms: lightVars["motion-duration-fast"] ?? VALAR_TOKEN_DEFAULTS["motion-duration-fast"] },
+					{ label: zh ? "中 · 面板与展开" : "Normal · Panels", token: "normal", cls: "duration-normal", ms: lightVars["motion-duration-normal"] ?? VALAR_TOKEN_DEFAULTS["motion-duration-normal"] },
+					{ label: zh ? "慢 · 大范围位移" : "Slow · Large motion", token: "slow", cls: "duration-slow", ms: lightVars["motion-duration-slow"] ?? VALAR_TOKEN_DEFAULTS["motion-duration-slow"] },
+				] as row (row.token)}
+					<div class="flex items-center gap-4 text-xs">
+						<div class="w-36 shrink-0">
+							<span class="font-medium text-foreground">{row.label}</span>
+							<span class="ml-1.5 font-mono text-muted-foreground tabular-nums">{row.ms}</span>
+						</div>
+						<div class="relative h-7 flex-1 overflow-hidden rounded-lg border-[0.5px] border-border bg-muted/60">
+							<div
+								class={[
+									"absolute top-1/2 h-5 w-10 -translate-y-1/2 rounded-md bg-primary transition-[left]",
+									row.cls,
+									motionPlayed ? "left-[calc(100%-2.75rem)] ease-enter" : "left-1 ease-exit",
+								]}
+							></div>
+						</div>
+					</div>
+				{/each}
+			</div>
+		</section>
+	</div>
+{:else}
+	<div class="flex flex-col gap-6">
+		<div
+			class="flex flex-wrap items-center justify-between gap-3 rounded-xl border-[0.5px] border-border bg-muted/40 px-4 py-3"
+		>
+			<p class="text-xs text-muted-foreground sm:text-sm">
+				{zh
+					? "以下全局设计总则与语义 Token 约定可直接复制，供 AI 助手在搭建界面时严格遵循。"
+					: "Copy these global design rules and semantic token conventions for AI assistants."}
+			</p>
+			<Button variant="outline" size="sm" class="shrink-0" onclick={copyAiRules}>
+				<CopyIcon class="size-3.5" aria-hidden="true" />
+				{zh ? "复制全局 AI 设计规范" : "Copy AI Guidelines"}
+			</Button>
+		</div>
+
+		<ol class="divide-y divide-border overflow-hidden rounded-xl border-[0.5px] border-border bg-card">
+			{#each globalRuleLines as line, index (index)}
+				<li class="flex items-start gap-3.5 px-5 py-4 text-sm leading-relaxed">
+					<Badge variant="secondary" class="mt-0.5 shrink-0 font-mono text-xs tabular-nums">
+						{index + 1}
+					</Badge>
+					<span class="text-foreground">{line}</span>
+				</li>
+			{/each}
+		</ol>
+	</div>
+{/if}

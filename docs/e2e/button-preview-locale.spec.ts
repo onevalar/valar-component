@@ -51,7 +51,7 @@ test("Alert translates expanded feedback while keeping the same copyable example
 	}
 });
 
-for (const tab of ["状态与调节", "使用组件"]) {
+for (const tab of ["状态预览", "使用组件"]) {
 	test(`Chinese Button examples in ${tab} use localized controls, names and feedback`, async ({
 		page,
 	}) => {
@@ -121,7 +121,7 @@ test("the shared Button Group preview switches languages on its own page", async
 	await expect(english.getByRole("button", { name: "Archive", exact: true })).toBeVisible();
 });
 
-for (const tab of ["状态与调节", "使用组件"]) {
+for (const tab of ["状态预览", "使用组件"]) {
 	test(`Accordion localizes all six examples in ${tab}`, async ({ page }) => {
 		await page.goto("/zh/docs/components/accordion", { waitUntil: "networkidle" });
 		await page.getByRole("tab", { name: tab, exact: true }).click();

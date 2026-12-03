@@ -72,6 +72,7 @@ function Button({
 				{...anchor}
 				data-variant={variant}
 				data-size={size}
+				data-shape={shape}
 				className={classes}
 				href={disabled ? undefined : href}
 				aria-disabled={disabled || undefined}
@@ -96,6 +97,7 @@ function Button({
 				data-slot="button"
 				data-variant={variant}
 				data-size={size}
+				data-shape={shape}
 				className={classes}
 				{...button}
 				type={type}
@@ -129,6 +131,7 @@ function Button({
 			data-slot="button"
 			data-variant={variant}
 			data-size={size}
+			data-shape={shape}
 			className={classes}
 			{...button}
 			disabled={anchorChild ? undefined : button.disabled}

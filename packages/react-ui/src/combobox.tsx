@@ -197,7 +197,8 @@ export function Combobox({
 					data-slot="combobox-trigger"
 					type="button"
 					variant="outline"
-					size="sm"
+					size="default"
+					shape="square"
 					disabled={disabled}
 					className={cn("cn-combobox-button", className)}
 				>

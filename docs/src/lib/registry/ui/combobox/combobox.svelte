@@ -117,7 +117,10 @@
 				data-slot="combobox-trigger"
 				aria-label={triggerLabel}
 				class={className ??
-					cn(buttonVariants({ variant: "outline", size: "sm" }), "cn-combobox-button")}
+					cn(
+						buttonVariants({ variant: "outline", size: "default", shape: "square" }),
+						"cn-combobox-button"
+					)}
 			>
 				{#if children}
 					{@render children()}

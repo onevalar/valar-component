@@ -164,6 +164,8 @@ links:
 
 ## 按钮
 
+带文字的按钮沿用胶囊形，纯图标按钮请使用 `icon-xs` 或 `icon-sm` 尺寸，保持圆角矩形。
+
 <ComponentPreview name="input-group-button-demo">
 
 <div></div>

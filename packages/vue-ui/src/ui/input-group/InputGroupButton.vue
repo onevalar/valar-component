@@ -15,6 +15,6 @@ const { forwardRef } = useForwardExpose();
 </script>
 
 <template>
-	<Button :ref="forwardRef" :size="size" :variant="variant" :shape="shape === 'auto' ? 'square' : shape"
+	<Button :ref="forwardRef" :size="size" :variant="variant" :shape="shape"
 		:class="cn(inputGroupButtonVariants({ size }), props.class)"><slot /></Button>
 </template>

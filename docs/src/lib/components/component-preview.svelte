@@ -1,5 +1,6 @@
 <script lang="ts">
 	import SidebarTuner from "$lib/features/workbench/sidebar-tuner.svelte";
+	import { isInlineTunerSuppressed } from "$lib/features/workbench/tuner-host.svelte.js";
 	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import ComponentPreviewTabs from "./component-preview-tabs.svelte";
 	import type { PresetConfig } from "@valar/svelte-cli/preset";
@@ -27,9 +28,10 @@
 		type?: "block" | "component" | "example";
 		component?: Component;
 	} = $props();
+	const effectiveTunable = $derived(tunable && !isInlineTunerSuppressed());
 </script>
 
-{#if type === "block" && name === "demo-sidebar-icon" && tunable}
+{#if type === "block" && name === "demo-sidebar-icon" && effectiveTunable}
 	<div class="my-4 w-full overflow-hidden rounded-2xl border" data-preview-name={name} data-llm-ignore>
 		<SidebarTuner />
 	</div>

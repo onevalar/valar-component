@@ -46,7 +46,7 @@
 	{type}
 	{size}
 	{variant}
-	shape={shape === "auto" ? "square" : shape}
+	{shape}
 	class={cn(inputGroupButtonVariants({ size }), className)}
 	{...restProps}
 >

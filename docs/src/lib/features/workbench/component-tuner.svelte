@@ -5,20 +5,27 @@
 	Everything component-specific comes from `spec` and the `canvas` / `probe` snippets.
 -->
 <script lang="ts" generics="V extends TunerValues, C">
+	import { getComponentInfos } from "$lib/agent/knowledge.js";
 	import { wb, workbenchChinese } from "$lib/features/workbench/copy.js";
 	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import { localizedSpec } from "./spec-copy.js";
-	import XIcon from "@lucide/svelte/icons/x";
+	import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
+	import BookmarkIcon from "@lucide/svelte/icons/bookmark";
+	import DownloadIcon from "@lucide/svelte/icons/download";
+	import InfoIcon from "@lucide/svelte/icons/info";
+	import UploadIcon from "@lucide/svelte/icons/upload";
 	import { onMount, tick, type Component, type Snippet } from "svelte";
 	import * as AlertDialog from "$lib/registry/ui/alert-dialog/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
 	import * as NativeSelect from "$lib/registry/ui/native-select/index.js";
+	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { styleOverridePath } from "./style-overrides.js";
 	import { VALAR_TOKEN_DEFAULTS } from "./token-overrides.js";
+	import { getTunerHost } from "./tuner-host.svelte.js";
 	import {
 		changedValues,
 		versionSchemas,
@@ -46,6 +53,9 @@
 	const id = $props.id();
 	const canWrite = import.meta.env.DEV;
 	const title = $derived(spec.title);
+	const displayTitle = $derived(
+		getComponentInfos(getLocale()).find((item) => item.slug === spec.component)?.title ?? title,
+	);
 	const FLASH_KEY = $derived(`valar.${spec.component}-writeback.flash`);
 	const schemas = $derived(versionSchemas(spec.component, spec.valuesSchema));
 	const LABELS = $derived(
@@ -71,6 +81,9 @@
 	let message = $state("");
 	let confirming = $state(false);
 	let writing = $state(false);
+	let versionMenuOpen = $state(false);
+	let dialogEl = $state<HTMLElement | null>(null);
+	let fileInput = $state<HTMLInputElement | null>(null);
 	let panelKey = $state(0);
 	let view = $state<"draft" | "compare">("draft");
 	let canvasMode = $state<"light" | "dark">("light");
@@ -81,6 +94,8 @@
 			initial: TunerValues;
 			theme: "light" | "dark";
 			testid: string;
+			tokens?: readonly { name: string; label: string; value: string }[];
+			tokensHref?: string;
 			onchange: (values: TunerValues) => void;
 		}>
 	>();
@@ -102,6 +117,9 @@
 		].join("\n"),
 	);
 
+	const tunerHost = getTunerHost();
+	const hosted = Boolean(tunerHost);
+
 	function readSource(): TunerVersion["source"] {
 		const owner = probe!.closest('[class*="style-"]');
 		return {
@@ -110,6 +128,67 @@
 				"style-valar",
 		};
 	}
+
+	async function measureBaseline(style: string) {
+		const hiddenPanel = probe?.closest<HTMLElement>('[data-slot="tabs-content"][hidden]');
+		if (!hiddenPanel) return spec.readBaseline(probe!, style);
+		const prevStyle = hiddenPanel.getAttribute("style");
+		hiddenPanel.hidden = false;
+		hiddenPanel.style.position = "fixed";
+		hiddenPanel.style.top = "0";
+		hiddenPanel.style.insetInline = "0";
+		hiddenPanel.style.visibility = "hidden";
+		hiddenPanel.style.pointerEvents = "none";
+		hiddenPanel.style.zIndex = "-1";
+		try {
+			return await spec.readBaseline(probe!, style);
+		} finally {
+			hiddenPanel.hidden = true;
+			if (prevStyle === null) hiddenPanel.removeAttribute("style");
+			else hiddenPanel.setAttribute("style", prevStyle);
+		}
+	}
+
+	$effect(() => {
+		if (!tunerHost) return;
+		return tunerHost.register({
+			get id() {
+				return id;
+			},
+			get title() {
+				return title;
+			},
+			get mounted() {
+				return mounted;
+			},
+			get loading() {
+				return loading;
+			},
+			get editing() {
+				return editing;
+			},
+			get selected() {
+				return selected;
+			},
+			get versions() {
+				return compatible;
+			},
+			get active() {
+				return active;
+			},
+			get message() {
+				return message;
+			},
+			begin,
+			selectVersion: (value: string) => {
+				selected = value;
+			},
+			download,
+			setOpenButton: (element: HTMLElement | null) => {
+				openButton = element;
+			},
+		});
+	});
 
 	onMount(() => {
 		mounted = true;
@@ -131,7 +210,7 @@
 		}
 		source = readSource();
 		// Page-level version CSS needs the style context too.
-		spec.readBaseline(probe!, source.style).then(
+		measureBaseline(source.style).then(
 			(result) => (context ??= result.context),
 			() => {},
 		);
@@ -153,7 +232,7 @@
 			mode = document.documentElement.classList.contains("dark") ? "dark" : "light";
 			canvasMode = mode;
 			view = "draft";
-			const result = await spec.readBaseline(probe!, source.style);
+			const result = await measureBaseline(source.style);
 			baseline = result.values;
 			context = result.context;
 			const computed = getComputedStyle(probe!);
@@ -177,6 +256,7 @@
 			comparison = selected;
 			name = "";
 			confirming = false;
+			versionMenuOpen = false;
 			editing = true;
 			panelKey++;
 		} catch {
@@ -188,24 +268,19 @@
 
 	async function close() {
 		editing = false;
+		versionMenuOpen = false;
 		draft = {};
 		confirming = false;
 		await tick();
 		openButton?.focus({ preventScroll: true });
 	}
 
-	function revert() {
-		draft = { ...active?.overrides };
-		confirming = false;
-		panelKey++;
-	}
-
-	function makeVersion(): TunerVersion {
+	function makeVersion(fallbackName?: string): TunerVersion {
 		return schemas.version.parse({
 			format: 2,
 			component: spec.component,
 			id: crypto.randomUUID(),
-			name: name.trim(),
+			name: name.trim() || fallbackName || "",
 			createdAt: new Date().toISOString(),
 			source,
 			baseline,
@@ -240,10 +315,13 @@
 
 	function save() {
 		try {
+			const trimmed = name.trim();
 			persist(makeVersion());
+			name = "";
+			versionMenuOpen = false;
 			message = workbenchChinese()
-				? `已保存「${name.trim()}」。旧版本保持不变。`
-				: `Saved “${name.trim()}”. Previous versions are unchanged.`;
+				? `已保存「${trimmed}」。旧版本保持不变。`
+				: `Saved “${trimmed}”. Previous versions are unchanged.`;
 		} catch (error) {
 			message =
 				error instanceof Error && !error.message.startsWith("[")
@@ -291,7 +369,13 @@
 
 	function download() {
 		try {
-			const version = editing ? makeVersion() : active;
+			const version = editing
+				? name.trim()
+					? makeVersion()
+					: active && !changed.length
+						? active
+						: makeVersion(`${spec.component}-draft`)
+				: active;
 			if (!version) return;
 			const url = URL.createObjectURL(
 				new Blob([JSON.stringify(version, null, 2)], { type: "application/json" }),
@@ -301,6 +385,7 @@
 			anchor.download = `valar-${spec.component}-style.json`;
 			anchor.click();
 			URL.revokeObjectURL(url);
+			versionMenuOpen = false;
 			message = wb(
 				"已导出参数版本备份；不是组件安装包，也不会修改仓库源码。",
 				"Parameter backup exported. It is not an installable component and does not change repository files.",
@@ -323,6 +408,7 @@
 			if (version.source.style !== source?.style)
 				throw new Error(wb("样式与当前示例不匹配", "Style does not match this example"));
 			persist({ ...version, id: crypto.randomUUID() });
+			versionMenuOpen = false;
 			message = workbenchChinese() ? `已导入「${version.name}」。` : `Imported “${version.name}”.`;
 		} catch {
 			message = wb(
@@ -335,18 +421,22 @@
 	}
 </script>
 
-{#snippet grid(pane: "current" | "before", caption: string)}
+{#snippet grid(pane: "current" | "before", caption?: string)}
 	<figure
 		class={[
-			"min-w-0 rounded-xl border-[0.5px] border-border bg-background text-foreground",
+			"min-w-0 overflow-hidden rounded-xl border-[0.5px] border-border bg-background text-foreground shadow-2xs",
 			canvasMode === "dark" && "dark",
 		]}
 		data-tuning-current={pane === "current" ? "" : undefined}
 		data-tuning-before={pane === "before" ? "" : undefined}
 	>
-		<figcaption class="border-b-[0.5px] border-border px-4 py-2.5 text-xs text-muted-foreground">
-			{caption}
-		</figcaption>
+		{#if caption}
+			<figcaption
+				class="border-b-[0.5px] border-border bg-muted/25 px-4 py-2 text-xs font-medium text-muted-foreground"
+			>
+				{caption}
+			</figcaption>
+		{/if}
 		{@render canvas(pane, {
 			overrides: (pane === "current"
 				? currentOverrides
@@ -364,52 +454,70 @@
 	{#if message}<p role="status" class="notice">{message}</p>{/if}
 {/snippet}
 
-<section
-	class="tuner"
-	data-component-tuner={id}
-	aria-label={workbenchChinese() ? `${title} 样式调节` : `${title} style settings`}
->
-	<div class="bar">
-		<NativeSelect.Root
-			size="sm"
-			aria-label={workbenchChinese() ? `${title} 使用版本` : `${title} active version`}
-			bind:value={selected}
-			disabled={editing}
-		>
-			<NativeSelect.Option value="">{wb("默认样式", "Default style")}</NativeSelect.Option>
-			{#each compatible as version (version.id)}
-				<NativeSelect.Option value={version.id}>{version.name}</NativeSelect.Option>
-			{/each}
-		</NativeSelect.Root>
-		<Button
-			variant="outline"
-			size="sm"
-			bind:ref={openButton}
-			onclick={begin}
-			disabled={!mounted || loading}
-			>{loading ? wb("加载中…", "Loading…") : wb("样式调节器", "Style tuner")}</Button
-		>
-		{#if active}
-			<Button variant="ghost" size="sm" onclick={download}
-				>{wb("导出当前版本", "Export current version")}</Button
+{#if hosted}
+	<div class="tuner" data-component-tuner={id}>
+		<div class="sample" class:sample-unclipped={spec.component === "chart"} data-tuning-current>
+			{@render children({
+				overrides: currentOverrides as Partial<V>,
+				style: source?.style ?? "style-valar",
+				dark: pageDark,
+				requestClose: () => {},
+			})}
+		</div>
+		<!-- Unmodified instances supply the rendered values of every size and the radius levels. -->
+		<div class="probe" bind:this={probe} aria-hidden="true" inert>
+			{@render probeSnippet?.()}
+			<span data-probe-radius></span>
+		</div>
+	</div>
+{:else}
+	<section
+		class="tuner"
+		data-component-tuner={id}
+		aria-label={workbenchChinese() ? `${title} 样式调节` : `${title} style settings`}
+	>
+		<div class="bar">
+			<NativeSelect.Root
+				size="sm"
+				aria-label={workbenchChinese() ? `${title} 使用版本` : `${title} active version`}
+				bind:value={selected}
+				disabled={editing}
 			>
-		{/if}
-	</div>
-	{#if !editing}{@render status()}{/if}
-	<div class="sample" class:sample-unclipped={spec.component === "chart"} data-tuning-current>
-		{@render children({
-			overrides: currentOverrides as Partial<V>,
-			style: source?.style ?? "style-valar",
-			dark: pageDark,
-			requestClose: () => {},
-		})}
-	</div>
-	<!-- Unmodified instances supply the rendered values of every size and the radius levels. -->
-	<div class="probe" bind:this={probe} aria-hidden="true" inert>
-		{@render probeSnippet?.()}
-		<span data-probe-radius></span>
-	</div>
-</section>
+				<NativeSelect.Option value="">{wb("默认样式", "Default style")}</NativeSelect.Option>
+				{#each compatible as version (version.id)}
+					<NativeSelect.Option value={version.id}>{version.name}</NativeSelect.Option>
+				{/each}
+			</NativeSelect.Root>
+			<Button
+				variant="outline"
+				size="sm"
+				bind:ref={openButton}
+				onclick={begin}
+				disabled={!mounted || loading}
+				>{loading ? wb("加载中…", "Loading…") : wb("样式调节器", "Style tuner")}</Button
+			>
+			{#if active}
+				<Button variant="ghost" size="sm" onclick={download}
+					>{wb("导出当前版本", "Export current version")}</Button
+				>
+			{/if}
+		</div>
+		{#if !editing}{@render status()}{/if}
+		<div class="sample" class:sample-unclipped={spec.component === "chart"} data-tuning-current>
+			{@render children({
+				overrides: currentOverrides as Partial<V>,
+				style: source?.style ?? "style-valar",
+				dark: pageDark,
+				requestClose: () => {},
+			})}
+		</div>
+		<!-- Unmodified instances supply the rendered values of every size and the radius levels. -->
+		<div class="probe" bind:this={probe} aria-hidden="true" inert>
+			{@render probeSnippet?.()}
+			<span data-probe-radius></span>
+		</div>
+	</section>
+{/if}
 
 <Dialog.Root
 	open={editing}
@@ -418,7 +526,9 @@
 	}}
 >
 	<Dialog.Content
+		bind:ref={dialogEl}
 		data-component-tuner={id}
+		portalProps={mounted ? { to: "body" } : undefined}
 		showCloseButton={false}
 		class="flex h-dvh max-h-dvh w-screen max-w-none flex-col gap-0 rounded-none border-0 p-0 ring-0 sm:max-w-none"
 		onCloseAutoFocus={(event) => {
@@ -426,116 +536,208 @@
 			openButton?.focus({ preventScroll: true });
 		}}
 	>
-		<header class="flex flex-wrap items-center gap-2 border-b px-4 py-3">
-			<div class="mr-auto min-w-0">
-				<Dialog.Title class="text-base font-semibold"
-					>{title} {wb("· 组件参数", "· Component parameters")}</Dialog.Title
+		<header
+			class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b-[0.5px] border-border bg-background px-3 py-2.5 md:px-4"
+		>
+			<div class="flex min-w-0 items-center gap-2.5">
+				<Button
+					variant="ghost"
+					size="sm"
+					class="gap-1.5 px-2 text-muted-foreground hover:text-foreground"
+					aria-label={wb("关闭", "Close")}
+					onclick={close}
 				>
-				<Dialog.Description class="text-xs text-muted-foreground">
-					{styleName} · {spec.description}
-				</Dialog.Description>
+					<ArrowLeftIcon class="size-3.5" aria-hidden="true" />
+					<span aria-hidden="true">{wb("返回", "Back")}</span>
+				</Button>
+				<span class="h-4 w-[0.5px] shrink-0 bg-border" aria-hidden="true"></span>
+				<div class="flex min-w-0 items-center gap-1.5">
+					<Dialog.Title class="sr-only">
+						{title} {wb("· 组件参数", "· Component parameters")}
+					</Dialog.Title>
+					<Dialog.Description class="sr-only">{spec.description}</Dialog.Description>
+					<span class="truncate text-sm font-semibold text-foreground">{displayTitle}</span>
+					<span class="hidden text-xs text-muted-foreground sm:inline"
+						>{wb("样式调节", "Style tuner")}</span
+					>
+					<Tooltip.Root>
+						<Tooltip.Trigger
+							aria-label={wb("查看参数范围说明", "View parameter scope")}
+							class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
+						>
+							<InfoIcon class="size-3.5" aria-hidden="true" />
+						</Tooltip.Trigger>
+						<Tooltip.Content side="bottom" class="max-w-xs text-xs leading-relaxed">
+							{spec.description}
+						</Tooltip.Content>
+					</Tooltip.Root>
+				</div>
 			</div>
-			<Badge variant={changed.length ? "default" : "secondary"}
-				>{wb("已修改", "Changed:")} {changed.length} {wb("项", "parameters")}</Badge
-			>
-			<Input
-				aria-label={workbenchChinese() ? `${title} 版本名称` : `${title} version name`}
-				bind:value={name}
-				maxlength={60}
-				placeholder={wb("版本名称", "Version name")}
-				class="w-40"
-			/>
-			<Button variant="outline" onclick={save} disabled={!name.trim()}
-				>{wb("保存版本", "Save version")}</Button
-			>
-			{#if canWrite}
-				<Button onclick={() => (confirming = true)} disabled={!changed.length || writing}
-					>{wb("写回组件库…", "Write to library…")}</Button
+
+			<div class="order-3 flex w-full flex-wrap items-center gap-2 md:order-2 md:mx-auto md:w-auto">
+				<ToggleGroup.Root
+					type="single"
+					variant="outline"
+					size="sm"
+					value={view}
+					onValueChange={(value) => value && (view = value as typeof view)}
+					aria-label={wb("预览方式", "Preview mode")}
 				>
-			{/if}
-			<Button variant="ghost" size="icon" aria-label={wb("关闭", "Close")} onclick={close}
-				><XIcon /></Button
-			>
+					<ToggleGroup.Item value="draft">{wb("仅草稿", "Draft only")}</ToggleGroup.Item>
+					<ToggleGroup.Item value="compare">{wb("并排对比", "Side by side")}</ToggleGroup.Item>
+				</ToggleGroup.Root>
+				{#if view === "compare"}
+					<NativeSelect.Root
+						size="sm"
+						aria-label={workbenchChinese()
+							? `${title} 对比版本`
+							: `${title} comparison version`}
+						bind:value={comparison}
+					>
+						<NativeSelect.Option value=""
+							>{wb("当前组件库样式", "Current library style")}</NativeSelect.Option
+						>
+						{#each compatible as version (version.id)}
+							<NativeSelect.Option value={version.id}>{version.name}</NativeSelect.Option>
+						{/each}
+					</NativeSelect.Root>
+				{/if}
+				<ToggleGroup.Root
+					type="single"
+					variant="outline"
+					size="sm"
+					value={canvasMode}
+					onValueChange={(value) => value && (canvasMode = value as typeof canvasMode)}
+					aria-label={wb("画布明暗", "Canvas theme")}
+				>
+					<ToggleGroup.Item value="light">{wb("浅色", "Light")}</ToggleGroup.Item>
+					<ToggleGroup.Item value="dark">{wb("深色", "Dark")}</ToggleGroup.Item>
+				</ToggleGroup.Root>
+			</div>
+
+			<div class="order-2 ml-auto flex flex-wrap items-center gap-2 md:order-3 md:ml-0">
+				<input
+					bind:this={fileInput}
+					class="sr-only"
+					aria-label={workbenchChinese() ? `导入 ${title} 版本` : `Import ${title} version`}
+					type="file"
+					accept=".json,application/json"
+					onchange={importVersion}
+				/>
+
+				<Popover.Root bind:open={versionMenuOpen}>
+					<Popover.Trigger>
+						{#snippet child({ props })}
+							<Button variant="outline" size="sm" {...props}>
+								<BookmarkIcon class="size-3.5" aria-hidden="true" />
+								{wb("版本与备份", "Versions")}
+							</Button>
+						{/snippet}
+					</Popover.Trigger>
+					<Popover.Content
+						align="end"
+						sideOffset={6}
+						container={dialogEl}
+						class="z-60 w-72 p-3.5"
+					>
+						<div class="flex flex-col gap-3">
+							{#if versionMenuOpen}{@render status()}{/if}
+							<div class="flex flex-col gap-2">
+								<p class="text-xs font-medium text-foreground">
+									{wb("另存为本地版本", "Save local version")}
+								</p>
+								<Input
+									aria-label={workbenchChinese() ? `${title} 版本名称` : `${title} version name`}
+									bind:value={name}
+									maxlength={60}
+									placeholder={wb("输入版本名称…", "Version name…")}
+								/>
+								<Button size="sm" class="w-full" onclick={save} disabled={!name.trim()}>
+									{wb("保存版本", "Save version")}
+								</Button>
+							</div>
+							<div class="border-t-[0.5px] border-border pt-2.5">
+								<p class="mb-1.5 text-xs font-medium text-muted-foreground">
+									{wb("备份文件", "Backup files")}
+								</p>
+								<div class="flex flex-col gap-1">
+									<Button
+										variant="ghost"
+										size="sm"
+										class="w-full justify-start"
+										onclick={() => fileInput?.click()}
+									>
+										<UploadIcon class="size-3.5" aria-hidden="true" />
+										{wb("导入版本备份…", "Import backup…")}
+									</Button>
+									<Button
+										variant="ghost"
+										size="sm"
+										class="w-full justify-start"
+										onclick={download}
+										disabled={!changed.length && !active && !name.trim()}
+									>
+										<DownloadIcon class="size-3.5" aria-hidden="true" />
+										{wb("导出备份", "Export backup")}
+									</Button>
+								</div>
+							</div>
+							<p class="text-[11px] leading-relaxed text-muted-foreground">
+								{wb(
+									"本地版本仅保存在当前浏览器（最多 50 个），不会覆盖旧版本。",
+									"Local versions are stored in this browser (up to 50) without overwriting earlier ones.",
+								)}
+							</p>
+						</div>
+					</Popover.Content>
+				</Popover.Root>
+
+				{#if canWrite}
+					<Button size="sm" onclick={() => (confirming = true)} disabled={!changed.length || writing}
+						>{wb("写回组件库…", "Write to library…")}</Button
+					>
+				{/if}
+			</div>
 		</header>
 		<div
-			class="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_320px] lg:overflow-hidden"
+			class="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_304px] lg:overflow-hidden"
 		>
 			<section
 				aria-label={wb("预览", "Preview")}
-				class="flex min-w-0 flex-col gap-4 p-4 md:p-6 lg:overflow-y-auto"
+				class="flex min-w-0 flex-col bg-muted/35 p-4 md:p-6 lg:overflow-y-auto dark:bg-muted/15"
 			>
-				<div class="flex flex-wrap items-center gap-3">
-					<ToggleGroup.Root
-						type="single"
-						variant="outline"
-						size="sm"
-						value={view}
-						onValueChange={(value) => value && (view = value as typeof view)}
-						aria-label={wb("预览方式", "Preview mode")}
-					>
-						<ToggleGroup.Item value="draft">{wb("仅草稿", "Draft only")}</ToggleGroup.Item>
-						<ToggleGroup.Item value="compare">{wb("并排对比", "Side by side")}</ToggleGroup.Item>
-					</ToggleGroup.Root>
-					{#if view === "compare"}
-						<label class="flex items-center gap-2 text-sm"
-							>{wb("对比基线", "Comparison baseline")}
-							<NativeSelect.Root
-								size="sm"
-								aria-label={workbenchChinese()
-									? `${title} 对比版本`
-									: `${title} comparison version`}
-								bind:value={comparison}
-							>
-								<NativeSelect.Option value=""
-									>{wb("当前组件库样式", "Current library style")}</NativeSelect.Option
-								>
-								{#each compatible as version (version.id)}
-									<NativeSelect.Option value={version.id}>{version.name}</NativeSelect.Option>
-								{/each}
-							</NativeSelect.Root>
-						</label>
-					{/if}
-					<ToggleGroup.Root
-						type="single"
-						variant="outline"
-						size="sm"
-						class="ml-auto"
-						value={canvasMode}
-						onValueChange={(value) => value && (canvasMode = value as typeof canvasMode)}
-						aria-label={wb("画布明暗", "Canvas theme")}
-					>
-						<ToggleGroup.Item value="light">{wb("浅色", "Light")}</ToggleGroup.Item>
-						<ToggleGroup.Item value="dark">{wb("深色", "Dark")}</ToggleGroup.Item>
-					</ToggleGroup.Root>
-				</div>
-				<div class={["grid gap-4", view === "compare" && "2xl:grid-cols-2"]}>
+				<div
+					class={[
+						"mx-auto grid w-full max-w-5xl gap-4",
+						view === "compare" && "2xl:max-w-none 2xl:grid-cols-2",
+					]}
+				>
 					{#if view === "compare"}
 						{@render grid(
 							"before",
 							`${wb("对比基线", "Baseline")} · ${previous?.name ?? wb("当前组件库样式", "Current library style")}`,
 						)}
+						{@render grid("current", wb("当前草稿", "Current draft"))}
+					{:else}
+						{@render grid("current")}
 					{/if}
-					{@render grid(
-						"current",
-						workbenchChinese()
-							? `草稿 · ${changed.length} 项修改 · 实时预览`
-							: `Draft · Changes: ${changed.length} · Live preview`,
-					)}
 				</div>
 			</section>
 			<aside
 				aria-label={wb("参数", "Parameters")}
-				class="flex min-w-0 flex-col gap-5 border-t-[0.5px] border-border p-4 lg:overflow-y-auto lg:border-t-0 lg:border-l-[0.5px]"
+				class="flex min-w-0 flex-col gap-5 border-t-[0.5px] border-border bg-background p-4 lg:overflow-y-auto lg:border-t-0 lg:border-l-[0.5px]"
 			>
-				{@render status()}
+				{#if !versionMenuOpen}{@render status()}{/if}
 				{#if Panel && initial && baseline}
 					{#key `${panelKey}:${getLocale()}`}
 						<Panel
 							group={spec.group}
 							parameters={spec.parameters}
 							{initial}
-							theme={mode}
+							theme={pageDark ? "dark" : "light"}
 							testid={`${spec.component}-dials`}
+							{tokens}
+							tokensHref={localizeHref("/themes?edit=tokens", getLocale())}
 							onchange={(values) => {
 								draft = changedValues(baseline!, values);
 								confirming = false;
@@ -543,98 +745,21 @@
 						/>
 					{/key}
 				{/if}
-				<section class="grid gap-2">
-					<h3 class="text-xs font-semibold text-muted-foreground">
-						{wb("已修改参数（", "Changed parameters (")}{changed.length}{wb("）", ")")}
-					</h3>
-					{#if !changed.length}<p class="text-xs text-muted-foreground">
-							{wb("尚未修改。", "No changes yet.")}
-						</p>{/if}
-					<dl class="grid gap-1.5 text-xs">
-						{#each changed as key (key)}
-							<div class="flex justify-between gap-2">
-								<dt>{LABELS[key]}</dt>
-								<dd class="text-muted-foreground tabular-nums">
-									{baseline?.[key]} → {draft[key]}
-								</dd>
-							</div>
-						{/each}
-					</dl>
-					<div class="flex flex-wrap gap-2 pt-1">
-						<Button variant="outline" size="sm" onclick={revert} disabled={!changed.length}
-							>{wb("撤回未保存修改", "Discard unsaved changes")}</Button
-						>
-						<Button variant="ghost" size="sm" onclick={download} disabled={!name.trim()}
-							>{wb("导出备份", "Export backup")}</Button
-						>
-					</div>
-				</section>
-				<section class="grid gap-2">
-					<h3 class="text-xs font-semibold text-muted-foreground">
-						{wb("版本备份", "Version backups")}
-					</h3>
-					<label class="import-label"
-						>{wb("导入版本备份", "Import version backup")}<input
-							aria-label={workbenchChinese() ? `导入 ${title} 版本` : `Import ${title} version`}
-							type="file"
-							accept=".json,application/json"
-							onchange={importVersion}
-						/></label
-					>
-				</section>
-				<section class="grid gap-2">
-					<h3 class="text-xs font-semibold text-muted-foreground">
-						{wb("全局 token（只读）", "Global tokens (read-only)")}
-					</h3>
-					<p class="text-xs leading-relaxed text-muted-foreground">
-						{wb(
-							"影响所有组件，在组件页不能修改，请到",
-							"These tokens affect every component. Edit them on the ",
-						)}<a class="underline" href={localizeHref("/themes", getLocale())}
-							>{wb("全局设计规范页", "global design guidelines page")}</a
-						>{wb("统一配置。", ".")}
-					</p>
-					<dl class="grid gap-1.5 text-xs">
-						{#each tokens as token (token.name)}
-							<div class="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2">
-								<dt class="flex items-center gap-2 whitespace-nowrap">
-									<span
-										class="size-3 shrink-0 rounded-sm border"
-										style:background={/^(oklch|#|rgb|hsl)/.test(token.value)
-											? `var(${token.name})`
-											: "transparent"}
-									></span>{token.label}
-								</dt>
-								<dd class="truncate text-end text-muted-foreground" title={token.value}>
-									{token.value}
-								</dd>
-								<dd class="col-span-2 truncate ps-5 text-muted-foreground/80">
-									<code>{token.name}</code>
-								</dd>
-							</div>
-						{/each}
-					</dl>
-				</section>
-				<p class="text-xs leading-relaxed text-muted-foreground">
-					{#if canWrite}
-						{wb(
-							"版本只保存在当前浏览器，最多 50 个，同名不覆盖。“写回组件库”会修改仓库源码，需要提交到 Git 才会保留。",
-							"Store up to 50 versions in this browser. Existing names cannot be overwritten. Writing to the library changes repository files; commit those changes to keep them in Git.",
-						)}
-					{:else}
+				{#if !canWrite}
+					<p class="mt-auto border-t-[0.5px] border-border pt-3 text-[11px] leading-relaxed text-muted-foreground">
 						{wb(
 							"写回只在本地开发站（pnpm dev）提供；当前站点只能保存和导出版本。",
 							"Writing to the library requires the local development server (pnpm dev). Here you can save and export versions.",
 						)}
-					{/if}
-				</p>
+					</p>
+				{/if}
 			</aside>
 		</div>
 	</Dialog.Content>
 </Dialog.Root>
 
 <AlertDialog.Root bind:open={confirming}>
-	<AlertDialog.Content>
+	<AlertDialog.Content portalProps={mounted ? { to: "body" } : undefined}>
 		<AlertDialog.Header>
 			<AlertDialog.Title>{wb("写回组件库", "Write to library")}</AlertDialog.Title>
 			<AlertDialog.Description>
@@ -684,7 +809,7 @@
 		max-height: 28rem;
 		padding: 24px 16px;
 		overflow: auto;
-		border: 1px solid var(--border);
+		border: 0.5px solid var(--border);
 		border-radius: 12px;
 	}
 	.sample-unclipped {
@@ -697,26 +822,10 @@
 		top: 0;
 		left: 0;
 	}
-	.import-label {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		align-items: center;
-		font-size: 11px;
-		color: var(--muted-foreground);
-	}
-	.import-label input {
-		max-width: 200px;
-		font-size: 11px;
-	}
-	.import-label input:focus-visible {
-		outline: 2px solid var(--ring);
-		outline-offset: -2px;
-	}
 	.notice {
 		margin: 0 0 8px;
 		padding: 8px 12px;
-		border: 1px solid var(--border);
+		border: 0.5px solid var(--border);
 		border-radius: 8px;
 		font-size: 12px;
 		overflow-wrap: anywhere;

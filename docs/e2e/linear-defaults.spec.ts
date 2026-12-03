@@ -29,7 +29,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 
 			await visit("select");
 			const select = slot("select-trigger");
-			await expect(select).toHaveCSS("height", "30px");
+			await expect(select).toHaveCSS("height", "32px");
 			await radius("select-trigger", "8px");
 			await select.press("ArrowDown");
 			await surface("select-content", "12px");

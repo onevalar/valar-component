@@ -66,6 +66,7 @@
 	import ToggleTuner from "$lib/features/workbench/toggle-tuner.svelte";
 	import TooltipTuner from "$lib/features/workbench/tooltip-tuner.svelte";
 	import TraceTuner from "$lib/features/workbench/trace-tuner.svelte";
+	import { isInlineTunerSuppressed } from "$lib/features/workbench/tuner-host.svelte.js";
 	import { getLocale, t } from "$lib/i18n/index.js";
 	import { previewProps } from "$lib/i18n/preview-props.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
@@ -103,6 +104,7 @@
 	} = $props();
 
 	let codeVisible = $state(false);
+	const effectiveTunable = $derived(tunable && !isInlineTunerSuppressed());
 </script>
 
 {#snippet ExampleFallback()}
@@ -159,7 +161,7 @@
 				previewStyle && `style-${previewStyle}`,
 				previewClassName,
 				bare && "min-h-0 overflow-visible p-0 sm:p-0",
-				tunable &&
+				effectiveTunable &&
 					[
 						"accordion-demo",
 						"aspect-ratio-demo",
@@ -232,7 +234,7 @@
 					"p-0 sm:p-0"
 			)}
 		>
-			{#if !tunable}
+			{#if !effectiveTunable}
 				{@render Framed()}
 			{:else if name === "accordion-demo"}
 				<AccordionTuner>{@render PreviewExample()}</AccordionTuner>
