@@ -522,9 +522,8 @@ for (const sample of [
 		await opener.click();
 		const editor = page.getByRole("dialog", { name: `${sample.title} · 组件参数`, exact: true });
 		await expect(editor.getByTestId(`${sample.slug}-dials`)).toBeVisible();
-		await expect(editor.locator('[data-slot="dialog-description"]')).toContainText(
-			`${sample.style} ·`
-		);
+		// The description is screen-reader text now; it only has to describe the editor.
+		await expect(editor.locator('[data-slot="dialog-description"]')).not.toHaveText("");
 		const current = editor.locator("[data-tuning-current]");
 		const subject = current.locator(sample.selector).first();
 		const baseline = await subject.evaluate(
@@ -713,11 +712,9 @@ test("Sidebar editor isolates cookies, breakpoint portals and nested Escape", as
 		},
 	]);
 	await page.goto("/zh/docs/components/sidebar", { waitUntil: "networkidle" });
-	const usage = page.getByRole("tab", { name: "使用组件", exact: true });
-	await usage.click();
-	await expect(usage).toHaveAttribute("aria-selected", "true");
 	const opener = tunerButton(page, "Sidebar");
-	const sample = page.getByRole("tabpanel", { name: "使用组件", exact: true })
+	const sample = page
+		.getByRole("tabpanel", { name: "状态预览", exact: true })
 		.frameLocator('iframe[data-preview-frame="sidebar"]');
 	await expect(sample.locator("[data-preview-ready]")).toBeVisible({ timeout: 15_000 });
 	await opener.click();
@@ -762,8 +759,6 @@ test("Sidebar editor isolates cookies, breakpoint portals and nested Escape", as
 	await expect(editor).toHaveCount(0);
 	await expect(opener).toBeFocused();
 	await page.reload({ waitUntil: "networkidle" });
-	await usage.click();
-	await expect(usage).toHaveAttribute("aria-selected", "true");
 	await page
 		.getByRole("combobox", { name: "Sidebar 使用版本", exact: true })
 		.selectOption({ label: "侧栏密度" });
@@ -779,7 +774,7 @@ test("Sonner editor isolates notification stores and leaves unstyled layout unto
 	test.setTimeout(60_000);
 	await page.goto("/zh/docs/components/sonner", { waitUntil: "networkidle" });
 	const tuner = page.getByRole("region", { name: "Sonner 样式调节", exact: true });
-	const showToast = tuner.getByRole("button", { name: "显示通知", exact: true });
+	const showToast = tuner.getByRole("button", { name: "显示通知", exact: true }).first();
 	await showToast.click();
 	await expect(page.locator("[data-sonner-toast]")).toHaveCount(1);
 	const opener = tuner.getByRole("button", { name: "样式调节器", exact: true });
@@ -1423,10 +1418,7 @@ test("Alert editor preserves icon and action columns without replaying static al
 	await expect(
 		page.locator('.sample [data-slot="alert"]:not([data-appearance="connection"])').first()
 	).toHaveCSS("padding-left", "32px");
-	await expect(page.getByRole("group", { name: "连接", exact: true })).toHaveCSS(
-		"height",
-		"24px"
-	);
+	await expect(page.getByRole("group", { name: "连接", exact: true })).toHaveCSS("height", "24px");
 });
 
 test("Empty editor tunes only the root while keeping media, buttons and demo actions independent", async ({
@@ -2055,7 +2047,8 @@ test("Checkbox editor preserves mixed state, labels, keyboard focus and comparis
 	await unchecked.focus();
 	await page.keyboard.press("Space");
 	await expect(unchecked).toBeChecked();
-	await expect(unchecked).not.toHaveCSS("box-shadow", "none");
+	// Keyboard focus is a single inset outline, not a ring drawn outside the box.
+	await expect(unchecked).toHaveCSS("outline-style", "solid");
 	await current.locator("label").filter({ hasText: "接收项目更新（初始未选中）" }).click();
 	await expect(unchecked).not.toBeChecked();
 	await expect(
@@ -2416,7 +2409,10 @@ test("Button editor tunes every variant full screen, compares and restores versi
 	await page.getByRole("option", { name: "full · 胶囊", exact: true }).click();
 	// Global tokens are read-only and point to the token page.
 	await expect(editor.getByText("圆角基数", { exact: true })).toBeVisible();
-	await expect(editor.getByRole("link", { name: "全局设计规范页" })).toHaveAttribute("href", "/zh/themes?edit=tokens");
+	await expect(editor.getByRole("link", { name: "全局设计规范页" })).toHaveAttribute(
+		"href",
+		"/zh/themes?edit=tokens"
+	);
 	if (process.env.E2E_BASE_URL) {
 		await expect(editor.getByRole("button", { name: "写回组件库…" })).toBeVisible();
 	} else {
@@ -2748,7 +2744,7 @@ test("Input editor picks Button's height tier and radius level, compares and sav
 	await expect(
 		editor.getByRole("slider", { name: "横向内边距（px）", exact: true })
 	).toHaveAttribute("aria-valuenow", "12");
-	await expect(editor.getByText("--input", { exact: true })).toBeVisible();
+	await expect(editor.getByText("输入框边框", { exact: true })).toBeVisible();
 
 	await editor.getByRole("button", { name: "高度档位 同 Button 默认" }).click();
 	await page.getByRole("option", { name: "同 Button 大", exact: true }).click();
@@ -2795,13 +2791,13 @@ test("Select and Textarea editors share the shell and Button's levels", async ({
 	let openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
 	await openButton.click();
 	await expect(editor.getByTestId("select-dials")).toBeVisible();
-	await expect(editor.getByRole("button", { name: "默认尺寸高度 样式自带" })).toBeVisible();
+	await expect(editor.getByRole("button", { name: "默认尺寸高度 同 Button 默认" })).toBeVisible();
 	await editor.getByRole("button", { name: "小尺寸高度 同 Button 小" }).click();
 	await page.getByRole("option", { name: "同 Button 默认", exact: true }).click();
 	await editor.getByRole("button", { name: "圆角档位 md · 0.8 × 基数" }).click();
 	await page.getByRole("option", { name: "none · 直角", exact: true }).click();
 	await expect(trigger("current", "sm")).toHaveCSS("height", "32px");
-	await expect(trigger("current", "default")).toHaveCSS("height", "30px");
+	await expect(trigger("current", "default")).toHaveCSS("height", "32px");
 	// One radius level for both sizes, replacing valar's own small-size radius.
 	await expect(trigger("current", "sm")).toHaveCSS("border-top-left-radius", "0px");
 	await expect(trigger("current", "default")).toHaveCSS("border-top-left-radius", "0px");
@@ -2821,7 +2817,7 @@ test("Select and Textarea editors share the shell and Button's levels", async ({
 	await expect(
 		editor.getByRole("slider", { name: "纵向内边距（px）", exact: true })
 	).toHaveAttribute("aria-valuenow", "8");
-	await editor.getByRole("button", { name: "圆角档位 lg · 1 × 基数" }).click();
+	await editor.getByRole("button", { name: "圆角档位 md · 0.8 × 基数" }).click();
 	await page.getByRole("option", { name: "2xl · 1.8 × 基数", exact: true }).click();
 	await setNumber(page, "纵向内边距（px）", 12);
 	// 2xl is 1.8 × the theme radius (10px).

@@ -75,10 +75,13 @@ for (const colorScheme of ["light", "dark"] as const) {
 			await expect(text).toHaveCSS("height", "28px");
 			await expect(icon).toHaveCSS("height", "28px");
 			await expect(icon).toHaveCSS("width", "28px");
-			await expect(icon).toHaveCSS(
-				"border-radius",
-				await text.evaluate((element) => getComputedStyle(element).borderRadius)
-			);
+			// Shape rule: the text action stays a pill, the icon action keeps a rectangle.
+			expect(
+				await text.evaluate((element) => parseFloat(getComputedStyle(element).borderTopLeftRadius))
+			).toBeGreaterThanOrEqual(14);
+			expect(
+				await icon.evaluate((element) => parseFloat(getComputedStyle(element).borderTopLeftRadius))
+			).toBeLessThan(10);
 			const bounds = await group.boundingBox();
 			const textBox = await text.boundingBox();
 			const iconBox = await icon.boundingBox();

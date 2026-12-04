@@ -5,10 +5,6 @@
 	Everything component-specific comes from `spec` and the `canvas` / `probe` snippets.
 -->
 <script lang="ts" generics="V extends TunerValues, C">
-	import { getComponentInfos } from "$lib/agent/knowledge.js";
-	import { wb, workbenchChinese } from "$lib/features/workbench/copy.js";
-	import { getLocale, localizeHref } from "$lib/i18n/index.js";
-	import { localizedSpec } from "./spec-copy.js";
 	import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
 	import BookmarkIcon from "@lucide/svelte/icons/bookmark";
 	import DownloadIcon from "@lucide/svelte/icons/download";
@@ -21,8 +17,12 @@
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import { getComponentInfos } from "$lib/agent/knowledge.js";
+	import { wb, workbenchChinese } from "$lib/features/workbench/copy.js";
+	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
+	import { localizedSpec } from "./spec-copy.js";
 	import { styleOverridePath } from "./style-overrides.js";
 	import { VALAR_TOKEN_DEFAULTS } from "./token-overrides.js";
 	import { getTunerHost } from "./tuner-host.svelte.js";
@@ -54,12 +54,12 @@
 	const canWrite = import.meta.env.DEV;
 	const title = $derived(spec.title);
 	const displayTitle = $derived(
-		getComponentInfos(getLocale()).find((item) => item.slug === spec.component)?.title ?? title,
+		getComponentInfos(getLocale()).find((item) => item.slug === spec.component)?.title ?? title
 	);
 	const FLASH_KEY = $derived(`valar.${spec.component}-writeback.flash`);
 	const schemas = $derived(versionSchemas(spec.component, spec.valuesSchema));
 	const LABELS = $derived(
-		Object.fromEntries(spec.parameters.map((parameter) => [parameter.key, parameter.label])),
+		Object.fromEntries(spec.parameters.map((parameter) => [parameter.key, parameter.label]))
 	);
 	type Draft = Partial<TunerValues>;
 	let probe = $state<HTMLDivElement>();
@@ -105,6 +105,9 @@
 	const currentOverrides = $derived(editing ? draft : (active?.overrides ?? {}));
 	const initial = $derived(baseline ? ({ ...baseline, ...draft } as TunerValues) : undefined);
 	const changed = $derived(Object.keys(draft));
+	const panes = $derived<("before" | "current")[]>(
+		view === "compare" ? ["before", "current"] : ["current"]
+	);
 	const styleName = $derived(source?.style.replace("style-", "") ?? "valar");
 	const scope = (pane: string) => `[data-component-tuner="${id}"] [data-tuning-${pane}]`;
 	const css = $derived(
@@ -114,7 +117,7 @@
 			!editing && active && context !== undefined
 				? (spec.pageCss?.(active.overrides as Partial<V>, context) ?? "")
 				: "",
-		].join("\n"),
+		].join("\n")
 	);
 
 	const tunerHost = getTunerHost();
@@ -154,6 +157,9 @@
 		return tunerHost.register({
 			get id() {
 				return id;
+			},
+			get component() {
+				return spec.component;
 			},
 			get title() {
 				return title;
@@ -200,19 +206,19 @@
 		sessionStorage.removeItem(FLASH_KEY);
 		try {
 			versions = schemas.versions.parse(
-				JSON.parse(localStorage.getItem(spec.storageKey) ?? "[]"),
+				JSON.parse(localStorage.getItem(spec.storageKey) ?? "[]")
 			) as TunerVersion[];
 		} catch {
 			message = wb(
 				"无法读取本地版本；原有数据未覆盖。可以导入备份，或检查浏览器存储。",
-				"Could not read local versions. Existing data was not overwritten. Import a backup or check browser storage.",
+				"Could not read local versions. Existing data was not overwritten. Import a backup or check browser storage."
 			);
 		}
 		source = readSource();
 		// Page-level version CSS needs the style context too.
 		measureBaseline(source.style).then(
 			(result) => (context ??= result.context),
-			() => {},
+			() => {}
 		);
 		return () => observer.disconnect();
 	});
@@ -291,21 +297,21 @@
 	function persist(version: TunerVersion) {
 		// Read again so a save does not silently discard versions written in another tab.
 		const stored = schemas.versions.parse(
-			JSON.parse(localStorage.getItem(spec.storageKey) ?? "[]"),
+			JSON.parse(localStorage.getItem(spec.storageKey) ?? "[]")
 		) as TunerVersion[];
 		if (stored.some((item) => item.name === version.name))
 			throw new Error(
 				wb(
 					"名称已存在，请使用新名称，旧版本不会被覆盖。",
-					"That name already exists. Choose another name to keep the existing version.",
-				),
+					"That name already exists. Choose another name to keep the existing version."
+				)
 			);
 		if (stored.length >= 50)
 			throw new Error(
 				wb(
 					"已达到 50 个版本上限，请先导出备份。",
-					"The 50-version limit has been reached. Export a backup first.",
-				),
+					"The 50-version limit has been reached. Export a backup first."
+				)
 			);
 		const next = schemas.versions.parse([...stored, version]) as TunerVersion[];
 		localStorage.setItem(spec.storageKey, JSON.stringify(next));
@@ -330,7 +336,7 @@
 						: `Could not save: ${error.message}`
 					: wb(
 							"保存失败：请填写有效名称并检查参数。草稿仍保留。",
-							"Could not save. Check the version name and parameters. Your draft is still here.",
+							"Could not save. Check the version name and parameters. Your draft is still here."
 						);
 		}
 	}
@@ -339,7 +345,7 @@
 		writing = true;
 		message = wb(
 			"正在写回并重建 registry，约需 10 秒…",
-			"Writing changes and rebuilding the registry. This takes about 10 seconds…",
+			"Writing changes and rebuilding the registry. This takes about 10 seconds…"
 		);
 		try {
 			const response = await fetch("/__valar/style-overrides", {
@@ -356,7 +362,7 @@
 				FLASH_KEY,
 				workbenchChinese()
 					? `已写回 ${body.file}，${title} 默认样式已更新，registry 已重建。改动尚未提交到 Git。`
-					: `Updated ${body.file} and the default ${title} style. The registry was rebuilt. Changes are not committed to Git.`,
+					: `Updated ${body.file} and the default ${title} style. The registry was rebuilt. Changes are not committed to Git.`
 			);
 			location.reload();
 		} catch (error) {
@@ -378,7 +384,7 @@
 				: active;
 			if (!version) return;
 			const url = URL.createObjectURL(
-				new Blob([JSON.stringify(version, null, 2)], { type: "application/json" }),
+				new Blob([JSON.stringify(version, null, 2)], { type: "application/json" })
 			);
 			const anchor = document.createElement("a");
 			anchor.href = url;
@@ -388,12 +394,12 @@
 			versionMenuOpen = false;
 			message = wb(
 				"已导出参数版本备份；不是组件安装包，也不会修改仓库源码。",
-				"Parameter backup exported. It is not an installable component and does not change repository files.",
+				"Parameter backup exported. It is not an installable component and does not change repository files."
 			);
 		} catch {
 			message = wb(
 				"导出失败：请先填写版本名称并检查参数。",
-				"Could not export. Enter a version name and check the parameters.",
+				"Could not export. Enter a version name and check the parameters."
 			);
 		}
 	}
@@ -413,7 +419,7 @@
 		} catch {
 			message = wb(
 				"导入失败：文件无效、名称重复、样式不匹配或存储不可用；当前版本未改变。",
-				"Could not import. Check the file, version name, style, and available storage. The current version is unchanged.",
+				"Could not import. Check the file, version name, style, and available storage. The current version is unchanged."
 			);
 		} finally {
 			input.value = "";
@@ -553,7 +559,8 @@
 				<span class="h-4 w-[0.5px] shrink-0 bg-border" aria-hidden="true"></span>
 				<div class="flex min-w-0 items-center gap-1.5">
 					<Dialog.Title class="sr-only">
-						{title} {wb("· 组件参数", "· Component parameters")}
+						{title}
+						{wb("· 组件参数", "· Component parameters")}
 					</Dialog.Title>
 					<Dialog.Description class="sr-only">{spec.description}</Dialog.Description>
 					<span class="truncate text-sm font-semibold text-foreground">{displayTitle}</span>
@@ -589,9 +596,7 @@
 				{#if view === "compare"}
 					<NativeSelect.Root
 						size="sm"
-						aria-label={workbenchChinese()
-							? `${title} 对比版本`
-							: `${title} comparison version`}
+						aria-label={workbenchChinese() ? `${title} 对比版本` : `${title} comparison version`}
 						bind:value={comparison}
 					>
 						<NativeSelect.Option value=""
@@ -634,12 +639,7 @@
 							</Button>
 						{/snippet}
 					</Popover.Trigger>
-					<Popover.Content
-						align="end"
-						sideOffset={6}
-						container={dialogEl}
-						class="z-60 w-72 p-3.5"
-					>
+					<Popover.Content align="end" sideOffset={6} container={dialogEl} class="z-60 w-72 p-3.5">
 						<div class="flex flex-col gap-3">
 							{#if versionMenuOpen}{@render status()}{/if}
 							<div class="flex flex-col gap-2">
@@ -685,7 +685,7 @@
 							<p class="text-[11px] leading-relaxed text-muted-foreground">
 								{wb(
 									"本地版本仅保存在当前浏览器（最多 50 个），不会覆盖旧版本。",
-									"Local versions are stored in this browser (up to 50) without overwriting earlier ones.",
+									"Local versions are stored in this browser (up to 50) without overwriting earlier ones."
 								)}
 							</p>
 						</div>
@@ -693,8 +693,10 @@
 				</Popover.Root>
 
 				{#if canWrite}
-					<Button size="sm" onclick={() => (confirming = true)} disabled={!changed.length || writing}
-						>{wb("写回组件库…", "Write to library…")}</Button
+					<Button
+						size="sm"
+						onclick={() => (confirming = true)}
+						disabled={!changed.length || writing}>{wb("写回组件库…", "Write to library…")}</Button
 					>
 				{/if}
 			</div>
@@ -712,15 +714,17 @@
 						view === "compare" && "2xl:max-w-none 2xl:grid-cols-2",
 					]}
 				>
-					{#if view === "compare"}
+					<!-- Keyed by pane so the live draft canvas keeps its state when comparison opens. -->
+					{#each panes as pane (pane)}
 						{@render grid(
-							"before",
-							`${wb("对比基线", "Baseline")} · ${previous?.name ?? wb("当前组件库样式", "Current library style")}`,
+							pane,
+							view !== "compare"
+								? undefined
+								: pane === "before"
+									? `${wb("对比基线", "Baseline")} · ${previous?.name ?? wb("当前组件库样式", "Current library style")}`
+									: wb("当前草稿", "Current draft")
 						)}
-						{@render grid("current", wb("当前草稿", "Current draft"))}
-					{:else}
-						{@render grid("current")}
-					{/if}
+					{/each}
 				</div>
 			</section>
 			<aside
@@ -746,10 +750,12 @@
 					{/key}
 				{/if}
 				{#if !canWrite}
-					<p class="mt-auto border-t-[0.5px] border-border pt-3 text-[11px] leading-relaxed text-muted-foreground">
+					<p
+						class="mt-auto border-t-[0.5px] border-border pt-3 text-[11px] leading-relaxed text-muted-foreground"
+					>
 						{wb(
 							"写回只在本地开发站（pnpm dev）提供；当前站点只能保存和导出版本。",
-							"Writing to the library requires the local development server (pnpm dev). Here you can save and export versions.",
+							"Writing to the library requires the local development server (pnpm dev). Here you can save and export versions."
 						)}
 					</p>
 				{/if}
@@ -766,7 +772,7 @@
 				{wb("将写入", "This will update")} <code>docs/{styleOverridePath(styleName)}</code>
 				{wb(
 					"并重建 registry。上游样式文件不变；以后从 Valar 安装的",
-					"and rebuild the registry. Upstream style files will not change. Future Valar installations of",
+					"and rebuild the registry. Upstream style files will not change. Future Valar installations of"
 				)}
 				{title}
 				{wb("都会使用以下修改：", "will use these changes:")}

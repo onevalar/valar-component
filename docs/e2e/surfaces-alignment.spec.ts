@@ -20,7 +20,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 				page,
 			}) => {
 				await page.goto(`/zh${base}/card`);
-				const demo = page.getByRole("region", { name: "Card 样式调节", exact: true });
+				const demo = page.locator("[data-tuning-current]");
 				const card = slot(demo, "card").filter({
 					has: page.getByText("登录账户", { exact: true }),
 				});
@@ -168,10 +168,12 @@ for (const colorScheme of ["light", "dark"] as const) {
 				await expect(slot(subscriber, "avatar-fallback")).toHaveCSS("font-size", "9px");
 				await page.getByRole("button", { name: "Restore photo" }).press("Enter");
 				await expect(slot(subscriber, "avatar-image")).toBeVisible();
-				const group = page.locator("section")
-					.filter({ has: page.getByRole("heading", { name: "Avatar Group Count", exact: true }) })
+				const group = page
+					.locator('[data-preview-name="avatar-group-count"]')
 					.getByRole("group", { name: "Collaborators", exact: true });
-				await expect(group.getByRole("img", { name: "3 more collaborators", exact: true })).toBeVisible();
+				await expect(
+					group.getByRole("img", { name: "3 more collaborators", exact: true })
+				).toBeVisible();
 				await expect(group).toHaveCSS("flex-wrap", "wrap");
 			});
 

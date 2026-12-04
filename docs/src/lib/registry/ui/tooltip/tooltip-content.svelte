@@ -77,9 +77,12 @@
 	});
 
 	const resolvedInline = $derived(portalProps?.disabled ?? false);
+	// SDK popups stay where they render when their container is `false` (see portalTo);
+	// `undefined` would send them to <body>, outside an inline preview canvas.
+	const IN_PLACE = false as unknown as undefined;
 	const resolvedContainer = $derived(
 		resolvedInline
-			? undefined
+			? IN_PLACE
 			: (containerProp ?? resolvePortalContainer(portalProps?.to))
 	);
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { wb } from "$lib/features/workbench/copy.js";
 	import TrashIcon from "@lucide/svelte/icons/trash";
 	import { onDestroy, type Snippet } from "svelte";
 	import * as AlertDialog from "$lib/registry/ui/alert-dialog/index.js";
+	import { wb } from "$lib/features/workbench/copy.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 	import ComponentTuner from "./component-tuner.svelte";
@@ -17,6 +17,7 @@
 			pending: false,
 			error: false,
 			success: false,
+			canvas: null as HTMLDivElement | null,
 		},
 		before: {
 			open: true,
@@ -25,6 +26,7 @@
 			pending: false,
 			error: false,
 			success: false,
+			canvas: null as HTMLDivElement | null,
 		},
 	});
 	const timers: Partial<Record<Pane, ReturnType<typeof setTimeout>>> = {};
@@ -85,11 +87,19 @@
 	<p class="px-4 pt-3 text-xs text-muted-foreground">
 		{wb(
 			"内联画布不锁焦点，Esc交给编辑器；真实流程保留焦点与遮罩行为。首次确认模拟失败，再次确认成功，不发送请求或删除数据。",
-			"The inline preview does not trap focus; Esc closes the editor. The dialog retains its focus and overlay behavior. The first confirmation simulates a failure; retry to succeed. No requests are sent or data deleted.",
+			"The inline preview does not trap focus; Esc closes the editor. The dialog retains its focus and overlay behavior. The first confirmation simulates a failure; retry to succeed. No requests are sent or data deleted."
 		)}
 	</p>
-	<div class:inline-canvas={state[pane].inline} class="min-w-0 p-4" data-alert-dialog-canvas>
-		<AlertDialog.Root bind:open={() => state[pane].open, (value) => changeOpen(pane, value)}>
+	<div
+		bind:this={state[pane].canvas}
+		class:inline-canvas={state[pane].inline}
+		class="min-w-0 p-4"
+		data-alert-dialog-canvas
+	>
+		<AlertDialog.Root
+			container={state[pane].canvas}
+			bind:open={() => state[pane].open, (value) => changeOpen(pane, value)}
+		>
 			{#if !state[pane].inline}
 				<AlertDialog.Trigger>
 					{#snippet child({ props })}<Button {...props} variant="outline"
@@ -122,14 +132,14 @@
 					<AlertDialog.Description
 						>{wb(
 							"真实项目删除后无法撤销，成员将失去访问权限。这里仅模拟确认流程，不会删除任何数据。",
-							"Deleting a real project cannot be undone and members would lose access. This demo only simulates confirmation; it does not delete anything.",
+							"Deleting a real project cannot be undone and members would lose access. This demo only simulates confirmation; it does not delete anything."
 						)}</AlertDialog.Description
 					>
 				</AlertDialog.Header>
 				{#if state[pane].error}<p role="alert" class="text-sm text-destructive">
 						{wb(
 							"模拟保存失败，项目未删除。请重试或取消。",
-							"Simulated save failed. The project was not deleted. Retry or cancel.",
+							"Simulated save failed. The project was not deleted. Retry or cancel."
 						)}
 					</p>{/if}
 				<AlertDialog.Footer>

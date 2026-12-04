@@ -150,7 +150,9 @@ for (const { colorScheme, width, height } of [
 					).toBeGreaterThan(0);
 					if (example === "Sticky Footer")
 						await expect(
-							modal.getByRole("button", { name: "Close", exact: true })
+							modal
+								.locator('[data-slot="dialog-footer"]')
+								.getByRole("button", { name: "Close", exact: true })
 						).toBeInViewport();
 				}
 				await escapeAndRestore(page, modal, trigger);

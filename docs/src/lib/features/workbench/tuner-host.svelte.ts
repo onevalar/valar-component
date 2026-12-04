@@ -1,4 +1,4 @@
-import { getContext, setContext } from "svelte";
+import { getContext, setContext, untrack } from "svelte";
 import type { TunerVersion } from "./tuner.js";
 
 const TUNER_HOST_KEY = Symbol("valar-component-tuner-host");
@@ -6,6 +6,8 @@ const SUPPRESS_INLINE_TUNER_KEY = Symbol("valar-suppress-inline-tuner");
 
 export interface HostedTunerController {
 	readonly id: string;
+	/** Component slug the tuner belongs to, such as `button` or `button-group`. */
+	readonly component: string;
 	readonly title: string;
 	readonly mounted: boolean;
 	readonly loading: boolean;
@@ -25,18 +27,28 @@ export interface TunerHost {
 	register: (controller: HostedTunerController) => () => void;
 }
 
-export function createTunerHost(): TunerHost {
-	let active = $state<HostedTunerController | null>(null);
+/**
+ * One page hosts one header tuner. A page can embed demos of other components
+ * (for example the Button page shows a Button Group), so the tuner whose
+ * component matches the page slug wins; otherwise the first one registered stays.
+ */
+export function createTunerHost(pageSlug: () => string = () => ""): TunerHost {
+	let controllers = $state<HostedTunerController[]>([]);
+	const active = $derived(
+		controllers.find((controller) => controller.component === pageSlug()) ?? controllers[0] ?? null
+	);
 	return {
 		get active() {
 			return active;
 		},
 		register(controller) {
-			active = controller;
+			untrack(() => {
+				controllers = [...controllers.filter((item) => item.id !== controller.id), controller];
+			});
 			return () => {
-				if (active?.id === controller.id) {
-					active = null;
-				}
+				untrack(() => {
+					controllers = controllers.filter((item) => item.id !== controller.id);
+				});
 			};
 		},
 	};

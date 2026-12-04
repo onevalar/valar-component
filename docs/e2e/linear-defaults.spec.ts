@@ -63,7 +63,8 @@ for (const colorScheme of ["light", "dark"] as const) {
 			await expect(menuTrigger).toBeFocused();
 
 			await visit("popover");
-			const popoverTrigger = page.getByRole("region", { name: "Popover 样式调节", exact: true })
+			const popoverTrigger = page
+				.locator("[data-tuning-current]")
 				.getByRole("button", { name: "打开弹出层", exact: true });
 			await popoverTrigger.click();
 			await surface("popover-content", "12px");
@@ -126,7 +127,9 @@ for (const colorScheme of ["light", "dark"] as const) {
 			await expect(input).toHaveValue("");
 		});
 
-		test("Separator renders both axes and keeps decorative lines out of the accessibility tree", async ({ page }) => {
+		test("Separator renders both axes and keeps decorative lines out of the accessibility tree", async ({
+			page,
+		}) => {
 			await page.setViewportSize({ width: colorScheme === "light" ? 1200 : 390, height: 900 });
 			await page.emulateMedia({ colorScheme });
 			await page.goto("/zh/docs/components/separator");
@@ -143,7 +146,9 @@ for (const colorScheme of ["light", "dark"] as const) {
 			await expect(decorative).not.toHaveRole("separator");
 		});
 
-		test("Tooltip keeps delayed hover, keyboard focus and long text within the viewport", async ({ page }) => {
+		test("Tooltip keeps delayed hover, keyboard focus and long text within the viewport", async ({
+			page,
+		}) => {
 			const width = colorScheme === "light" ? 1200 : 390;
 			await page.setViewportSize({ width, height: 900 });
 			await page.emulateMedia({ colorScheme });
@@ -165,7 +170,10 @@ for (const colorScheme of ["light", "dark"] as const) {
 				await trigger.focus();
 				await expect(content).toBeVisible();
 				const direction = side === "left" || side === "right" ? /^(left|right)$/ : /^(top|bottom)$/;
-				await expect(content).toHaveAttribute("data-side", colorScheme === "light" ? side : direction);
+				await expect(content).toHaveAttribute(
+					"data-side",
+					colorScheme === "light" ? side : direction
+				);
 				await trigger.press("Escape");
 				await expect(content).toBeHidden();
 				await expect(trigger).toBeFocused();

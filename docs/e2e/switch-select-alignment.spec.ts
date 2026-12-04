@@ -136,7 +136,8 @@ test("Select submits and resets multiple values and scrolls long options into vi
 	await multi.press("Escape");
 	await expect(multi).toBeFocused();
 	await page.getByRole("button", { name: "Save notifications" }).click();
-	await expect(page.getByText("Saved issues, projects.")).toBeVisible();
+	// The status text lists the selected option labels, not their values.
+	await expect(page.getByText(/^Saved Issue status updates, Project milestones/)).toBeVisible();
 	await page.getByRole("button", { name: "Reset notifications" }).click();
 	await expect(multi).toHaveText("Choose notification types");
 

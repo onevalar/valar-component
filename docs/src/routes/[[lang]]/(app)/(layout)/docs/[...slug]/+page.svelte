@@ -61,7 +61,7 @@
 	const requestedFramework = $derived(browser ? page.url.searchParams.get("framework") : null);
 	const hasFramework = $derived(["svelte", "react", "vue"].includes(requestedFramework ?? ""));
 	let tab = $state("states");
-	const tunerHost = createTunerHost();
+	const tunerHost = createTunerHost(() => slug);
 	const hostedTuner = $derived(tunerHost.active);
 	let headerTunerButton = $state<HTMLElement | null>(null);
 	$effect(() => {

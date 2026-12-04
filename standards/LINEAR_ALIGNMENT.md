@@ -21,6 +21,15 @@
 - 三端：Combobox 触发器、日历翻月键、Input Group 按钮的形状改动同步到 React、Vue 源码；两包构建、类型检查与单测通过，预览页未单独实看。
 - 验收：新增 `docs/e2e/shape-consistency.spec.ts`（浅深各 7 项）覆盖以上规则；更新 Select 高度的既有断言；按钮组、Projects 工具栏、Combobox 页实测读取尺寸与圆角。
 
+## 2026-12-04 · 样式调节器回归与测试对齐
+
+- 修复 3 项真实界面问题：
+  1. 样式调节器宿主优先绑定与当前页面组件一致的调节器（并在注册／注销时避免 Svelte 5 响应式循环），修复 Button 页误开 Button Group、Label 页误开 Field 的问题。
+  2. 切换「并排对比」时使用稳定键值保留当前草稿画布，修复 Questionnaire 等有状态预览在进入对比时丢失作答与进度的问题。
+  3. Dropdown Menu、Context Menu、Menubar、Hover Card、Tooltip 在内联预览画布禁用传送时保持原地渲染；Alert Dialog 调节器将容器指向预览画布，使真实确认流程的遮罩留在当前窗格内且可正常点击。
+- 同步更新因 2026-12-02／12-03 重构及本次形状统一而过期的 E2E 选择器与断言（覆盖 Color Picker、Input Group、Popover、Card、Avatar、Dialog、Select、Sidebar、Sonner、Checkbox、Input、Textarea 与 P3 描述文案）。
+- 验收：`pnpm --filter docs check` 0 错误 0 警告；生产构建全量 E2E 358 项通过（Drawer 拖拽单测在并发下偶发波动，单独复测通过）；Alert Dialog 与 Drawer 在最终构建产物上均验证通过。
+
 ## 2026-12-02 · 文档示例随页面切换语言
 
 - 在本地生产构建上分别打开中英文的 **106 个含示例文档页**；539 个不同示例均能显示。另检查了 100 个带「状态与调节」的页面。24 个保留原样的示例只演示图形、姓名、代码、路径或特定书写方向；豁免逐项列在 `docs/scripts/i18n/check-i18n.ts`。本次语言验收不改变下表的 Linear 对齐等级。

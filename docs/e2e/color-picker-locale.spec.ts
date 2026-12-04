@@ -82,7 +82,11 @@ for (const zh of [false, true]) {
 			})
 		).toBeVisible();
 		await page.reload({ waitUntil: "networkidle" });
-		await page.getByRole("button", { name: zh ? /^品牌色 #/ : /^Brand color #/ }).first().click();
+		await page
+			.getByRole("button", { name: zh ? /^主色 #/ : /^Primary color #/ })
+			.first()
+			.click();
+		await panel.getByRole("button", { name: zh ? /最近使用/ : /Recent colors/ }).click();
 		await expect(panel.getByRole("button", { name: "#aabbcc", exact: true })).toBeVisible();
 	});
 }
