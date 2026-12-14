@@ -901,6 +901,8 @@ export const chineseGR = {
 		displaysAnIndicatorShowingTheCompletion: "显示任务完成情况，通常以进度条呈现。",
 		aPopupThatDisplaysInformationRelated: "元素获得键盘焦点或鼠标悬停时，在浮层中显示相关信息。",
 	},
+	"number-display-demo": { projects: "项目", rollingLabel: "滚动", instant: "即时", updates: "更新次数" },
+	"rating-demo": { feedback: "反馈", save: "保存", reset: "重置", previous: "只读", inactive: "禁用" },
 	"number-field-demo": {
 		empty: "空",
 		currentValues: "当前值：",

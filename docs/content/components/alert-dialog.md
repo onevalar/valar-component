@@ -26,6 +26,18 @@ links:
 
 </ComponentPreview>
 
+## Review a role change
+
+Choose a role, then review the change. Cancel or press Escape to restore the current role. Only Apply updates the badge.
+
+<ComponentPreview name="alert-dialog-role" title="Review a role change">
+
+<div></div>
+
+</ComponentPreview>
+
+[React preview](/framework-previews/react/index.html?example=alert-dialog-role-01) · [Vue preview](/framework-previews/vue/index.html?example=alert-dialog-role-01)
+
 ## Installation
 
 <InstallTabs>

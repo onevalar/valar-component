@@ -1,4 +1,5 @@
 export const chineseSZ = {
+	"wheel-picker-demo": { label: "提醒时间", changes: "确认次数" },
 	"scroll-area-both": {
 		timelineTracks: "时间线轨道",
 		weekLabel: "周",
@@ -674,6 +675,9 @@ export const chineseSZ = {
 		seeWhoHasAccessTo: "查看谁可以访问工作区。",
 	},
 	"tabs-icons": {
+		period: "统计周期",
+		periods: ["日", "周", "月", "年"],
+		completed: "项完成",
 		previewFormat: "预览格式",
 		preview: "预览",
 		code: "代码",
@@ -925,6 +929,8 @@ export const chineseSZ = {
 		toggleItalic: "切换斜体",
 	},
 	"toggle-with-text": {
+		views: "视图",
+		labels: ["列表", "网格", "列"],
 		toggleItalic: "切换斜体",
 		italic: "斜体",
 	},

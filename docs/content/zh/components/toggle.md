@@ -80,6 +80,8 @@ links:
 
 ## 带文本
 
+悬停或按 Tab 聚焦视图图标即可预览名称。点击或按空格选中后名称保持可见，再选一次即可取消。
+
 <ComponentPreview name="toggle-with-text">
 
 <div></div>

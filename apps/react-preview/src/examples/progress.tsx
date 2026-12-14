@@ -15,6 +15,20 @@ export default function ProgressExample() {
 		<section aria-label="Progress examples" className="grid w-full max-w-sm gap-6 p-6 text-sm">
 			<div className="grid gap-2">
 				<div className="flex items-center justify-between gap-2">
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 36 36"
+						className="size-9 shrink-0 -rotate-90 fill-none stroke-current stroke-[3]"
+					>
+						<circle cx="18" cy="18" r="16" className="text-muted" />
+						<circle
+							cx="18"
+							cy="18"
+							r="16"
+							pathLength="100"
+							strokeDasharray={`${((value - minimum) / (maximum - minimum)) * 100} 100`}
+						/>
+					</svg>
 					<span>Import progress</span>
 					<span aria-hidden="true" lang={locale} className="text-muted-foreground tabular-nums">
 						{readout}

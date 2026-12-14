@@ -184,7 +184,16 @@ function generateGetStartedNav(locale: Locale): SidebarNavItem[] {
 	];
 }
 
-const INSTALL_ORDER = ["sveltekit", "vite", "astro", "manual", "registry-blocks"];
+const INSTALL_ORDER = [
+	"sveltekit",
+	"vite",
+	"astro",
+	"manual",
+	"registry-blocks",
+	"collaboration-examples",
+	"interaction-examples",
+	"display-examples",
+];
 
 function generateInstallationNav(locale: Locale): SidebarNavItem[] {
 	const docs = docsFor(installation, locale);

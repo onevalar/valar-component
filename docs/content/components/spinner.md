@@ -68,7 +68,7 @@ Copy and paste the following code into your project.
 
 ## Customization
 
-You can replace the default spinner icon with any other icon by editing the `Spinner` component.
+Use three bouncing dots for a short wait or a 5×5 wave for a larger activity indicator. These examples share one loading announcement and stop moving when reduced motion is enabled. The default `Spinner` stays unchanged.
 
 <ComponentPreview name="spinner-custom-demo">
 

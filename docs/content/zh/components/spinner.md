@@ -68,7 +68,7 @@ links:
 
 ## 定制
 
-修改 `Spinner` 组件，即可把默认图标换成任意其他图标。
+短暂等待可用三点跳动，需要更醒目的提示时可用 5×5 点阵波纹。示例共用一条加载提示，开启减少动态效果后保持静止。默认 `Spinner` 不变。
 
 <ComponentPreview name="spinner-custom-demo">
 

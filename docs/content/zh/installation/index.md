@@ -45,3 +45,7 @@ pnpm 消费者除了组件源码，还需显式带入仓库的依赖补丁。Bit
 默认只连接本地 Valar registry。其他地址可通过 `REGISTRY_URL` 环境变量设置，或在目标项目 components.json 的 registry 字段配置。请勿填写上游 registry，否则会安装上游版本。
 
 在[注册表区块清单](/zh/docs/installation/registry-blocks)查看确切安装名、预览及对应的 React 和 Vue 示例。六个共享业务场景与 AI 示例可在[高级组件](/zh/docs/ai-elements)中查看。
+
+## 组合示例
+
+想把现有组件用在具体场景中，可以查看[团队协作](/zh/docs/installation/collaboration-examples)、[操作与对话](/zh/docs/installation/interaction-examples)和[数据展示](/zh/docs/installation/display-examples)。请按示例所用的组件分别安装，示例标题不是安装名。

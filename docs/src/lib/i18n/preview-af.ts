@@ -1,4 +1,8 @@
 export const chineseAF = {
+	"file-tree-candidate": { locale: "zh" },
+	"contribution-graph-candidate": { locale: "zh" },
+	"autocomplete-demo": { label: "输入标签", hint: "按 Esc 保留文字", tags: ["设计", "设计归档", "设计系统"] },
+	"alert-dialog-role": { chinese: true },
 	"alert-action": {
 		copy: {
 			darkModeIsNowAvailable: "现已支持深色模式",

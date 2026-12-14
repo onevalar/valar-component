@@ -17,6 +17,30 @@ export default function SpinnerExample() {
 				{syncing && <Spinner aria-hidden="true" />}
 				{syncing ? "Syncing project updates…" : "Project updates synced."}
 			</div>
+			<div aria-hidden="true" className="flex h-6 items-center gap-4">
+				{syncing && (
+					<>
+						<span className="flex gap-1">
+							{[0, 1, 2].map((i) => (
+								<span
+									key={i}
+									className="size-1 rounded-full bg-current motion-safe:animate-bounce"
+									style={{ animationDelay: `${i * 120}ms` }}
+								/>
+							))}
+						</span>
+						<span className="grid grid-cols-5 gap-px">
+							{Array.from({ length: 25 }, (_, i) => (
+								<span
+									key={i}
+									className="size-[3px] rounded-full bg-current motion-safe:animate-pulse"
+									style={{ animationDelay: `${(Math.floor(i / 5) + (i % 5)) * -160}ms` }}
+								/>
+							))}
+						</span>
+					</>
+				)}
+			</div>
 			<Button variant="outline" size="sm" onClick={() => setSyncing(!syncing)}>
 				{syncing ? "Finish sync" : "Sync again"}
 			</Button>

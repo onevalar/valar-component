@@ -119,6 +119,8 @@ Use `orientation="vertical"` and the Up and Down arrow keys for a vertical list.
 
 ## Icons
 
+The second row uses short labels to fit four periods in a narrow panel. Select Year to see 608 completed items. The preview above stays independent.
+
 <ComponentPreview name="tabs-icons">
 
 <div></div>

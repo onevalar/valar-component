@@ -10,6 +10,22 @@ const chinese: Readonly<Record<string, Record<string, unknown>>> = {
 	...chineseAF,
 	...chineseGR,
 	...chineseSZ,
+	"selection-toolbar-01": { chinese: true },
+	"feedback-01": { chinese: true },
+	"team-invitation-01": { chinese: true },
+	"setup-checklist-01": { chinese: true },
+	"ai-input-01": { chinese: true },
+	"checkbox-group-01": { chinese: true },
+	"command-palette-01": { chinese: true },
+	"flux-button-01": { chinese: true },
+	"theme-toggle-01": { chinese: true },
+	"thinking-indicator-01": { chinese: true },
+	"banner-01": { chinese: true },
+	"faq-pro-01": { chinese: true },
+	"favicon-badge-01": { chinese: true },
+	"scroll-progress-01": { chinese: true },
+	"sorted-table-01": { chinese: true },
+	"timezone-01": { chinese: true },
 	"accordion-demo": {
 		items: [
 			{

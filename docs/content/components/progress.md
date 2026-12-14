@@ -88,7 +88,7 @@ Use a `Field` component to add a label to the progress bar.
 
 ## Controlled
 
-A progress bar that can be controlled by a slider.
+Move the slider to update the ring, bar and percentage together. The ring is decorative so only the bar reports progress. For an unknown total, use the indeterminate bar below.
 
 <ComponentPreview name="progress-controlled">
 

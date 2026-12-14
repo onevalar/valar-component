@@ -1,0 +1,21 @@
+<script lang="ts">
+	import { Button } from "$lib/registry/ui/button/index.js";
+	let { chinese: zh = false }: { chinese?: boolean } = $props();
+	let dark = $state(false);
+</script>
+
+<div class="grid w-full max-w-xs min-w-0 justify-items-start gap-3 p-3 text-sm">
+	<div class={dark ? "dark" : "scheme-light [--background:Canvas] [--foreground:CanvasText]"}>
+		<div
+			class="flex flex-wrap items-center gap-3 rounded-lg border bg-background p-4 text-foreground"
+		>
+			{dark ? (zh ? "深色" : "Dark") : zh ? "浅色" : "Light"}<Button
+				aria-pressed={dark}
+				variant="outline"
+				onclick={() => {
+					dark = !dark;
+				}}>{zh ? "深色模式" : "Dark mode"}</Button
+			>
+		</div>
+	</div>
+</div>

@@ -1,5 +1,27 @@
 import { expect, test } from "@playwright/test";
 
+test("composition examples expose copyable Svelte source inside each preview", async ({
+	page,
+	context,
+}) => {
+	await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+	for (const [group, count] of [
+		["collaboration", 4],
+		["interaction", 6],
+		["display", 6],
+	] as const) {
+		await page.goto(`/zh/docs/installation/${group}-examples`);
+		const code = page.locator('[data-preview-name] [data-slot="code"]');
+		await expect(code.locator("pre")).toHaveCount(count);
+		await code.first().getByRole("button", { name: "查看代码" }).click();
+		await page.evaluate(() => navigator.clipboard.writeText(""));
+		await code.first().locator('[data-slot="copy-button"]').click();
+		await expect
+			.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+			.toContain("$lib/components/ui/");
+	}
+});
+
 test("Svelte remains the default; framework selection, focus, copy and refresh agree", async ({
 	page,
 	context,

@@ -80,6 +80,8 @@ Use `variant="outline"` for an outline style.
 
 ## With Text
 
+Hover or Tab to a view icon to reveal its name. Click or press Space to keep its name visible. Select it again to clear the selection.
+
 <ComponentPreview name="toggle-with-text">
 
 <div></div>

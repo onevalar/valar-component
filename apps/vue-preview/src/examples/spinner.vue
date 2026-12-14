@@ -15,6 +15,24 @@ import { Spinner } from "@valar/vue-ui/spinner";
 			<Spinner aria-hidden="true" />
 			<span>Loading recent activity</span>
 		</div>
+		<div aria-hidden="true" class="flex items-center gap-4">
+			<span class="flex gap-1">
+				<span
+					v-for="i in 3"
+					:key="i"
+					class="size-1 rounded-full bg-current motion-safe:animate-bounce"
+					:style="{ animationDelay: `${(i - 1) * 120}ms` }"
+				/>
+			</span>
+			<span class="grid grid-cols-5 gap-px">
+				<span
+					v-for="(_, i) in 25"
+					:key="i"
+					class="size-[3px] rounded-full bg-current motion-safe:animate-pulse"
+					:style="{ animationDelay: `${(Math.floor(i / 5) + (i % 5)) * -160}ms` }"
+				/>
+			</span>
+		</div>
 		<Button size="sm" aria-busy="true" disabled>
 			<Spinner aria-hidden="true" class="size-3" />
 			Saving changes…

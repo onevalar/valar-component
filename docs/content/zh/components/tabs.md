@@ -119,6 +119,8 @@ links:
 
 ## 图标
 
+第二行用短标签在窄栏内显示四个周期。选择「年」可看到完成了 608 项，上方预览保持不变。
+
 <ComponentPreview name="tabs-icons">
 
 <div></div>

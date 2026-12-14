@@ -88,7 +88,7 @@ links:
 
 ## 受控用法
 
-由滑块控制的进度条。
+拖动滑块，圆环、横条和百分比同步更新。圆环只作装饰，由横条提供进度读数。总量未知时请用下方的不定进度条。
 
 <ComponentPreview name="progress-controlled">
 

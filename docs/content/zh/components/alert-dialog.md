@@ -26,6 +26,18 @@ links:
 
 </ComponentPreview>
 
+## 复核角色变更
+
+从分组中选择新角色，再复核变更。取消或按 Esc 恢复原角色，只有点击“应用”才会更新当前角色徽标。
+
+<ComponentPreview name="alert-dialog-role" title="复核角色变更">
+
+<div></div>
+
+</ComponentPreview>
+
+[React 预览](/framework-previews/react/index.html?example=alert-dialog-role-01&lang=zh) · [Vue 预览](/framework-previews/vue/index.html?example=alert-dialog-role-01&lang=zh)
+
 ## 安装
 
 <InstallTabs>

@@ -45,3 +45,7 @@ Existing consumers must also update their copied patch files and run `pnpm insta
 By default the CLI only connects to the local Valar registry. To use another URL, set the `REGISTRY_URL` environment variable or the `registry` field in your project's `components.json`. Do not point it at the upstream registry, or you will install the upstream versions.
 
 See the [registry block inventory](/docs/installation/registry-blocks) for exact block names, previews, and the closest React and Vue examples. The [advanced collection](/docs/ai-elements) has the six shared business scenes and the AI examples.
+
+## Composition examples
+
+See how existing components work together in [team collaboration](/docs/installation/collaboration-examples), [actions and conversations](/docs/installation/interaction-examples), and [data displays](/docs/installation/display-examples). Install the components used in each example by name. The example titles are not installation names.

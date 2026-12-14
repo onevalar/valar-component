@@ -1,5 +1,7 @@
 # Valar Svelte 组件补充清单
 
+2026-12-14 · [Iconiq 四批集成](porting-records/iconiq-adoption.md)：[八轮评审](porting-records/iconiq-react-to-svelte-react-vue.md)的 119 个来源归入 82 项功能。45 项按已有能力复用或保留差异，16 项进入组合示例，6 项有双语直达文档并可按名称试装，上传与流式文本仅限 Labs，13 项暂缓。即时和滚动数显共用一个入口。实体手机和实际业务验收待补，六项未开放基础目录，尚未对外发布。
+
 记录日期：2026-10-31。状态：本轮约定任务已完成并提交（提交 3c8580e），未发布或部署。
 
 本清单承接此前对 React、Vue、Svelte 版组件的对比。用户随后要求“按顺序，全部完成后向我汇报结果”；本轮先修复测试与本地分发，再依次交付 Number Field、Tags Input、Stepper 和 Direction／RTL。完成判断仅针对记录中的能力合同，不声明来源库全 API 等价或全库认证。实际命令、环境、分发路径、浏览器结果和限制见[共享验收记录](porting-records/acceptance-2026-10-31.md)。
