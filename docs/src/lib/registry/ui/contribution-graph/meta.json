@@ -1,0 +1,6 @@
+{
+	"name": "contribution-graph",
+	"type": "registry:ui",
+	"title": "ContributionGraph",
+	"registryDependencies": ["empty"]
+}

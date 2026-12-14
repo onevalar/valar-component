@@ -1,0 +1,6 @@
+{
+	"name": "file-tree",
+	"type": "registry:ui",
+	"title": "FileTree",
+	"registryDependencies": ["button", "input", "empty"]
+}

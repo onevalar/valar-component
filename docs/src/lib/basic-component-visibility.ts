@@ -92,7 +92,14 @@ const alignedSlugs = new Set([
 ]);
 
 // Existing implementation or scenario evidence awaiting a complete component review.
-const partialSlugs = new Set<string>([]);
+const partialSlugs = new Set([
+	"autocomplete",
+	"contribution-graph",
+	"file-tree",
+	"number-display",
+	"rating",
+	"wheel-picker",
+]);
 
 export function basicComponentAlignment(slug: string): "aligned" | "partial" | "pending" {
 	if (alignedSlugs.has(slug)) return "aligned";

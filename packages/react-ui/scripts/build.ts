@@ -5,6 +5,7 @@ import {
 	createNativeCodeHighlighter,
 	createNativeThemeCss,
 	getValarStyleMap,
+	nativeComponentHelpers,
 	styleSource,
 } from "../../../scripts/valar-style.ts";
 
@@ -42,6 +43,9 @@ for (const name of fs.readdirSync(source).sort()) {
 	generated.set(name, notice + content);
 }
 generated.set("code-highlighter.ts", createNativeCodeHighlighter(root));
+for (const helper of nativeComponentHelpers(root)) {
+	generated.set(helper.react, helper.source);
+}
 generated.set("theme.css", createNativeThemeCss(root, ["./**/*.{ts,tsx}"]));
 
 fs.mkdirSync(output, { recursive: true });

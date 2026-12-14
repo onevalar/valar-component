@@ -134,6 +134,12 @@ try {
 			"tabs",
 			"toggle",
 			"number-field",
+			"number-display",
+			"rating",
+			"wheel-picker",
+			"autocomplete",
+			"file-tree",
+			"contribution-graph",
 			"tags-input",
 			"stepper",
 			"slider",
@@ -352,6 +358,32 @@ try {
 		const choice = page.getByRole("radio", { name: "Svelte", exact: true });
 		await choice.check();
 		await expect(choice).toBeChecked();
+		const samples = page.getByRole("region", { name: "Component samples" });
+		await expect(samples.locator("[data-slot=number-display] .sr-only")).toHaveText("1,000");
+		await samples.getByRole("radio").first().press("4");
+		await expect(samples.getByRole("radio", { name: "4 / 5" })).toBeChecked();
+		await samples.getByRole("listbox").press("End");
+		await expect(samples.getByRole("option", { selected: true })).toHaveText("Tuesday");
+		const tag = samples.getByRole("combobox");
+		await tag.fill("Custom tag");
+		await tag.press("Escape");
+		await expect(tag).toHaveValue("Custom tag");
+		const resetSamples = samples.getByRole("button", { name: "Reset samples" });
+		await samples.locator("form").evaluate((form) => {
+			form.addEventListener("reset", (event) => event.preventDefault(), { once: true });
+		});
+		await resetSamples.click();
+		await page.evaluate(() => new Promise<void>((resolve) => setTimeout(resolve)));
+		await expect(tag).toHaveValue("Custom tag");
+		await expect(samples.getByRole("option", { selected: true })).toHaveText("Tuesday");
+		await expect(samples.getByRole("radio", { name: "4 / 5" })).toBeChecked();
+		await resetSamples.click();
+		await expect(tag).toHaveValue("");
+		await expect(samples.getByRole("option", { selected: true })).toHaveText("Monday");
+		await expect(samples.getByRole("radio", { checked: true })).toHaveCount(0);
+		await samples.getByRole("treeitem").first().press("ArrowRight");
+		await expect(samples.getByRole("treeitem")).toHaveCount(2);
+		await expect(samples.getByRole("gridcell")).toHaveCount(3);
 		// The fixture explicitly opts in to the motion tiers.
 		assert.deepEqual(
 			await page.locator("output").evaluate((node) => {

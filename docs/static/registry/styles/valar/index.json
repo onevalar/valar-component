@@ -244,6 +244,16 @@
 		"relativeUrl": "attachment.json"
 	},
 	{
+		"name": "autocomplete",
+		"title": "Autocomplete 自动补全",
+		"type": "registry:ui",
+		"description": "从建议中选择或保留自己的文字。",
+		"registryDependencies": [
+			"input"
+		],
+		"relativeUrl": "autocomplete.json"
+	},
+	{
 		"name": "avatar",
 		"title": "Avatar 头像",
 		"type": "registry:ui",
@@ -1097,6 +1107,15 @@
 		"relativeUrl": "context-menu.json"
 	},
 	{
+		"name": "contribution-graph",
+		"title": "ContributionGraph",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"empty"
+		],
+		"relativeUrl": "contribution-graph.json"
+	},
+	{
 		"name": "date-picker",
 		"title": "Date Picker 日期选择器",
 		"type": "registry:ui",
@@ -1428,6 +1447,17 @@
 			}
 		},
 		"relativeUrl": "field.json"
+	},
+	{
+		"name": "file-tree",
+		"title": "FileTree",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"button",
+			"input",
+			"empty"
+		],
+		"relativeUrl": "file-tree.json"
 	},
 	{
 		"name": "form",
@@ -2272,6 +2302,14 @@
 		"relativeUrl": "navigation-menu.json"
 	},
 	{
+		"name": "number-display",
+		"title": "NumberDisplay 数字展示",
+		"type": "registry:ui",
+		"description": "数字展示",
+		"registryDependencies": [],
+		"relativeUrl": "number-display.json"
+	},
+	{
 		"name": "number-field",
 		"title": "Number Field 数字输入",
 		"type": "registry:ui",
@@ -2697,6 +2735,14 @@
 			}
 		},
 		"relativeUrl": "range-calendar.json"
+	},
+	{
+		"name": "rating",
+		"title": "Rating 评分",
+		"type": "registry:ui",
+		"description": "评分",
+		"registryDependencies": [],
+		"relativeUrl": "rating.json"
 	},
 	{
 		"name": "resizable",
@@ -3922,6 +3968,14 @@
 			}
 		},
 		"relativeUrl": "waffle-chart.json"
+	},
+	{
+		"name": "wheel-picker",
+		"title": "Wheel Picker 滚轮选择",
+		"type": "registry:ui",
+		"description": "停稳后确认单列时间。",
+		"registryDependencies": [],
+		"relativeUrl": "wheel-picker.json"
 	},
 	{
 		"name": "agent-01",

@@ -30,6 +30,22 @@ export function createNativeCodeHighlighter(root: string): string {
 		.join("\n");
 }
 
+// Inline framework-neutral helpers and their licenses so packed SDKs never import the docs tree.
+export function nativeComponentHelpers(root: string) {
+	return Object.entries({
+		"number-display/digits": "display-digits",
+		"rating/rating-utils": "rating-utils",
+		"wheel-picker/wheel": "wheel",
+		"autocomplete/suggestions": "suggestions",
+		"file-tree/model": "file-tree-model",
+		"contribution-graph/model": "contribution-graph-model",
+	}).map(([file, name]) => ({
+		react: `${name}.ts`,
+		vue: `ui/${file}.ts`,
+		source: fs.readFileSync(path.join(root, `docs/src/lib/registry/ui/${file}.ts`), "utf8"),
+	}));
+}
+
 /** Paths are relative to the generated stylesheet, so tarball consumers scan their own SDK. */
 export function createThemeCss(root: string, sources = ["./ui", "./hooks", "./lib"]): string {
 	const theme = BASE_THEMES.find((entry) => entry.name === "neutral")!;

@@ -13,6 +13,7 @@ export default defineConfig({
 			input: {
 				comparison: fileURLToPath(new URL("./index.html", import.meta.url)),
 				svelte: fileURLToPath(new URL("./svelte.html", import.meta.url)),
+				treeGraph: fileURLToPath(new URL("./tree-graph.html", import.meta.url)),
 			},
 		},
 	},

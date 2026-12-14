@@ -15,7 +15,7 @@ export default defineConfig({
 		launchOptions: { executablePath: process.env.VALAR_TEST_BROWSER },
 		locale: "zh-CN",
 		timezoneId: "Asia/Shanghai",
-		reducedMotion: "reduce",
+		contextOptions: { reducedMotion: "reduce" },
 		trace: "retain-on-failure",
 	},
 });

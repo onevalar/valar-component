@@ -5,6 +5,7 @@ import {
 	createNativeCodeHighlighter,
 	createNativeThemeCss,
 	getValarStyleMap,
+	nativeComponentHelpers,
 	styleSource,
 } from "../../../scripts/valar-style.ts";
 
@@ -66,6 +67,9 @@ for (const file of files) {
 	generated.set(path.join(output, relative), source);
 }
 generated.set(path.join(output, "lib", "code-highlighter.ts"), createNativeCodeHighlighter(root));
+for (const helper of nativeComponentHelpers(root)) {
+	generated.set(path.join(output, helper.vue), helper.source);
+}
 generated.set(path.join(output, "theme.css"), createNativeThemeCss(root, ["./ui", "./lib"]));
 for (const name of ["LICENSE", "PROVENANCE.md"]) {
 	generated.set(path.join(output, name), fs.readFileSync(path.join(packageRoot, name), "utf8"));

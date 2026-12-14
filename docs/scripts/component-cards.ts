@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { basicComponentAlignment } from "../src/lib/basic-component-visibility.js";
 import { componentCardSchema, type ComponentCard } from "../src/lib/registry/component-cards.js";
 
 /**
@@ -14,7 +15,8 @@ export function readComponentCards(uiDir: string): {
 } {
 	const components = fs
 		.readdirSync(uiDir, { withFileTypes: true })
-		.filter((entry) => entry.isDirectory())
+		// Explicit trial entries are installable by name but not discoverable, even as missing cards.
+		.filter((entry) => entry.isDirectory() && basicComponentAlignment(entry.name) !== "partial")
 		.map((entry) => entry.name)
 		.sort();
 	const cards: ComponentCard[] = [];

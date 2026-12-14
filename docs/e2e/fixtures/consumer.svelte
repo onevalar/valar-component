@@ -5,16 +5,22 @@
 	import * as Questionnaire from "$lib/components/ui/questionnaire/index.js";
 	import * as Radio from "$lib/components/ui/radio-group/index.js";
 	import * as Tabs from "$lib/components/ui/tabs/index.js";
+	import { Autocomplete } from "$lib/components/ui/autocomplete/index.js";
 	import { Button } from "$lib/components/ui/button/index.js";
 	import { Checkbox, CheckboxGroup } from "$lib/components/ui/checkbox/index.js";
+	import { ContributionGraph } from "$lib/components/ui/contribution-graph/index.js";
+	import { FileTree } from "$lib/components/ui/file-tree/index.js";
 	import { Label } from "$lib/components/ui/label/index.js";
+	import { NumberDisplay } from "$lib/components/ui/number-display/index.js";
 	import { NumberField, type NumberFieldProps } from "$lib/components/ui/number-field/index.js";
+	import { Rating } from "$lib/components/ui/rating/index.js";
 	import { Separator } from "$lib/components/ui/separator/index.js";
 	import { Slider } from "$lib/components/ui/slider/index.js";
 	import { Stepper, type StepperStep } from "$lib/components/ui/stepper/index.js";
 	import { Switch } from "$lib/components/ui/switch/index.js";
 	import { TagsInput } from "$lib/components/ui/tags-input/index.js";
 	import { Toggle } from "$lib/components/ui/toggle/index.js";
+	import { WheelPicker } from "$lib/components/ui/wheel-picker/index.js";
 	const settings: Partial<NumberFieldProps> = { min: -2, max: 2, step: 0.1 };
 	const steps: StepperStep[] = [
 		{ id: "first", title: "First" },
@@ -116,3 +122,26 @@
 		</Questionnaire.Choices>
 	</Questionnaire.Item>
 </Questionnaire.Root>
+<section aria-label="Component samples">
+	<NumberDisplay value={1000} locale="en-US" />
+	<form>
+		<Rating />
+		<WheelPicker
+			label="Day"
+			options={[
+				{ label: "Monday", value: "1" },
+				{ label: "Tuesday", value: "2" },
+				{ label: "Wednesday", value: "3", disabled: true },
+			]}
+		/>
+		<Autocomplete label="Tag" options={[{ label: "Design" }]} />
+		<Button type="reset">Reset samples</Button>
+	</form>
+	<FileTree items={[{ id: "src", label: "src", children: [{ id: "ui", label: "ui" }] }]} />
+	<ContributionGraph
+		data={[
+			{ date: "2024-02-28", count: 1, level: 1 },
+			{ date: "2024-03-01", count: 3, level: 2 },
+		]}
+	/>
+</section>

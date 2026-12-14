@@ -25,6 +25,12 @@ it("describes the evidence for every public guide without treating extensions as
 it("keeps unreviewed and advanced entries out of basic discovery and localized search", () => {
 	for (const [slug, published] of [
 		["button", true],
+		["number-display", false],
+		["rating", false],
+		["wheel-picker", false],
+		["autocomplete", false],
+		["file-tree", false],
+		["contribution-graph", false],
 		["new-draft", false],
 		["issue-composer", false],
 	] as const) {

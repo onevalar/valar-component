@@ -1,0 +1,6 @@
+{
+	"name": "wheel-picker",
+	"type": "registry:ui",
+	"title": "Wheel Picker 滚轮选择",
+	"description": "停稳后确认单列时间。"
+}
