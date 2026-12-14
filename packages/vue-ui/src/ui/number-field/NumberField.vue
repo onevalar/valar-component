@@ -12,6 +12,10 @@ export interface NumberFieldProps {
 	decrementLabel?: string;
 	incrementLabel?: string;
 	invalidMessage?: string;
+	layout?: "split" | "inline" | "stacked";
+	controls?: "always" | "hover";
+	stepperIcon?: "plus-minus" | "arrows";
+	dividers?: boolean;
 	class?: HTMLAttributes["class"];
 	name?: string;
 	form?: string;
@@ -42,6 +46,10 @@ const props = withDefaults(defineProps<NumberFieldProps>(), {
 	decrementLabel: "减小",
 	incrementLabel: "增大",
 	invalidMessage: "请输入有效的数字。",
+	layout: "split",
+	controls: "always",
+	stepperIcon: "plus-minus",
+	dividers: undefined,
 });
 const emit = defineEmits<{
 	"update:modelValue": [value: number | undefined];
@@ -222,31 +230,55 @@ onUnmounted(() => {
 	ownerDocument?.removeEventListener("reset", handleReset, true);
 });
 
+const showDividers = computed(
+	() => props.dividers ?? (props.layout === "split" && props.controls === "always")
+);
 const buttonClass =
-	"inline-flex size-full w-auto aspect-square shrink-0 items-center justify-center border-input text-[14px] text-muted-foreground transition-colors duration-150 motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:outline-solid focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:opacity-40";
+	"inline-flex size-full w-auto aspect-square shrink-0 items-center justify-center text-[14px] text-muted-foreground transition-[opacity,background-color,color] duration-150 motion-reduce:transition-none hover:bg-accent hover:text-foreground focus-visible:outline-solid focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:opacity-40";
 </script>
 
 <template>
 	<div
 		data-slot="number-field"
+		:data-layout="layout"
+		:data-controls="controls"
+		:data-stepper-icon="stepperIcon"
+		:data-dividers="showDividers ? 'true' : 'false'"
 		:data-disabled="disabled || undefined"
 		:class="
 			cn(
-				'flex h-8 min-h-8 w-full items-center rounded-md border-[0.5px] border-input bg-white text-foreground transition-colors duration-150 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:ring-inset has-[>[data-slot=number-field-input]:focus-visible]:border-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-1 has-[>[data-slot=number-field-input]:focus-visible]:-outline-offset-1 has-[>[data-slot=number-field-input]:focus-visible]:outline-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-solid motion-reduce:transition-none dark:bg-[#141518] dark:has-aria-invalid:ring-destructive/40',
+				'group/number-field flex h-8 min-h-8 w-full items-center rounded-md border-[0.5px] border-input bg-white text-foreground transition-colors duration-150 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:ring-inset has-[>[data-slot=number-field-input]:focus-visible]:border-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-1 has-[>[data-slot=number-field-input]:focus-visible]:-outline-offset-1 has-[>[data-slot=number-field-input]:focus-visible]:outline-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-solid motion-reduce:transition-none dark:bg-[#141518] dark:has-aria-invalid:ring-destructive/40 data-[controls=hover]:not-hover:not-focus-within:[&>[data-slot=number-field-controls]]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>[data-slot=number-field-controls]]:opacity-0 pointer-coarse:[&>[data-slot=number-field-controls]]:pointer-events-auto! pointer-coarse:[&>[data-slot=number-field-controls]]:opacity-100! data-[controls=hover]:not-hover:not-focus-within:[&>button]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>button]:opacity-0 pointer-coarse:[&>button]:pointer-events-auto! pointer-coarse:[&>button]:opacity-100!',
 				props.class
 			)
 		"
 	>
 		<button
+			v-if="layout === 'split'"
 			type="button"
 			data-slot="number-field-decrement"
 			:aria-label="decrementLabel"
 			:disabled="disabled || readonly || (value !== undefined && min !== undefined && value <= min)"
-			:class="[buttonClass, 'rounded-s-md border-e-[0.5px]']"
+			:class="[
+				buttonClass,
+				'rounded-s-md group-data-[dividers=true]/number-field:border-e-[0.5px] group-data-[dividers=true]/number-field:border-input',
+			]"
 			@pointerdown.prevent
 			@click="spin(-1)"
 		>
-			−
+			<svg
+				v-if="stepperIcon === 'arrows'"
+				viewBox="0 0 24 24"
+				class="size-3.5 rtl:rotate-180"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="m15 18-6-6 6-6" />
+			</svg>
+			<template v-else>−</template>
 		</button>
 		<input
 			v-bind="$attrs"
@@ -255,7 +287,7 @@ const buttonClass =
 			role="spinbutton"
 			inputmode="decimal"
 			data-slot="number-field-input"
-			class="h-full w-full min-w-0 bg-transparent px-2 text-center text-[13px] tabular-nums outline-none disabled:cursor-not-allowed disabled:opacity-50"
+			class="h-full w-full min-w-0 bg-transparent px-2 text-center text-[13px] tabular-nums outline-none group-data-[layout=inline]/number-field:ps-3 group-data-[layout=inline]/number-field:pe-1 group-data-[layout=inline]/number-field:text-start group-data-[layout=stacked]/number-field:ps-3 group-data-[layout=stacked]/number-field:pe-1 group-data-[layout=stacked]/number-field:text-start disabled:cursor-not-allowed disabled:opacity-50"
 			:form="form"
 			:disabled="disabled"
 			:readonly="readonly"
@@ -275,16 +307,145 @@ const buttonClass =
 			@compositionend="onCompositionEnd"
 		/>
 		<button
+			v-if="layout === 'split'"
 			type="button"
 			data-slot="number-field-increment"
 			:aria-label="incrementLabel"
 			:disabled="disabled || readonly || (value !== undefined && max !== undefined && value >= max)"
-			:class="[buttonClass, 'rounded-e-md border-s-[0.5px]']"
+			:class="[
+				buttonClass,
+				'rounded-e-md group-data-[dividers=true]/number-field:border-s-[0.5px] group-data-[dividers=true]/number-field:border-input',
+			]"
 			@pointerdown.prevent
 			@click="spin(1)"
 		>
-			+
+			<svg
+				v-if="stepperIcon === 'arrows'"
+				viewBox="0 0 24 24"
+				class="size-3.5 rtl:rotate-180"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.75"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<path d="m9 18 6-6-6-6" />
+			</svg>
+			<template v-else>+</template>
 		</button>
+		<div
+			v-else-if="layout === 'inline'"
+			data-slot="number-field-controls"
+			class="flex shrink-0 items-center gap-0.5 pe-1 transition-opacity duration-150 group-data-[dividers=true]/number-field:border-s-[0.5px] group-data-[dividers=true]/number-field:border-input group-data-[dividers=true]/number-field:ps-1 motion-reduce:transition-none"
+		>
+			<button
+				type="button"
+				data-slot="number-field-decrement"
+				:aria-label="decrementLabel"
+				:disabled="
+					disabled || readonly || (value !== undefined && min !== undefined && value <= min)
+				"
+				class="inline-flex size-6 shrink-0 items-center justify-center rounded-[5px] text-[14px] text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-35 motion-reduce:transition-none"
+				@pointerdown.prevent
+				@click="spin(-1)"
+			>
+				<svg
+					v-if="stepperIcon === 'arrows'"
+					viewBox="0 0 24 24"
+					class="size-3.5 rtl:rotate-180"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="m15 18-6-6 6-6" />
+				</svg>
+				<template v-else>−</template>
+			</button>
+			<button
+				type="button"
+				data-slot="number-field-increment"
+				:aria-label="incrementLabel"
+				:disabled="
+					disabled || readonly || (value !== undefined && max !== undefined && value >= max)
+				"
+				class="inline-flex size-6 shrink-0 items-center justify-center rounded-[5px] text-[14px] text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-35 motion-reduce:transition-none"
+				@pointerdown.prevent
+				@click="spin(1)"
+			>
+				<svg
+					v-if="stepperIcon === 'arrows'"
+					viewBox="0 0 24 24"
+					class="size-3.5 rtl:rotate-180"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="m9 18 6-6-6-6" />
+				</svg>
+				<template v-else>+</template>
+			</button>
+		</div>
+		<div
+			v-else
+			data-slot="number-field-controls"
+			class="flex w-6 shrink-0 flex-col self-stretch py-0.5 pe-0.5 transition-opacity duration-150 group-data-[dividers=true]/number-field:border-s-[0.5px] group-data-[dividers=true]/number-field:border-input group-data-[dividers=true]/number-field:ps-0.5 motion-reduce:transition-none"
+		>
+			<button
+				type="button"
+				data-slot="number-field-increment"
+				:aria-label="incrementLabel"
+				:disabled="
+					disabled || readonly || (value !== undefined && max !== undefined && value >= max)
+				"
+				class="inline-flex w-full flex-1 items-center justify-center rounded-t-[5px] rounded-b-[2px] text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-35 motion-reduce:transition-none"
+				@pointerdown.prevent
+				@click="spin(1)"
+			>
+				<svg
+					viewBox="0 0 24 24"
+					class="size-2.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="m18 15-6-6-6 6" />
+				</svg>
+			</button>
+			<button
+				type="button"
+				data-slot="number-field-decrement"
+				:aria-label="decrementLabel"
+				:disabled="
+					disabled || readonly || (value !== undefined && min !== undefined && value <= min)
+				"
+				class="inline-flex w-full flex-1 items-center justify-center rounded-t-[2px] rounded-b-[5px] text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid disabled:opacity-35 motion-reduce:transition-none"
+				@pointerdown.prevent
+				@click="spin(-1)"
+			>
+				<svg
+					viewBox="0 0 24 24"
+					class="size-2.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="m6 9 6 6 6-6" />
+				</svg>
+			</button>
+		</div>
 	</div>
 	<input
 		v-if="name"

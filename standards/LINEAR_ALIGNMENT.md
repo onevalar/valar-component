@@ -21,6 +21,19 @@
 - 三端：Combobox 触发器、日历翻月键、Input Group 按钮的形状改动同步到 React、Vue 源码；两包构建、类型检查与单测通过，预览页未单独实看。
 - 验收：新增 `docs/e2e/shape-consistency.spec.ts`（浅深各 7 项）覆盖以上规则；更新 Select 高度的既有断言；按钮组、Projects 工具栏、Combobox 页实测读取尺寸与圆角。
 
+## 2026-12-14 · Number Field 简洁与悬停步进样式
+
+- 扩展 `Number Field`（Svelte / React / Vue 三端同步）新增正交属性，原有默认外观不变：
+  - `layout="inline"`：数字靠左（`12 px` 左侧留白对齐普通输入框），右侧横向并排 `24 × 24 px` 轻量步进按钮（支持 `stepperIcon="plus-minus" | "arrows"`），默认无内部分割线，点按更轻松。
+  - `layout="stacked"`：数字靠左，右侧上下叠放紧凑微调箭头，默认无内部分割线，更省横向宽度。
+  - `controls="hover"`：平时隐藏步进按钮，鼠标悬停或键盘聚焦时平滑显现，触控设备自动保持可见（同时支持 `split`、`inline` 与 `stacked` 三种布局）。
+  - `stepperIcon="arrows"`：支持左右方向箭头图标（默认 `"plus-minus"` 仍为 `− / +`）。
+  - `dividers={false}`：隐藏按钮与输入区之间的竖向分割线（`layout="inline"`、`layout="stacked"` 与 `controls="hover"` 默认关闭分割线）。
+  - `layout="scrub"`（做法 A，Svelte 端已实现并实测）：数字靠左，右侧为单一整体 `24 × 24 px` 上下拖动手柄（整体高亮、`↕` 光标、专职垂直拖动调值，按住 `Shift` 10 倍速，轻点聚焦全选），不拆成两个独立半高按钮。
+  - `prefix` + `scrub` + `repeat`（做法 B，Svelte 端已实现并实测）：职责严格分离——左侧前缀标签（如 `W`、`X`）专职左右拖拽调值，右侧步进按钮（`stacked` 或 `inline`）各自高亮且保持普通光标，专职点击 ±1 与长按连发（`380 ms` 延迟后 `65 ms` 步进，松手或达边界即停），绝不在按钮上混入拖拽。
+- 入口：文档 `/zh/docs/components/number-field` 与英文页新增「简洁与悬停步进」（`number-field-subtle`）、「右侧紧凑步进（左对齐）」（`number-field-stacked`）与「拖拽调值与长按连发」（`number-field-interactive`）示例，同步更新 `RULES.md`、多语言预览词典、注册表与共享包。
+- 验收：`docs check`（含 `check-i18n` 与 `svelte-check`）0 错误 0 警告；Number Field 调参合约单测与 React／Vue 单测全部通过；本地预览站实测 `split`、`inline`、`stacked`、`scrub`（做法 A 垂直拖拽 `45 → 55`）及做法 B（前缀左右拖拽 `360 → 370`、右侧按钮普通光标单击 `370 → 371` 与长按连发）均通过。
+
 ## 2026-12-04 · 样式调节器回归与测试对齐
 
 - 修复 3 项真实界面问题：
