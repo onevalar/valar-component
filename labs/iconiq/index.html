@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-CN">
+	<meta charset="utf-8" />
+	<meta name="candidate-previews" content="disabled" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Iconiq UI · Valar Labs</title>
+	<link rel="icon" href="data:," />
+	<link rel="stylesheet" href="./svelte/style.css" />
+	<style>
+		body {
+			background: var(--background);
+			padding: 0 clamp(14px, 4vw, 72px) 32px;
+			margin: auto;
+			max-width: 1600px;
+		}
+		header,
+		nav,
+		.row,
+		article header,
+		footer {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+		header,
+		footer {
+			justify-content: space-between;
+		}
+		body > header {
+			padding: 22px 0;
+			border-bottom: 1px solid var(--border);
+		}
+		strong {
+			font-size: 15px;
+			letter-spacing: -0.4px;
+		}
+		small,
+		footer,
+		p,
+		summary {
+			color: var(--muted-foreground);
+			font-size: 12px;
+		}
+		h1 {
+			font-size: 24px;
+			font-weight: 600;
+			letter-spacing: -0.8px;
+			margin: 26px 0 18px;
+		}
+		nav {
+			gap: 4px;
+			margin-bottom: 20px;
+		}
+		button,
+		select,
+		input[type="number"] {
+			padding: 0 11px;
+			height: 30px;
+			border-radius: var(--radius);
+			background: var(--card);
+			border: 1px solid var(--border);
+			cursor: pointer;
+			color: var(--foreground);
+			font-size: 13px;
+		}
+		button:hover,
+		select:hover {
+			background: var(--muted);
+		}
+		nav button {
+			background: transparent;
+			border-color: transparent;
+			color: var(--muted-foreground);
+			font-weight: 500;
+			border-radius: 999px;
+		}
+		button[aria-pressed="true"] {
+			background: var(--accent);
+			color: var(--accent-foreground);
+		}
+		:focus-visible {
+			outline: 1px solid var(--ring);
+			outline-offset: -1px;
+		}
+		select {
+			padding-inline-end: 6px;
+		}
+		label {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 12px;
+		}
+		input {
+			accent-color: var(--primary);
+		}
+		input[type="number"] {
+			width: 100px;
+			cursor: text;
+		}
+		.dark {
+			color-scheme: dark;
+		}
+		.panes {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 14px;
+			margin: 16px 0;
+		}
+		article {
+			border-radius: var(--radius);
+			border: 1px solid var(--border);
+			background: var(--card);
+			overflow: hidden;
+		}
+		article header {
+			min-height: 48px;
+			border-bottom: 1px solid var(--border);
+			padding: 0 14px;
+			gap: 5px;
+		}
+		h2 {
+			font-weight: 550;
+			font-size: 13px;
+		}
+		iframe {
+			display: block;
+			border: none;
+			width: 100%;
+			height: 356px;
+			margin: auto;
+		}
+		.compact iframe {
+			max-width: 280px;
+		}
+		.expanded iframe {
+			height: 464px;
+		}
+		#catalog {
+			max-width: 100%;
+			width: 245px;
+			font-weight: 550;
+		}
+		#position {
+			font-variant-numeric: tabular-nums;
+			min-width: 54px;
+			text-align: center;
+		}
+		nav button {
+			border-radius: var(--radius);
+		}
+		#directory {
+			background: var(--card);
+			color: var(--foreground);
+			margin: auto;
+			width: min(90vw, 680px);
+			max-height: 80dvh;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			padding: 0;
+		}
+		#directory::backdrop {
+			background: rgb(0 0 0 / 30%);
+		}
+		#directory header {
+			padding: 12px;
+			position: sticky;
+			top: 0;
+			background: var(--card);
+			border-bottom: 1px solid var(--border);
+		}
+		#search {
+			padding: 4px 10px;
+			background: var(--background);
+			border: 1px solid var(--input);
+			border-radius: var(--radius);
+			height: 32px;
+			flex: 1;
+			min-width: 0;
+		}
+		#results {
+			padding: 0 14px 18px;
+		}
+		#results section {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+			gap: 4px;
+		}
+		#results h3 {
+			grid-column: 1/-1;
+			font-size: 12px;
+			color: var(--muted-foreground);
+			margin: 16px 6px 4px;
+		}
+		#results button {
+			border: 0;
+			text-align: start;
+			height: auto;
+			padding: 6px;
+		}
+		#results [aria-current="true"] {
+			background: var(--accent);
+			font-weight: 600;
+		}
+		#results p {
+			padding: 20px 8px;
+		}
+		#source-label {
+			max-width: 100%;
+		}
+		#source {
+			max-width: 160px;
+		}
+		article:nth-child(2) h2:before {
+			content: "●";
+			color: var(--primary);
+			margin-inline-end: 7px;
+			font-size: 10px;
+		}
+		#hint {
+			margin-top: 16px;
+			font-size: 13px;
+		}
+		footer {
+			margin-top: 22px;
+			border-top: 1px solid var(--border);
+			padding-top: 14px;
+		}
+		a,
+		summary {
+			cursor: pointer;
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+		details p {
+			margin-top: 8px;
+			overflow-wrap: anywhere;
+		}
+		[hidden] {
+			display: none;
+		}
+		@media (max-width: 980px) {
+			.panes {
+				grid-template-columns: 1fr;
+			}
+			article {
+				width: 100%;
+				max-width: 560px;
+				margin: auto;
+			}
+			nav button {
+				padding: 0 7px;
+				font-size: 12px;
+			}
+		}
+	</style>
+	<header>
+		<div class="row"><strong>Valar</strong><small>/　Labs　/　Iconiq</small></div>
+		<div class="row">
+			<select id="framework" aria-label="适配框架">
+				<option value="svelte">Svelte</option>
+				<option value="react">React</option>
+				<option value="vue">Vue</option></select
+			><button id="theme" aria-pressed="false">深色</button>
+		</div>
+	</header>
+	<h1>Iconiq UI 交互对比</h1>
+	<nav aria-label="组件">
+		<select id="catalog" aria-label="全部组件"></select>
+		<button id="previous" aria-label="上一个组件">←</button>
+		<small id="position" aria-live="polite"></small>
+		<button id="next" aria-label="下一个组件">→</button>
+		<button id="browse" aria-haspopup="dialog">搜索组件</button>
+	</nav>
+	<dialog id="directory" aria-label="查找组件">
+		<header>
+			<input
+				id="search"
+				type="search"
+				autofocus
+				placeholder="输入组件名或关键词"
+				aria-label="搜索组件"
+			/><button id="close">关闭</button>
+		</header>
+		<div id="results"></div>
+	</dialog>
+	<div class="row">
+		<select id="scenario" aria-label="场景"></select>
+		<label id="candidate-label" hidden><input id="candidate" type="checkbox" />试用入库候选</label>
+		<label id="source-label" hidden>原版<select id="source"></select></label>
+		<form class="row" hidden>
+			<input
+				aria-label="指定数值"
+				type="number"
+				min="-999999"
+				max="999999"
+				required
+				value="999"
+			/><button>同步数值</button>
+		</form>
+		<button id="reset">重置</button>
+		<label><input id="compact" type="checkbox" />窄屏</label
+		><label><input id="rtl" type="checkbox" />RTL</label
+		><label><input id="reduce" type="checkbox" />适配版减动</label>
+	</div>
+	<p id="hint"></p>
+	<div class="panes"></div>
+	<p id="note"></p>
+	<footer>
+		<details>
+			<summary>版本与入口</summary>
+			<p id="paths"></p>
+			<p>
+				Valar 0.1.0 · 各栏独立操作，展开事件查看原始参数。切换场景或框架将重新载入。这里只展示 Labs
+				适配范围，不代表正式入库。
+			</p>
+			<p>
+				依赖许可：<a href="./original/licenses.txt">原版</a> ·
+				<a href="./svelte/licenses.txt">Svelte</a> · <a href="./react/licenses.txt">React</a> ·
+				<a href="./vue/licenses.txt">Vue</a>
+			</p>
+		</details>
+		<div class="row">
+			<a
+				href="https://github.com/edwinvakayil/iconiq/tree/236a851dd5ebb4c3a079d81c4646e19ab57d7574/registry"
+				>Iconiq 236a851</a
+			><a href="./Iconiq-MIT.txt">MIT · Edwin Vakayil</a>
+		</div>
+	</footer>
+	<script type="module">
+		const $ = (s) => document.querySelector(s);
+		const cases = {
+			toolbar: [
+				"Toggle",
+				"选中左栏或中栏的文字，点击浮条或按 Ctrl / ⌘ + B、I、U。",
+				"适配版用 Valar 小按钮。选中后按 Tab 进入浮条，方向键切换，Esc 返回。右栏只展示开关状态。",
+				"selectiontoolbar",
+			],
+			wheel: [
+				"Native Select",
+				"拖动、滚动或按 ↑ ↓ 选择时间。12:00 不可用。",
+				"快速甩动后按住可截停，拖到首尾再松手可看回弹。适配版保留 32 px 行高，跳过禁用项。",
+				"wheel-picker",
+			],
+			digits: [
+				"Ruler Slider",
+				"中栏默认即时显示。开启「滚动显示」再点 +1，或者把同一个数值发给三栏。",
+				"切换表现形式保留当前读数。滚动时只移动变化的数位，减动时即时更新。右栏是原有标尺。",
+				"rolling-digits",
+			],
+		};
+		const catalog = await (await fetch("./catalog.json")).json();
+		const groups = {
+			pilot: "首批评审",
+			actions: "按钮与导航",
+			controls: "选择与开关",
+			fields: "输入与搜索",
+			dates: "日期与时区",
+			overlays: "弹层与菜单",
+			status: "状态与反馈",
+			data: "数据展示",
+			workflow: "协作流程",
+			chat: "AI 对话",
+			text: "文字表现",
+			content: "内容与轮播",
+		};
+		const titles = {
+			toolbar: "Selection Toolbar 选区工具栏",
+			wheel: "Wheel Picker 滚轮选择",
+			digits: "Number Display 数字展示",
+		};
+		for (const [slug, item] of Object.entries(catalog)) {
+			cases[slug] = [item.ref, item.hint, item.note, item.source || slug];
+			titles[slug] = item.title;
+		}
+		const directory = $("#directory"),
+			search = $("#search"),
+			picker = $("#catalog");
+		for (const [group, label] of Object.entries(groups)) {
+			const section = document.createElement("optgroup");
+			section.label = label;
+			for (const [slug, title] of Object.entries(titles)) {
+				if ((catalog[slug]?.group || "pilot") === group) section.append(new Option(title, slug));
+			}
+			if (section.children.length) picker.append(section);
+		}
+		function filter() {
+			const results = $("#results");
+			results.replaceChildren();
+			const key = (s) => s.toLowerCase().replace(/[\s-]/g, "");
+			for (const group of picker.children) {
+				const section = document.createElement("section");
+				const heading = document.createElement("h3");
+				heading.textContent = group.label;
+				section.append(heading);
+				for (const option of group.children) {
+					const slug = option.value;
+					if (
+						!key([group.label, option.text, slug, cases[slug][3]].join(" ")).includes(
+							key(search.value)
+						)
+					)
+						continue;
+					const button = document.createElement("button");
+					button.textContent = option.text;
+					button.dataset.demo = slug;
+					if (slug === demo) button.setAttribute("aria-current", "true");
+					button.onclick = () => {
+						directory.close();
+						choose(slug);
+					};
+					section.append(button);
+				}
+				if (section.children.length > 1) results.append(section);
+			}
+			if (!results.children.length)
+				results.append(
+					Object.assign(document.createElement("p"), {
+						textContent: "没有匹配的组件，请换个关键词。",
+					})
+				);
+			directory.scrollTop = 0;
+		}
+		$("#browse").onclick = () => {
+			search.value = "";
+			filter();
+			directory.showModal();
+		};
+		$("#close").onclick = () => directory.close();
+		search.oninput = filter;
+		search.onkeydown = (e) => {
+			if (e.key !== "Enter" || e.isComposing) return;
+			e.preventDefault();
+			$("#results button")?.click();
+		};
+		picker.onchange = () => choose(picker.value);
+		function step(delta) {
+			choose(picker.options[(picker.selectedIndex + delta + picker.length) % picker.length].value);
+		}
+		$("#previous").onclick = () => step(-1);
+		$("#next").onclick = () => step(1);
+		const versions = { svelte: "Svelte 5.57.2", react: "React 19.2.3", vue: "Vue 3.5.45" };
+		const framework = $("#framework"),
+			scenario = $("#scenario"),
+			panes = $(".panes"),
+			form = $("form");
+		let demo = "toolbar",
+			run = 0;
+		const candidates = { digits: "number-display", wheel: "wheel-picker", rating: "rating", autocomplete: "autocomplete", "file-tree": "file-tree", "contribution-graph": "contribution-graph" };
+		const candidate = $("#candidate");
+		candidate.checked = new URLSearchParams(location.search).has("candidate");
+		candidate.onchange = render;
+		function choose(next) {
+			demo = next;
+			picker.value = next;
+			const sources =
+				catalog[next]?.sources ??
+				(next === "toolbar"
+					? ["selectiontoolbar", "b-selection-toolbar", "r-selection-toolbar"]
+					: []);
+			$("#source-label").hidden = sources.length < 2;
+			$("#source").replaceChildren(
+				...sources.map(
+					(name) =>
+						new Option(
+							name.startsWith("b-") ? "Base UI" : name.startsWith("r-") ? "Radix UI" : "默认",
+							name
+						)
+				)
+			);
+			$("#source").value = cases[next][3];
+			$("#position").textContent = `${picker.selectedIndex + 1} / ${picker.length}`;
+			document.title = `${titles[next]} · Valar Labs`;
+			panes.classList.toggle("expanded", !!catalog[next]);
+			$("#candidate-label").hidden = !candidates[next] || !document.querySelector('meta[name="candidate-previews"][content="enabled"]');
+			const choices = catalog[next]
+				? { default: "默认", ...catalog[next].cases }
+				: next === "digits"
+					? { default: "默认", pad: "补齐四位" }
+					: {
+							default: "默认",
+							disabled: "禁用",
+							empty: "空内容",
+							...(next === "wheel" ? { edge: "首项", bounds: "首尾禁用" } : {}),
+						};
+			scenario.replaceChildren(
+				...Object.entries(choices).map(([value, label]) => new Option(label, value))
+			);
+			render();
+		}
+		function render() {
+			const id = ++run;
+			const sample = !$("#candidate-label").hidden && candidate.checked && candidates[demo];
+			history.replaceState(null, "", `?demo=${demo}${sample ? "&candidate=1" : ""}`);
+			form.hidden = demo !== "digits" || !!sample;
+			scenario.hidden = !!sample;
+			$("#reduce").parentElement.hidden = !!sample;
+			const [ref, hint, note, file] = cases[demo],
+				fw = framework.value;
+			const params = new URLSearchParams({ demo, case: sample ? "default" : scenario.value });
+			if (catalog[demo]) params.set("group", catalog[demo].group);
+			if (document.documentElement.classList.contains("dark")) params.set("dark", "1");
+			if ($("#rtl").checked) params.set("rtl", "1");
+			if ($("#reduce").checked) params.set("reduce", "1");
+			const seed = params.get("case") === "pad" ? -7 : 999;
+			params.set("value", seed);
+			form.elements[0].value = seed;
+			$("#hint").textContent = hint;
+			const source = $("#source").value || file;
+			const alternate = source !== file;
+			$("#note").textContent = alternate
+				? "左栏为另一底层实现的独立示例，数据及场景可能与默认示例不同。"
+				: note;
+			const path = catalog[demo]
+				? `groups/${catalog[demo].group}/Demo.${fw === "react" ? "tsx" : fw}`
+				: fw === "react"
+					? "main.tsx"
+					: `Demo.${fw}`;
+			$("#paths").textContent = `original/registry/${source}.tsx · ${fw}/${path}`;
+			if (sample) {
+				$("#paths").textContent = `original/registry/${source}.tsx · @valar/${fw}-ui/${sample}`;
+				$("#hint").textContent = "中栏运行共享包，三个示例独立操作，数据和可选项可能不同。减动跟随系统。";
+				$("#note").textContent = "候选尚未开放基础目录。取消勾选可返回 Labs 的完整场景。";
+			}
+			panes.replaceChildren();
+			form.querySelector("button").disabled = true;
+			let mounted = 0;
+			["Iconiq 原版", sample ? "Valar 入库候选" : "Valar 适配版", `现有 · ${ref}`].forEach((title, i) => {
+				const card = document.createElement("article"),
+					head = document.createElement("header"),
+					name = document.createElement("h2"),
+					status = document.createElement("small"),
+					frame = document.createElement("iframe");
+				name.textContent = title;
+				status.textContent = "载入中…";
+				head.append(name, status);
+				card.append(head, frame);
+				frame.title = title + " · " + demo;
+				if (i === 2) params.set("reference", "1");
+				frame.src = `./${i === 0 ? "original" : fw}/index.html?${params}${!i && alternate ? `&alternate=${source}` : ""}`;
+				if (sample && i === 1) {
+					const entry = fw !== "svelte" ? "index" : ["file-tree", "contribution-graph"].includes(sample) ? "tree-graph" : "svelte";
+					frame.src = `./candidate/${fw}/${entry}.html?example=${sample}&lang=zh&theme=${params.has("dark") ? "dark" : "light"}`;
+				}
+				panes.append(card);
+				const deadline = performance.now() + 10000;
+				function check() {
+					if (run !== id) return;
+					const doc = frame.contentDocument;
+					if (doc?.documentElement?.dataset.ready || (sample && i === 1 && doc?.querySelector("#app > *, #root > *"))) {
+						if (sample && i === 1) doc.documentElement.dir = params.has("rtl") ? "rtl" : "ltr";
+						frame.contentDocument.documentElement.classList.toggle("dark", document.documentElement.classList.contains("dark"));
+						status.textContent = i ? versions[fw] : "React 19.2.7";
+						if (++mounted === 3) form.querySelector("button").disabled = false;
+						frame.contentWindow.addEventListener("error", () => (status.textContent = "运行出错"));
+					} else if (performance.now() > deadline) status.textContent = "未能挂载，请重试";
+					else requestAnimationFrame(check);
+				}
+				check();
+			});
+		}
+		form.onsubmit = (e) => {
+			e.preventDefault();
+			for (const frame of document.querySelectorAll("iframe"))
+				frame.contentWindow.dispatchEvent(
+					new CustomEvent("value", { detail: form.elements[0].valueAsNumber })
+				);
+		};
+		$("#theme").onclick = () => {
+			const dark = document.documentElement.classList.toggle("dark");
+			$("#theme").setAttribute("aria-pressed", dark);
+			for (const frame of panes.querySelectorAll("iframe"))
+				frame.contentDocument?.documentElement?.classList.toggle("dark", dark);
+		};
+		$("#compact").onchange = (e) => panes.classList.toggle("compact", e.target.checked);
+		$("#reset").onclick = render;
+		$("#source").onchange = framework.onchange = scenario.onchange = $("#rtl").onchange = render;
+		$("#reduce").onchange = (event) => {
+			if (catalog[demo]) return render();
+			const target = panes.querySelectorAll("iframe")[1].contentWindow;
+			target.document.documentElement.classList.toggle("reduce", event.target.checked);
+			target.dispatchEvent(new Event("motionchange"));
+		};
+		const requested = new URLSearchParams(location.search).get("demo");
+		choose(Object.hasOwn(cases, requested) ? requested : demo);
+	</script>
+</html>

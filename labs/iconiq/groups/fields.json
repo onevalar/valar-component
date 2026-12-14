@@ -1,0 +1,81 @@
+{
+	"autocomplete": {
+		"title": "Autocomplete 自动补全",
+		"ref": "Combobox",
+		"hint": "输入关键字筛选分组建议，支持 ↑ ↓ 选定、清空按钮及自由输入文本。",
+		"note": "来源仅提供 Base UI 版 b-autocomplete；适配版保留自由输入、分组筛选、匹配计数与清空。右栏使用现有 Combobox 作为参照。",
+		"source": "b-autocomplete",
+		"cases": {
+			"disabled": "禁用",
+			"empty": "空列表"
+		}
+	},
+	"combobox": {
+		"title": "Combobox 组合框",
+		"ref": "Combobox",
+		"hint": "在输入框内直接键入关键词（支持跨词模糊匹配），选择或清除选项。",
+		"note": "来源以无前缀 combobox 为主（b-combobox 基于 Base UI）；适配版保留触发框内直搜、描述副文案、跨词匹配与一键清除。",
+		"source": "combobox",
+		"cases": {
+			"disabled": "禁用",
+			"empty": "空列表"
+		}
+	},
+	"select": {
+		"title": "Select 选择器",
+		"ref": "Select",
+		"hint": "点击或按 ↑ ↓ / 字母快速定位分组选项，Enter 确认，Esc 关闭并归焦。",
+		"note": "适配版沿用 Valar 选择器，增加分组徽标。展开后按 U 再按回车选择「紧急」。禁用场景中，左栏由外层阻止交互，中栏和右栏使用组件自带的禁用状态。",
+		"source": "select",
+		"cases": {
+			"disabled": "禁用",
+			"empty": "空列表"
+		}
+	},
+	"input": {
+		"title": "Input 输入框",
+		"ref": "Input",
+		"hint": "输入文字观察平滑光标跟随，点击清除或切换密码可见性。",
+		"note": "适配版保留标签、说明、错误校验、前后缀、清除与密码切换，并用测量层提供可减动关闭的平滑光标；右栏为现有基础 Input。",
+		"source": "input",
+		"cases": {
+			"password": "密码切换",
+			"invalid": "错误校验",
+			"disabled": "禁用"
+		}
+	},
+	"input-otp": {
+		"title": "Input OTP 验证码",
+		"ref": "Input OTP",
+		"hint": "输入或粘贴 6 位数字（3+3 分组），支持 ← → 移动与 Backspace 回退。",
+		"note": "适配版保留 3+3 点状分隔、单格焦点高亮、掩码圆点、错误态与整段粘贴完成事件；右栏为现有 InputOTP。",
+		"source": "input-otp",
+		"cases": {
+			"mask": "掩码模式",
+			"invalid": "校验失败",
+			"disabled": "禁用"
+		}
+	},
+	"color-picker": {
+		"title": "Color Picker 取色器",
+		"ref": "Color Picker",
+		"hint": "拖动色板、色相/透明度滑条，或切换 HEX / RGB / HSL / OKLCH 格式与预设色块。",
+		"note": "适配版保留 inline/popover 双形态、SV 二维面板、透明度、四格式实时转换、复制与吸管降级回调，区分实时变更与松手提交。",
+		"source": "color-picker",
+		"cases": {
+			"popover": "弹层触发",
+			"disabled": "禁用"
+		}
+	},
+	"command-palette": {
+		"title": "Command Palette 命令面板",
+		"ref": "Command",
+		"hint": "点击触发器或按 ⌘K / Ctrl+K 打开面板，搜索命令并观察最近使用分组。",
+		"note": "适配版保留全局快捷键、分组筛选、最近使用记录、异步防抖检索、快捷键提示与底部键盘引导；右栏为现有 Command 列表。",
+		"source": "command-palette",
+		"cases": {
+			"open": "默认展开",
+			"empty": "空结果"
+		}
+	}
+}

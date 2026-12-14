@@ -1,0 +1,117 @@
+{
+	"alert": {
+		"title": "Alert 提示",
+		"ref": "Alert",
+		"hint": "切换外观、点击关闭或按 Esc 收起；Toast 场景悬停或聚焦会暂停自动关闭倒计时。",
+		"note": "适配版补齐五种外观、倒计时悬停/聚焦暂停、Esc 关闭与可复用 Toast 堆叠，采用 Valar 语义色与内描边焦点。右栏为现有静态 Alert。",
+		"source": "alert",
+		"cases": {
+			"toast": "浮层倒计时",
+			"static": "固定操作"
+		}
+	},
+	"avatar": {
+		"title": "Avatar 头像",
+		"ref": "Avatar",
+		"hint": "悬停或聚焦头像与状态角标查看提示，切换尺寸或查看图片加载失败后的首字母回退。",
+		"note": "来源采用复合版 avatar.tsx（含 Group、Badge、自动首字母与内置 Tooltip）；单节点动画版 b-avatar/r-avatar 差异记录于转换文档。图片使用本地 SVG，不发外部请求。",
+		"source": "avatar",
+		"cases": {
+			"fallback": "首字母回退",
+			"sizes": "尺寸与角标"
+		}
+	},
+	"badge": {
+		"title": "Badge 徽章",
+		"ref": "Badge",
+		"hint": "点击可选徽章（支持 Enter / Space）或点 × 移除标签，减动下自动关闭流光与呼吸点。",
+		"note": "适配版支持语义色、流光、呼吸状态点、键盘激活与可关闭标签，使用 Valar 语义 token 与内描边焦点。右栏为现有 Badge。",
+		"source": "badge",
+		"cases": {
+			"dot": "呼吸状态点",
+			"dismissible": "可关闭标签"
+		}
+	},
+	"banner": {
+		"title": "Banner 横幅",
+		"ref": "Alert",
+		"hint": "点击右侧操作按钮观察横幅收缩为居中确认胶囊并定时收起，也可直接点 × 关闭。",
+		"note": "适配版实现横幅光晕扫描、操作按钮变形确认胶囊（bar → pill）及定时自动关闭，减动下直接切换状态。Valar 尚无独立 Banner，右栏以 Alert 参照。",
+		"source": "banner",
+		"cases": {
+			"variants": "语义色调",
+			"persistent": "常驻胶囊"
+		}
+	},
+	"verified-badge": {
+		"title": "Verified Badge 认证徽章",
+		"ref": "Badge",
+		"hint": "对比品牌蓝、金色与中性三种认证印章，开启减动后自动停止斜向流光。",
+		"note": "适配版保留 12 瓣扇贝轮廓、按尺寸自适应对勾线宽、遮罩流光与装饰/语义无障碍切换。Valar 尚无独立认证徽章，右栏以 Badge 参照。",
+		"source": "verified-badge",
+		"cases": {
+			"static": "静态与多尺寸"
+		}
+	},
+	"status-dot": {
+		"title": "Status Dot 状态点",
+		"ref": "Badge",
+		"hint": "切换部署状态观察颜色、文案与双环波纹切换，减动下隐藏波纹仅保留实心点。",
+		"note": "适配版同时支持 state 部署状态与 tone 语义色调、双环错相波纹及 role=status 播报。右栏以带色点的 Badge label 变体参照。",
+		"source": "status-dot",
+		"cases": {
+			"tones": "色调与尺寸"
+		}
+	},
+	"skeleton": {
+		"title": "Skeleton 骨架屏",
+		"ref": "Skeleton",
+		"hint": "对比流光与淡入淡出两种占位动效，及非装饰模式下的状态播报；减动下保持静止。",
+		"note": "适配版提供 shimmer/fade 双模式、圆角档位、装饰性切换与 Avatar/Text/Button 预设。右栏为现有脉冲 Skeleton。",
+		"source": "skeleton",
+		"cases": {
+			"fade": "淡入淡出与静止"
+		}
+	},
+	"spinner": {
+		"title": "Spinner 加载指示器",
+		"ref": "Spinner",
+		"hint": "切换环状、三点跳动与 5×5 对角波纹矩阵三种加载形态，开启减动后停止连续动画。",
+		"note": "适配版在原版三种形态上补充了减动静止回退（原版 ring/dots/matrix 未响应减动，按原样保留）。右栏为现有旋转 Spinner。",
+		"source": "spinner",
+		"cases": {
+			"sizes": "三档尺寸"
+		}
+	},
+	"progress": {
+		"title": "Progress 进度条",
+		"ref": "Progress",
+		"hint": "点击增减或切换不定态，观察数值与进度条/环形仪表平滑过渡。",
+		"note": "来源采用 b-progress.tsx（Base UI，r-progress.tsx 仅底层原语不同，详见转换记录）。适配版支持线性/环形、不定态、自定义区间与平滑数值插值。",
+		"source": "b-progress",
+		"cases": {
+			"circular": "环形仪表",
+			"indeterminate": "不定态加载"
+		}
+	},
+	"separator": {
+		"title": "Separator 分隔线",
+		"ref": "Separator",
+		"hint": "查看实线、虚线、点线、语义色调及居中文字分隔条，切换纵向查看工具栏分隔。",
+		"note": "来源采用 b-separator.tsx（Base UI，r-separator.tsx 仅底层原语不同）。适配版补齐 line/dashed/dotted、色调、间距与 SeparatorLabel。",
+		"source": "b-separator",
+		"cases": {
+			"vertical": "纵向与语义"
+		}
+	},
+	"favicon-badge": {
+		"title": "Favicon Badge 站点徽章",
+		"ref": "Avatar",
+		"hint": "切换站点查看域名解析与图标加载状态，回退场景展示加载失败的地球图标与空闲态。",
+		"note": "演示全部使用本地内联 SVG data URI，不发任何外部网络请求。适配版保留域名提取、状态机、尺寸档位与无障碍名称。右栏以 Avatar 参照。",
+		"source": "favicon-badge",
+		"cases": {
+			"fallback": "失败与空闲回退"
+		}
+	}
+}

@@ -1,0 +1,121 @@
+@import "./frame.css";
+html:is([data-demo="select"], [data-demo="dropdown"], [data-demo="dialog"], [data-demo="alert-dialog"]) {
+	&.reduce *, &.reduce *::before, &.reduce *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		*, *::before, *::after {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
+}
+
+html[data-demo="select"] [data-slot="select-content"],
+html[data-demo="dropdown"] [data-slot="select-content"] {
+	width: var(--anchor-width);
+	min-width: var(--anchor-width);
+
+	& > div {
+		min-width: 0;
+	}
+}
+
+html[data-demo="dropdown"] :is([data-slot="select-content"], [data-slot="dropdown-menu-content"]) {
+	max-height: min(260px, var(--available-height, 260px));
+}
+
+.bar:not([hidden]) {
+	display: flex;
+	position: fixed;
+	z-index: 1;
+	gap: 4px;
+	padding: 4px;
+	background: var(--popover);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	color: var(--popover-foreground);
+}
+.bar button[aria-pressed="true"] {
+	background: var(--accent);
+	color: var(--accent-foreground);
+}
+.bar button:nth-child(1),
+.actions button[aria-label="加粗"] {
+	font-weight: 700;
+}
+.bar button:nth-child(2),
+.actions button[aria-label="斜体"] {
+	font-style: italic;
+}
+.bar button:nth-child(3),
+.actions button[aria-label="下划线"] {
+	text-decoration: underline;
+}
+.wheel {
+	width: min(176px, 100%);
+	height: 160px;
+	position: relative;
+	overflow: hidden;
+	user-select: none;
+	touch-action: none;
+	cursor: grab;
+	font-variant-numeric: tabular-nums;
+	border-radius: var(--radius);
+}
+.wheel:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+.wheel:active {
+	cursor: grabbing;
+}
+.wheel:before {
+	content: "";
+	position: absolute;
+	inset: 64px 4px;
+	background: var(--accent);
+	border-radius: calc(var(--radius) * 0.8);
+}
+.wheel[aria-disabled="true"] {
+	opacity: 0.5;
+	cursor: default;
+}
+.wheel [role="option"] {
+	position: absolute;
+	inset: 64px 0 auto;
+	visibility: hidden;
+	height: 32px;
+	text-align: center;
+	line-height: 32px;
+	font-weight: 500;
+	color: color-mix(in oklab, var(--foreground) var(--emphasis), var(--muted-foreground));
+}
+.wheel [aria-disabled="true"] {
+	text-decoration: line-through;
+	color: var(--muted-foreground);
+}
+.wheel > div {
+	position: absolute;
+	inset: 0;
+	perspective: 672px;
+	mask-image: linear-gradient(transparent, black 36% 64%, transparent);
+}
+.readout {
+	@apply text-xl leading-[1.15] font-semibold tracking-tight text-foreground tabular-nums;
+	overflow: hidden;
+}
+.readout > [aria-hidden] {
+	display: flex;
+}
+.readout i {
+	position: relative;
+	font-style: normal;
+}
+.readout i[data-old]::before {
+	content: attr(data-old);
+	position: absolute;
+	left: 0;
+	top: var(--outgoing);
+}

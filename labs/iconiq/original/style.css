@@ -1,0 +1,37 @@
+@import "tailwindcss" source("./registry");
+@import "../frame.css";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+	--color-paper: var(--card);
+	--color-brand: var(--primary);
+	--color-brand-soft: var(--accent);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--color-background: var(--background);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-muted: var(--muted);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-destructive: var(--destructive);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-foreground: var(--foreground);
+	--color-muted-foreground: var(--muted-foreground);
+}
+.actions button {
+	padding: 4px 12px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	cursor: pointer;
+}

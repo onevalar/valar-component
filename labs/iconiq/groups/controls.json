@@ -1,0 +1,90 @@
+{
+	"checkbox": {
+		"title": "Checkbox 复选框",
+		"ref": "Checkbox",
+		"hint": "点击复选框或标签，观察勾选描边绘制、按压回弹与标签淡化。",
+		"note": "原版 checkbox.tsx 不支持 disabled（b-checkbox/r-checkbox 补充了禁用与半选）；适配版保留描边勾选与标签淡化，焦点使用内描边并支持减动。",
+		"source": "checkbox",
+		"cases": {
+			"checked": "初始勾选"
+		}
+	},
+	"checkbox-group": {
+		"title": "Checkbox Group 复选框组",
+		"ref": "Checkbox",
+		"hint": "点击列表项切换多选状态，观察分组标题、禁用说明与折叠展开。",
+		"note": "同源另有 b-checkbox-group；适配版保留分组、说明、禁用原因、按原顺序回传及 maxVisible 折叠展开（隐藏项已选时自动展开）。",
+		"source": "checkbox-group",
+		"cases": {
+			"collapsed": "折叠展开",
+			"empty": "空选项"
+		}
+	},
+	"radiogroup": {
+		"title": "Radio Group 单选组",
+		"ref": "Radio Group",
+		"hint": "点击选项或用方向键 / Home / End 切换，观察滑动选中背景与圆环过渡。",
+		"note": "同源另有 b-radio-group 与 r-radio-group；适配版用原生单选语义与滑动背景条复现选中过渡，减动下即时切换。",
+		"source": "radiogroup",
+		"cases": {
+			"second": "次项预选",
+			"empty": "空选项"
+		}
+	},
+	"switch": {
+		"title": "Switch 开关",
+		"ref": "Switch",
+		"hint": "点击开关或旁边文字，观察滑块按压形变、位移与轨道填充同步。",
+		"note": "同源另有 b-switch 与 r-switch；适配版支持左右标签、RTL 反向位移、禁用与减动，焦点采用内描边。",
+		"source": "switch",
+		"cases": {
+			"left": "左侧标签",
+			"disabled": "禁用"
+		}
+	},
+	"toggle": {
+		"title": "Toggle 切换按钮",
+		"ref": "Toggle",
+		"hint": "点击切换按下状态，观察底色过渡、斜向高光扫过与图标缩放。",
+		"note": "无无前缀版本，采用 b-toggle（另有 r-toggle）；适配版保留 default/outline 变体、扫光与按压缩放，减动下跳过扫光。",
+		"source": "b-toggle",
+		"cases": {
+			"outline": "描边样式",
+			"disabled": "禁用"
+		}
+	},
+	"togglegroup": {
+		"title": "Toggle Group 切换按钮组",
+		"ref": "Toggle Group",
+		"hint": "点击或按方向键切换多项/单项选择，观察分段边框与扫光反馈。",
+		"note": "无无前缀版本，采用 b-togglegroup（另有 r-togglegroup）；适配版支持多选/单选、横纵排布、零间距分段边框与方向键漫游焦点。",
+		"source": "b-togglegroup",
+		"cases": {
+			"single": "单选模式",
+			"vertical": "纵向排列",
+			"disabled": "禁用"
+		}
+	},
+	"slider": {
+		"title": "Slider 滑块",
+		"ref": "Slider",
+		"hint": "拖动滑轨、点击刻度或按方向键 / PageUp / Home / End 调整数值。",
+		"note": "同源另有 b-slider 与 r-slider；适配版保留单值/双区间、悬停轨道增粗、可点击刻度、说明与错误文案及隐藏表单域。",
+		"source": "slider",
+		"cases": {
+			"range": "双滑块区间",
+			"disabled": "禁用",
+			"invalid": "校验错误"
+		}
+	},
+	"rating": {
+		"title": "Rating 星级评分",
+		"ref": "Radio Group",
+		"hint": "悬停预览星级，点击设分，再次点击当前星清空；支持左右方向键与 Shift 跳首尾。",
+		"note": "Valar 暂无独立评分组件，右栏以单选组作语义参照；适配版保留悬停预览、再次点击清零、错峰缩放与只读态。",
+		"source": "rating",
+		"cases": {
+			"readonly": "只读"
+		}
+	}
+}

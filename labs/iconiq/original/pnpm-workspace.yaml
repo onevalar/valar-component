@@ -1,0 +1,7 @@
+packages: []
+allowBuilds:
+  esbuild: true
+overrides:
+  framer-motion: 12.42.0
+  motion-dom: 12.42.0
+  motion-utils: 12.39.0

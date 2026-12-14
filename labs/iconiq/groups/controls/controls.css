@@ -1,0 +1,693 @@
+/* Scoped styles for Valar Labs controls group (.vc-*) */
+
+.vc-stage {
+	width: 100%;
+	max-width: 340px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+}
+
+.vc-stage--stretch {
+	align-items: stretch;
+}
+
+.vc-empty {
+	margin: 0;
+	padding: 16px;
+	text-align: center;
+	font-size: 12px;
+	color: var(--muted-foreground);
+	border: 1px dashed var(--border);
+	border-radius: var(--radius);
+}
+
+/* Reference helpers */
+.vc-ref-row {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.vc-ref-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+}
+
+.vc-ref-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.vc-ref-meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.vc-ref-desc {
+	font-size: 12px;
+	color: var(--muted-foreground);
+	line-height: 1.4;
+}
+
+.vc-ref-slider-wrap {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.vc-ref-slider-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 13px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+
+/* 1. Checkbox (official Valar Checkbox + Label with Iconiq motion) */
+.vc-checkbox-fx [data-slot="checkbox"] {
+	transition:
+		background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		scale 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-checkbox-fx [data-slot="label"] {
+	transition: opacity 180ms ease;
+}
+
+.vc-checkbox-fx[data-checked="true"] [data-slot="label"] {
+	opacity: 0.58;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:not(.reduce) .vc-checkbox-fx [data-slot="checkbox"]:enabled:active {
+		scale: 0.9;
+	}
+
+	html:not(.reduce) .vc-checkbox-fx [data-slot="checkbox"][data-state="checked"] [data-slot="checkbox-indicator"] svg path {
+		stroke-dasharray: 24;
+		animation: vc-check-draw 240ms cubic-bezier(0.65, 0, 0.35, 1) both;
+	}
+}
+
+@keyframes vc-check-draw {
+	from {
+		stroke-dashoffset: 24;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+/* 2. Checkbox Group */
+.vc-cbg {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 100%;
+}
+
+.vc-cbg-section {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.vc-cbg-heading {
+	margin: 0;
+	padding: 6px 10px 2px;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+}
+
+.vc-cbg-row {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 10px;
+	border-radius: var(--radius);
+	text-align: start;
+	cursor: pointer;
+	color: var(--foreground);
+	transition:
+		background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-cbg-row:hover:not(:disabled) {
+	background: var(--accent);
+}
+
+.vc-cbg-row:active:not(:disabled) {
+	transform: scale(0.985);
+}
+
+.vc-cbg-row:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vc-cbg-row:disabled {
+	cursor: not-allowed;
+	opacity: 0.52;
+}
+
+.vc-cbg-indicator {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: calc(var(--radius) * 0.65);
+	border: 1.5px solid var(--border);
+	color: var(--primary);
+	transition: border-color 180ms ease;
+}
+
+.vc-cbg-row:hover:not(:disabled) .vc-cbg-indicator {
+	border-color: var(--muted-foreground);
+}
+
+.vc-cbg-row[aria-checked="true"] .vc-cbg-indicator,
+.vc-cbg-row[aria-checked="true"]:hover:not(:disabled) .vc-cbg-indicator {
+	border-color: transparent;
+}
+
+.vc-cbg-tick {
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transform: scale(0.35) rotate(-8deg);
+	opacity: 0;
+	transition:
+		transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 140ms ease;
+}
+
+.vc-cbg-row[aria-checked="true"] .vc-cbg-tick {
+	transform: scale(1) rotate(0deg);
+	opacity: 1;
+}
+
+.vc-cbg-copy {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	gap: 1px;
+	transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-cbg-row:hover:not(:disabled) .vc-cbg-copy {
+	transform: translateX(2px);
+}
+
+[dir="rtl"] .vc-cbg-row:hover:not(:disabled) .vc-cbg-copy {
+	transform: translateX(-2px);
+}
+
+.vc-cbg-label {
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.35;
+	color: var(--foreground);
+}
+
+.vc-cbg-desc {
+	font-size: 11px;
+	line-height: 1.35;
+	color: var(--muted-foreground);
+}
+
+.vc-cbg-reason {
+	font-size: 11px;
+	line-height: 1.35;
+	color: var(--muted-foreground);
+	font-style: italic;
+}
+
+.vc-cbg-more {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	align-self: flex-start;
+	padding: 6px 10px;
+	border-radius: var(--radius);
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	transition: color 150ms ease, background-color 150ms ease;
+}
+
+.vc-cbg-more:hover {
+	color: var(--foreground);
+	background: var(--accent);
+}
+
+.vc-cbg-more:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+/* 3. Radio Group (official Valar RadioGroup + RadioGroupItem with sliding pill) */
+.vc-rg {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 100%;
+}
+
+.vc-rg-pill {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	z-index: 0;
+	border-radius: var(--radius);
+	background: var(--accent);
+	pointer-events: none;
+	transition:
+		transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 160ms ease;
+}
+
+.vc-rg-item {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border-radius: var(--radius);
+	cursor: pointer;
+	user-select: none;
+	transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-rg-item [data-slot="radio-group-item"] {
+	margin-top: 2px;
+}
+
+.vc-rg-item:hover {
+	transform: translateX(2px);
+}
+
+[dir="rtl"] .vc-rg-item:hover {
+	transform: translateX(-2px);
+}
+
+.vc-rg-item:active {
+	transform: scale(0.985);
+}
+
+.vc-rg-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	flex: 1;
+}
+
+.vc-rg-label {
+	font-size: 13px;
+	line-height: 1.3;
+	font-weight: 400;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	transition: color 180ms ease;
+}
+
+.vc-rg-item[data-selected="true"] .vc-rg-label {
+	color: var(--foreground);
+	font-weight: 500;
+}
+
+.vc-rg-desc {
+	font-size: 11px;
+	line-height: 1.35;
+	color: var(--muted-foreground);
+	opacity: 0.72;
+	transition: opacity 180ms ease;
+}
+
+.vc-rg-item[data-selected="true"] .vc-rg-desc {
+	opacity: 1;
+}
+
+/* 4. Switch (official Valar Switch + Label with press deform) */
+@media (prefers-reduced-motion: no-preference) {
+	html:not(.reduce) .vc-press [role="switch"]:enabled:active [data-slot="switch-thumb"] {
+		scale: 0.86 1.08;
+	}
+}
+
+/* 5 & 6. Toggle & Toggle Group (official Valar Toggle / ToggleGroup with sheen & press) */
+.vc-toggle-fx {
+	position: relative;
+	overflow: hidden;
+}
+
+.vc-toggle-sheen {
+	position: absolute;
+	inset: -20% auto -20% -45%;
+	width: 44%;
+	transform: skewX(-18deg);
+	background: linear-gradient(
+		90deg,
+		transparent,
+		color-mix(in oklab, var(--foreground) 16%, transparent),
+		transparent
+	);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.vc-toggle-fx[data-sheen="1"] .vc-toggle-sheen {
+	animation: vc-sheen-a 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-toggle-fx[data-sheen="2"] .vc-toggle-sheen {
+	animation: vc-sheen-b 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vc-sheen-a {
+	0% {
+		left: -45%;
+		opacity: 0.8;
+	}
+	100% {
+		left: 135%;
+		opacity: 0;
+	}
+}
+
+@keyframes vc-sheen-b {
+	0% {
+		left: -45%;
+		opacity: 0.8;
+	}
+	100% {
+		left: 135%;
+		opacity: 0;
+	}
+}
+
+.vc-toggle-content {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	scale: 0.96;
+	transition: scale 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-toggle-fx[data-state="on"] .vc-toggle-content,
+.vc-toggle-fx[aria-pressed="true"] .vc-toggle-content {
+	scale: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:not(.reduce) .vc-toggle-fx:enabled:active .vc-toggle-content {
+		scale: 0.9 1.06;
+	}
+}
+
+/* 7. Slider (official Valar Slider with hover thicken, marks, invalid & form fields) */
+.vc-slider {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.vc-slider-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.vc-slider-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--foreground);
+}
+
+.vc-slider-value {
+	font-size: 13px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--foreground);
+}
+
+.vc-slider-fx {
+	width: 100%;
+	padding: 10px 0;
+}
+
+.vc-slider-fx [data-slot="slider-track"] {
+	transition: height 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-slider-fx [data-slot="slider"]:not([data-disabled]):hover [data-slot="slider-track"],
+.vc-slider-fx [data-slot="slider"]:not([data-disabled]):focus-within [data-slot="slider-track"],
+.vc-slider-fx [data-slot="slider"]:not([data-disabled]):active [data-slot="slider-track"] {
+	height: 6px;
+}
+
+.vc-slider-fx [data-slot="slider-thumb"] {
+	transition:
+		border-color 150ms ease,
+		outline-color 150ms ease,
+		scale 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:not(.reduce) .vc-slider-fx [data-slot="slider"]:not([data-disabled]):hover [data-slot="slider-thumb"] {
+		scale: 1.12;
+	}
+
+	html:not(.reduce) .vc-slider-fx [data-slot="slider"]:not([data-disabled]) [data-slot="slider-thumb"]:active,
+	html:not(.reduce) .vc-slider-fx [data-slot="slider"]:not([data-disabled]) [data-slot="slider-thumb"]:focus-visible {
+		scale: 1.18;
+	}
+}
+
+.vc-slider-fx[data-invalid="true"] [data-slot="slider-range"] {
+	background: var(--destructive);
+}
+
+.vc-slider-fx[data-invalid="true"] [data-slot="slider-thumb"] {
+	border-color: var(--destructive);
+}
+
+.vc-slider-marks {
+	position: relative;
+	width: 100%;
+	height: 18px;
+}
+
+.vc-slider-mark {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	padding: 0 2px;
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	border-radius: 3px;
+}
+
+.vc-slider-mark[data-edge="start"] {
+	transform: translateX(0);
+}
+
+.vc-slider-mark[data-edge="end"] {
+	transform: translateX(-100%);
+}
+
+.vc-slider-mark:hover:not(:disabled) {
+	color: var(--foreground);
+}
+
+.vc-slider-mark:disabled {
+	cursor: default;
+}
+
+.vc-slider-mark:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vc-slider-desc {
+	margin: 0;
+	font-size: 11px;
+	color: var(--muted-foreground);
+}
+
+.vc-slider-error {
+	margin: 0;
+	font-size: 11px;
+	color: var(--destructive);
+}
+
+/* 8. Rating */
+.vc-rating {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.vc-rating-btn {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	padding: 3px;
+	border-radius: 999px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--muted-foreground);
+	transition: color 180ms ease;
+}
+
+.vc-rating-btn[data-active="true"] {
+	color: var(--primary);
+}
+
+.vc-rating-btn:disabled {
+	cursor: default;
+}
+
+.vc-rating-btn:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vc-rating-icon {
+	display: inline-flex;
+	transform: scale(0.78);
+	transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: var(--vc-stagger, 0ms);
+}
+
+.vc-rating-btn[data-active="true"] .vc-rating-icon {
+	transform: scale(1);
+}
+
+.vc-rating-btn:hover:not(:disabled) .vc-rating-icon {
+	transform: scale(1.16);
+	transition-delay: 0ms;
+}
+
+.vc-rating-btn:active:not(:disabled) .vc-rating-icon {
+	transform: scale(0.84);
+	transition-delay: 0ms;
+}
+
+.vc-rating-svg {
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.vc-rating-btn[data-active="true"] .vc-rating-svg {
+	fill: currentColor;
+}
+
+.vc-rating-caption {
+	margin: 0;
+	font-size: 12px;
+	color: var(--muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion: system preference or Labs toggle */
+html.reduce .vc-checkbox-fx [data-slot="checkbox"],
+html.reduce .vc-checkbox-fx [data-slot="label"],
+html.reduce .vc-cbg-row,
+html.reduce .vc-cbg-indicator,
+html.reduce .vc-cbg-tick,
+html.reduce .vc-cbg-copy,
+html.reduce .vc-rg-pill,
+html.reduce .vc-rg-item,
+html.reduce .vc-rg-label,
+html.reduce .vc-rg-desc,
+html.reduce .vc-press [role="switch"],
+html.reduce .vc-press [data-slot="switch-thumb"],
+html.reduce .vc-toggle-content,
+html.reduce .vc-slider-fx [data-slot="slider-track"],
+html.reduce .vc-slider-fx [data-slot="slider-thumb"],
+html.reduce .vc-rating-btn,
+html.reduce .vc-rating-icon {
+	transition-duration: 0ms !important;
+	transition-delay: 0ms !important;
+	animation: none !important;
+}
+
+html.reduce .vc-toggle-sheen {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vc-checkbox-fx [data-slot="checkbox"],
+	.vc-checkbox-fx [data-slot="label"],
+	.vc-cbg-row,
+	.vc-cbg-indicator,
+	.vc-cbg-tick,
+	.vc-cbg-copy,
+	.vc-rg-pill,
+	.vc-rg-item,
+	.vc-rg-label,
+	.vc-rg-desc,
+	.vc-toggle-content,
+	.vc-slider-fx [data-slot="slider-track"],
+	.vc-slider-fx [data-slot="slider-thumb"],
+	.vc-rating-btn,
+	.vc-rating-icon {
+		transition-duration: 0ms !important;
+		transition-delay: 0ms !important;
+		animation: none !important;
+	}
+
+	.vc-toggle-sheen {
+		display: none;
+	}
+}

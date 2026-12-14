@@ -1,0 +1,87 @@
+{
+  "alert-dialog": {
+    "title": "Alert Dialog 确认弹窗",
+    "ref": "Alert Dialog",
+    "hint": "点击按钮打开确认弹窗，试试遮罩点击（不关闭）、Esc、取消或确认动作。",
+    "note": "适配版沿用 Valar 确认框。选「非破坏确认」后，第一次点击只做检查，再次点击才确认。退出后需要重新检查。",
+    "source": "b-alert-dialog",
+    "cases": {
+      "confirm": "非破坏确认",
+      "disabled": "禁用"
+    }
+  },
+  "context-menu": {
+    "title": "Context Menu 右键菜单",
+    "ref": "Context Menu",
+    "hint": "在虚线区域右键点击，或聚焦后按 Shift+F10 打开菜单，可用方向键、首尾键或首字母跳转。",
+    "note": "适配版沿用 Valar 右键菜单的定位、高亮与首字母检索。方向键跳过禁用项，Esc 关闭并返回触发区。",
+    "source": "context-menu",
+    "cases": {
+      "empty": "空菜单"
+    }
+  },
+  "dialog": {
+    "title": "Dialog 对话框",
+    "ref": "Dialog",
+    "hint": "点击打开对话框，测试表单输入、右上角关闭按钮、点击遮罩或按 Esc 返回焦点。",
+    "note": "适配版沿用 Valar 对话框。只有「保存更改」会更新当前名称，取消、Esc 或点击遮罩都放弃本次修改。",
+    "source": "dialog",
+    "cases": {
+      "disabled": "禁用"
+    }
+  },
+  "drawer": {
+    "title": "Drawer 抽屉",
+    "ref": "Drawer",
+    "hint": "点击打开抽屉，可拖动顶部把手下滑关闭，或切换右侧场景查看侧滑与关闭按钮。",
+    "note": "原版支持四个方向。适配版使用 Valar 抽屉，演示底部和右侧两个方向，正文可滚动，背景不缩放。",
+    "source": "drawer",
+    "cases": {
+      "right": "右侧抽屉",
+      "disabled": "禁用"
+    }
+  },
+  "dropdown": {
+    "title": "Dropdown 下拉菜单",
+    "ref": "Dropdown Menu",
+    "hint": "点击按钮展开下拉，选择状态项或按 ↑ ↓ / 首字母切换；可切换动作菜单场景。",
+    "note": "适配版用 Valar 选择器记录当前状态，切换到「动作菜单」后用 Valar 下拉菜单执行一次操作。方向键会跳过锁定项。",
+    "source": "dropdown",
+    "cases": {
+      "action": "动作菜单",
+      "disabled": "禁用"
+    }
+  },
+  "hover-card": {
+    "title": "Hover Card 悬停卡片",
+    "ref": "Hover Card",
+    "hint": "将鼠标移至触发词并移入浮卡，或用 Tab 聚焦触发器查看延迟展开与桥接保活。",
+    "note": "适配版使用 Valar 悬停卡。把指针从按钮移到卡片上可继续操作，按 Esc 关闭。减少动态效果时取消等待。",
+    "source": "hover-card",
+    "cases": {
+      "top": "上方展开"
+    }
+  },
+  "popover": {
+    "title": "Popover 气泡弹窗",
+    "ref": "Popover",
+    "hint": "点击按钮打开气泡，点击内部“更多选项”观察尺寸动态变化，点击外部或 Esc 关闭。",
+    "note": "适配版使用 Valar 气泡。展开详情时高度随内容变化，滚动时跟随触发按钮，按 Esc 返回按钮。",
+    "source": "popover",
+    "cases": {
+      "top": "上方展开",
+      "disabled": "禁用"
+    }
+  },
+  "tooltip": {
+    "title": "Tooltip 文字提示",
+    "ref": "Tooltip",
+    "hint": "悬停或 Tab 聚焦按钮查看延迟提示与方向箭头；可切换空内容或不同延迟场景。",
+    "note": "来源含单标签 Popover 封装版与 b-/r- 版，主入口采用 tooltip。适配版保留单组件 content/side/delay API、空文本直出、aria-describedby 合并与方向箭头。",
+    "source": "tooltip",
+    "cases": {
+      "empty": "空内容",
+      "delay": "自定义延迟"
+    }
+  }
+}

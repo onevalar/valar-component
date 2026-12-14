@@ -1,0 +1,55 @@
+{
+	"feedback": {
+		"title": "Feedback 反馈弹层",
+		"ref": "Popover",
+		"hint": "点击胶囊展开反馈框，输入后点击发送或按 Ctrl / ⌘ + Enter 提交，按 Esc 或点外部收起。",
+		"note": "原版收起会清空文字。适配版收起后保留草稿，发送成功才清空；重置或切换场景会丢弃草稿。右栏为现有 Popover + Textarea 组合参考。",
+		"source": "feedback",
+		"cases": {
+			"error": "提交失败"
+		}
+	},
+	"team-invitation": {
+		"title": "Team Invitation 团队邀请",
+		"ref": "Tabs",
+		"hint": "切换标签页体验邀请成员、按角色分组调整权限、重发或取消待处理邀请，以及移除成员。",
+		"note": "适配版复刻展开式标签、角色切换、分组计数、待处理重发/取消和移除流程，全量使用本地数据与首字母头像。右栏为现有 Card + Tabs 组合参考。",
+		"source": "team-invitation",
+		"cases": {
+			"empty": "空列表"
+		}
+	},
+	"setup-checklist": {
+		"title": "Setup Checklist 配置清单",
+		"ref": "Progress",
+		"hint": "点击清单项切换完成状态，观察底部百分比与扇形进度同步更新，并可点击底部操作按钮。",
+		"note": "适配版支持受控与非受控完成列表、切换回调、动作插槽与 SVG 扇形进度，减动模式下直接同步进度。右栏为现有 Card + Checkbox + Progress 参考。",
+		"source": "setup-checklist",
+		"cases": {
+			"complete": "全部完成",
+			"empty": "未开始"
+		}
+	},
+	"file-upload": {
+		"title": "File Upload 文件上传",
+		"ref": "Attachment",
+		"hint": "拖入、点击或聚焦后粘贴文件，观察格式/大小/数量校验、环形进度、失败重试与清空队列。",
+		"note": "适配版完整保留拖拽/点击/粘贴、去重与校验报错、环形进度、自定义异步上传、失败重试、移除与清空，以及隐藏 file input 同步。右栏为现有 Attachment 展示参考。",
+		"source": "file-upload",
+		"cases": {
+			"empty": "空队列",
+			"disabled": "禁用",
+			"error": "上传失败"
+		}
+	},
+	"bento-builder": {
+		"title": "Bento Builder 网格编排",
+		"ref": "Card",
+		"hint": "拖动卡片换位（支持同尺寸互换与等面积整组互换），点按卡片重命名，拖右下角缩放，点 + 新增或 × 删除。",
+		"note": "适配版完整复刻网格拖拽换位、整组面积互换、防重叠缩放、内联重命名、增删和布局代码生成，改用 Valar 语义表面与内嵌焦点。右栏为现有 Card 静态网格参考。",
+		"source": "bento-builder",
+		"cases": {
+			"dense": "三列紧凑"
+		}
+	}
+}

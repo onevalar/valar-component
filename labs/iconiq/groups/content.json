@@ -1,0 +1,91 @@
+{
+	"accordion": {
+		"title": "Accordion 手风琴",
+		"ref": "Accordion",
+		"hint": "点击标题或用 ↑ ↓ / Home / End 切换展开项，支持单选与多选。",
+		"note": "原版默认用 Radix + Motion 十字指示与裁剪动画；适配版保留 default / quiet 双样式、键盘循环与减动直切。b-accordion 与 r-accordion 差异见转换记录。",
+		"source": "accordion",
+		"cases": {
+			"quiet": "轻量样式",
+			"multiple": "多选展开"
+		}
+	},
+	"collapsible": {
+		"title": "Collapsible 折叠面板",
+		"ref": "Collapsible",
+		"hint": "点击标题栏展开或收起说明面板，禁用态不可操作。",
+		"note": "适配版使用 Valar 折叠面板，保留旋转箭头和平滑展开。减少动态效果时直接显示结果。",
+		"source": "b-collapsible",
+		"cases": {
+			"open": "默认展开",
+			"disabled": "禁用"
+		}
+	},
+	"faq-pro": {
+		"title": "FAQ Pro 搜索问答",
+		"ref": "Accordion",
+		"hint": "输入关键词（如 token、键盘、离线）过滤并高亮匹配，按 Esc 清空。",
+		"note": "原版支持多词匹配、结果高亮、自动展开首条与清空还原；右栏现有 Accordion 无内置搜索与高亮。",
+		"source": "faq-pro",
+		"cases": {
+			"no-search": "无搜索栏",
+			"empty": "空列表"
+		}
+	},
+	"card": {
+		"title": "Card 交互卡片",
+		"ref": "Card",
+		"hint": "悬停或聚焦卡片查看上浮与顶部高光，点击右上按钮触发动作。",
+		"note": "原版提供 interactive 悬停上浮与 inset / 全宽媒体框；适配版以语义 token 和 CSS 过渡复现，减动下保持静止。图片均用本地 SVG。",
+		"source": "card",
+		"cases": {
+			"static": "静态卡片",
+			"flush": "全宽媒体"
+		}
+	},
+	"carousel": {
+		"title": "Carousel 轮播",
+		"ref": "Carousel",
+		"hint": "点击左右按钮、拖拽或聚焦后按 ← → 切换幻灯片，支持循环与自动轮播。",
+		"note": "适配版使用 Valar 轮播，保留拖拽和指示点。手动操作会暂停自动轮播，减少动态效果时不自动播放。",
+		"source": "carousel",
+		"cases": {
+			"loop": "循环播放",
+			"autoplay": "自动轮播"
+		}
+	},
+	"infiniteribbon": {
+		"title": "Infinite Ribbon 无限跑马灯",
+		"ref": "Badge",
+		"hint": "悬停或聚焦跑马灯可暂停滚动，也可点击下方按钮手动暂停或恢复。",
+		"note": "原版以双半段 CSS 关键帧实现无缝滚动、边缘渐隐与页签隐藏暂停；右栏 Valar 暂无跑马灯原语，以 Badge 静态呈现。",
+		"source": "infiniteribbon",
+		"cases": {
+			"reverse": "反向滚动",
+			"fade": "边缘渐隐",
+			"warning": "警告样式"
+		}
+	},
+	"logo-carousal": {
+		"title": "Logo Carousel 徽标轮换",
+		"ref": "Badge",
+		"hint": "观察各列徽标按错峰节奏纵向轮换，或点击「下一组」手动步进。",
+		"note": "原版按列轮询分配徽标并交错纵向切换；适配版保留错峰、可见性暂停与减动静止，右栏以 Badge 网格静态展示。",
+		"source": "logo-carousal",
+		"cases": {
+			"two-cols": "两列展示",
+			"rtl-stagger": "反向错峰"
+		}
+	},
+	"testimonials": {
+		"title": "Testimonials 聚焦证言墙",
+		"ref": "Card",
+		"hint": "悬停或按 Tab 聚焦任意一句证言，其余句子同步淡化并浮现作者署名。",
+		"note": "原版用 CSS :has() 同步淡化与模糊相邻证言，署名以零宽锚点浮现不回流；减动下取消模糊与过渡。右栏以静态卡片列呈现。",
+		"source": "testimonials",
+		"cases": {
+			"strong-blur": "强景深",
+			"no-blur": "仅淡化"
+		}
+	}
+}

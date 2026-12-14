@@ -1,0 +1,368 @@
+/* Group-scoped styles for Valar Labs Iconiq overlays group */
+.iq-ov-stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+	max-width: 100%;
+}
+
+.iq-ov-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.iq-ov-note {
+	margin: 0;
+	font-size: 12px;
+	color: var(--muted-foreground);
+	text-align: center;
+	max-width: 320px;
+}
+
+.iq-ov-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0 12px;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+	color: var(--foreground);
+	font: 500 13px/1 var(--font-sans);
+	cursor: pointer;
+	transition:
+		background-color 140ms ease,
+		border-color 140ms ease,
+		color 140ms ease;
+}
+
+.iq-ov-btn:hover:not(:disabled) {
+	background: var(--accent);
+	color: var(--accent-foreground);
+}
+
+.iq-ov-btn:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.iq-ov-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.iq-ov-btn[data-variant="primary"] {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: var(--primary-foreground);
+}
+
+.iq-ov-btn[data-variant="primary"]:hover:not(:disabled) {
+	opacity: 0.9;
+}
+
+.iq-ov-btn[data-variant="destructive"] {
+	background: var(--destructive);
+	border-color: var(--destructive);
+	color: var(--destructive-foreground, #fff);
+}
+
+.iq-ov-btn[data-variant="destructive"]:hover:not(:disabled) {
+	opacity: 0.9;
+}
+
+.iq-ov-btn[data-variant="ghost"] {
+	border-color: transparent;
+	background: transparent;
+}
+
+.iq-ov-btn[data-variant="ghost"]:hover:not(:disabled) {
+	background: var(--accent);
+}
+
+/* Modal / AlertDialog / Dialog */
+.iq-ov-stagger > * {
+	animation: iq-ov-stagger-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.iq-ov-stagger > *:nth-child(2) {
+	animation-delay: 40ms;
+}
+
+.iq-ov-stagger > *:nth-child(3) {
+	animation-delay: 80ms;
+}
+
+.iq-ov-stagger > *:nth-child(4) {
+	animation-delay: 120ms;
+}
+
+.iq-ov-media {
+	width: 36px;
+	height: 36px;
+	border-radius: 999px;
+	display: grid;
+	place-items: center;
+	background: color-mix(in oklab, var(--destructive) 12%, transparent);
+	color: var(--destructive);
+	font-weight: 700;
+	font-size: 16px;
+}
+
+.iq-ov-media[data-tone="neutral"] {
+	background: var(--muted);
+	color: var(--foreground);
+}
+
+.iq-ov-title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--popover-foreground);
+}
+
+.iq-ov-desc {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--muted-foreground);
+}
+
+.iq-ov-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding-top: 4px;
+}
+
+.iq-ov-close {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	width: 28px;
+	height: 28px;
+	display: grid;
+	place-items: center;
+	border-radius: var(--radius);
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	font-size: 15px;
+	line-height: 1;
+}
+
+.iq-ov-close:hover {
+	background: var(--accent);
+	color: var(--foreground);
+}
+
+.iq-ov-close:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.iq-ov-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+	color: var(--muted-foreground);
+}
+
+.iq-ov-input {
+	height: 32px;
+	padding: 0 10px;
+	border-radius: var(--radius);
+	border: 1px solid var(--input);
+	background: var(--background);
+	color: var(--foreground);
+	font: 13px/1 var(--font-sans);
+}
+
+.iq-ov-input:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+/* Context Menu & Dropdown */
+.iq-ov-zone {
+	width: min(100%, 248px);
+	min-height: 112px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	border-radius: calc(var(--radius) + 2px);
+	border: 1px dashed var(--border);
+	background: var(--background);
+	color: var(--foreground);
+	text-align: center;
+	user-select: none;
+	cursor: context-menu;
+}
+
+.iq-ov-zone:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.iq-ov-stage:has(> .iq-ov-dropdown-wrap) {
+	margin-block: 24px auto;
+}
+
+.iq-ov-dropdown-wrap {
+	position: relative;
+	display: inline-flex;
+}
+
+.iq-ov-dropdown-trigger {
+	min-width: 168px;
+	justify-content: space-between;
+}
+
+.iq-ov-dropdown-chevron {
+	font-size: 11px;
+	color: var(--muted-foreground);
+	transition: transform 160ms ease;
+}
+
+.iq-ov-dropdown-trigger[aria-expanded="true"] .iq-ov-dropdown-chevron {
+	transform: rotate(180deg);
+}
+
+/* Drawer */
+.iq-ov-drawer-content {
+	display: flex;
+	flex-direction: column;
+}
+
+.iq-ov-drawer-header-row {
+	flex-direction: row !important;
+	align-items: flex-start;
+	text-align: left !important;
+	gap: 10px;
+}
+
+.iq-ov-drawer-body {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 4px 16px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.iq-ov-drawer-step {
+	padding: 8px 10px;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+}
+
+.iq-ov-drawer-step strong {
+	display: block;
+	font-size: 12px;
+	margin-bottom: 2px;
+}
+
+.iq-ov-drawer-step span {
+	display: block;
+	font-size: 11px;
+	color: var(--muted-foreground);
+}
+
+.iq-ov-drawer-footer-row {
+	flex-direction: row !important;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+/* Hover Card & Popover */
+.iq-ov-card-content,
+.iq-ov-popover-content {
+	width: min(244px, calc(100vw - 16px)) !important;
+}
+
+.iq-ov-popover-extra {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.iq-ov-popover-extra[data-expanded="true"] {
+	grid-template-rows: 1fr;
+}
+
+.iq-ov-popover-extra > div {
+	overflow: hidden;
+}
+
+.iq-ov-card-meta {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+.iq-ov-avatar {
+	width: 32px;
+	height: 32px;
+	border-radius: 999px;
+	display: grid;
+	place-items: center;
+	background: var(--primary);
+	color: var(--primary-foreground);
+	font-size: 12px;
+	font-weight: 600;
+	flex-shrink: 0;
+}
+
+@keyframes iq-ov-stagger-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.iq-ov-stagger > *,
+	.iq-ov-dropdown-chevron,
+	.iq-ov-popover-extra {
+		animation: none !important;
+		transition: none !important;
+	}
+	html:is([data-demo="context-menu"], [data-demo="drawer"], [data-demo="hover-card"], [data-demo="popover"], [data-demo="tooltip"]) *,
+	html:is([data-demo="context-menu"], [data-demo="drawer"], [data-demo="hover-card"], [data-demo="popover"], [data-demo="tooltip"]) *::before,
+	html:is([data-demo="context-menu"], [data-demo="drawer"], [data-demo="hover-card"], [data-demo="popover"], [data-demo="tooltip"]) *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+html.reduce .iq-ov-stagger > *,
+html.reduce .iq-ov-dropdown-chevron,
+html.reduce .iq-ov-popover-extra,
+html.reduce:is([data-demo="context-menu"], [data-demo="drawer"], [data-demo="hover-card"], [data-demo="popover"], [data-demo="tooltip"]) *,
+html.reduce:is([data-demo="context-menu"], [data-demo="drawer"], [data-demo="hover-card"], [data-demo="popover"], [data-demo="tooltip"]) *::before,
+html.reduce:is([data-demo="context-menu"], [data-demo="drawer"], [data-demo="hover-card"], [data-demo="popover"], [data-demo="tooltip"]) *::after {
+	animation: none !important;
+	transition: none !important;
+}

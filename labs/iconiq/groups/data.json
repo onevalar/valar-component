@@ -1,0 +1,69 @@
+{
+	"charts": {
+		"title": "Charts 图表",
+		"ref": "Sparkline",
+		"hint": "悬停查看数据，或聚焦下方月份栏，用左右方向键切换月份，按回车确认。",
+		"note": "适配版使用各框架现有的 Valar 图表，可切换柱状和折线、筛选图例。右栏为静态迷你图。",
+		"source": "charts",
+		"cases": {
+			"line": "折线图",
+			"empty": "空数据"
+		}
+	},
+	"contribution-graph": {
+		"title": "Contribution Graph 贡献热力图",
+		"ref": "Waffle Chart",
+		"hint": "悬停、聚焦或用方向键浏览日期格，查看浮动提示，按 Enter/点击选中日期。",
+		"note": "示例均使用本地确定性数据，不发起 GitHub 外部请求。适配版支持方向键漫游、单实例跟随提示与减动无动画；右栏为现有 Waffle Chart。",
+		"source": "contribution-graph",
+		"cases": {
+			"minimal": "紧凑无月标",
+			"empty": "空数据"
+		}
+	},
+	"table": {
+		"title": "Table 数据表格",
+		"ref": "Table",
+		"hint": "点击表头排序、勾选单行或全选（支持半选态），并切换分页。",
+		"note": "适配版沿用 CSS Grid 网格布局、吸顶表头、排序 aria-sort、三态全选与分页；右栏为现有 Valar 基础 Table。",
+		"source": "table",
+		"cases": {
+			"compact": "紧凑密度",
+			"loading": "加载骨架",
+			"empty": "空数据"
+		}
+	},
+	"file-tree": {
+		"title": "File Tree 文件树",
+		"ref": "Collapsible",
+		"hint": "点击或用方向键（↑↓←→/Home/End/*）浏览目录，输入关键字筛选并自动展开匹配分支。",
+		"note": "适配版实现 WAI-ARIA TreeView 键盘导航、滑块高亮、搜索自动展开与多选（Ctrl/Shift）；右栏为现有 Collapsible 折叠面板。",
+		"source": "file-tree",
+		"cases": {
+			"multi": "多选模式",
+			"empty": "无匹配"
+		}
+	},
+	"code-block": {
+		"title": "Code Block 代码块",
+		"ref": "Code Block",
+		"hint": "点击右上角复制按钮观察状态切换，横向滚动查看吸顶行号与高亮行。",
+		"note": "适配版复现标签页头部/悬浮复制按钮、吸顶行号槽、高亮行与底部语言行计数；右栏为现有 Valar Code Block。",
+		"source": "code-block",
+		"cases": {
+			"plain": "无文件名",
+			"empty": "空代码"
+		}
+	},
+	"scroll-progress": {
+		"title": "Scroll Progress 滚动刻度",
+		"ref": "Progress",
+		"hint": "滚动文章容器或点击快捷跳转按钮，观察右侧刻度填充与跟随百分比数字。",
+		"note": "适配版监听容器滚动并更新刻度遮罩与进度标签，补充 progressbar 语义与减动即时跳转；右栏为现有 Valar Progress 条。",
+		"source": "scroll-progress",
+		"cases": {
+			"left": "左侧刻度",
+			"no-label": "隐藏数字"
+		}
+	}
+}

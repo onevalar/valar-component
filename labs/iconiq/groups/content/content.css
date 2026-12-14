@@ -1,0 +1,979 @@
+/* Scoped styles for Valar Labs Iconiq `content` group (.vc-*) */
+
+.vc-stage {
+	width: 100%;
+	max-width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	box-sizing: border-box;
+}
+
+.vc-stage * {
+	box-sizing: border-box;
+}
+
+/* Shared inset focus rule */
+.vc-focus:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+/* 1. Accordion (Valar Accordion base + Iconiq default/quiet styling) */
+.vc-acc {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.vc-acc .vc-acc-item {
+	border-top: 1px solid var(--border);
+	border-bottom: none;
+}
+
+.vc-acc .vc-acc-item:first-child {
+	border-top: none;
+}
+
+.vc-acc[data-variant="quiet"] .vc-acc-item {
+	border-top: none;
+	padding-block: 4px;
+}
+
+.vc-acc [data-slot="accordion-trigger-icon"] {
+	display: none;
+}
+
+.vc-acc .vc-acc-trigger {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 9px 4px;
+	border: none;
+	border-radius: calc(var(--radius) * 0.75);
+	background: transparent;
+	color: var(--foreground);
+	font: 500 13px/1.45 var(--font-sans);
+	text-align: start;
+	cursor: pointer;
+	transition: color 150ms ease, background-color 150ms ease;
+}
+
+.vc-acc .vc-acc-trigger:hover {
+	background: color-mix(in oklab, var(--muted) 60%, transparent);
+}
+
+.vc-acc[data-variant="quiet"] .vc-acc-trigger {
+	justify-content: flex-start;
+	gap: 10px;
+	padding: 8px 4px;
+	font-weight: 450;
+}
+
+.vc-acc-plus {
+	position: relative;
+	width: 14px;
+	height: 14px;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--muted-foreground);
+	transition: color 180ms ease;
+}
+
+.vc-acc-item[data-state="open"] .vc-acc-plus,
+.vc-acc-trigger[aria-expanded="true"] .vc-acc-plus {
+	color: var(--foreground);
+}
+
+.vc-acc-plus::before,
+.vc-acc-plus::after {
+	content: "";
+	position: absolute;
+	background: currentColor;
+	border-radius: 999px;
+}
+
+.vc-acc-plus::before {
+	width: 10px;
+	height: 1.5px;
+}
+
+.vc-acc-plus::after {
+	width: 1.5px;
+	height: 10px;
+	transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.vc-acc-item[data-state="open"] .vc-acc-plus::after,
+.vc-acc-trigger[aria-expanded="true"] .vc-acc-plus::after {
+	transform: scaleY(0);
+	opacity: 0;
+}
+
+.vc-acc-glyph {
+	width: 14px;
+	flex: none;
+	text-align: center;
+	color: var(--muted-foreground);
+	font-size: 14px;
+	line-height: 1;
+}
+
+.vc-acc-glyph::before {
+	content: "+";
+}
+
+.vc-acc-item[data-state="open"] .vc-acc-glyph,
+.vc-acc-trigger[aria-expanded="true"] .vc-acc-glyph {
+	color: var(--foreground);
+}
+
+.vc-acc-item[data-state="open"] .vc-acc-glyph::before,
+.vc-acc-trigger[aria-expanded="true"] .vc-acc-glyph::before {
+	content: "−";
+}
+
+.vc-acc .vc-acc-copy {
+	padding: 0 24px 12px 4px;
+	color: var(--muted-foreground);
+	font-size: 12.5px;
+	line-height: 1.6;
+}
+
+.vc-acc[data-variant="quiet"] .vc-acc-copy {
+	padding: 2px 4px 10px 28px;
+}
+
+/* 2. Collapsible (Valar Collapsible base + Iconiq smooth grid panel) */
+.vc-col {
+	width: 100%;
+	border-bottom: 1px solid var(--border);
+	overflow: hidden;
+}
+
+.vc-col .vc-col-trigger {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 6px;
+	border: none;
+	border-radius: calc(var(--radius) * 0.75);
+	background: transparent;
+	color: var(--foreground);
+	font: 500 13px/1.4 var(--font-sans);
+	text-align: start;
+	cursor: pointer;
+	transition: background-color 150ms ease, transform 120ms ease, opacity 150ms ease;
+}
+
+.vc-col .vc-col-trigger:hover:not(:disabled) {
+	background: color-mix(in oklab, var(--muted) 65%, transparent);
+}
+
+.vc-col .vc-col-trigger:active:not(:disabled) {
+	transform: scale(0.99);
+}
+
+.vc-col .vc-col-trigger:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.vc-col-chevron {
+	width: 15px;
+	height: 15px;
+	flex: none;
+	color: var(--muted-foreground);
+	transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease;
+}
+
+.vc-col[data-state="open"] .vc-col-chevron,
+.vc-col-trigger[aria-expanded="true"] .vc-col-chevron {
+	transform: rotate(180deg);
+	color: var(--foreground);
+}
+
+.vc-col .vc-col-panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition:
+		grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1),
+		opacity 200ms ease;
+}
+
+.vc-col[data-state="open"] .vc-col-panel,
+.vc-col .vc-col-panel[data-state="open"] {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.vc-col-inner {
+	overflow: hidden;
+}
+
+.vc-col-body {
+	padding: 2px 8px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	color: var(--muted-foreground);
+	font-size: 12.5px;
+	line-height: 1.55;
+}
+
+.vc-col-list {
+	margin: 0;
+	padding-inline-start: 16px;
+	list-style: disc;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+/* 3. FAQ Pro (Valar Input + Button + Accordion base) */
+.vc-faq {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.vc-faq-search {
+	position: relative;
+	width: 100%;
+}
+
+.vc-faq .vc-faq-input {
+	width: 100%;
+	height: 36px;
+	padding: 0 34px 0 14px;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	background: var(--background);
+	color: var(--foreground);
+	font: 13px/1 var(--font-sans);
+	appearance: none;
+}
+
+.vc-faq .vc-faq-input::-webkit-search-cancel-button {
+	appearance: none;
+}
+
+.vc-faq .vc-faq-input::placeholder {
+	color: var(--muted-foreground);
+}
+
+.vc-faq .vc-faq-clear {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: 6px;
+	transform: translateY(-50%);
+	width: 24px;
+	height: 24px;
+	min-width: 24px;
+	min-height: 24px;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	font-size: 14px;
+	line-height: 1;
+}
+
+.vc-faq .vc-faq-clear:hover {
+	background: var(--accent);
+	color: var(--accent-foreground);
+}
+
+.vc-faq .vc-faq-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.vc-faq .vc-faq-item {
+	border-radius: var(--radius);
+	background: color-mix(in oklab, var(--muted) 72%, transparent);
+	border: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+	overflow: hidden;
+}
+
+.vc-faq .vc-faq-item[data-disabled] {
+	opacity: 0.6;
+}
+
+.vc-faq [data-slot="accordion-trigger-icon"] {
+	display: none;
+}
+
+.vc-faq .vc-faq-trigger {
+	width: 100%;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 12px;
+	border: none;
+	border-radius: var(--radius);
+	background: transparent;
+	color: var(--foreground);
+	font: 500 13px/1.45 var(--font-sans);
+	text-align: start;
+	cursor: pointer;
+}
+
+.vc-faq .vc-faq-trigger:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+.vc-faq-chevron {
+	width: 14px;
+	height: 14px;
+	margin-top: 2px;
+	flex: none;
+	color: var(--muted-foreground);
+	transition: transform 200ms cubic-bezier(0.18, 1, 0.32, 1);
+}
+
+.vc-faq-item[data-state="open"] .vc-faq-chevron,
+.vc-faq-trigger[aria-expanded="true"] .vc-faq-chevron {
+	transform: rotate(180deg);
+	color: var(--foreground);
+}
+
+.vc-faq .vc-faq-answer-text {
+	padding: 0 12px 10px;
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: var(--muted-foreground);
+}
+
+.vc-faq-mark {
+	border-radius: 3px;
+	padding: 0 2px;
+	background: color-mix(in oklab, var(--primary) 22%, transparent);
+	color: var(--foreground);
+	font-weight: 500;
+}
+
+.vc-faq-empty {
+	padding: 20px 12px;
+	border-radius: var(--radius);
+	border: 1px dashed var(--border);
+	text-align: center;
+	color: var(--muted-foreground);
+	font-size: 12.5px;
+}
+
+/* 4. Card (Valar Card base + Iconiq interactive lift & media frame) */
+.vc-card {
+	--vc-card-media-pad: 4px;
+	position: relative;
+	width: 100%;
+	max-width: 340px;
+	margin-inline: auto;
+	padding-block: 0;
+	gap: 10px;
+	transition:
+		transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 220ms ease,
+		box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vc-card::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--foreground) 18%, transparent), transparent);
+	opacity: 0.5;
+	pointer-events: none;
+	z-index: 2;
+	transition: opacity 220ms ease;
+}
+
+.vc-card[data-interactive="true"]:hover,
+.vc-card[data-interactive="true"]:focus-within {
+	transform: translateY(-4px) scale(1.006);
+	border-color: color-mix(in oklab, var(--foreground) 22%, var(--border));
+	box-shadow: 0 14px 28px -20px rgb(0 0 0 / 0.32);
+}
+
+.vc-card[data-interactive="true"]:hover::before,
+.vc-card[data-interactive="true"]:focus-within::before {
+	opacity: 1;
+}
+
+.vc-card-media {
+	width: 100%;
+	padding: var(--vc-card-media-pad) var(--vc-card-media-pad) 0;
+}
+
+.vc-card-media[data-inset="false"] {
+	padding: 0;
+}
+
+.vc-card-media-frame {
+	width: 100%;
+	aspect-ratio: 16 / 8;
+	overflow: hidden;
+	border-radius: max(0px, calc(var(--radius) - var(--vc-card-media-pad)));
+}
+
+.vc-card-media[data-inset="false"] .vc-card-media-frame {
+	border-radius: 0;
+}
+
+.vc-card-media-frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.vc-card .vc-card-header {
+	padding-inline: 12px;
+}
+
+.vc-card .vc-card-title {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.vc-card .vc-card-desc {
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.vc-card .vc-card-body {
+	padding-inline: 12px;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--muted-foreground);
+}
+
+.vc-card .vc-card-footer {
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 12px;
+	font-size: 11.5px;
+	color: var(--muted-foreground);
+}
+
+/* 5. Carousel (Valar Carousel Embla base + dots & bottom nav bar) */
+.vc-car {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	outline: none;
+	border-radius: var(--radius);
+}
+
+.vc-car-frame {
+	width: 100%;
+	overflow: hidden;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+}
+
+.vc-car-slide {
+	width: 100%;
+	padding: 18px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-height: 136px;
+	justify-content: center;
+	user-select: none;
+}
+
+.vc-car-kicker {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	color: var(--muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+
+.vc-car-title {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--foreground);
+}
+
+.vc-car-caption {
+	margin: 0;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--muted-foreground);
+}
+
+.vc-car-controls {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 0 2px 2px;
+}
+
+.vc-car-dots {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.vc-car-dot {
+	width: 8px;
+	height: 8px;
+	padding: 0;
+	border-radius: 999px;
+	border: none;
+	background: color-mix(in oklab, var(--muted-foreground) 38%, transparent);
+	cursor: pointer;
+	transition: width 180ms ease, background-color 180ms ease;
+}
+
+.vc-car-dot[aria-current="true"] {
+	width: 20px;
+	background: var(--primary);
+}
+
+.vc-car-nav {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.vc-car-nav [data-slot="carousel-previous"],
+.vc-car-nav [data-slot="carousel-next"] {
+	position: static;
+	inset: auto;
+	margin: 0;
+	transform: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+}
+
+/* 6. Infinite Ribbon */
+@keyframes vc-ribbon-forward {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+@keyframes vc-ribbon-reverse {
+	from {
+		transform: translate3d(-50%, 0, 0);
+	}
+	to {
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+.vc-ribbon {
+	width: 100%;
+	border-radius: var(--radius);
+	overflow: hidden;
+	padding: 10px 0;
+	border: 1px solid var(--border);
+	background: var(--muted);
+	color: var(--foreground);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.vc-ribbon[data-variant="brand"] {
+	background: var(--primary);
+	color: var(--primary-foreground);
+	border-color: transparent;
+}
+
+.vc-ribbon[data-variant="warning"] {
+	background: color-mix(in oklab, var(--destructive) 12%, var(--card));
+	color: var(--destructive);
+	border-color: color-mix(in oklab, var(--destructive) 32%, var(--border));
+}
+
+.vc-ribbon-viewport {
+	width: 100%;
+	overflow: hidden;
+}
+
+.vc-ribbon-viewport[data-fade="true"] {
+	-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+	mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.vc-ribbon-track {
+	display: flex;
+	width: max-content;
+	animation-duration: var(--vc-ribbon-duration, 12s);
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	animation-name: vc-ribbon-forward;
+}
+
+.vc-ribbon-track[data-direction="reverse"] {
+	animation-name: vc-ribbon-reverse;
+}
+
+.vc-ribbon[data-pause-hover="true"]:hover .vc-ribbon-track,
+.vc-ribbon[data-pause-hover="true"]:focus-within .vc-ribbon-track,
+.vc-ribbon-track[data-paused="true"] {
+	animation-play-state: paused;
+}
+
+.vc-ribbon-half {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+}
+
+.vc-ribbon-seg {
+	display: inline-flex;
+	align-items: center;
+	white-space: nowrap;
+	padding-inline-end: 20px;
+}
+
+.vc-ribbon-sep {
+	margin-inline: 10px;
+	opacity: 0.45;
+}
+
+.vc-ribbon-static {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	padding: 0 12px;
+}
+
+.vc-ribbon-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.vc-ribbon-status {
+	font-size: 12px;
+	color: var(--muted-foreground);
+}
+
+/* 7. Logo Carousel */
+.vc-logos-wrap {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.vc-logos-grid {
+	width: 100%;
+	display: grid;
+	gap: 8px;
+}
+
+.vc-logos-col {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+	min-height: 52px;
+}
+
+.vc-logos-spacer {
+	visibility: hidden;
+	pointer-events: none;
+	user-select: none;
+	padding: 12px 10px;
+}
+
+@keyframes vc-logo-enter {
+	from {
+		opacity: 0;
+		transform: translateY(55%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0%);
+	}
+}
+
+.vc-logos-slot {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 8px;
+	animation: vc-logo-enter 380ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+	animation-delay: var(--vc-logo-delay, 0ms);
+}
+
+.vc-logo-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 550;
+	color: var(--foreground);
+	white-space: nowrap;
+}
+
+.vc-logo-mark {
+	font-size: 14px;
+	color: var(--primary);
+}
+
+/* 8. Testimonials */
+.vc-wall {
+	--vc-test-blur: 4px;
+	--vc-test-dim: 0.25;
+	margin: 0;
+	width: 100%;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.85;
+	letter-spacing: -0.01em;
+	color: var(--foreground);
+}
+
+.vc-quote {
+	position: relative;
+	display: inline;
+	margin: -0.25em -0.12em;
+	padding: 0.25em 0.12em;
+	border-radius: 4px;
+	cursor: pointer;
+	filter: blur(0px);
+	transition:
+		filter 240ms cubic-bezier(0.32, 0.72, 0, 1),
+		opacity 180ms ease-out,
+		color 220ms ease;
+}
+
+.vc-quote[data-tone="muted"] {
+	color: var(--muted-foreground);
+}
+
+.vc-quote:hover,
+.vc-quote:focus-visible {
+	z-index: 1;
+	color: var(--foreground);
+}
+
+.vc-wall:has(.vc-quote:is(:hover, :focus-visible)) .vc-quote:not(:hover):not(:focus-visible) {
+	opacity: var(--vc-test-dim);
+	filter: blur(var(--vc-test-blur));
+}
+
+.vc-avatar-img,
+.vc-avatar-fallback {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.2em;
+	height: 1.2em;
+	margin-inline-end: 0.35em;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	vertical-align: -0.22em;
+	user-select: none;
+}
+
+.vc-avatar-img {
+	object-fit: cover;
+}
+
+.vc-avatar-fallback {
+	background: var(--muted);
+	color: var(--muted-foreground);
+	font-size: 0.55em;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+}
+
+.vc-attrib-anchor {
+	display: inline-block;
+	width: 0;
+	overflow: visible;
+	vertical-align: middle;
+}
+
+.vc-attrib {
+	pointer-events: none;
+	display: inline-flex;
+	flex-direction: column;
+	gap: 2px;
+	white-space: nowrap;
+	padding: 3px 6px;
+	margin-inline-start: 6px;
+	border-radius: 4px;
+	background: var(--popover);
+	border: 1px solid var(--border);
+	font-family: ui-monospace, monospace;
+	font-size: 9.5px;
+	line-height: 1.15;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	opacity: 0;
+	transform: translateY(3px);
+	transition: opacity 220ms ease-out, transform 220ms ease-out;
+}
+
+.vc-quote:hover .vc-attrib,
+.vc-quote:focus-visible .vc-attrib {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.vc-attrib-name {
+	color: var(--primary);
+	font-weight: 600;
+}
+
+.vc-attrib-title {
+	color: var(--muted-foreground);
+}
+
+/* Reference helpers */
+.vc-ref-stack {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.vc-ref-wrap {
+	width: 100%;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	justify-content: center;
+}
+
+.vc-ref-grid {
+	width: 100%;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.vc-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Reduced motion: both html.reduce toggle and system preference */
+html.reduce .vc-acc-trigger,
+html.reduce .vc-acc-plus,
+html.reduce .vc-acc-plus::after,
+html.reduce .vc-acc [data-slot="accordion-content"],
+html.reduce .vc-col-trigger,
+html.reduce .vc-col-chevron,
+html.reduce .vc-col-panel,
+html.reduce .vc-faq-chevron,
+html.reduce .vc-faq [data-slot="accordion-content"],
+html.reduce .vc-card,
+html.reduce .vc-card::before,
+html.reduce .vc-car-dot,
+html.reduce .vc-car-nav [data-slot="carousel-previous"],
+html.reduce .vc-car-nav [data-slot="carousel-next"],
+html.reduce .vc-quote,
+html.reduce .vc-attrib {
+	transition: none !important;
+	animation: none !important;
+}
+
+html.reduce .vc-card[data-interactive="true"]:hover,
+html.reduce .vc-card[data-interactive="true"]:focus-within {
+	transform: none;
+	box-shadow: none;
+}
+
+html.reduce .vc-ribbon-track,
+html.reduce .vc-logos-slot {
+	animation: none !important;
+	transform: none !important;
+}
+
+html.reduce .vc-wall {
+	--vc-test-blur: 0px !important;
+}
+
+html.reduce .vc-attrib {
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vc-acc-trigger,
+	.vc-acc-plus,
+	.vc-acc-plus::after,
+	.vc-acc [data-slot="accordion-content"],
+	.vc-col-trigger,
+	.vc-col-chevron,
+	.vc-col-panel,
+	.vc-faq-chevron,
+	.vc-faq [data-slot="accordion-content"],
+	.vc-card,
+	.vc-card::before,
+	.vc-car-dot,
+	.vc-car-nav [data-slot="carousel-previous"],
+	.vc-car-nav [data-slot="carousel-next"],
+	.vc-quote,
+	.vc-attrib {
+		transition: none !important;
+		animation: none !important;
+	}
+
+	.vc-card[data-interactive="true"]:hover,
+	.vc-card[data-interactive="true"]:focus-within {
+		transform: none;
+		box-shadow: none;
+	}
+
+	.vc-ribbon-track,
+	.vc-logos-slot {
+		animation: none !important;
+		transform: none !important;
+	}
+
+	.vc-wall {
+		--vc-test-blur: 0px !important;
+	}
+
+	.vc-attrib {
+		transform: none;
+	}
+}

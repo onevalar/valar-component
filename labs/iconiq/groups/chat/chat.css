@@ -1,0 +1,1035 @@
+/* Scoped styles for Valar Labs Iconiq chat group */
+
+.vchat-stage {
+	width: 100%;
+	max-width: 420px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.vchat-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.vchat-muted {
+	color: var(--muted-foreground);
+	font-size: 12px;
+}
+
+/* ── AI Input ─────────────────────────────────────────────────────────────── */
+
+.vchat-ai {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.vchat-ai-messages {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 150px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 2px 4px;
+}
+
+.vchat-ai-msg {
+	max-width: 85%;
+	align-self: flex-end;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	border-radius: 18px 18px 6px 18px;
+	background: var(--muted);
+	color: var(--foreground);
+	padding: 8px 13px;
+	font-size: 13px;
+	line-height: 1.5;
+	animation: vchat-msg-up 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vchat-msg-up {
+	from {
+		opacity: 0;
+		transform: translateY(8px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.vchat-ai-box {
+	container-type: inline-size;
+	position: relative;
+	border-radius: calc(var(--radius) * 2.2);
+	border: 1px solid var(--border);
+	background: var(--background);
+	transition: border-color 150ms ease;
+}
+
+.vchat-ai-box:focus-within {
+	border-color: var(--ring);
+}
+
+.vchat-ai-wave {
+	pointer-events: none;
+	position: absolute;
+	inset: 0;
+	z-index: 5;
+	overflow: hidden;
+	border-radius: inherit;
+}
+
+.vchat-ai-wave-band {
+	position: absolute;
+	inset-inline: 0;
+	top: 0;
+	height: 150%;
+	background: linear-gradient(
+		180deg,
+		transparent,
+		color-mix(in oklab, var(--primary) 16%, transparent),
+		color-mix(in oklab, var(--ring) 20%, transparent),
+		transparent
+	);
+	filter: blur(14px);
+	animation: vchat-wave-sweep 700ms ease-out forwards;
+}
+
+@keyframes vchat-wave-sweep {
+	0% {
+		transform: translateY(55%);
+		opacity: 1;
+	}
+	80% {
+		opacity: 0.9;
+	}
+	100% {
+		transform: translateY(-105%);
+		opacity: 0;
+	}
+}
+
+.vchat-ai-textarea {
+	display: block;
+	width: 100%;
+	max-height: 132px;
+	resize: none;
+	border: 0;
+	background: transparent;
+	padding: 12px 14px 4px;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 450;
+	line-height: 1.5;
+	color: var(--foreground);
+	outline: none;
+	box-sizing: border-box;
+}
+
+.vchat-ai-textarea::placeholder {
+	color: var(--muted-foreground);
+}
+
+.vchat-ai-bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 10px 10px;
+}
+
+.vchat-ai-right {
+	margin-inline-start: auto;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 4px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.vchat-ai-iconbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	border: 0;
+	background: transparent;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	transition: background-color 140ms ease, color 140ms ease;
+}
+
+.vchat-ai-iconbtn:hover:not(:disabled) {
+	background: var(--accent);
+	color: var(--foreground);
+}
+
+.vchat-ai-iconbtn:focus-visible,
+.vchat-ai-chip:focus-visible,
+.vchat-ai-settings-btn:focus-visible,
+.vchat-ai-send:focus-visible,
+.vchat-ai-menuitem:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vchat-ai-mic {
+	display: none;
+}
+
+@container (min-width: 21rem) {
+	.vchat-ai-mic {
+		display: inline-flex;
+	}
+}
+
+.vchat-ai-send {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	border: 0;
+	background: var(--primary);
+	color: var(--primary-foreground);
+	cursor: pointer;
+	transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.vchat-ai-send svg {
+	width: 14px;
+	height: 14px;
+}
+
+.vchat-ai-send:disabled {
+	background: color-mix(in oklab, var(--muted-foreground) 45%, transparent);
+	color: var(--background);
+	cursor: default;
+}
+
+.vchat-ai-send:hover:not(:disabled) {
+	opacity: 0.9;
+}
+
+.vchat-ai-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+	max-width: 112px;
+	height: 30px;
+	padding: 0 10px;
+	border-radius: 999px;
+	border: 0;
+	background: var(--muted);
+	color: var(--foreground);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color 140ms ease;
+}
+
+.vchat-ai-chip:hover {
+	background: var(--accent);
+}
+
+.vchat-ai-chip-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vchat-ai-settings-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+	max-width: 100%;
+	height: 30px;
+	padding: 0 8px;
+	border-radius: 999px;
+	border: 0;
+	background: transparent;
+	color: var(--foreground);
+	font: inherit;
+	font-size: 12px;
+	cursor: pointer;
+	overflow: hidden;
+	transition: background-color 140ms ease;
+}
+
+.vchat-ai-settings-btn:hover {
+	background: var(--accent);
+}
+
+.vchat-ai-settings-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 500;
+	min-width: 0;
+}
+
+.vchat-ai-settings-sub {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--muted-foreground);
+	flex-shrink: 0;
+}
+
+@container (max-width: 19rem) {
+	.vchat-ai-settings-sub {
+		display: none;
+	}
+	.vchat-ai-chip {
+		max-width: 82px;
+		padding: 0 8px;
+	}
+}
+
+.vchat-ai-anchor {
+	position: relative;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.vchat-ai-popover {
+	position: absolute;
+	z-index: 40;
+	min-width: 180px;
+	max-width: calc(100vw - 32px);
+	border-radius: calc(var(--radius) * 1.4);
+	border: 1px solid var(--border);
+	background: var(--popover);
+	color: var(--popover-foreground);
+	padding: 4px;
+	box-shadow: 0 8px 24px -16px color-mix(in oklab, var(--foreground) 25%, transparent);
+	animation: vchat-pop-in 140ms ease-out both;
+}
+
+.vchat-ai-popover[data-side="top"] {
+	bottom: calc(100% + 6px);
+}
+
+.vchat-ai-popover[data-side="bottom"] {
+	top: calc(100% + 6px);
+}
+
+.vchat-ai-popover[data-align="start"] {
+	inset-inline-start: 0;
+}
+
+.vchat-ai-popover[data-align="end"] {
+	inset-inline-end: 0;
+}
+
+@keyframes vchat-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px) scale(0.97);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.vchat-ai-menuitem {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 32px;
+	padding: 6px 10px;
+	border: 0;
+	border-radius: calc(var(--radius) * 0.9);
+	background: transparent;
+	color: var(--popover-foreground);
+	font: inherit;
+	font-size: 13px;
+	text-align: start;
+	cursor: pointer;
+	transition: background-color 120ms ease;
+}
+
+.vchat-ai-menuitem:hover {
+	background: var(--accent);
+	color: var(--accent-foreground);
+}
+
+.vchat-ai-menuitem-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-height: 32px;
+	padding: 5px 10px;
+	border-radius: calc(var(--radius) * 0.9);
+	font-size: 13px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.vchat-ai-menuitem-row:hover {
+	background: var(--accent);
+}
+
+.vchat-ai-menuitem-left {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.vchat-ai-menuitem-left span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vchat-ai-divider {
+	margin: 4px 6px;
+	width: auto !important;
+}
+
+.vchat-ai-featured {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 6px 10px;
+}
+
+.vchat-ai-featured-title {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--foreground);
+	line-height: 1.3;
+	margin: 0;
+}
+
+.vchat-ai-featured-desc {
+	font-size: 11px;
+	color: var(--muted-foreground);
+	line-height: 1.35;
+	margin: 2px 0 0;
+}
+
+.vchat-ai-inline-sub {
+	padding: 2px 0 4px 10px;
+	border-inline-start: 1px solid var(--border);
+	margin-inline-start: 10px;
+	margin-bottom: 4px;
+}
+
+.vchat-ai-chev {
+	transition: transform 140ms ease;
+	color: var(--muted-foreground);
+	flex-shrink: 0;
+}
+
+.vchat-ai-chev[data-open="true"] {
+	transform: rotate(180deg);
+}
+
+.vchat-ai-chev-right[data-open="true"] {
+	transform: rotate(90deg);
+}
+
+.vchat-ai-effort rect {
+	transition: height 180ms ease, y 180ms ease, opacity 180ms ease;
+}
+
+/* ── Message (formal Valar Message + Bubble + entrance motion) ───────────── */
+
+.vchat-msg-group {
+	gap: 10px;
+	overflow-x: clip;
+	max-height: 280px;
+	overflow-y: auto;
+	padding: 2px 0;
+}
+
+.vchat-msg {
+	transform-origin: bottom left;
+}
+
+.vchat-msg[data-align="end"] {
+	transform-origin: bottom right;
+}
+
+.vchat-msg[data-animated="true"][data-align="start"] {
+	animation: vchat-msg-enter-start 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.vchat-msg[data-animated="true"][data-align="end"] {
+	animation: vchat-msg-enter-end 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vchat-msg-enter-start {
+	from {
+		opacity: 0;
+		transform: translateX(-24px) scale(0.92);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0) scale(1);
+	}
+}
+
+@keyframes vchat-msg-enter-end {
+	from {
+		opacity: 0;
+		transform: translateX(24px) scale(0.92);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0) scale(1);
+	}
+}
+
+.vchat-msg-avatar {
+	width: 32px;
+	height: 32px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--foreground);
+}
+
+/* ── Reasoning Steps (formal Valar Trace + Badge + step rail) ─────────────── */
+
+.vchat-rs {
+	width: 100%;
+	overflow: hidden;
+	border-radius: calc(var(--radius) * 1.6);
+	border: 1px solid var(--border);
+	background: var(--background);
+}
+
+.vchat-rs-trigger {
+	display: flex;
+	width: 100% !important;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 14px;
+	border-radius: 0 !important;
+	background: transparent;
+	color: var(--foreground);
+	text-align: start;
+	transition: background-color 140ms ease;
+}
+
+.vchat-rs-trigger:hover {
+	background: color-mix(in oklab, var(--muted) 50%, transparent);
+}
+
+.vchat-rs-trigger:focus-visible,
+.vchat-rs-detail-btn:focus-visible,
+.vchat-rs-source:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vchat-rs-trigger-body {
+	min-width: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.vchat-rs-title-row {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.vchat-rs-title {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--foreground);
+}
+
+.vchat-rs-duration {
+	font-size: 12px;
+	color: var(--muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+
+.vchat-rs-preview {
+	margin-top: 2px;
+	font-size: 12px;
+	color: var(--muted-foreground);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	animation: vchat-preview-in 200ms ease-out both;
+}
+
+@keyframes vchat-preview-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.vchat-rs-panel {
+	margin: 0 !important;
+	border-inline-start: 0 !important;
+	padding: 0 !important;
+}
+
+.vchat-rs-list {
+	list-style: none;
+	margin: 0;
+	padding: 2px 14px 4px;
+	display: flex;
+	flex-direction: column;
+}
+
+.vchat-rs-item {
+	display: flex;
+	gap: 10px;
+	padding-bottom: 12px;
+}
+
+.vchat-rs-item:last-child .vchat-rs-connector {
+	display: none;
+}
+
+.vchat-rs-rail {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.vchat-rs-glyph {
+	display: flex;
+	width: 14px;
+	height: 20px;
+	align-items: center;
+	justify-content: center;
+	color: var(--foreground);
+}
+
+.vchat-rs-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--foreground);
+}
+
+.vchat-rs-connector {
+	width: 1px;
+	flex: 1;
+	margin-block: 3px;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+.vchat-rs-connector[data-done="true"] {
+	background: color-mix(in oklab, var(--foreground) 26%, transparent);
+}
+
+.vchat-rs-step-body {
+	min-width: 0;
+	flex: 1;
+}
+
+.vchat-rs-step-label {
+	margin: 0;
+	font-size: 13px;
+	line-height: 20px;
+	color: color-mix(in oklab, var(--foreground) 82%, transparent);
+}
+
+.vchat-rs-step-label[data-active="true"] {
+	font-weight: 500;
+	color: var(--foreground);
+}
+
+.vchat-rs-step-desc {
+	margin: 2px 0 0;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--muted-foreground);
+}
+
+.vchat-rs-detail-btn {
+	margin-top: 4px;
+	padding: 2px 6px;
+	margin-inline-start: -6px;
+	font-size: 12px;
+}
+
+.vchat-rs-detail-panel {
+	margin-top: 2px !important;
+	margin-bottom: 2px !important;
+	padding-inline-start: 10px !important;
+}
+
+.vchat-rs-detail-lines {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 11px;
+	color: var(--muted-foreground);
+	font-family: ui-monospace, monospace;
+}
+
+.vchat-rs-sources {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.vchat-rs-source {
+	font-size: 11px;
+	text-decoration: none;
+}
+
+.vchat-rs-figure {
+	margin: 8px 0 0;
+}
+
+.vchat-rs-figure img {
+	display: block;
+	width: 100%;
+	max-width: 220px;
+	height: auto;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+}
+
+.vchat-rs-figure figcaption {
+	margin-top: 4px;
+	font-size: 11px;
+	color: var(--muted-foreground);
+}
+
+/* ── Streaming Text ───────────────────────────────────────────────────────── */
+
+.vchat-stream-root {
+	white-space: pre-wrap;
+	color: var(--foreground);
+}
+
+.vchat-stream-card {
+	width: 100%;
+	min-height: 116px;
+	border-radius: calc(var(--radius) * 1.4);
+	border: 1px solid var(--border);
+	background: var(--background);
+	padding: 14px;
+	font-size: 14px;
+	line-height: 1.65;
+	color: var(--foreground);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	box-sizing: border-box;
+}
+
+.vchat-stream-word {
+	display: inline-grid;
+	vertical-align: baseline;
+	animation: vchat-word-enter 420ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.vchat-stream-word-fg,
+.vchat-stream-word-grad {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.vchat-stream-word-fg {
+	color: var(--foreground);
+	opacity: 0;
+	animation: vchat-word-settle-in 420ms cubic-bezier(0.4, 0, 0.2, 1) var(--vchat-settle, 300ms) forwards;
+}
+
+.vchat-stream-word-grad {
+	background-image: linear-gradient(
+		90deg,
+		color-mix(in oklab, var(--primary) 85%, #38bdf8),
+		var(--primary),
+		color-mix(in oklab, var(--primary) 70%, #818cf8)
+	);
+	background-size: 300% 100%;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	opacity: 1;
+	animation: vchat-word-settle-out 420ms cubic-bezier(0.4, 0, 0.2, 1) var(--vchat-settle, 300ms) forwards;
+}
+
+@keyframes vchat-word-enter {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes vchat-word-settle-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes vchat-word-settle-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+.vchat-stream-cursor {
+	display: inline-block;
+	width: 0.55em;
+	height: 0.55em;
+	border-radius: 999px;
+	vertical-align: baseline;
+	background: var(--primary);
+	box-shadow: 0 0 0.6em color-mix(in oklab, var(--primary) 55%, transparent);
+	animation: vchat-cursor-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes vchat-cursor-pulse {
+	0%, 100% {
+		opacity: 0.4;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+/* ── Thinking Indicator ───────────────────────────────────────────────────── */
+
+.vchat-think-card {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 96px;
+	border-radius: calc(var(--radius) * 1.4);
+	border: 1px solid var(--border);
+	background: var(--background);
+	padding: 16px;
+	box-sizing: border-box;
+}
+
+.vchat-think {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--muted-foreground);
+}
+
+.vchat-think-svg {
+	width: 1.4em;
+	height: 1.4em;
+	flex-shrink: 0;
+}
+
+.vchat-think-main {
+	transform-box: view-box;
+	transform-origin: center;
+	animation: vchat-sparkle-morph 4s ease-in-out infinite;
+}
+
+.vchat-think-twinkle {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: vchat-twinkle-bloom 4s ease-in-out infinite;
+}
+
+@keyframes vchat-sparkle-morph {
+	0% {
+		d: path("M 12 3 C 12.9 7.4 16.6 11.1 21 12 C 16.6 12.9 12.9 16.6 12 21 C 11.1 16.6 7.4 12.9 3 12 C 7.4 11.1 11.1 7.4 12 3 Z");
+		transform: rotate(0deg) scale(1);
+	}
+	30% {
+		d: path("M 12 4.2 C 16.8 3.4 20.6 7.2 19.8 12 C 20.6 16.4 16.4 20.6 12 19.8 C 7.8 20.6 3.4 16.8 4.2 12 C 3.4 7.6 7.2 3.4 12 4.2 Z");
+		transform: rotate(108deg) scale(0.92);
+	}
+	50% {
+		d: path("M 12 5 C 15.87 5 19 8.13 19 12 C 19 15.87 15.87 19 12 19 C 8.13 19 5 15.87 5 12 C 5 8.13 8.13 5 12 5 Z");
+		transform: rotate(180deg) scale(0.84);
+	}
+	70% {
+		d: path("M 12 3.6 C 16.4 4.6 18.6 8 19.2 12 C 18.6 16.2 16.2 19.4 12 20.4 C 8 19.4 5.2 16.4 4.8 12 C 5.4 7.8 7.6 4.4 12 3.6 Z");
+		transform: rotate(252deg) scale(0.92);
+	}
+	100% {
+		d: path("M 12 3 C 12.9 7.4 16.6 11.1 21 12 C 16.6 12.9 12.9 16.6 12 21 C 11.1 16.6 7.4 12.9 3 12 C 7.4 11.1 11.1 7.4 12 3 Z");
+		transform: rotate(360deg) scale(1);
+	}
+}
+
+@keyframes vchat-shimmer {
+	from {
+		background-position: 100% center, 0 0;
+	}
+	to {
+		background-position: 0% center, 0 0;
+	}
+}
+
+@keyframes vchat-twinkle-bloom {
+	0%, 30%, 70%, 100% {
+		opacity: 0;
+		transform: scale(0.25) rotate(0deg);
+	}
+	50% {
+		opacity: 1;
+		transform: scale(1) rotate(90deg);
+	}
+}
+
+.vchat-think-slot {
+	display: inline-grid;
+	overflow: hidden;
+}
+
+.vchat-think-reserve {
+	visibility: hidden;
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.vchat-think-word {
+	grid-column: 1;
+	grid-row: 1;
+	background-image:
+		linear-gradient(
+			90deg,
+			transparent calc(50% - var(--vchat-spread, 20px)),
+			var(--foreground),
+			transparent calc(50% + var(--vchat-spread, 20px))
+		),
+		linear-gradient(var(--muted-foreground), var(--muted-foreground));
+	background-size: 250% 100%, auto;
+	background-repeat: no-repeat, padding-box;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	animation:
+		vchat-word-slide 260ms cubic-bezier(0.22, 1, 0.36, 1) both,
+		vchat-shimmer 2s linear infinite;
+}
+
+@keyframes vchat-word-slide {
+	from {
+		opacity: 0;
+		transform: translateY(65%);
+		filter: blur(2px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+		filter: blur(0);
+	}
+}
+
+.vchat-think-static {
+	grid-column: 1;
+	grid-row: 1;
+	color: var(--muted-foreground);
+}
+
+/* ── Reduced Motion (system preference AND html.reduce) ───────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+	.vchat-ai-msg,
+	.vchat-ai-wave-band,
+	.vchat-ai-popover,
+	.vchat-msg[data-animated="true"][data-align="start"],
+	.vchat-msg[data-animated="true"][data-align="end"],
+	.vchat-rs [data-slot="trace-title"],
+	.vchat-rs [data-slot="trace-collapsible-content"],
+	.vchat-rs-preview,
+	.vchat-stream-word,
+	.vchat-stream-word-fg,
+	.vchat-stream-word-grad,
+	.vchat-stream-cursor,
+	.vchat-think-main,
+	.vchat-think-twinkle,
+	.vchat-think-word {
+		animation: none !important;
+		transition: none !important;
+	}
+	.vchat-rs [data-slot="trace-title"],
+	.vchat-think-word {
+		background-image: none !important;
+		color: var(--foreground) !important;
+		-webkit-background-clip: border-box !important;
+		background-clip: border-box !important;
+	}
+}
+
+html.reduce .vchat-ai-msg,
+html.reduce .vchat-ai-wave-band,
+html.reduce .vchat-ai-popover,
+html.reduce .vchat-msg[data-animated="true"][data-align="start"],
+html.reduce .vchat-msg[data-animated="true"][data-align="end"],
+html.reduce .vchat-rs [data-slot="trace-title"],
+html.reduce .vchat-rs [data-slot="trace-collapsible-content"],
+html.reduce .vchat-rs-preview,
+html.reduce .vchat-stream-word,
+html.reduce .vchat-stream-word-fg,
+html.reduce .vchat-stream-word-grad,
+html.reduce .vchat-stream-cursor,
+html.reduce .vchat-think-main,
+html.reduce .vchat-think-twinkle,
+html.reduce .vchat-think-word {
+	animation: none !important;
+	transition: none !important;
+}
+
+html.reduce .vchat-rs [data-slot="trace-title"],
+html.reduce .vchat-think-word {
+	background-image: none !important;
+	color: var(--foreground) !important;
+	-webkit-background-clip: border-box !important;
+	background-clip: border-box !important;
+}
+
+.vchat-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

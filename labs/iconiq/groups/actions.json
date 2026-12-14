@@ -1,0 +1,91 @@
+{
+	"button": {
+		"title": "Button 按钮",
+		"ref": "Button",
+		"hint": "点击按钮查看点击位置波纹和按压反馈，点击「切换宽度」观察宽度平滑过渡。",
+		"note": "适配版保留点击波纹、data-pressed 与宽度平滑过渡，焦点改为边界内描边；link 变体与减动模式关闭波纹。b-button 为 Base UI 变体，本组以无前缀 button 为准。",
+		"source": "button",
+		"cases": {
+			"disabled": "禁用",
+			"variants": "全部样式"
+		}
+	},
+	"button-group": {
+		"title": "Button Group 按钮组",
+		"ref": "Button Group",
+		"hint": "点击分段控制切换视图或用方向键 / Home / End 移动，点击下方连接按钮组触发操作。",
+		"note": "适配版包含连接按钮组与带滑动高亮指示器的分段控制（radiogroup），跳过禁用项并支持隐藏表单字段。减动模式取消滑动过渡。",
+		"source": "button-group",
+		"cases": {
+			"disabled": "禁用",
+			"vertical": "纵向排列"
+		}
+	},
+	"flux-button": {
+		"title": "Flux Button 异步流按钮",
+		"ref": "Button",
+		"hint": "点击按钮体验「空闲 → 加载 → 成功 → 回缩」四阶段状态与宽度自适应过渡。",
+		"note": "适配版用四阶段状态机测量各阶段宽度并平滑过渡，忙碌时锁定重复触发并同步 aria-busy / aria-live；失败场景自动回退到初始状态。",
+		"source": "flux-button",
+		"cases": {
+			"disabled": "禁用",
+			"error": "失败回退"
+		}
+	},
+	"radial-button": {
+		"title": "Radial Button 径向填充按钮",
+		"ref": "Button",
+		"hint": "从不同方向移入或点击按钮，观察以指针坐标为圆心的径向填充与文字反色；键盘聚焦时从中心展开。",
+		"note": "适配版按指针坐标计算覆盖四角的最大直径，用 Valar 前景色与背景色做高对比反色；减动模式直接切换填充状态。",
+		"source": "radial-button",
+		"cases": {
+			"disabled": "禁用",
+			"loading": "加载中"
+		}
+	},
+	"icon-bar": {
+		"title": "Icon Bar 展开图标栏",
+		"ref": "Toggle Group",
+		"hint": "悬停、聚焦或点击图标项，观察标签平滑展开；再次点击已选项可取消选中。",
+		"note": "适配版为单选 toolbar，支持悬停/聚焦预览、选中常驻展开与方向键切换；减动模式直接显隐标签。",
+		"source": "icon-bar",
+		"cases": {
+			"disabled": "禁用",
+			"selected": "预选项目"
+		}
+	},
+	"theme-toggle": {
+		"title": "Theme Toggle 主题切换",
+		"ref": "Switch",
+		"hint": "点击或按空格/回车切换浅色与深色状态，观察滑块位移与日月图标旋转切换。",
+		"note": "对比页中关闭 persist 与全局文档写入以免跨栏互相干扰，状态同步展示在局部状态徽章；适配版沿用 Valar 语义 token。",
+		"source": "theme-toggle",
+		"cases": {
+			"disabled": "禁用",
+			"sizes": "三尺寸"
+		}
+	},
+	"tabs": {
+		"title": "Tabs 滑动标签页",
+		"ref": "Tabs",
+		"hint": "点击或用方向键切换标签，观察胶囊/下划线指示器滑动与面板内容过渡。",
+		"note": "适配版支持 pill 与 underline 两种外观、横纵向布局、图标与角标，以及禁用项跳过。b-tabs 与 r-tabs 为同功能多底层来源，差异见转换记录。",
+		"source": "tabs",
+		"cases": {
+			"underline": "下划线",
+			"vertical": "纵向布局",
+			"disabled": "禁用"
+		}
+	},
+	"breadcrumbs": {
+		"title": "Breadcrumbs 折叠面包屑",
+		"ref": "Breadcrumb",
+		"hint": "点击省略号按钮展开被折叠的中间层级（支持 ↑ ↓ Esc 键），或点击层级链接导航与重置路径。",
+		"note": "适配版支持 maxItems 自动折叠菜单、长标题截断、RTL 方向箭头翻转与结构化 JSON-LD 输出；导航在页内演示不离开当前文档。",
+		"source": "breadcrumbs",
+		"cases": {
+			"expanded": "完整路径",
+			"empty": "空路径"
+		}
+	}
+}

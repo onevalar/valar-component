@@ -1,0 +1,48 @@
+{
+	"calendar": {
+		"title": "Calendar 日历",
+		"ref": "Calendar",
+		"hint": "点击日期选中，点击月份或年份切换叠层面板，支持方向键、PageUp/PageDown 与 Esc。",
+		"note": "适配版保留月/年快速选择面板、单选与区间模式、固定周数和事件标记点；沿用 Valar 语义色与内描边焦点。",
+		"source": "calendar",
+		"cases": {
+			"range": "区间选择",
+			"disabled": "禁选周末"
+		}
+	},
+	"date-picker": {
+		"title": "Date Picker 日期选择器",
+		"ref": "Date Picker",
+		"hint": "点击输入框或按 Enter / Space 展开日历，选日期后自动收起；支持 Esc、外点关闭与清空。",
+		"note": "适配版组合输入框触发器与浮动日历面板，支持上下自动翻转、面板焦点循环与隐藏表单值；右栏为 Valar 粒度日期选择器。",
+		"source": "date-picker",
+		"cases": {
+			"clearable": "可清除",
+			"disabled": "禁用",
+			"invalid": "校验错误"
+		}
+	},
+	"week-calendar": {
+		"title": "Week Calendar 周月日历",
+		"ref": "Calendar",
+		"hint": "左右按钮或水平拖拽切周，拖拽底部把手或按 Enter / Space 展开整月，偏离今日时点 Today 返回。",
+		"note": "适配版保留周条与整月形态切换、水平滑动切周、底部把手拖拉展开与 Today 回跳；减动模式下直接切换。",
+		"source": "week-calendar",
+		"cases": {
+			"expanded": "展开月视图",
+			"monday": "周一起始"
+		}
+	},
+	"timezone": {
+		"title": "Timezone 时区时钟",
+		"ref": "Badge",
+		"hint": "点击城市标签切换时区，或开启实时秒跳，观察按位滚动数字与闪烁分隔符。",
+		"note": "适配版支持城市别名与 IANA 解析、12/24 小时制、缩写/偏移量显示、实时秒跳与无效时区回退；右栏为静态 Badge。",
+		"source": "timezone",
+		"cases": {
+			"24h": "24 小时制",
+			"offset": "偏移量",
+			"invalid": "无效时区"
+		}
+	}
+}

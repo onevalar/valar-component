@@ -1,0 +1,57 @@
+{
+	"ai-input": {
+		"title": "AI Input 对话输入",
+		"ref": "Textarea",
+		"hint": "输入文字按 Enter 发送（Shift+Enter 换行），点击 + 菜单（含子菜单与开关）、切换 Agent 或右侧模型/推理设置。",
+		"note": "适配版使用 Valar 语义 token、Button/Switch 原语与作用域样式，支持自动增高、发送微光波纹、+ 菜单滑入子菜单、模型与三档推理强度图标。窄屏下子菜单改为内联展开，减动跳过波纹与滑入动画。",
+		"source": "ai-input",
+		"cases": {
+			"minimal": "精简模式",
+			"no-messages": "隐藏消息列表"
+		}
+	},
+	"message": {
+		"title": "Message 消息气泡",
+		"ref": "Message",
+		"hint": "点击“新增回复”或“新增发送”查看左右入场动画，切换场景测试静态历史与 Ghost 无边框回复。",
+		"note": "适配版补齐新消息侧滑缩放入场（animated 控制历史静止）、start/end 对齐反转、带页脚时头像自动上移以及 default/primary/ghost 三种气泡变体；右栏为现有静态 Message + Bubble。",
+		"source": "message",
+		"cases": {
+			"static": "静态历史",
+			"ghost": "Ghost 透明回复"
+		}
+	},
+	"reasoning-steps": {
+		"title": "Reasoning Steps 推理步骤",
+		"ref": "Trace",
+		"hint": "点击顶部折叠/展开步骤，点击“推进步骤”观察进行中预览、计时与状态流转，展开单步详情与来源。",
+		"note": "适配版支持受控/非受控展开、自动计秒或固定时长、折叠态显示当前进行中步骤预览、pending 步骤隐藏直到激活、进行中标题微光与嵌套详情；右栏为现有 Trace。",
+		"source": "reasoning-steps",
+		"cases": {
+			"open": "默认展开",
+			"completed": "已完成（固定时长）"
+		}
+	},
+	"streaming-text": {
+		"title": "Streaming Text 流式文本",
+		"ref": "Message",
+		"hint": "观察逐词显现、强调色渐变拖尾过渡到前景色与尾部脉冲光标；点击“重播”或“切换文案”测试重置与完成回调。",
+		"note": "适配版按词与换行分词，按起始时间调度不漂移，支持渐变过渡与可选光标，读屏保留完整静态文本；系统减动或 html.reduce 下立即呈现全文并触发完成回调。右栏为现有静态 Message。",
+		"source": "streaming-text",
+		"cases": {
+			"fast": "高速无光标",
+			"multiline": "多段落"
+		}
+	},
+	"thinking-indicator": {
+		"title": "Thinking Indicator 思考指示",
+		"ref": "Spinner",
+		"hint": "观察星芒形态呼吸与状态词微光轮播，点击切换词组或切换场景测试纯文字与单状态固定模式。",
+		"note": "适配版保留星芒与伴星同步律动、最长词占位防抖动、微光扫过与单次静态读屏宣告；系统减动或 html.reduce 下静态呈现首词与星芒。右栏为现有 Spinner。",
+		"source": "thinking-indicator",
+		"cases": {
+			"text-only": "仅文字",
+			"single": "单状态固定"
+		}
+	}
+}

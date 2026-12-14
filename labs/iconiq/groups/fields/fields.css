@@ -1,0 +1,725 @@
+/* Scoped CSS for Valar Labs Iconiq fields group (.vlf-*) */
+
+.vlf-stage {
+	width: 100%;
+	max-width: 340px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.vlf-ref-wrap {
+	width: 100%;
+	max-width: 340px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.vlf-label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--foreground);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.vlf-req {
+	color: var(--destructive);
+}
+
+.vlf-desc {
+	font-size: 11px;
+	color: var(--muted-foreground);
+	margin: 0;
+}
+
+.vlf-err {
+	font-size: 11px;
+	color: var(--destructive);
+	margin: 0;
+}
+
+/* Shared input/trigger shell */
+.vlf-shell {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	min-height: 32px;
+	padding: 0 8px 0 10px;
+	border: 1px solid var(--input);
+	border-radius: var(--radius);
+	background: var(--background);
+	color: var(--foreground);
+	transition: border-color 120ms ease, background-color 120ms ease;
+	box-sizing: border-box;
+}
+
+.vlf-shell:focus-within,
+.vlf-trigger:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+	border-color: var(--ring);
+}
+
+.vlf-shell[data-invalid="true"] {
+	border-color: var(--destructive);
+}
+
+.vlf-shell[data-invalid="true"]:focus-within {
+	outline-color: var(--destructive);
+}
+
+.vlf-shell[data-disabled="true"],
+.vlf-trigger:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.vlf-input-wrap {
+	position: relative;
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	align-items: center;
+}
+
+.vlf-input,
+.vlf-shell .vlf-input[data-slot="input"],
+.vlf-cmd-head .vlf-input[data-slot="input"] {
+	width: 100%;
+	height: 30px;
+	border: 0 !important;
+	border-radius: 0 !important;
+	outline: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	color: var(--foreground);
+	font: 13px/1.4 var(--font-sans);
+	padding: 0 !important;
+	margin: 0;
+	min-width: 0;
+}
+
+.vlf-input::placeholder {
+	color: var(--muted-foreground);
+}
+
+.vlf-input[data-smooth-caret="true"] {
+	caret-color: transparent;
+}
+
+.vlf-measure {
+	position: absolute;
+	visibility: hidden;
+	white-space: pre;
+	pointer-events: none;
+	font: 13px/1.4 var(--font-sans);
+	left: 0;
+	top: 0;
+}
+
+.vlf-caret {
+	position: absolute;
+	top: 6px;
+	bottom: 6px;
+	width: 1.5px;
+	border-radius: 1px;
+	background: var(--foreground);
+	pointer-events: none;
+	transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), opacity 100ms ease;
+}
+
+.vlf-adorn {
+	display: inline-flex;
+	align-items: center;
+	color: var(--muted-foreground);
+	font-size: 12px;
+	flex-shrink: 0;
+}
+
+.vlf-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border: 0;
+	border-radius: calc(var(--radius) * 0.7);
+	background: transparent;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	padding: 0;
+	flex-shrink: 0;
+	transition: background-color 120ms ease, color 120ms ease, transform 160ms ease;
+}
+
+.vlf-icon-btn:hover {
+	background: var(--accent);
+	color: var(--accent-foreground);
+}
+
+.vlf-icon-btn:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vlf-chevron {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--muted-foreground);
+	transition: transform 160ms ease;
+}
+
+.vlf-chevron[data-open="true"] {
+	transform: rotate(180deg);
+}
+
+/* Trigger button (Select, ColorPicker popover, CommandPalette) */
+.vlf-trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	min-height: 32px;
+	padding: 0 10px;
+	border: 1px solid var(--input);
+	border-radius: var(--radius);
+	background: var(--background);
+	color: var(--foreground);
+	font: 13px/1.4 var(--font-sans);
+	cursor: pointer;
+	text-align: start;
+	box-sizing: border-box;
+	transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.vlf-trigger:hover:not(:disabled) {
+	background: var(--muted);
+}
+
+.vlf-placeholder {
+	color: var(--muted-foreground);
+}
+
+/* Dropdown / Popover surface */
+.vlf-stage:has(> .vlf-anchor) {
+	/* Reserve the list below the trigger, outside the event log. */
+	margin-block: 24px auto;
+}
+
+.vlf-anchor {
+	width: 100%;
+}
+
+.vlf-popup {
+	margin-top: 4px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--popover);
+	color: var(--popover-foreground);
+	box-shadow: var(--valar-overlay-shadow, 0 3px 8px #00000020, 0 2px 5px #00000020, 0 1px 1px #00000020);
+	overflow: hidden;
+	animation: vlf-pop-in 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes vlf-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(-4px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.vlf-list {
+	max-height: 204px;
+	overflow-y: auto;
+	padding: 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.vlf-group-label {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--muted-foreground);
+	padding: 4px 8px 2px;
+	user-select: none;
+}
+
+.vlf-option {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: calc(var(--radius) * 0.75);
+	background: transparent;
+	color: var(--popover-foreground);
+	font: 13px/1.35 var(--font-sans);
+	text-align: start;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: background-color 100ms ease;
+}
+
+.vlf-option[data-active="true"],
+.vlf-option:hover:not([aria-disabled="true"]) {
+	background: var(--accent);
+	color: var(--accent-foreground);
+}
+
+.vlf-option[aria-disabled="true"] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.vlf-option-main {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.vlf-option-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.vlf-option-desc {
+	font-size: 11px;
+	color: var(--muted-foreground);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vlf-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: var(--muted);
+	color: var(--muted-foreground);
+	font: 10px/1.4 ui-monospace, monospace;
+	flex-shrink: 0;
+}
+
+.vlf-check {
+	font-size: 12px;
+	color: var(--primary);
+	flex-shrink: 0;
+}
+
+.vlf-empty {
+	padding: 14px 8px;
+	text-align: center;
+	font-size: 12px;
+	color: var(--muted-foreground);
+}
+
+.vlf-status {
+	border-top: 1px solid var(--border);
+	padding: 4px 8px;
+	font-size: 11px;
+	color: var(--muted-foreground);
+	display: flex;
+	justify-content: space-between;
+}
+
+/* OTP */
+.vlf-otp-row {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.vlf-otp-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.vlf-otp-slot {
+	width: 32px;
+	height: 32px;
+	border: 1px solid var(--input);
+	border-radius: var(--radius);
+	background: var(--background);
+	color: var(--foreground);
+	text-align: center;
+	font: 600 15px/1 ui-monospace, monospace;
+	font-variant-numeric: tabular-nums;
+	padding: 0;
+	box-sizing: border-box;
+	transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.vlf-otp-slot:focus-visible,
+.vlf-otp-slot:focus {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+	border-color: var(--ring);
+}
+
+.vlf-otp-slot[data-invalid="true"] {
+	border-color: var(--destructive);
+}
+
+.vlf-otp-slot[data-invalid="true"]:focus {
+	outline-color: var(--destructive);
+}
+
+.vlf-otp-slot:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.vlf-otp-sep {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	color: var(--muted-foreground);
+	padding: 0 2px;
+}
+
+.vlf-otp-sep i {
+	width: 3px;
+	height: 3px;
+	border-radius: 999px;
+	background: currentColor;
+	display: block;
+}
+
+/* Color Picker */
+.vlf-cp-panel {
+	width: 100%;
+	max-width: 268px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--popover);
+	color: var(--popover-foreground);
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	box-sizing: border-box;
+}
+
+.vlf-cp-panel[data-disabled="true"] {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.vlf-cp-presets {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	flex-wrap: wrap;
+}
+
+.vlf-cp-swatch {
+	width: 20px;
+	height: 20px;
+	border-radius: 5px;
+	border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+	padding: 0;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.vlf-cp-swatch:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vlf-cp-swatch[aria-pressed="true"] {
+	box-shadow: inset 0 0 0 2px var(--background);
+}
+
+.vlf-cp-sv {
+	position: relative;
+	width: 100%;
+	height: 112px;
+	border-radius: calc(var(--radius) * 0.75);
+	cursor: crosshair;
+	touch-action: none;
+	user-select: none;
+	overflow: hidden;
+	border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+.vlf-cp-sv:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vlf-cp-sv::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to right, #fff, transparent);
+}
+
+.vlf-cp-sv::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, #000, transparent);
+}
+
+.vlf-cp-thumb {
+	position: absolute;
+	z-index: 2;
+	width: 12px;
+	height: 12px;
+	border-radius: 999px;
+	border: 2px solid #fff;
+	box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.vlf-cp-sliders {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.vlf-cp-track {
+	position: relative;
+	height: 12px;
+	border-radius: 999px;
+	cursor: ew-resize;
+	touch-action: none;
+	user-select: none;
+	border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+
+.vlf-cp-track:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vlf-cp-hue {
+	background: linear-gradient(
+		to right,
+		#ff0000 0%,
+		#ffff00 17%,
+		#00ff00 33%,
+		#00ffff 50%,
+		#0000ff 67%,
+		#ff00ff 83%,
+		#ff0000 100%
+	);
+}
+
+.vlf-cp-alpha {
+	background-image:
+		linear-gradient(45deg, var(--muted) 25%, transparent 25%),
+		linear-gradient(-45deg, var(--muted) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--muted) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--muted) 75%);
+	background-size: 8px 8px;
+	background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.vlf-cp-alpha-grad {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.vlf-cp-slider-thumb {
+	position: absolute;
+	top: 50%;
+	width: 12px;
+	height: 12px;
+	border-radius: 999px;
+	background: #fff;
+	border: 1.5px solid rgba(0, 0, 0, 0.45);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+.vlf-cp-footer {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.vlf-cp-format {
+	height: 26px;
+	border: 1px solid var(--input);
+	border-radius: calc(var(--radius) * 0.7);
+	background: var(--background);
+	color: var(--foreground);
+	font: 500 11px/1 var(--font-sans);
+	padding: 0 4px;
+	cursor: pointer;
+}
+
+.vlf-cp-format:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vlf-cp-readout,
+.vlf-cp-footer .vlf-cp-readout[data-slot="input"] {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 26px;
+	border: 1px solid var(--input);
+	border-radius: calc(var(--radius) * 0.7);
+	background: var(--background);
+	color: var(--foreground);
+	font: 11px/1 ui-monospace, monospace;
+	padding: 0 6px;
+	box-sizing: border-box;
+}
+
+.vlf-cp-popover {
+	width: auto !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+.vlf-cp-readout:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vlf-cp-chip {
+	width: 16px;
+	height: 16px;
+	border-radius: 4px;
+	border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+	flex-shrink: 0;
+}
+
+/* Command Palette */
+.vlf-kbd {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 5px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: var(--muted);
+	color: var(--muted-foreground);
+	font: 10px/1 ui-monospace, monospace;
+	flex-shrink: 0;
+}
+
+.vlf-cmd-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 50;
+	background: color-mix(in oklab, var(--foreground) 32%, transparent);
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 18px 12px;
+	box-sizing: border-box;
+}
+
+.vlf-cmd-dialog {
+	width: 100%;
+	max-width: 360px;
+	max-height: calc(100% - 16px);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--popover);
+	color: var(--popover-foreground);
+	box-shadow: 0 12px 32px -8px color-mix(in oklab, var(--foreground) 24%, transparent);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	animation: vlf-pop-in 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vlf-cmd-dialog .vlf-list {
+	max-height: 220px;
+	scroll-padding-block: 4px;
+	flex: 1 1 auto;
+}
+
+.vlf-cmd-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	border-bottom: 1px solid var(--border);
+}
+
+.vlf-cmd-head:has(input:focus-visible) {
+	border-bottom-color: var(--ring);
+}
+
+.vlf-cmd-foot {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 10px;
+	border-top: 1px solid var(--border);
+	font-size: 11px;
+	color: var(--muted-foreground);
+}
+
+.vlf-cmd-hint {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+/* Reduced motion: both OS preference and host html.reduce toggle */
+html.reduce .vlf-popup,
+html.reduce .vlf-cmd-dialog,
+html.reduce .vlf-caret,
+html.reduce .vlf-chevron,
+html.reduce .vlf-shell,
+html.reduce .vlf-trigger,
+html.reduce .vlf-option,
+html.reduce .vlf-otp-slot,
+html.reduce .vlf-icon-btn,
+html.reduce .cn-input-otp-caret-line,
+html.reduce .animate-caret-blink {
+	animation: none !important;
+	transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vlf-popup,
+	.vlf-cmd-dialog,
+	.vlf-caret,
+	.vlf-chevron,
+	.vlf-shell,
+	.vlf-trigger,
+	.vlf-option,
+	.vlf-otp-slot,
+	.vlf-icon-btn,
+	.cn-input-otp-caret-line,
+	.animate-caret-blink {
+		animation: none !important;
+		transition: none !important;
+	}
+}

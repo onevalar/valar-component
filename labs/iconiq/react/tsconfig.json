@@ -1,0 +1,1 @@
+{ "extends": "../../../apps/react-preview/tsconfig.json", "include": ["*.tsx", "groups/**/*.tsx"] }

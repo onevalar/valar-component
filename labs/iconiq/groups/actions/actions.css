@@ -1,0 +1,688 @@
+/* Scoped styles for labs/iconiq actions group. Every rule is prefixed with .act- */
+
+.act-stack {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.act-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	max-width: 100%;
+}
+
+.act-meta {
+	font-size: 12px;
+	color: var(--muted-foreground);
+	text-align: center;
+}
+
+.act-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.act-icon svg {
+	width: 15px;
+	height: 15px;
+	display: block;
+}
+
+/* 1. Button (layered on formal Valar Button: ripple + press + animateSize) */
+.act-btn {
+	position: relative;
+	overflow: hidden;
+	touch-action: manipulation;
+	transition:
+		border-color 150ms ease-out,
+		background-color 150ms ease-out,
+		color 150ms ease-out,
+		opacity 150ms ease-out,
+		transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+		width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.act-btn:hover:not(:disabled):not([data-variant="link"]) {
+	transform: translateY(-1px);
+}
+
+.act-btn[data-pressed="true"]:not(:disabled) {
+	transform: scale(0.96);
+	filter: brightness(0.95);
+}
+
+.act-btn-inner {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.act-ripple-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	border-radius: inherit;
+	z-index: 0;
+}
+
+.act-ripple {
+	position: absolute;
+	border-radius: 9999px;
+	background: currentColor;
+	transform: translate(-50%, -50%) scale(0);
+	opacity: 0.24;
+	animation: act-ripple-grow 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes act-ripple-grow {
+	to {
+		transform: translate(-50%, -50%) scale(1);
+		opacity: 0;
+	}
+}
+
+/* 2. Segmented Control (radiogroup with sliding indicator; connected group uses formal Valar ButtonGroup) */
+.act-segmented {
+	position: relative;
+	display: inline-flex;
+	align-items: stretch;
+	gap: 2px;
+	padding: 3px;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+	max-width: 100%;
+}
+
+.act-segmented[data-orientation="vertical"] {
+	flex-direction: column;
+}
+
+.act-segmented[aria-disabled="true"] {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.act-segmented-indicator {
+	position: absolute;
+	z-index: 0;
+	border-radius: calc(var(--radius) - 2px);
+	background: var(--accent);
+	pointer-events: none;
+	transition:
+		left 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		top 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+		height 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.act-segmented-option {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 28px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: calc(var(--radius) - 2px);
+	background: transparent;
+	color: var(--muted-foreground);
+	font: 500 13px/1 var(--font-sans);
+	cursor: pointer;
+	white-space: nowrap;
+	transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.act-segmented-option:hover:not(:disabled):not([aria-checked="true"]) {
+	background: color-mix(in oklab, var(--muted) 65%, transparent);
+	color: var(--foreground);
+}
+
+.act-segmented-option[aria-checked="true"] {
+	color: var(--foreground);
+}
+
+.act-segmented-option:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.act-segmented-option:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+	text-decoration: line-through;
+}
+
+/* 3. Flux Button (layered on formal Valar Button: 4-phase async state machine + width transition) */
+.act-flux-wrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.act-flux-measure {
+	position: absolute;
+	visibility: hidden;
+	pointer-events: none;
+	white-space: nowrap;
+	font: 500 13px/1 var(--font-sans);
+	display: inline-flex;
+	flex-direction: column;
+	top: 0;
+	left: 0;
+}
+
+.act-flux-measure > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.act-flux-btn {
+	position: relative;
+	overflow: hidden;
+	box-sizing: border-box;
+	transition:
+		width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 160ms ease-out,
+		border-color 160ms ease-out,
+		transform 120ms ease-out;
+}
+
+.act-flux-btn:active:not(:disabled):not([aria-disabled="true"]) {
+	transform: scale(0.97);
+}
+
+.act-flux-btn[data-busy="true"] {
+	pointer-events: none;
+}
+
+.act-flux-content {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 18px;
+}
+
+.act-flux-layer {
+	position: absolute;
+	inset: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	white-space: nowrap;
+	transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.act-flux-layer[data-visible="false"] {
+	opacity: 0;
+	transform: translateY(3px);
+	pointer-events: none;
+}
+
+.act-flux-layer[data-visible="true"] {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.act-spin {
+	animation: act-spin-kf 750ms linear infinite;
+}
+
+@keyframes act-spin-kf {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* 4. Radial Button (layered on formal Valar Button variant="outline") */
+.act-radial {
+	position: relative;
+	overflow: hidden;
+	touch-action: manipulation;
+	transition:
+		color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 150ms ease-out,
+		transform 120ms ease-out;
+}
+
+.act-radial[data-fill="true"] {
+	color: var(--background);
+}
+
+.act-radial[data-pressed="true"]:not(:disabled) {
+	transform: scale(0.96);
+}
+
+.act-radial-fill {
+	position: absolute;
+	border-radius: 9999px;
+	background: var(--foreground);
+	pointer-events: none;
+	transform: translate(-50%, -50%) scale(0);
+	transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+	z-index: 0;
+}
+
+.act-radial[data-fill="true"] .act-radial-fill {
+	transform: translate(-50%, -50%) scale(1);
+}
+
+.act-radial-label {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* 5. Icon Bar (items layered on formal Valar Toggle inside role="toolbar") */
+.act-iconbar {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	max-width: 100%;
+}
+
+.act-iconbar-item {
+	position: relative;
+	justify-content: flex-start;
+	gap: 0;
+	min-width: 0;
+	padding: 0;
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.act-iconbar-cell {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	flex-shrink: 0;
+}
+
+.act-iconbar-label-clip {
+	overflow: hidden;
+	transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.act-iconbar-label {
+	display: block;
+	white-space: nowrap;
+	padding-inline-end: 12px;
+}
+
+.act-iconbar-measure {
+	position: absolute;
+	visibility: hidden;
+	pointer-events: none;
+	white-space: nowrap;
+	padding-inline-end: 12px;
+	font: 500 13px/1 var(--font-sans);
+}
+
+/* 6. Theme Toggle (layered on formal Valar Toggle: pill track + sliding knob + sun/moon rotation) */
+.act-theme-track {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-start;
+	min-width: 0;
+	padding: 0;
+	border-radius: 9999px;
+	border: 1px solid var(--border);
+	background: var(--muted);
+	cursor: pointer;
+	transition:
+		background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.act-theme-track:hover:not(:disabled) {
+	background: var(--muted);
+}
+
+.act-theme-track[aria-pressed="true"],
+.act-theme-track[aria-pressed="true"]:hover:not(:disabled) {
+	background: var(--primary);
+	border-color: var(--primary);
+}
+
+.act-theme-track[data-theme-size="sm"] {
+	width: 44px;
+	height: 24px;
+	--act-knob: 18px;
+	--act-travel: 20px;
+}
+
+.act-theme-track[data-theme-size="md"] {
+	width: 56px;
+	height: 32px;
+	--act-knob: 24px;
+	--act-travel: 24px;
+}
+
+.act-theme-track[data-theme-size="lg"] {
+	width: 68px;
+	height: 38px;
+	--act-knob: 30px;
+	--act-travel: 30px;
+}
+
+.act-theme-knob {
+	position: absolute;
+	inset-inline-start: 3px;
+	width: var(--act-knob);
+	height: var(--act-knob);
+	border-radius: 9999px;
+	background: var(--background);
+	color: var(--foreground);
+	display: grid;
+	place-items: center;
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.16);
+	transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.act-theme-track[aria-pressed="true"] .act-theme-knob {
+	transform: translateX(var(--act-travel));
+}
+
+[dir="rtl"] .act-theme-track[aria-pressed="true"] .act-theme-knob {
+	transform: translateX(calc(var(--act-travel) * -1));
+}
+
+.act-theme-icon {
+	grid-area: 1 / 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 220ms ease-out;
+}
+
+.act-theme-icon[data-shown="true"] {
+	opacity: 1;
+	transform: rotate(0deg) scale(1);
+}
+
+.act-theme-icon[data-shown="false"] {
+	opacity: 0;
+	transform: rotate(75deg) scale(0.5);
+}
+
+.act-theme-preview {
+	padding: 8px 12px;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+	color: var(--foreground);
+	font-size: 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+/* 7. Tabs (layered on formal Valar Tabs + TabsList + TabsTrigger + TabsContent) */
+.act-tabs {
+	width: 100%;
+	max-width: 100%;
+	gap: 10px;
+}
+
+.act-tabs[data-orientation="vertical"] {
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.act-tabs-list {
+	position: relative;
+	gap: 2px;
+	max-width: 100%;
+}
+
+.act-tabs[data-orientation="vertical"] .act-tabs-list {
+	flex-direction: column;
+	align-items: stretch;
+	flex-shrink: 0;
+}
+
+.act-tabs-list[data-variant="default"] {
+	padding: 4px;
+	height: auto;
+	border-radius: var(--radius);
+}
+
+.act-tabs-list[data-variant="line"] {
+	padding-bottom: 2px;
+	border-bottom: 1px solid var(--border);
+}
+
+.act-tabs[data-orientation="vertical"] .act-tabs-list[data-variant="line"] {
+	border-bottom: 0;
+	border-inline-end: 1px solid var(--border);
+	padding-bottom: 0;
+	padding-inline-end: 2px;
+}
+
+.act-tabs-indicator {
+	position: absolute;
+	z-index: 0;
+	pointer-events: none;
+	transition:
+		left 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		top 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+		height 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.act-tabs-indicator[data-variant="pill"] {
+	border-radius: calc(var(--radius) - 2px);
+	background: var(--foreground);
+}
+
+.act-tabs-indicator[data-variant="underline"] {
+	background: var(--foreground);
+}
+
+.act-tabs-trigger {
+	position: relative;
+	z-index: 1;
+	flex: 0 0 auto;
+	gap: 5px;
+	min-height: 28px;
+	padding: 4px 10px;
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.act-tabs-trigger::after {
+	display: none;
+}
+
+@media (max-width: 375px) {
+	.act-tabs[data-orientation="horizontal"] .act-tabs-trigger {
+		padding-inline: 6px;
+	}
+
+	.act-tabs[data-orientation="horizontal"] .act-tabs-trigger svg {
+		display: none;
+	}
+}
+
+.act-tabs-list[data-variant="default"] .act-tabs-trigger[aria-selected="true"] {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	color: var(--background);
+}
+
+.act-tabs-list[data-variant="line"] .act-tabs-trigger[aria-selected="true"] {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	color: var(--foreground);
+}
+
+.act-tabs-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 16px;
+	padding: 0 5px;
+	border-radius: 9999px;
+	font-size: 10px;
+	font-variant-numeric: tabular-nums;
+	background: color-mix(in oklab, currentColor 14%, transparent);
+}
+
+.act-tabs-panel {
+	flex: 1;
+	min-width: 0;
+	padding: 12px;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+	font-size: 13px;
+	line-height: 1.5;
+	animation: act-panel-in 180ms ease-out;
+}
+
+.act-tabs-panel-title {
+	font-weight: 600;
+	margin: 0 0 4px;
+	color: var(--foreground);
+}
+
+.act-tabs-panel-body {
+	margin: 0;
+	color: var(--muted-foreground);
+	font-size: 12px;
+}
+
+@keyframes act-panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* 8. Breadcrumbs (layered on formal Valar Breadcrumb* + DropdownMenu*) */
+.act-bc-nav {
+	width: 100%;
+	max-width: 100%;
+}
+
+.act-bc-link,
+.act-bc-page {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+}
+
+.act-bc-truncate {
+	display: block;
+	max-width: 120px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.act-bc-menu-trigger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 0;
+	border-radius: calc(var(--radius) - 2px);
+	background: transparent;
+	color: var(--muted-foreground);
+	cursor: pointer;
+}
+
+.act-bc-menu-trigger:hover {
+	background: var(--muted);
+	color: var(--foreground);
+}
+
+.act-bc-menu-trigger:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.act-bc-dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Reduced motion: both html.reduce and OS prefers-reduced-motion */
+html.reduce .act-btn,
+html.reduce .act-segmented-indicator,
+html.reduce .act-flux-btn,
+html.reduce .act-flux-layer,
+html.reduce .act-radial,
+html.reduce .act-radial-fill,
+html.reduce .act-iconbar-label-clip,
+html.reduce .act-theme-track,
+html.reduce .act-theme-knob,
+html.reduce .act-theme-icon,
+html.reduce .act-tabs-indicator,
+html.reduce .act-tabs-panel,
+html.reduce .act-spin {
+	transition: none !important;
+	animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.act-btn,
+	.act-segmented-indicator,
+	.act-flux-btn,
+	.act-flux-layer,
+	.act-radial,
+	.act-radial-fill,
+	.act-iconbar-label-clip,
+	.act-theme-track,
+	.act-theme-knob,
+	.act-theme-icon,
+	.act-tabs-indicator,
+	.act-tabs-panel,
+	.act-spin {
+		transition: none !important;
+		animation: none !important;
+	}
+}

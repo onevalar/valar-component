@@ -1,0 +1,661 @@
+/* Scoped styles for Valar Labs Iconiq text group (.vt-*) */
+
+.vt-stage {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	text-align: center;
+	color: var(--foreground);
+}
+
+.vt-stage--left {
+	align-items: stretch;
+	text-align: start;
+}
+
+.vt-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+}
+
+.vt-controls--start {
+	justify-content: flex-start;
+}
+
+.vt-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	padding: 0 10px;
+	border-radius: var(--radius);
+	border: 1px solid var(--border);
+	background: var(--background);
+	color: var(--foreground);
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background-color var(--motion-duration-interaction, 150ms) var(--motion-ease-standard, ease);
+}
+
+.vt-btn:hover {
+	background: var(--muted);
+}
+
+.vt-btn[aria-pressed="true"] {
+	background: var(--accent);
+	color: var(--accent-foreground);
+	border-color: var(--ring);
+}
+
+.vt-btn:focus-visible {
+	outline: 1px solid var(--ring);
+	outline-offset: -1px;
+}
+
+.vt-muted {
+	color: var(--muted-foreground);
+	font-size: 12px;
+	margin: 0;
+}
+
+.vt-empty {
+	padding: 12px 16px;
+	border: 1px dashed var(--border);
+	border-radius: var(--radius);
+	color: var(--muted-foreground);
+	font-size: 12px;
+}
+
+.vt-ref-stack {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.vt-ref-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+/* 1. Dia Text */
+.vt-dia {
+	display: inline-block;
+	vertical-align: bottom;
+	line-height: 1.15;
+	font-size: clamp(20px, 5vw, 28px);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	transition: width 400ms var(--motion-ease-standard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.vt-dia--multi {
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.vt-dia-ink {
+	display: inline-block;
+	color: transparent;
+	background-clip: text;
+	-webkit-background-clip: text;
+	background-size: 100% 100%;
+	will-change: background-image, opacity, filter, transform;
+}
+
+.vt-dia-ink--swap {
+	animation: vt-dia-swap 340ms var(--motion-ease-enter, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+@keyframes vt-dia-swap {
+	from {
+		opacity: 0.58;
+		filter: blur(8px);
+		transform: translateY(3.5px);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+/* 2. Morph Texts */
+.vt-morph-root {
+	position: relative;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 22px;
+}
+
+.vt-morph-svg {
+	position: absolute;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.vt-morph-box {
+	position: relative;
+	display: inline-grid;
+	align-items: baseline;
+	line-height: 1.25;
+	font-size: clamp(28px, 7.5vw, 42px);
+	font-weight: 600;
+	letter-spacing: -0.03em;
+}
+
+.vt-morph-sizer {
+	visibility: hidden;
+	grid-column: 1;
+	grid-row: 1;
+	white-space: nowrap;
+}
+
+.vt-morph-layer {
+	position: relative;
+	grid-column: 1;
+	grid-row: 1;
+	white-space: nowrap;
+}
+
+.vt-morph-word {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	white-space: nowrap;
+	transform-origin: 0% 100%;
+}
+
+.vt-morph-word--enter {
+	animation: vt-morph-in 900ms cubic-bezier(0.42, 0, 0.58, 1) forwards;
+}
+
+.vt-morph-word--exit {
+	animation: vt-morph-out 900ms cubic-bezier(0.42, 0, 0.58, 1) forwards;
+	pointer-events: none;
+}
+
+@keyframes vt-morph-in {
+	from {
+		opacity: 0;
+		filter: blur(18px);
+		transform: scale(0.8);
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: scale(1);
+	}
+}
+
+@keyframes vt-morph-out {
+	from {
+		opacity: 1;
+		filter: blur(0);
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		filter: blur(18px);
+		transform: scale(1.2);
+	}
+}
+
+.vt-morph-subtext {
+	margin: 0;
+	font-size: 11px;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+}
+
+/* 3. Reveal Text */
+.vt-reveal {
+	display: block;
+	font-size: clamp(18px, 4.5vw, 24px);
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.02em;
+	margin: 0;
+}
+
+.vt-reveal-line {
+	display: block;
+}
+
+.vt-reveal-unit {
+	display: inline-block;
+	animation: vt-reveal-in 680ms var(--motion-ease-enter, cubic-bezier(0.22, 1, 0.36, 1)) var(--vt-delay, 0s) both;
+}
+
+.vt-reveal-unit--noblur {
+	animation-name: vt-reveal-in-noblur;
+}
+
+.vt-reveal-space {
+	display: inline-block;
+}
+
+@keyframes vt-reveal-in {
+	from {
+		opacity: 0;
+		transform: translateY(var(--vt-y, 40%));
+		filter: blur(var(--vt-blur, 12px));
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+		filter: blur(0);
+	}
+}
+
+@keyframes vt-reveal-in-noblur {
+	from {
+		opacity: 0;
+		transform: translateY(var(--vt-y, 40%));
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* 4. Shimmer Text */
+.vt-shimmer {
+	position: relative;
+	display: inline-block;
+	margin: 0;
+	font-size: 18px;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: transparent;
+	background-clip: text;
+	-webkit-background-clip: text;
+	background-size: 250% 100%, auto;
+	background-repeat: no-repeat, padding-box;
+	background-image:
+		linear-gradient(
+			90deg,
+			transparent calc(50% - var(--vt-spread, 44px)),
+			var(--foreground),
+			transparent calc(50% + var(--vt-spread, 44px))
+		),
+		linear-gradient(var(--muted-foreground), var(--muted-foreground));
+	background-position: 100% center;
+	animation: vt-shimmer-sweep var(--vt-duration, 2s) linear infinite;
+}
+
+.vt-shimmer--paused {
+	animation-play-state: paused;
+}
+
+@keyframes vt-shimmer-sweep {
+	from {
+		background-position: 100% center;
+	}
+	to {
+		background-position: 0% center;
+	}
+}
+
+/* 5. Text Inertia */
+.vt-inertia {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.16em 0.32em;
+	font-size: clamp(20px, 5vw, 26px);
+	font-weight: 600;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	padding: 18px 8px;
+	width: 100%;
+}
+
+.vt-inertia-word {
+	display: inline-block;
+	cursor: default;
+	user-select: none;
+	will-change: transform;
+	padding: 2px 1px;
+}
+
+/* 6. Text Loop */
+.vt-loop-sentence {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: center;
+	gap: 6px;
+	font-size: 18px;
+	font-weight: 500;
+}
+
+.vt-loop {
+	position: relative;
+	display: inline-grid;
+	align-items: baseline;
+	line-height: 1.25;
+	color: var(--primary);
+	font-weight: 600;
+}
+
+.vt-loop-sizer {
+	visibility: hidden;
+	grid-column: 1;
+	grid-row: 1;
+	white-space: nowrap;
+}
+
+.vt-loop-clip {
+	position: relative;
+	grid-column: 1;
+	grid-row: 1;
+	overflow: hidden;
+}
+
+.vt-loop-item {
+	display: block;
+	white-space: nowrap;
+}
+
+.vt-loop-item--enter {
+	animation: vt-loop-in var(--motion-duration-slow, 300ms) var(--motion-ease-enter, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.vt-loop-item--exit {
+	position: absolute;
+	inset: 0;
+	animation: vt-loop-out var(--motion-duration-slow, 300ms) var(--motion-ease-exit, cubic-bezier(0.7, 0, 0.84, 0)) both;
+	pointer-events: none;
+}
+
+@keyframes vt-loop-in {
+	from {
+		opacity: 0;
+		transform: translateY(100%);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes vt-loop-out {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+}
+
+/* 7. Typewriter */
+.vt-typewriter {
+	min-height: 36px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	font-variant-numeric: tabular-nums;
+}
+
+.vt-typewriter-cursor {
+	display: inline-block;
+	margin-inline-start: 1px;
+	color: var(--primary);
+	animation: vt-cursor-blink 800ms linear infinite;
+}
+
+@keyframes vt-cursor-blink {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0; }
+}
+
+/* 8. Typography */
+.vt-typo-card {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--background);
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	overflow: hidden;
+}
+
+.vt-typo-meta {
+	font-size: 11px;
+	color: var(--muted-foreground);
+	font-family: ui-monospace, monospace;
+}
+
+.vt-typo-list {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 220px;
+	overflow: auto;
+	padding-inline-end: 4px;
+}
+
+.vt-typo {
+	margin: 0;
+	color: var(--foreground);
+	overflow-wrap: anywhere;
+}
+
+.vt-typo--h1 { font-weight: 500; font-size: 56px; line-height: 64px; letter-spacing: -0.01em; }
+.vt-typo--h2 { font-weight: 500; font-size: 48px; line-height: 56px; letter-spacing: -0.01em; }
+.vt-typo--h3 { font-weight: 500; font-size: 40px; line-height: 48px; letter-spacing: -0.01em; }
+.vt-typo--h4 { font-weight: 500; font-size: 32px; line-height: 40px; letter-spacing: -0.005em; }
+.vt-typo--h5 { font-weight: 500; font-size: 24px; line-height: 32px; letter-spacing: 0em; }
+.vt-typo--h6 { font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: 0em; }
+
+.vt-typo--label-xl { font-weight: 500; font-size: 24px; line-height: 32px; letter-spacing: -0.015em; }
+.vt-typo--label-lg { font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: -0.015em; }
+.vt-typo--label-md { font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.011em; }
+.vt-typo--label-sm { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.006em; }
+.vt-typo--label-xs { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0em; }
+
+.vt-typo--paragraph-xl { font-weight: 400; font-size: 24px; line-height: 32px; letter-spacing: -0.015em; }
+.vt-typo--paragraph-lg { font-weight: 400; font-size: 18px; line-height: 24px; letter-spacing: -0.015em; }
+.vt-typo--paragraph-md { font-weight: 400; font-size: 16px; line-height: 24px; letter-spacing: -0.011em; }
+.vt-typo--paragraph-sm { font-weight: 400; font-size: 14px; line-height: 20px; letter-spacing: -0.006em; }
+.vt-typo--paragraph-xs { font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: 0em; }
+
+.vt-typo--subheading-md { font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: 0.06em; }
+.vt-typo--subheading-sm { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: 0.06em; }
+.vt-typo--subheading-xs { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.04em; }
+.vt-typo--subheading-2xs { font-weight: 500; font-size: 11px; line-height: 12px; letter-spacing: 0.02em; }
+
+.vt-typo--doc-label { font-weight: 500; font-size: 18px; line-height: 32px; letter-spacing: -0.015em; }
+.vt-typo--doc-paragraph { font-weight: 400; font-size: 18px; line-height: 32px; letter-spacing: -0.015em; }
+
+/* 9. Marker */
+.vt-marker-filters {
+	position: absolute;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.vt-marker-sample {
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 2.1;
+	margin: 0;
+}
+
+.vt-marker-grid {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 16px 14px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.9;
+	padding: 6px 4px;
+}
+
+.vt-marker {
+	position: relative;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.vt-marker--circle { padding: 0 4px; }
+.vt-marker--bracket { padding: 0 0.35em; }
+.vt-marker--box { padding: 0 0.4em; }
+
+.vt-marker-text {
+	position: relative;
+	z-index: 1;
+}
+
+.vt-marker-deco {
+	position: absolute;
+	pointer-events: none;
+}
+
+.vt-marker-deco--wavy { bottom: -0.4em; left: -2%; height: 0.7em; width: 104%; }
+.vt-marker-deco--circle { inset: -0.6em -0.55em; height: calc(100% + 1.2em); width: calc(100% + 1.1em); }
+.vt-marker-deco--highlight { inset-inline: -4%; bottom: -0.08em; z-index: 0; height: 1.15em; width: 108%; transform-origin: 0% 50%; }
+.vt-marker-deco--underline { bottom: -0.32em; left: -1%; height: 0.5em; width: 102%; }
+.vt-marker-deco--line { bottom: -0.18em; left: -1%; height: 2px; width: 102%; border-radius: 999px; background: currentColor; transform-origin: 0% 50%; }
+.vt-marker-deco--dottedUnderline {
+	bottom: -0.35em;
+	left: -1%;
+	height: 0.55em;
+	width: 102%;
+	background-image: radial-gradient(circle, currentColor 1.5px, transparent 1.5px);
+	background-position: 0 100%;
+	background-size: 0.5em 100%;
+	background-repeat: repeat-x;
+	transform-origin: 0% 50%;
+}
+.vt-marker-deco--doubleUnderline { bottom: -0.5em; left: -1%; height: 0.7em; width: 102%; }
+.vt-marker-deco--strikethrough { top: 50%; left: -1%; height: 0.5em; width: 102%; transform: translateY(-50%); }
+.vt-marker-deco--crossOut { top: 50%; left: -2%; height: 1.4em; width: 104%; transform: translateY(-50%); }
+.vt-marker-deco--arrow { bottom: -0.45em; left: -1%; height: 0.8em; width: 106%; }
+.vt-marker-deco--bracket { inset-block: -0.25em; left: -0.15em; height: calc(100% + 0.5em); width: calc(100% + 0.3em); }
+.vt-marker-deco--box { inset: -0.4em; height: calc(100% + 0.8em); width: calc(100% + 0.8em); }
+
+.vt-marker-path--anim {
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	opacity: 0;
+	animation: vt-marker-draw var(--vt-draw-dur, 0.7s) cubic-bezier(0.65, 0, 0.35, 1) var(--vt-draw-delay, 0s) forwards;
+}
+
+.vt-marker-scale--anim {
+	transform: scaleX(0);
+	animation: vt-marker-scale var(--vt-draw-dur, 0.7s) cubic-bezier(0.65, 0, 0.35, 1) var(--vt-draw-delay, 0s) forwards;
+}
+
+@keyframes vt-marker-draw {
+	0% {
+		stroke-dashoffset: 1;
+		opacity: 0;
+	}
+	15% {
+		opacity: var(--vt-draw-opacity, 1);
+	}
+	100% {
+		stroke-dashoffset: 0;
+		opacity: var(--vt-draw-opacity, 1);
+	}
+}
+
+@keyframes vt-marker-scale {
+	from {
+		transform: scaleX(0);
+	}
+	to {
+		transform: scaleX(1);
+	}
+}
+
+/* Reduced motion: both OS preference and host html.reduce toggle */
+html.reduce .vt-dia,
+html.reduce .vt-dia-ink--swap,
+html.reduce .vt-morph-word--enter,
+html.reduce .vt-morph-word--exit,
+html.reduce .vt-reveal-unit,
+html.reduce .vt-shimmer,
+html.reduce .vt-loop-item--enter,
+html.reduce .vt-loop-item--exit,
+html.reduce .vt-typewriter-cursor,
+html.reduce .vt-marker-path--anim,
+html.reduce .vt-marker-scale--anim {
+	animation: none !important;
+	transition: none !important;
+	filter: none !important;
+}
+
+html.reduce .vt-shimmer {
+	color: var(--foreground);
+	background-image: none;
+}
+
+html.reduce .vt-marker-path--anim {
+	stroke-dashoffset: 0;
+	opacity: var(--vt-draw-opacity, 1);
+}
+
+html.reduce .vt-marker-scale--anim {
+	transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vt-dia,
+	.vt-dia-ink--swap,
+	.vt-morph-word--enter,
+	.vt-morph-word--exit,
+	.vt-reveal-unit,
+	.vt-shimmer,
+	.vt-loop-item--enter,
+	.vt-loop-item--exit,
+	.vt-typewriter-cursor,
+	.vt-marker-path--anim,
+	.vt-marker-scale--anim {
+		animation: none !important;
+		transition: none !important;
+		filter: none !important;
+	}
+
+	.vt-shimmer {
+		color: var(--foreground);
+		background-image: none;
+	}
+
+	.vt-marker-path--anim {
+		stroke-dashoffset: 0;
+		opacity: var(--vt-draw-opacity, 1);
+	}
+
+	.vt-marker-scale--anim {
+		transform: scaleX(1);
+	}
+}

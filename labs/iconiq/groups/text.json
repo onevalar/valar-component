@@ -1,0 +1,103 @@
+{
+	"dia-text": {
+		"title": "Dia Text 彩带扫字",
+		"ref": "Badge",
+		"hint": "观察彩带扫过显字效果，点击“重播”或“下一个”触发新一次扫过。",
+		"note": "适配版使用 Valar 语义色盘与原生 rAF 缓动，减动模式下直接呈现终态文字并保留切换事件。右栏展示现有 Badge。",
+		"source": "dia-text",
+		"cases": {
+			"multi": "多词循环",
+			"fixed": "固定宽度",
+			"empty": "空内容"
+		}
+	},
+	"morph-texts": {
+		"title": "Morph Texts 溶合变字",
+		"ref": "Badge",
+		"hint": "观察词语在阈值滤镜下模糊溶合切换，可用按钮手动切换或暂停。",
+		"note": "适配版保留 SVG 阈值滤镜与双层交叉过渡，减动模式下关闭模糊滤镜直接切换。右栏展示现有 Badge 静态切换。",
+		"source": "morph-texts",
+		"cases": {
+			"paused": "手动切换",
+			"empty": "空词表"
+		}
+	},
+	"reveal-text": {
+		"title": "Reveal Text 逐词显现",
+		"ref": "Label",
+		"hint": "点击“重播”观察逐词或逐字上浮显现；粗指针或减动模式下自动关闭模糊。",
+		"note": "适配版使用 CSS 阶梯延迟与语义缓动，保留 sr-only 读屏文本。右栏展示现有 Label。",
+		"source": "reveal-text",
+		"cases": {
+			"char": "按字拆分",
+			"multiline": "多行文本",
+			"empty": "空内容"
+		}
+	},
+	"shimmer-text": {
+		"title": "Shimmer Text 扫光文字",
+		"ref": "Skeleton",
+		"hint": "观察高光掠过文字，可切换速度或暂停扫光。",
+		"note": "适配版用纯 CSS 线性扫光与语义前景色适配明暗主题，减动模式下保持静止可读。右栏展示现有 Skeleton。",
+		"source": "shimmer-text",
+		"cases": {
+			"wide": "宽光斑",
+			"fast": "快速扫光"
+		}
+	},
+	"text-inertia": {
+		"title": "Text Inertia 惯性文字",
+		"ref": "Badge",
+		"hint": "用指针划过每个词，或点击“拨动”感受惯性偏移与弹簧回弹。",
+		"note": "适配版以共享阻尼弹簧引擎模拟单字位移与旋转，无外部动画库依赖，减动下禁用位移并保留事件。右栏展示现有 Badge。",
+		"source": "text-inertia",
+		"cases": {
+			"strong": "高惯性",
+			"empty": "空内容"
+		}
+	},
+	"text-loop": {
+		"title": "Text Loop 滚动词条",
+		"ref": "Badge",
+		"hint": "观察词条纵向轮播，可暂停或点击“下一项”并查看索引日志。",
+		"note": "适配版按最长词占位防抖动，使用 Valar 动效时长与缓动，减动下即时切换。右栏展示现有 Badge。",
+		"source": "text-loop",
+		"cases": {
+			"paused": "暂停手动",
+			"empty": "空列表"
+		}
+	},
+	"typewriter": {
+		"title": "Typewriter 纠错打字机",
+		"ref": "Kbd",
+		"hint": "观察逐字敲击、偶发错字回删与光标闪烁，可重打或关闭错字效果。",
+		"note": "适配版以状态机还原错字回删与循环打字，减动模式下直接显示完整文案且光标不闪烁。右栏展示现有 Kbd。",
+		"source": "typewriter",
+		"cases": {
+			"clean": "无错字",
+			"fast": "快速打字"
+		}
+	},
+	"typography": {
+		"title": "Typography 排版阶梯",
+		"ref": "Label",
+		"hint": "切换分类与字阶，对比标题、标签、正文、副标题与文档五组规范。",
+		"note": "适配版完整映射 22 级字阶与语义标签，采用 Valar 字体与语义前景色。右栏展示现有 Label 与 Separator。",
+		"source": "typography",
+		"cases": {
+			"headings": "标题 H1–H6",
+			"body": "正文与标签"
+		}
+	},
+	"marker": {
+		"title": "Marker 手绘标注",
+		"ref": "分节线 Marker（同名不同用途）",
+		"hint": "切换 12 种手绘标注样式或点击“重绘”，观察墨迹描边过程。",
+		"note": "左、中栏给文字加手绘标注，右栏用于分隔章节。两者不能互换，手绘标注暂不并入现有 Marker。",
+		"source": "marker",
+		"cases": {
+			"showcase": "12 种总览",
+			"static": "静态无动画"
+		}
+	}
+}
