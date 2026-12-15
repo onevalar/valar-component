@@ -1,5 +1,10 @@
 import { aiElements, components } from "$content/index.js";
-import { ADVANCED_MODULES, ADVANCED_SCENES } from "$lib/advanced-catalog.js";
+import {
+	ADVANCED_AI_PRIMITIVES,
+	ADVANCED_COMPOSITIONS,
+	ADVANCED_MODULES,
+	ADVANCED_SCENES,
+} from "$lib/advanced-catalog.js";
 import { isPublishedBasicComponent } from "$lib/basic-component-visibility.js";
 import {
 	ADVANCED_CATEGORIES,
@@ -50,6 +55,8 @@ export function categoryChips(section: "basic" | "advanced", locale: Locale): Ca
 	const docs = aiElements.filter((doc) => doc.locale === locale && doc.path !== "ai-elements");
 	const slugs = new Set([
 		...docs.map((doc) => doc.path.split("/").pop() ?? ""),
+		...ADVANCED_AI_PRIMITIVES.map((item) => item.slug),
+		...ADVANCED_COMPOSITIONS.map((item) => item.slug),
 		...ADVANCED_SCENES.map((scene) => scene.slug),
 		...ADVANCED_MODULES.map((mod) => mod.slug),
 	]);

@@ -23,6 +23,14 @@
 - 三端：Combobox 触发器、日历翻月键、Input Group 按钮的形状改动同步到 React、Vue 源码；两包构建、类型检查与单测通过，预览页未单独实看。
 - 验收：新增 `docs/e2e/shape-consistency.spec.ts`（浅深各 7 项）覆盖以上规则；更新 Select 高度的既有断言；按钮组、Projects 工具栏、Combobox 页实测读取尺寸与圆角。
 
+## 2026-12-14 · 目录分层重构、对话视觉统一与基础画廊整改
+
+- 目录分层：基础组件移除「对话」分类及 AI 专属零件（`bubble`、`attachment`、`message`、`message-scroller`、`marker`、`trace`、`questionnaire`），新增独立的「数据可视化」分组（7 项），保留 72 项跨业务通用基础控件；高级组件在「全部」视图下明确划分为「AI 对话与智能体套件」（含对话、推理与步骤、引用与上下文、开发产物、AI 基础件）与「完整业务界面与核心模块」，消除两处「对话」与「消息」重名冲突。
+- 对话视觉统一：`Bubble` 默认变体由高饱和蓝色改为与工作区一致的中性灰白表面与 8 px 圆角；`Attachment` 对齐卡片表面与 8 px 圆角；重写 `bubble-demo`、`message-demo`、`attachment-demo` 并去除文档预览强制 `theme-blue`，统一为克制的 AI 工作区对话语言。
+- 基础组件样式与文案修复：`Chart` 容器默认去除 LayerChart 柱状图黑色描边，柱状图示例改用 `--chart-1`/`--chart-2` 语义色板；`Stepper`（Svelte / React / Vue 三端同步）将高饱和蓝边框与序号标调整为克制的中性高对比状态；`Context Menu` 示例去掉蓝色链接按钮；补齐 7 个基础组件的中文标题（刻度滑块、静态环图、仪表盘、迷你趋势图、纹理填充、刻度仪表、百格图）。
+- 画廊预览升级：为弹层与命令类组件（Dialog、Alert Dialog、Drawer、Dropdown Menu、Popover、Hover Card、Tooltip、Command、Sonner）、易裁切组件（Calendar、Card、Field、Code Block、Empty、Page Layout、Typography、Breadcrumb、Carousel、Number Field、Data Table）及高级场景/AI 组件（对话、消息滚动容器、多步问答、项目管理、新建问题弹窗、问题详情）补齐独立双语浅深主题预览卡片。
+- 验收：`docs build:content`、`docs build:registry`、`docs check`（含 `check:i18n` 与 `svelte-check` 0 错误 0 警告）、可见性单测、Stepper 与 Workbench 合约单测、React/Vue 单测全部通过；本地预览站浅深双主题目视核验通过。
+
 ## 2026-12-14 · Number Field 简洁与悬停步进样式
 
 - 扩展 `Number Field`（Svelte / React / Vue 三端同步）新增正交属性，原有默认外观不变：
@@ -62,6 +70,7 @@
 | Alert Dialog | 草稿关闭、危险确认、紧凑和图文样式，焦点约束、取消归焦及本地失败重试 | 已验收 |
 | Aspect Ratio | 16 : 9 等常见比例容器、10 px 圆角、0.5 px 细腻边框与防溢出裁切 | 已验收（同源拓展） |
 | Attachment | AI 对话与输入区附件胶囊，0.5 px 细腻边框、媒体图标和移除交互 | 场景部分实测 |
+| Autocomplete | 自由输入与建议列表联动、方向键跳过禁用项、中文输入法回车安全与内嵌焦点 | 已验收（同源拓展） |
 | Avatar | 成员列表 24 px、订阅者 18 px、照片失败与恢复、状态标记、多人换行和溢出计数 | 已验收 |
 | Badge | Issue 分类标签与全局胶囊／圆角／0.5 px 边框默认变量 | 已验收 |
 | Breadcrumb | Issue 返回路径、三级父项、当前项语义、长标题裁切和回退归焦 | 已验收 |
@@ -79,6 +88,7 @@
 | Combobox | 可安装基础组件，Issue 属性单选与标签多选、清空、禁用及本地异步反馈 | 已验收 |
 | Command | Cmd+K 弹窗和 My issues 紧凑筛选、长结果独立滚动、键盘选择和归焦 | 已验收 |
 | Context Menu | Issue 行右键、Status 搜索子面板、Copy 子菜单、危险确认、键盘及触屏 | 已验收 |
+| Contribution Graph | 按周 UTC 网格、五级语义色阶、键盘网格导航与中英文图例排版 | 已验收（同源拓展） |
 | Data Table | 紧凑工具栏、10 px 圆角 0.5 px 描边表格卡片、28 px 排序按钮及 12 px 等宽数字页脚 | 已验收（同源拓展） |
 | Date Picker | 项目日期和里程碑入口，输入识别精度、范围校验、清除、日历和周期选项 | 已验收 |
 | Dialog | 默认与编辑弹窗、滚动、固定操作区、取消、表单校验和本地提交反馈 | 已验收 |
@@ -87,6 +97,7 @@
 | Dropdown Menu | 工作区、子菜单、单选、复选、禁用、行尾快捷键、危险确认和窄屏碰撞 | 已验收 |
 | Empty | Assigned、筛选无结果、清除后归焦、普通空态和本地新建入口 | 已验收 |
 | Field | 主题与团队设置行、响应式分组、描述和错误关联、受限项语义 | 已验收 |
+| File Tree | 多层文件夹筛选展开、单选与多选键盘导航、0.5 px 边框与工作区树形密度 | 已验收（同源拓展） |
 | Gauge | 圆弧配额计量表、超限语义红与 20 px `tabular-nums` 中心读数及卡片预览 | 已验收（同源拓展） |
 | Hover Card | Issue 成员资料、进入和离开、边缘碰撞、短屏滚动、键盘和触屏资料入口 | 已验收 |
 | Input | Profile 和团队标识的浅深外观、聚焦、默认尺寸与输入反馈，另验证文件、只读、禁用、错误和表单重置 | 已验收 |
@@ -101,6 +112,7 @@
 | Message Scroller | 对话消息滚到底部浮动操作与平滑滚动定位 | 场景部分实测 |
 | Native Select | 32 px／28 px 默认高度、0.5 px 边框与内侧焦点线 | 已验收（同源拓展） |
 | Navigation Menu | 工作区浮层表面、紧凑链接密度与内嵌焦点提示 | 已验收（同源拓展） |
+| Number Display | 等宽整数读数、可选位滚动过渡、减动适配与本地化千分位分组 | 已验收（同源拓展） |
 | Number Field | 32 px 外框（同常规 Input 齐平）、0.5 px 边框、正方形微调按钮、等宽数字与全内嵌焦点 | 已验收（同源拓展） |
 | Page Layout | 宽窄两档页面骨架（full / 768 px narrow）、28 px 紧凑页头、筛选工具栏、默认留白间距分区、0.5 px 单层设置行卡片与 `tabular-nums` 属性行；实测浅深主题与 390 px 窄屏零溢出 | 已验收（同源拓展） |
 | Pagination | 共用 Button 尺寸与 `tabular-nums` 页码对齐及前后导航 | 已验收（同源拓展） |
@@ -109,6 +121,7 @@
 | Questionnaire | AI 结构化确认／多步问答卡片的 Linear 表面与操作区样式 | 按 Valar 设计验收，未记录独立 Linear 原型 |
 | Radio Group | 16 px 单选圆点、主题强调色填充、错误态与内嵌焦点环 | 已验收（同源拓展） |
 | Range Calendar | 修复起止日悬停对比度反黑问题、统一 13 px `tabular-nums` 与 1 px 内嵌焦点。Vue `calendar-04` 中英文预览实测翻月箭头不被标题遮挡（浅深色、390／1280 px）；月份标题可从六月到七月再返回 | 已验收（同源拓展） |
+| Rating | 整数星级选择、悬停预览、再点清零、键盘与原生表单重置及只读禁用态 | 已验收（同源拓展） |
 | Resizable | Inbox 分栏分隔器与 0.5 px 细腻分隔线 | 已验收 |
 | Ruler Slider | 13 px 标签、20 px 等宽读数、16 格高 Linear 标尺视口与 0.5 px 边框／内嵌焦点 | 已验收（同源拓展） |
 | Scroll Area | 设置细滑块、横纵及双向视口、拖动、滚轮、键盘和可选滚动接力控制 | 已验收 |
@@ -136,6 +149,7 @@
 | Trace | AI 思考链与命令／文件树折叠轨迹的行间距、状态图标与深浅表面 | 场景部分实测 |
 | Typography | 统一对齐 Inter Variable 层级：24／18／15／13 px 标题，13 px／24 px 正文与 0.5 px 表格框 | 已验收（同源拓展） |
 | Waffle Chart | 10 × 10 网格配比图、五系列图表色、卡片边框与图例等宽数字 | 已验收（同源拓展） |
+| Wheel Picker | 滚轮选项列表、停稳确认、跳过禁用项与中立高亮选中带 | 已验收（同源拓展） |
 
 ## 基础组件默认样式复核
 

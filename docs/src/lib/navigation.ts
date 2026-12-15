@@ -9,7 +9,7 @@ import {
 	registry,
 	utils,
 } from "$content/index.js";
-import { ADVANCED_SCENES } from "$lib/advanced-catalog.js";
+import { ADVANCED_AI_PRIMITIVES, ADVANCED_SCENES } from "$lib/advanced-catalog.js";
 import {
 	isAdvancedModuleSlug,
 	isPublishedBasicComponent,
@@ -284,6 +284,15 @@ function generateAiElementsNav(locale: Locale): SidebarNavItem[] {
 
 	for (const doc of rest) {
 		items.push({ title: doc.title, href: to(locale, `/docs/${doc.path}`), items: [] });
+	}
+
+	const lang = locale === "zh" ? "zh" : "en";
+	for (const primitive of ADVANCED_AI_PRIMITIVES) {
+		items.push({
+			title: primitive.title[lang],
+			href: to(locale, `/docs/components/${primitive.slug}`),
+			items: [],
+		});
 	}
 
 	return items;

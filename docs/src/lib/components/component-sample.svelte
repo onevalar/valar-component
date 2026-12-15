@@ -16,7 +16,10 @@
 		class: className,
 	}: { name: string; zoom?: number; interactive?: boolean; class?: string } = $props();
 
-	const modules = import.meta.glob<{ default: Component }>("/src/lib/registry/examples/*.svelte");
+	const previewModules = import.meta.glob<{ default: Component }>("./catalog-previews/*.svelte");
+	const exampleModules = import.meta.glob<{ default: Component }>(
+		"/src/lib/registry/examples/*.svelte"
+	);
 
 	let host = $state<HTMLElement | null>(null);
 	let visible = $state(false);
@@ -37,7 +40,10 @@
 		return () => observer.disconnect();
 	});
 
-	const loader = $derived(modules[`/src/lib/registry/examples/${name}.svelte`]);
+	const loader = $derived(
+		previewModules[`./catalog-previews/${name}.svelte`] ??
+			exampleModules[`/src/lib/registry/examples/${name}.svelte`]
+	);
 	const loaded = $derived(visible && loader ? loader() : null);
 </script>
 

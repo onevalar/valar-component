@@ -4837,5 +4837,12 @@
 			"markdown": "# 高风险二次确认与异步反馈（`destructive-confirm`）\n\n删除、移除、重置等不可逆操作的标准安全确认弹窗与结果反馈范式。\n\n- 分类：弹层与表单\n- 宽度模式：弹层 / 抽屉容器\n- 关键词：删除、确认、危险操作、撤销、不可逆、alert-dialog、confirm、delete、destructive\n- 常用组件：`alert-dialog`、`button`、`spinner`、`sonner`\n- 一键安装：`pnpm exec valar-svelte add alert-dialog button spinner sonner`\n\n## 何时套用\n\n- 删除项目、移除成员、重置密钥、清空数据等高风险或不可恢复操作\n\n## 何时不适用\n\n- 需要填写多个字段的普通编辑弹窗：改用 `form-dialog`\n\n## 标准骨架结构\n\n1. 居中 AlertDialog（点击遮罩不误关），AlertDialog.Title 直接写明确动作（如“删除项目”）\n2. AlertDialog.Description 一句话封顶：只写「具体对象 + 不可恢复影响」\n3. 底部固定「AlertDialog.Cancel（取消）在左，AlertDialog.Action（危险红按钮，文案带对象如“删除项目”）在右」\n4. 执行中按钮原地禁用 + Spinner；跨区域成功/失败结果用轻量 Sonner Toast 反馈（可撤销操作提供撤销按钮）\n\n## 审美与克制红线\n\n- 危险确认按钮文案严禁用笼统的“确定”，必须写明动作与对象（如“删除成员”）\n- 必须保留 AlertDialog.Cancel 给用户清晰退路\n"
 		}
 	],
-	"missingCards": []
+	"missingCards": [
+		"autocomplete",
+		"contribution-graph",
+		"file-tree",
+		"number-display",
+		"rating",
+		"wheel-picker"
+	]
 }

@@ -15,6 +15,7 @@ const descriptions: Record<string, [english: string, scene?: string]> = {
 	],
 	"aspect-ratio": ["Ratio containers, rounded edges and clipping."],
 	attachment: ["Attachment chips in the Agent conversation and composer, media icons and removal."],
+	autocomplete: ["Free-text input with filtered suggestions, keyboard navigation, IME-safe Enter, and inset focus."],
 	avatar: [
 		"Members and issue subscribers: sizes and initials. Wrapping and overflow counts are Valar additions.",
 		"Settings → Members / Issue → Subscribers",
@@ -68,6 +69,7 @@ const descriptions: Record<string, [english: string, scene?: string]> = {
 		"Issue row actions, Status and Copy submenus and confirmation; keyboard and touch entry points.",
 		"My issues → Status / Copy",
 	],
+	"contribution-graph": ["Weekly UTC activity grid, five-step intensity scale, keyboard grid navigation, and localized legend."],
 	"data-table": ["Toolbar, table card, sort controls and numeric footer."],
 	"date-picker": [
 		"Project target dates and milestones: precision, calendar and clearing. Valar validates ranges locally.",
@@ -91,6 +93,7 @@ const descriptions: Record<string, [english: string, scene?: string]> = {
 		"Theme and team settings rows. Responsive grouping and inline validation follow Valar rules.",
 		"Preferences → Interface theme / Team settings",
 	],
+	"file-tree": ["Filterable multi-level tree, single/multi selection, keyboard navigation, and 0.5 px workspace framing."],
 	gauge: ["Arc meter, over-limit color and numeric readout."],
 	"hover-card": [
 		"Issue author profile, pointer travel, edge placement and a keyboard/touch profile entry.",
@@ -123,6 +126,7 @@ const descriptions: Record<string, [english: string, scene?: string]> = {
 	"message-scroller": ["Agent scroll-to-bottom control and scroll positioning."],
 	"native-select": ["Trigger heights, thin border and inset focus."],
 	"navigation-menu": ["Overlay surfaces, link density and inset focus."],
+	"number-display": ["Tabular integer readout, optional rolling digits, reduced-motion handling, and localized grouping."],
 	"number-field": ["Input height, step buttons, numeric text and inset focus."],
 	"page-layout": ["Wide and narrow page shells, headers, toolbars and settings rows."],
 	pagination: ["Button sizing, numeric page labels and previous/next controls."],
@@ -137,6 +141,7 @@ const descriptions: Record<string, [english: string, scene?: string]> = {
 	questionnaire: ["Multistep questions, confirmation cards and action areas."],
 	"radio-group": ["Radio size, accent fill, errors and inset focus."],
 	"range-calendar": ["Range endpoints and hover contrast, numeric days and inset focus."],
+	rating: ["Integer star rating, hover preview, toggle clear, keyboard support, and read-only/disabled states."],
 	resizable: ["Inbox pane separator, thin divider and resizing.", "Inbox → Split view"],
 	"ruler-slider": ["Labels, tabular readouts, scale marks and inset focus."],
 	"scroll-area": [
@@ -200,6 +205,7 @@ const descriptions: Record<string, [english: string, scene?: string]> = {
 	trace: ["Agent reasoning steps, command/file trees, expansion and status icons."],
 	typography: ["Heading scale, body text, line height and table borders."],
 	"waffle-chart": ["Grid proportions, series colors, card outline and numeric legend."],
+	"wheel-picker": ["Scrollable option wheel, settle-to-commit selection, disabled item skipping, and neutral highlight band."],
 };
 
 const labels: Record<string, [string, string]> = {

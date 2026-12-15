@@ -1,7 +1,17 @@
 import { stripLocale } from "./i18n/config.js";
 
-// Complex business modules live in the Advanced Components gallery rather than the Basic catalog.
-export const ADVANCED_MODULE_SLUGS = new Set(["issue-composer", "issue-detail"]);
+// Complex business modules and AI conversation primitives live in the Advanced Components gallery rather than the Basic catalog.
+export const ADVANCED_MODULE_SLUGS = new Set([
+	"issue-composer",
+	"issue-detail",
+	"attachment",
+	"bubble",
+	"marker",
+	"message",
+	"message-scroller",
+	"questionnaire",
+	"trace",
+]);
 
 export function isAdvancedModuleSlug(slug: string): boolean {
 	return ADVANCED_MODULE_SLUGS.has(slug);
@@ -14,6 +24,7 @@ const alignedSlugs = new Set([
 	"alert-dialog",
 	"aspect-ratio",
 	"attachment",
+	"autocomplete",
 	"avatar",
 	"badge",
 	"breadcrumb",
@@ -31,6 +42,7 @@ const alignedSlugs = new Set([
 	"combobox",
 	"command",
 	"context-menu",
+	"contribution-graph",
 	"data-table",
 	"date-picker",
 	"dialog",
@@ -39,6 +51,7 @@ const alignedSlugs = new Set([
 	"dropdown-menu",
 	"empty",
 	"field",
+	"file-tree",
 	"form",
 	"gauge",
 	"hover-card",
@@ -54,6 +67,7 @@ const alignedSlugs = new Set([
 	"message-scroller",
 	"native-select",
 	"navigation-menu",
+	"number-display",
 	"number-field",
 	"page-layout",
 	"pagination",
@@ -62,6 +76,7 @@ const alignedSlugs = new Set([
 	"questionnaire",
 	"radio-group",
 	"range-calendar",
+	"rating",
 	"resizable",
 	"ruler-slider",
 	"scroll-area",
@@ -89,17 +104,11 @@ const alignedSlugs = new Set([
 	"trace",
 	"typography",
 	"waffle-chart",
+	"wheel-picker",
 ]);
 
 // Existing implementation or scenario evidence awaiting a complete component review.
-const partialSlugs = new Set([
-	"autocomplete",
-	"contribution-graph",
-	"file-tree",
-	"number-display",
-	"rating",
-	"wheel-picker",
-]);
+const partialSlugs = new Set<string>([]);
 
 export function basicComponentAlignment(slug: string): "aligned" | "partial" | "pending" {
 	if (alignedSlugs.has(slug)) return "aligned";

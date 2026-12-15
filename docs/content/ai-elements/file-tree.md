@@ -1,5 +1,5 @@
 ---
-title: File Tree
+title: Changed File Tree
 description: The files the agent changed, as a folder tree.
 ---
 
