@@ -308,7 +308,7 @@ export function Stepper({
 								}
 								disabled={!available(index)}
 								tabIndex={available(index) && roving === step.id ? 0 : -1}
-								className="flex w-full items-start gap-2.5 rounded-[10px] border-[0.5px] border-border bg-card p-3 text-start text-[13px] transition-colors duration-150 outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-45 data-[state=active]:border-primary data-[state=active]:bg-primary/[0.04] data-[state=error]:border-destructive motion-reduce:transition-none dark:data-[state=active]:bg-primary/[0.08]"
+								className="flex w-full items-start gap-2.5 rounded-[10px] border-[0.5px] border-border bg-card p-3 text-start text-[13px] transition-colors duration-150 outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid disabled:cursor-not-allowed disabled:opacity-45 data-[state=active]:border-foreground/25 data-[state=active]:bg-accent/60 data-[state=error]:border-destructive motion-reduce:transition-none dark:data-[state=active]:border-foreground/25 dark:data-[state=active]:bg-accent/70"
 								onClick={() => void goTo(step.id)}
 								onKeyDown={(event) => onKeyDown(event, index)}
 								onFocus={() => setFocused(step.id)}
@@ -317,11 +317,13 @@ export function Stepper({
 									aria-hidden="true"
 									className={cn(
 										"mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-[0.5px] text-[11px] font-medium tabular-nums",
-										state === "active" || state === "completed"
-											? "border-primary bg-primary text-primary-foreground"
-											: state === "error"
-												? "border-destructive text-destructive"
-												: "border-border text-muted-foreground"
+										state === "active"
+											? "border-foreground bg-foreground text-background"
+											: state === "completed"
+												? "border-border bg-secondary text-foreground"
+												: state === "error"
+													? "border-destructive text-destructive"
+													: "border-border text-muted-foreground"
 									)}
 								>
 									{state === "completed" ? "✓" : state === "error" ? "!" : index + 1}

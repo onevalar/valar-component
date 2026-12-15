@@ -3,7 +3,7 @@
 	import Markdown from "$lib/components/markdown/markdown.svelte";
 
 	const defaultCopy = {
-		thisIsTheDefaultPrimaryBubble: "This is the default primary bubble.",
+		thisIsTheDefaultPrimaryBubble: "Default neutral bubble for workspace prompts.",
 		thisIsTheSecondaryVariant: "This is the secondary variant.",
 		thisOneIsMutedItUses: "This one is muted. It uses a lower emphasis color for the chat bubble.",
 		reactionThumbsUp: "Reaction: thumbs up",

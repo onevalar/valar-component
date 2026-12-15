@@ -1,5 +1,5 @@
 ---
-title: Tick Meter
+title: 刻度仪表
 description: 独立原创的六十条径向 SVG 刻度静态仪表。
 component: true
 ---

@@ -128,10 +128,8 @@ export const chineseAF = {
 		copy: {
 			uploading64: "正在上传 · 64%",
 			cancelUpload: "取消上传",
-			removeMessageRendererTsx: "移除 message-renderer.tsx",
-			workspace: "工作区",
-			desk: "书桌",
-			office: "办公室",
+			removeTokens: "移除 design-tokens.json",
+			removeSpec: "移除 workspace-spec.md",
 		},
 	},
 	"attachment-group": {
@@ -342,13 +340,10 @@ export const chineseAF = {
 	},
 	"bubble-demo": {
 		copy: {
-			heyThereWhatSUp: "嗨，最近怎么样？",
-			heyWantToSeeChatBubbles: "嗨！想看看聊天气泡吗？",
-			iCanGroupMessagesSwitchSides: "我可以把消息分组、切换左右位置，让整个对话一目了然。",
-			reactionThumbsUp: "回应：赞",
-			sureHitMeWithYourBest: "好啊，来个最精彩的演示。",
-			yesYouAreReadingADemo: "对，你看到的是一个正在演示自己的演示。很有自我意识，也很符合风格。",
-			reactionsThumbsUpFireEyesAnd: "回应：赞、火、眼睛，另有 2 个",
+			promptOne: "核查设置页的间距和文字对比度。",
+			replyOne: "已核查 6 行设置项：深色模式下有 2 处次级文案对比度低于 4.5:1。",
+			promptTwo: "两处都统一改为次级文字令牌。",
+			replyTwo: "已全部更新，并在浅深主题下复核焦点描边。",
 		},
 	},
 	"bubble-group-demo": {
@@ -403,7 +398,7 @@ export const chineseAF = {
 	"bubble-variants": {
 		copy: {
 			ghost: "无边框气泡适合展示助手回复、**Markdown** 和其他不需要边框的内容。\n\n回复可以占满容器宽度，也可以包含行内`代码`。\n\n这种气泡默认使用整行宽度。",
-			thisIsTheDefaultPrimaryBubble: "这是默认的主要气泡。",
+			thisIsTheDefaultPrimaryBubble: "默认中性气泡，适合工作区用户消息。",
 			thisIsTheSecondaryVariant: "这是次要样式。",
 			thisOneIsMutedItUses: "这是弱化样式，用较淡的颜色显示气泡。",
 			reactionThumbsUp: "回应：赞",
@@ -411,6 +406,14 @@ export const chineseAF = {
 			weCanAlsoUseAnOutlined: "也可以使用描边样式。",
 			orADestructiveVariantWithA: "或者使用带回应的危险样式。",
 			reactionFire: "回应：火",
+		},
+	},
+	"chat-card-preview": {
+		copy: {
+			userPrompt: "为设置卡片补充深色模式令牌。",
+			stepTitle: "已检查 2 个文件 · 更新主题令牌",
+			assistantReply: "已同步浅深双主题表面色与 0.5 px 细腻边框。",
+			placeholder: "向智能体提问…",
 		},
 	},
 	"calendar-basic": {

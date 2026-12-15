@@ -38,14 +38,16 @@
 	aria-label={basicWorkflow}
 >
 	{#snippet children({ step, index, next, previous, pending })}
-		<div class="grid gap-4 rounded-md border bg-card p-4 text-card-foreground">
-			<h3 class="font-medium">{step.title}</h3>
-			<p class="text-sm text-muted-foreground">
+		<div class="grid gap-3 rounded-[10px] border-[0.5px] border-border bg-card p-3.5 text-card-foreground">
+			<h3 class="text-[13px] font-medium">{step.title}</h3>
+			<p class="text-xs leading-relaxed text-muted-foreground">
 				{instructions}
 			</p>
 			<div class="flex gap-2">
-				<Button variant="outline" disabled={index === 0} onclick={previous}>{previousLabel}</Button
-				><Button disabled={index === steps.length - 1 || pending} onclick={next}>{nextLabel}</Button
+				<Button size="sm" variant="outline" disabled={index === 0} onclick={previous}
+					>{previousLabel}</Button
+				><Button size="sm" variant="secondary" disabled={index === steps.length - 1 || pending} onclick={next}
+					>{nextLabel}</Button
 				>
 			</div>
 		</div>

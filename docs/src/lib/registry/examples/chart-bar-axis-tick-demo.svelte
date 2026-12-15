@@ -27,11 +27,11 @@
 	const chartConfig = $derived({
 		desktop: {
 			label: copy.desktop,
-			color: "#2563eb",
+			color: "var(--chart-1)",
 		},
 		mobile: {
 			label: copy.mobile,
-			color: "#60a5fa",
+			color: "var(--chart-2)",
 		},
 	} satisfies Chart.ChartConfig);
 </script>
@@ -57,6 +57,7 @@
 			},
 		]}
 		props={{
+			bars: { stroke: "none", radius: 4, rounded: "top" },
 			xAxis: {
 				format: (d) => d.slice(0, 3),
 			},

@@ -1,5 +1,5 @@
 ---
-title: Waffle Chart
+title: 百格图
 description: 固定一百格的静态占比图。
 component: true
 ---

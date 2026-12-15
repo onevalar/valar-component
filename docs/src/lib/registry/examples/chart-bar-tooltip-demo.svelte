@@ -27,11 +27,11 @@
 	const chartConfig = $derived({
 		desktop: {
 			label: copy.desktop,
-			color: "#2563eb",
+			color: "var(--chart-1)",
 		},
 		mobile: {
 			label: copy.mobile,
-			color: "#60a5fa",
+			color: "var(--chart-2)",
 		},
 	} satisfies Chart.ChartConfig);
 </script>
@@ -43,6 +43,7 @@
 		x="month"
 		axis="x"
 		seriesLayout="group"
+		props={{ bars: { stroke: "none", radius: 4, rounded: "top" } }}
 		series={[
 			{
 				key: "desktop",

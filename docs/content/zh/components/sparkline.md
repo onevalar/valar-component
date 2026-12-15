@@ -1,5 +1,5 @@
 ---
-title: Static Sparkline
+title: 迷你趋势图
 description: 保留日历槽位、零基线和 null 缺口。
 component: true
 ---

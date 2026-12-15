@@ -1,5 +1,5 @@
 ---
-title: Ruler Slider
+title: 刻度滑块
 description: 支持移动尺带、精确读数、惯性滑动与边界回弹的数值输入。
 component: true
 ---

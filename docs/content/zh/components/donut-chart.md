@@ -1,5 +1,5 @@
 ---
-title: Static Donut
+title: 静态环图
 description: 固定总量分母的装饰性环形扇区。
 component: true
 ---

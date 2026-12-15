@@ -1,5 +1,5 @@
 ---
-title: Gauge
+title: 仪表盘
 description: 静态百分比仪表和可组合的 SVG 弧线。
 component: true
 ---

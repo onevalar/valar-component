@@ -1,87 +1,54 @@
 <script lang="ts">
-	import * as Avatar from "$lib/registry/ui/avatar/index.js";
+	import CopyIcon from "@lucide/svelte/icons/copy";
+	import RefreshCcwIcon from "@lucide/svelte/icons/refresh-ccw";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Marker from "$lib/registry/ui/marker/index.js";
 	import * as Message from "$lib/registry/ui/message/index.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
 
 	let {
-		delivered = "Delivered",
-		isTyping = "is typing...",
-		reactionsThumbsUp = "Reactions: thumbs up",
-		itSAOneLineChange = "It's a one-line change.",
-		itS455PMOn = "It's 4:55 PM. On a Friday.",
-		alrightLetMeTakeALook = "Alright, let me take a look.",
-		deployingToProdRealQuick = "Deploying to prod real quick.",
-		itSAlwaysAOneLine = "It's always a one-line change 😭.",
+		userPrompt = "Summarize the open design tokens mismatch.",
+		assistantReply = "Found 3 components still using legacy border widths. Updated all three to 0.5 px workspace tokens.",
+		statusText = "Completed in 1.2s",
+		copyLabel = "Copy",
+		retryLabel = "Retry",
 	} = $props();
 </script>
 
-<div class="flex w-full max-w-sm flex-col gap-6 py-12">
+<div class="mx-auto flex w-full max-w-sm flex-col gap-4 py-2">
 	<Message.Root align="end">
-		<Message.Avatar>
-			<Avatar.Root>
-				<Avatar.Image src="/avatars/10.png" alt="@me" />
-				<Avatar.Fallback>ME</Avatar.Fallback>
-			</Avatar.Root>
-		</Message.Avatar>
 		<Message.Content>
-			<Bubble.Root>
-				<Bubble.Content>{deployingToProdRealQuick}</Bubble.Content>
+			<Bubble.Root align="end">
+				<Bubble.Content>{userPrompt}</Bubble.Content>
 			</Bubble.Root>
 		</Message.Content>
 	</Message.Root>
 	<Message.Root>
-		<Message.Avatar>
-			<Avatar.Root>
-				<Avatar.Image src="/avatars/02.png" alt="@rabbit" />
-				<Avatar.Fallback>R</Avatar.Fallback>
-			</Avatar.Root>
-		</Message.Avatar>
-		<Message.Content>
-			<Bubble.Root variant="muted">
-				<Bubble.Content>{itS455PMOn}</Bubble.Content>
+		<Message.Content class="gap-2">
+			<Bubble.Root variant="ghost">
+				<Bubble.Content>{assistantReply}</Bubble.Content>
 			</Bubble.Root>
-		</Message.Content>
-	</Message.Root>
-	<Message.Root align="end">
-		<Message.Avatar>
-			<Avatar.Root>
-				<Avatar.Image src="/avatars/10.png" alt="@me" />
-				<Avatar.Fallback>ME</Avatar.Fallback>
-			</Avatar.Root>
-		</Message.Avatar>
-		<Message.Content>
-			<Bubble.Root>
-				<Bubble.Content>{itSAOneLineChange}</Bubble.Content>
-			</Bubble.Root>
-			<Message.Footer>{delivered}</Message.Footer>
-		</Message.Content>
-	</Message.Root>
-	<Message.Root>
-		<Message.Avatar>
-			<Avatar.Root>
-				<Avatar.Image src="/avatars/02.png" alt="@rabbit" />
-				<Avatar.Fallback>R</Avatar.Fallback>
-			</Avatar.Root>
-		</Message.Avatar>
-		<Message.Content>
-			<Bubble.Group>
-				<Bubble.Root variant="muted">
-					<Bubble.Content>{itSAlwaysAOneLine}</Bubble.Content>
-				</Bubble.Root>
-				<Bubble.Root variant="muted">
-					<Bubble.Content>{alrightLetMeTakeALook}</Bubble.Content>
-					<Bubble.Reactions aria-label={reactionsThumbsUp}>
-						<span>👍</span>
-					</Bubble.Reactions>
-				</Bubble.Root>
-			</Bubble.Group>
+			<Message.Footer class="flex items-center gap-1 px-0">
+				<Button
+					variant="ghost"
+					size="icon-xs"
+					class="size-6 rounded-full text-muted-foreground hover:text-foreground [&_svg]:size-3.5"
+					aria-label={copyLabel}
+				>
+					<CopyIcon />
+				</Button>
+				<Button
+					variant="ghost"
+					size="icon-xs"
+					class="size-6 rounded-full text-muted-foreground hover:text-foreground [&_svg]:size-3.5"
+					aria-label={retryLabel}
+				>
+					<RefreshCcwIcon />
+				</Button>
+			</Message.Footer>
 		</Message.Content>
 	</Message.Root>
 	<Marker.Root role="status">
-		<Marker.Content class="shimmer">
-			<span class="font-medium">Oliver</span>
-			{isTyping}
-		</Marker.Content>
+		<Marker.Content class="text-xs">{statusText}</Marker.Content>
 	</Marker.Root>
 </div>

@@ -169,29 +169,42 @@
 			</ContextMenu.Content>
 		</ContextMenu.Root>
 
-		<div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-			<label class="flex items-center gap-2">
+		<div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted-foreground">
+			<label class="flex items-center gap-1.5">
 				{copy.status}
 				<select
 					bind:value={status}
-					class="rounded border bg-background px-1.5 py-1 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
+					class="h-6 rounded-md border-[0.5px] border-border bg-card px-1.5 text-xs text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
 				>
 					{#each statuses as option (option)}
 						<option value={option}>{statusLabels[option]}</option>
 					{/each}
 				</select>
 			</label>
-			<Button variant="link" size="sm" class="h-auto p-0" onclick={() => showDetail("id")}>
+			<Button
+				variant="ghost"
+				size="xs"
+				class="px-2 text-xs text-muted-foreground hover:text-foreground"
+				onclick={() => showDetail("id")}
+			>
 				{copy.showIssueId}
 			</Button>
-			<Button variant="link" size="sm" class="h-auto p-0" onclick={() => showDetail("title")}>
+			<Button
+				variant="ghost"
+				size="xs"
+				class="px-2 text-xs text-muted-foreground hover:text-foreground"
+				onclick={() => showDetail("title")}
+			>
 				{copy.showIssueTitle}
 			</Button>
-			<button
-				type="button"
-				class="rounded underline underline-offset-2 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
-				onclick={(event) => requestDelete(event.currentTarget)}>{copy.deleteIssue}</button
+			<Button
+				variant="ghost"
+				size="xs"
+				class="px-2 text-xs text-muted-foreground hover:text-destructive"
+				onclick={(event) => requestDelete(event.currentTarget)}
 			>
+				{copy.deleteIssue}
+			</Button>
 		</div>
 		<p role="status" class="min-h-5 text-xs text-muted-foreground">
 			{feedback || copy.rightClickTheRowOrPress}

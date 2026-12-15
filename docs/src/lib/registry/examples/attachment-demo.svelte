@@ -1,5 +1,6 @@
 <script lang="ts">
 	import FileCodeIcon from "@lucide/svelte/icons/file-code";
+	import FileTextIcon from "@lucide/svelte/icons/file-text";
 	import XIcon from "@lucide/svelte/icons/x";
 	import * as Attachment from "$lib/registry/ui/attachment/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
@@ -7,55 +8,33 @@
 	const defaultCopy = {
 		uploading64: "Uploading · 64%",
 		cancelUpload: "Cancel upload",
-		removeMessageRendererTsx: "Remove message-renderer.tsx",
-		workspace: "Workspace",
-		desk: "Desk",
-		office: "Office",
+		removeTokens: "Remove design-tokens.json",
+		removeSpec: "Remove workspace-spec.md",
 	};
 	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
-
-	const images = $derived([
-		{
-			name: "workspace.png",
-			meta: "PNG · 820 KB",
-			src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
-			alt: copy.workspace,
-		},
-		{
-			name: "desk-reference.jpg",
-			meta: "JPG · 1.1 MB",
-			src: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80",
-			alt: copy.desk,
-		},
-		{
-			name: "office-reference.jpg",
-			meta: "JPG · 940 KB",
-			src: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80",
-			alt: copy.office,
-		},
-	]);
 </script>
 
-<div class="mx-auto flex w-full max-w-sm flex-col gap-3 py-12">
-	<Attachment.Group>
-		{#each images as image (image.name)}
-			<Attachment.Root orientation="vertical">
-				<Attachment.Media variant="image">
-					<img src={image.src} alt={image.alt} />
-				</Attachment.Media>
-				<Attachment.Content>
-					<Attachment.Title>{image.name}</Attachment.Title>
-					<Attachment.Description>{image.meta}</Attachment.Description>
-				</Attachment.Content>
-			</Attachment.Root>
-		{/each}
-	</Attachment.Group>
-	<Attachment.Root state="uploading" class="w-full">
+<div class="mx-auto flex w-full max-w-xs flex-col gap-2 py-2">
+	<Attachment.Root size="sm" class="w-full">
+		<Attachment.Media>
+			<FileCodeIcon />
+		</Attachment.Media>
+		<Attachment.Content>
+			<Attachment.Title>design-tokens.json</Attachment.Title>
+			<Attachment.Description>JSON · 18 KB</Attachment.Description>
+		</Attachment.Content>
+		<Attachment.Actions>
+			<Attachment.Action aria-label={copy.removeTokens}>
+				<XIcon />
+			</Attachment.Action>
+		</Attachment.Actions>
+	</Attachment.Root>
+	<Attachment.Root size="sm" state="uploading" class="w-full">
 		<Attachment.Media>
 			<Spinner aria-hidden="true" aria-label={null} />
 		</Attachment.Media>
 		<Attachment.Content>
-			<Attachment.Title>sales-dashboard.pdf</Attachment.Title>
+			<Attachment.Title>settings-audit.pdf</Attachment.Title>
 			<Attachment.Description>{copy.uploading64}</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
@@ -64,16 +43,16 @@
 			</Attachment.Action>
 		</Attachment.Actions>
 	</Attachment.Root>
-	<Attachment.Root class="w-full">
+	<Attachment.Root size="sm" class="w-full">
 		<Attachment.Media>
-			<FileCodeIcon />
+			<FileTextIcon />
 		</Attachment.Media>
 		<Attachment.Content>
-			<Attachment.Title>message-renderer.tsx</Attachment.Title>
-			<Attachment.Description>TypeScript · 12 KB</Attachment.Description>
+			<Attachment.Title>workspace-spec.md</Attachment.Title>
+			<Attachment.Description>Markdown · 6 KB</Attachment.Description>
 		</Attachment.Content>
 		<Attachment.Actions>
-			<Attachment.Action aria-label={copy.removeMessageRendererTsx}>
+			<Attachment.Action aria-label={copy.removeSpec}>
 				<XIcon />
 			</Attachment.Action>
 		</Attachment.Actions>

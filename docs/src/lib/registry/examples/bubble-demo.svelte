@@ -2,48 +2,26 @@
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 
 	const defaultCopy = {
-		heyThereWhatSUp: "Hey there! what's up?",
-		heyWantToSeeChatBubbles: "Hey! Want to see chat bubbles?",
-		iCanGroupMessagesSwitchSides:
-			"I can group messages, switch sides, and keep the whole thread easy to scan.",
-		reactionThumbsUp: "Reaction: thumbs up",
-		sureHitMeWithYourBest: "Sure. Hit me with your best demo.",
-		yesYouAreReadingADemo:
-			"Yes. You are reading a demo that is demoing itself. Very meta. Very on-brand.",
-		reactionsThumbsUpFireEyesAnd: "Reactions: thumbs up, fire, eyes, and 2 more",
+		promptOne: "Audit the settings page spacing and contrast.",
+		replyOne:
+			"Checked 6 preference rows. Two secondary labels fall below 4.5:1 in dark mode.",
+		promptTwo: "Switch both to the secondary text token.",
+		replyTwo: "Updated both rows and verified focus borders in light and dark themes.",
 	};
 	let { copy = defaultCopy }: { copy?: typeof defaultCopy } = $props();
 </script>
 
-<div class="flex w-full max-w-sm flex-col gap-8 py-12">
+<div class="mx-auto flex w-full max-w-sm flex-col gap-3.5 py-2">
 	<Bubble.Root align="end">
-		<Bubble.Content>{copy.heyThereWhatSUp}</Bubble.Content>
+		<Bubble.Content>{copy.promptOne}</Bubble.Content>
 	</Bubble.Root>
-	<Bubble.Group>
-		<Bubble.Root variant="muted">
-			<Bubble.Content>{copy.heyWantToSeeChatBubbles}</Bubble.Content>
-		</Bubble.Root>
-		<Bubble.Root variant="muted">
-			<Bubble.Content>
-				{copy.iCanGroupMessagesSwitchSides}
-			</Bubble.Content>
-			<Bubble.Reactions role="img" aria-label={copy.reactionThumbsUp}>
-				<span>👍</span>
-			</Bubble.Reactions>
-		</Bubble.Root>
-	</Bubble.Group>
+	<Bubble.Root variant="ghost">
+		<Bubble.Content>{copy.replyOne}</Bubble.Content>
+	</Bubble.Root>
 	<Bubble.Root align="end">
-		<Bubble.Content>{copy.sureHitMeWithYourBest}</Bubble.Content>
+		<Bubble.Content>{copy.promptTwo}</Bubble.Content>
 	</Bubble.Root>
-	<Bubble.Root variant="muted">
-		<Bubble.Content>
-			{copy.yesYouAreReadingADemo}
-		</Bubble.Content>
-		<Bubble.Reactions role="img" aria-label={copy.reactionsThumbsUpFireEyesAnd}>
-			<span>👍</span>
-			<span>🔥</span>
-			<span>👀</span>
-			<span>+2</span>
-		</Bubble.Reactions>
+	<Bubble.Root variant="outline">
+		<Bubble.Content>{copy.replyTwo}</Bubble.Content>
 	</Bubble.Root>
 </div>

@@ -269,7 +269,7 @@
 					disabled={disabled || !reachable(index) || (pending && index > currentIndex)}
 					tabindex={(focused || value) === step.id ? 0 : -1}
 					class={cn(
-						"flex w-full items-start gap-2.5 rounded-[10px] border-[0.5px] border-border bg-card p-3 text-start text-[13px] transition-colors duration-150 motion-reduce:transition-none outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:outline-solid focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45 data-[state=active]:border-primary data-[state=active]:bg-primary/[0.04] dark:data-[state=active]:bg-primary/[0.08] data-[state=error]:border-destructive",
+						"flex w-full items-start gap-2.5 rounded-[10px] border-[0.5px] border-border bg-card p-3 text-start text-[13px] transition-colors duration-150 motion-reduce:transition-none outline-none hover:bg-accent/50 focus-visible:border-ring focus-visible:outline-solid focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-45 data-[state=active]:border-foreground/25 data-[state=active]:bg-accent/60 dark:data-[state=active]:border-foreground/25 dark:data-[state=active]:bg-accent/70 data-[state=error]:border-destructive",
 						"cn-stepper-trigger"
 					)}
 					onclick={() => goTo(step.id)}
@@ -280,11 +280,13 @@
 						aria-hidden="true"
 						class={cn(
 							"mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-[0.5px] text-[11px] font-medium tabular-nums",
-							state === "active" || state === "completed"
-								? "border-primary bg-primary text-primary-foreground"
-								: state === "error"
-									? "border-destructive text-destructive"
-									: "border-border text-muted-foreground"
+							state === "active"
+								? "border-foreground bg-foreground text-background"
+								: state === "completed"
+									? "border-border bg-secondary text-foreground"
+									: state === "error"
+										? "border-destructive text-destructive"
+										: "border-border text-muted-foreground"
 						)}>{state === "completed" ? "✓" : state === "error" ? "!" : index + 1}</span
 					>
 					<span class="grid min-w-0 gap-0.5"

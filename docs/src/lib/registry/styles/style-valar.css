@@ -1879,11 +1879,11 @@
   }
 
   .cn-bubble-content {
-    @apply rounded-xl border border-transparent px-3 py-2 text-sm leading-relaxed [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-1 [button,a]:focus-visible:ring-inset [button,a]:focus-visible:ring-ring/50 group-data-[align=end]/bubble:self-end;
+    @apply rounded-lg border border-transparent px-3 py-2 text-sm leading-relaxed [button,a]:outline-none [button,a]:focus-visible:border-ring [button,a]:focus-visible:ring-1 [button,a]:focus-visible:ring-inset [button,a]:focus-visible:ring-ring/50 group-data-[align=end]/bubble:self-end;
   }
 
   .cn-bubble-variant-default {
-    @apply *:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80;
+    @apply *:data-[slot=bubble-content]:border-[0.5px] *:data-[slot=bubble-content]:border-black/[0.06] *:data-[slot=bubble-content]:bg-[#F3F3F5] *:data-[slot=bubble-content]:text-[color:lch(9.794%_0_282)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#EAEAEF] dark:*:data-[slot=bubble-content]:border-white/[0.08] dark:*:data-[slot=bubble-content]:bg-[#222325] dark:*:data-[slot=bubble-content]:text-[color:lch(93%_1.2_272)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#2A2B2E];
   }
 
   .cn-bubble-variant-secondary {
@@ -1891,7 +1891,7 @@
   }
 
   .cn-bubble-variant-muted {
-    @apply *:data-[slot=bubble-content]:border *:data-[slot=bubble-content]:border-black/[0.04] *:data-[slot=bubble-content]:bg-[#EBEBEE] *:data-[slot=bubble-content]:text-[color:lch(9.794%_0_282)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#E2E2E6] dark:*:data-[slot=bubble-content]:border-white/[0.06] dark:*:data-[slot=bubble-content]:bg-[#222325] dark:*:data-[slot=bubble-content]:text-[color:lch(93%_1.2_272)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#2A2B2E];
+    @apply *:data-[slot=bubble-content]:border-[0.5px] *:data-[slot=bubble-content]:border-black/[0.05] *:data-[slot=bubble-content]:bg-[#F3F3F5] *:data-[slot=bubble-content]:text-[color:lch(9.794%_0_282)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#EAEAEF] dark:*:data-[slot=bubble-content]:border-white/[0.07] dark:*:data-[slot=bubble-content]:bg-[#222325] dark:*:data-[slot=bubble-content]:text-[color:lch(93%_1.2_272)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[#2A2B2E];
   }
 
   .cn-bubble-variant-tinted {
@@ -1936,7 +1936,7 @@
 
   /* MARK: Attachment */
   .cn-attachment {
-    @apply border-[0.5px] border-black/[0.06] bg-[#F2F2F4] dark:border-white/[0.08] dark:bg-[#252628] rounded-xl w-fit has-[[data-slot=attachment-trigger]:focus-visible]:border-ring has-[[data-slot=attachment-trigger]:focus-visible]:outline-solid has-[[data-slot=attachment-trigger]:focus-visible]:outline-1 has-[[data-slot=attachment-trigger]:focus-visible]:-outline-offset-1 has-[[data-slot=attachment-trigger]:focus-visible]:outline-ring;
+    @apply border-[0.5px] border-border bg-card rounded-lg w-fit has-[[data-slot=attachment-trigger]:focus-visible]:border-ring has-[[data-slot=attachment-trigger]:focus-visible]:outline-solid has-[[data-slot=attachment-trigger]:focus-visible]:outline-1 has-[[data-slot=attachment-trigger]:focus-visible]:-outline-offset-1 has-[[data-slot=attachment-trigger]:focus-visible]:outline-ring;
   }
 
   .cn-attachment-orientation-horizontal {
@@ -1960,7 +1960,7 @@
   }
 
   .cn-attachment-media {
-    @apply bg-white/80 dark:bg-white/[0.06] text-foreground w-10 rounded-lg group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md [&_svg:not([class*='size-'])]:size-4 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!;
+    @apply bg-muted/70 dark:bg-white/[0.06] text-muted-foreground w-9 rounded-md group-data-[size=sm]/attachment:w-8 group-data-[size=xs]/attachment:w-7 group-data-[size=xs]/attachment:rounded-md [&_svg:not([class*='size-'])]:size-4 group-data-[size=xs]/attachment:[&_svg:not([class*='size-'])]:size-3.5 group-data-[orientation=vertical]/attachment:w-full group-data-[orientation=vertical]/attachment:[&_svg:not([class*='size-'])]:size-6 group-data-[orientation=vertical]/attachment:*:data-[slot=spinner]:size-6!;
   }
 
   .cn-attachment-media-variant-image {

@@ -1,5 +1,5 @@
 ---
-title: Texture Fill
+title: 纹理填充
 description: 支持纹理与减少动态效果弹簧过渡的装饰性百分比画布。
 component: true
 ---
