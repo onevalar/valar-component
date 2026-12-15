@@ -1,6 +1,6 @@
 ---
 title: Prompt Input
-description: A message field with attachments and a send button.
+description: An AI message composer with file upload, voice input, tool toggles, and send/stop control.
 ---
 
 <script>

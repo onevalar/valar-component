@@ -50,6 +50,6 @@
 	autoResize={appearance === "default"}
 >
 	{#snippet render({ props }: { props: Record<string, unknown> })}
-		<textarea {...props} data-slot={dataSlot}></textarea>
+		<textarea {...props} data-slot={dataSlot}>{value ?? initial ?? ""}</textarea>
 	{/snippet}
 </SdkTextarea>

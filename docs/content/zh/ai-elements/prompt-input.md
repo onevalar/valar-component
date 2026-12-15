@@ -1,6 +1,6 @@
 ---
 title: 提示词输入框
-description: 带附件和发送按钮的消息输入框。
+description: 支持文件上传、语音输入、工具切换与发送停止控制的 AI 对话输入框。
 ---
 
 <script>
