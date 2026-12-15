@@ -22,20 +22,24 @@
 
 	const script = createChat()
 		.user(untrack(() => howDoIStartAn))
+		.sleep(220)
 		.assistant(({ writer }) => {
-			writer.text(runPnpmCreateAstroLatest);
+			writer.text(untrack(() => runPnpmCreateAstroLatest));
+			writer.sleep(240);
 			writer.sourceUrl({
 				url: "https://docs.astro.build/en/install-and-setup/",
-				title: installAstroDocsAstroBuild,
+				title: untrack(() => installAstroDocsAstroBuild),
 			});
+			writer.sleep(220);
 			writer.sourceUrl({
 				url: "https://www.npmjs.com/package/create-astro",
 				title: "create-astro | npmjs.com",
 			});
 			writer.sourceUrl({
 				url: "https://docs.astro.build/en/install-and-setup/",
-				title: installAstroDocsAstroBuild,
+				title: untrack(() => installAstroDocsAstroBuild),
 			});
+			writer.sleep(220);
 			writer.sourceUrl({
 				url: "https://pnpm.io/cli/create",
 				title: "pnpm create | pnpm.io",
@@ -44,7 +48,7 @@
 
 	const transcript = script.get();
 	const [question] = script.get(1);
-	const transport = script.transport({ delayMs: 20 });
+	const transport = script.transport({ delayMs: 32 });
 
 	type SourcePart = Extract<UIMessage["parts"][number], { type: "source-url" }>;
 
@@ -84,7 +88,7 @@
 	</Trace.Root>
 {/snippet}
 
-<div class="flex min-h-72 w-full max-w-sm flex-col gap-4 py-6 text-sm">
+<div class="flex min-h-80 w-full max-w-sm flex-col gap-4 py-6 text-sm">
 	{#each chat.messages as message (message.id)}
 		{#if message.role === "user"}
 			<Message.Root align="end">
@@ -111,17 +115,18 @@
 			</Message.Root>
 		{/if}
 	{/each}
-	{#if !busy}
-		<Button
-			variant="outline"
-			size="sm"
-			class="mt-auto self-start"
-			onclick={() => {
-				chat.messages = [];
-				void chat.sendMessage(question);
-			}}
-		>
-			{replay}
-		</Button>
-	{/if}
+	<Button
+		variant="outline"
+		size="sm"
+		disabled={busy}
+		tabindex={busy ? -1 : undefined}
+		aria-hidden={busy || undefined}
+		class="mt-auto self-start transition-opacity duration-150 disabled:pointer-events-none disabled:opacity-0"
+		onclick={() => {
+			chat.messages = [];
+			void chat.sendMessage(question);
+		}}
+	>
+		{replay}
+	</Button>
 </div>

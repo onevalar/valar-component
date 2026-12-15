@@ -20,7 +20,7 @@
 	{hiddenUntilFound}
 	style={style && typeof style === "object" ? styleToString(style) : style}
 	data-slot="trace-collapsible-content"
-	class="cn-trace-collapsible-content min-w-0 overflow-hidden [--accordion-panel-height:var(--collapsible-panel-height)] motion-safe:data-open:animate-accordion-down motion-safe:data-closed:animate-accordion-up"
+	class="cn-trace-collapsible-content h-[var(--collapsible-panel-height)] min-w-0 overflow-hidden transition-[height] duration-200 ease-out motion-reduce:transition-none data-[starting-style]:h-0 data-[ending-style]:h-0"
 	{...restProps}
 >
 	{#snippet render({ props, state })}
