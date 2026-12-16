@@ -1,33 +1,39 @@
 <script lang="ts">
-	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import type { WithElementRef } from "$lib/utils.js";
-	import { cn } from "$lib/utils.js";
+	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
+	import { OTPInputSeparator as SdkOTPInputSeparator } from "@ui-sdk/svelte/otp-input";
+	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
+	import { cn } from "$lib/utils.js";
 
 	let {
-		ref = $bindable(null),
+		ref = $bindable<HTMLDivElement | null>(null),
 		class: className,
-		children,
+		children: renderChildren,
 		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
+	}: Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+		ref?: HTMLDivElement | null;
+		children?: Snippet;
+	} = $props();
 </script>
 
-<div
-	bind:this={ref}
-	data-slot="input-otp-separator"
+<SdkOTPInputSeparator
 	role="separator"
 	class={cn("cn-input-otp-separator flex items-center", className)}
 	{...restProps}
 >
-	{#if children}
-		{@render children?.()}
-	{:else}
-		<IconPlaceholder
-			lucide="MinusIcon"
-			tabler="IconMinus"
-			hugeicons="MinusSignIcon"
-			phosphor="MinusIcon"
-			remixicon="RiSubtractLine"
-		/>
-	{/if}
-</div>
+	{#snippet render({ props })}
+		<div {...props} bind:this={ref} data-slot="input-otp-separator" role="separator">
+			{#if renderChildren}
+				{@render renderChildren?.()}
+			{:else}
+				<IconPlaceholder
+					lucide="MinusIcon"
+					tabler="IconMinus"
+					hugeicons="MinusSignIcon"
+					phosphor="MinusIcon"
+					remixicon="RiSubtractLine"
+				/>
+			{/if}
+		</div>
+	{/snippet}
+</SdkOTPInputSeparator>

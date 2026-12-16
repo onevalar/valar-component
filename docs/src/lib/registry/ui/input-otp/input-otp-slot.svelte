@@ -1,29 +1,37 @@
 <script lang="ts">
-	import { PinInput as InputOTPPrimitive } from "bits-ui";
+	import type { HTMLAttributes } from "svelte/elements";
+	import { OTPInputSlot as SdkOTPInputSlot } from "@ui-sdk/svelte/otp-input";
 	import { cn } from "$lib/utils.js";
+	import type { InputOTPCell } from "./input-otp.svelte";
 
 	let {
-		ref = $bindable(null),
+		ref = $bindable<HTMLDivElement | null>(null),
 		cell,
 		class: className,
 		...restProps
-	}: InputOTPPrimitive.CellProps = $props();
+	}: Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+		ref?: HTMLDivElement | null;
+		cell: InputOTPCell;
+	} = $props();
 </script>
 
-<InputOTPPrimitive.Cell
-	{cell}
-	bind:ref
-	data-slot="input-otp-slot"
+<SdkOTPInputSlot
+	index={cell.index}
 	class={cn(
 		"cn-input-otp-slot relative flex items-center justify-center data-[active=true]:z-10",
 		className
 	)}
 	{...restProps}
 >
-	{#snippet child({ props })}
-		<div {...props} data-active={cell.isActive}>
-			{cell.char}
-			{#if cell.hasFakeCaret}
+	{#snippet render({ props, state: slotState })}
+		<div
+			{...props}
+			bind:this={ref}
+			data-slot="input-otp-slot"
+			data-active={slotState.active ? "true" : "false"}
+		>
+			{slotState.char ?? ""}
+			{#if slotState.hasFakeCaret}
 				<div
 					class="cn-input-otp-caret pointer-events-none absolute inset-0 flex items-center justify-center"
 				>
@@ -32,4 +40,4 @@
 			{/if}
 		</div>
 	{/snippet}
-</InputOTPPrimitive.Cell>
+</SdkOTPInputSlot>

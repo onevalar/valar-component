@@ -3,6 +3,7 @@
 	"type": "registry:ui",
 	"title": "Input OTP 验证码输入",
 	"description": "按位输入固定长度的验证码或一次性密码，支持整串粘贴。",
+	"dependencies": ["@ui-sdk/core@0.1.0-beta.17", "@ui-sdk/svelte@0.1.0-beta.17"],
 	"categories": ["表单"],
 	"meta": {
 		"valar": {
@@ -19,7 +20,7 @@
 				}
 			],
 			"accessibility": [
-				"基于 Bits UI PinInput，保留粘贴和键盘删除行为",
+				"基于 UI SDK OTPInput，保留整串粘贴、全角转半角与键盘删除行为",
 				"用 Field 的可见标签说明位数和用途",
 				"用 pattern 限制可输入字符（如仅数字）"
 			],

@@ -1,1 +1,7 @@
-{ "name": "rating", "type": "registry:ui", "title": "Rating 评分", "description": "评分" }
+{
+	"name": "rating",
+	"type": "registry:ui",
+	"title": "Rating 评分",
+	"description": "评分",
+	"dependencies": ["@ui-sdk/core@0.1.0-beta.17", "@ui-sdk/svelte@0.1.0-beta.17"]
+}

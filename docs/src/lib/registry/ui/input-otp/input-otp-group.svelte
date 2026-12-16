@@ -1,20 +1,27 @@
 <script lang="ts">
-	import { cn, type WithElementRef } from "$lib/utils.js";
+	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
+	import { OTPInputGroup as SdkOTPInputGroup } from "@ui-sdk/svelte/otp-input";
+	import { cn } from "$lib/utils.js";
 
 	let {
-		ref = $bindable(null),
+		ref = $bindable<HTMLDivElement | null>(null),
 		class: className,
-		children,
+		children: renderChildren,
 		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
+	}: Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+		ref?: HTMLDivElement | null;
+		children?: Snippet;
+	} = $props();
 </script>
 
-<div
-	bind:this={ref}
-	data-slot="input-otp-group"
+<SdkOTPInputGroup
 	class={cn("cn-input-otp-group flex items-center", className)}
 	{...restProps}
 >
-	{@render children?.()}
-</div>
+	{#snippet render({ props })}
+		<div {...props} bind:this={ref} data-slot="input-otp-group">
+			{@render renderChildren?.()}
+		</div>
+	{/snippet}
+</SdkOTPInputGroup>
