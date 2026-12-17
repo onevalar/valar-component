@@ -268,6 +268,63 @@
 			"rules": "# Attachment 设计规范\n\n- 用于聊天输入框、消息和上传列表中的文件或图片；多个附件放进 `Attachment.Group`，它会横向滚动。\n- 上传过程用 `state` 表达（`idle`、`uploading`、`processing`、`error`、`done`），不要自己加颜色；出错时在 `Attachment.Description` 写明原因，不要只靠红色。\n- `Attachment.Action` 默认只有图标，每个都要有说明动作和对象的 `aria-label`（如“移除 report.pdf”）；`Attachment.Trigger` 覆盖整张卡片且没有文字，也必须有 `aria-label`（检查规则 `valar/icon-button-label`）。\n- 图片附件在 `<Attachment.Media variant=\"image\">` 中放 `<img>` 并写 `alt`（检查规则 `valar/image-alt`）。\n- 尺寸用 `size`（`default`、`sm`、`xs`），排列用 `orientation`，不要用 `class` 改宽高。\n- 只用于展示的附件行没有可聚焦元素时，给 `Attachment.Group` 设 `tabindex={0}`、`role=\"group\"` 和 `aria-label`，键盘用户才能滚动它。\n"
 		},
 		{
+			"name": "autocomplete",
+			"type": "registry:ui",
+			"title": "Autocomplete 自动补全",
+			"description": "输入时按匹配的建议补全，也允许保留自己输入的内容。",
+			"categories": [
+				"表单"
+			],
+			"registryDependencies": [
+				"input"
+			],
+			"meta": {
+				"valar": {
+					"keywords": [
+						"自动补全",
+						"autocomplete",
+						"联想",
+						"建议",
+						"输入建议",
+						"下拉输入"
+					],
+					"whenToUse": [
+						"输入框需要按已输入内容筛选建议",
+						"用户既可以从建议中选择，也可以保留自由输入"
+					],
+					"whenNotToUse": [
+						{
+							"case": "选项固定且少于十个",
+							"use": "select"
+						},
+						{
+							"case": "需要多选并显示为标签",
+							"use": "tags-input"
+						},
+						{
+							"case": "只是普通文本输入",
+							"use": "input"
+						}
+					],
+					"accessibility": [
+						"建议列表可用方向键上下移动、回车确认、Esc 关闭",
+						"输入框保留可访问名称，建议项以 option 语义暴露"
+					],
+					"responsive": [
+						"建议列表宽度跟随输入框，窄屏下不超出视口"
+					],
+					"related": [
+						"input",
+						"combobox",
+						"tags-input"
+					]
+				}
+			},
+			"docs": "http://127.0.0.1:5186/docs/components/autocomplete",
+			"install": "pnpm exec valar-svelte add autocomplete",
+			"markdown": "# Autocomplete 自动补全\n\n输入时按匹配的建议补全，也允许保留自己输入的内容。\n\n- 分类：表单\n- 关键词：自动补全、autocomplete、联想、建议、输入建议、下拉输入\n- 安装：`pnpm exec valar-svelte add autocomplete`\n\n## 何时使用\n\n- 输入框需要按已输入内容筛选建议\n- 用户既可以从建议中选择，也可以保留自由输入\n\n## 何时不用\n\n- 选项固定且少于十个：改用 `select`\n- 需要多选并显示为标签：改用 `tags-input`\n- 只是普通文本输入：改用 `input`\n\n## 无障碍\n\n- 建议列表可用方向键上下移动、回车确认、Esc 关闭\n- 输入框保留可访问名称，建议项以 option 语义暴露\n\n## 响应式\n\n- 建议列表宽度跟随输入框，窄屏下不超出视口\n\n## 相关组件\n\n- `input`\n- `combobox`\n- `tags-input`\n"
+		},
+		{
 			"name": "avatar",
 			"type": "registry:ui",
 			"title": "Avatar 头像",
@@ -1190,6 +1247,58 @@
 			"rules": "# Context Menu 设计规范\n\n- 默认外观参考 Linear 问题列表的右键菜单。实色面板圆角 12 px，选项高至少 32 px，行内圆角 8 px，图文间距 8 px。普通操作起止留白 8／12 px，选择行给行尾勾选预留 32 px。键盘高亮留在选项内部。面板与子菜单使用同一浅深配色。\n\n- 右键（触屏为长按）菜单不容易被发现：菜单里的每个操作都必须在界面其他地方也能完成，如工具栏按钮或 Dropdown Menu。\n- `ContextMenu.Trigger` 包住响应右键的区域。需要将普通容器加入键盘顺序时，添加 `tabindex={0}` 和可访问名称。聚焦后可按 Shift+F10 或菜单键，Escape 关闭并归焦。\n- 操作用 `onSelect`，复选和单选分别用 `CheckboxItem` 和 `RadioItem`。行尾的 `ContextMenu.Shortcut` 仅提示快捷键。确认流程可以由中性色菜单项打开，确认按钮再使用危险色。\n- 父菜单与子菜单根据锚点和可用空间定位，内容过长时在各自的菜单内滚动。\n- 可搜索的子面板用 `SubTrigger aria-haspopup=\"dialog\"` 和具名的 `SubContent role=\"dialog\"`，内部放 Command 输入与选项列表。打开时聚焦输入，确认后关闭主菜单，Escape 返回子菜单入口。\n- 不要用它替代浏览器在输入框、链接上的原生右键菜单。\n"
 		},
 		{
+			"name": "contribution-graph",
+			"type": "registry:ui",
+			"title": "ContributionGraph 贡献图",
+			"description": "按天展示活跃度的日历热力图。",
+			"categories": [
+				"展示"
+			],
+			"registryDependencies": [
+				"empty"
+			],
+			"meta": {
+				"valar": {
+					"keywords": [
+						"贡献图",
+						"contribution graph",
+						"热力图",
+						"活跃度",
+						"打卡",
+						"heatmap"
+					],
+					"whenToUse": [
+						"展示一年或数月的每日活跃度",
+						"需要一眼看出密度与连续性"
+					],
+					"whenNotToUse": [
+						{
+							"case": "比较若干类别的数值",
+							"use": "chart"
+						},
+						{
+							"case": "展示单个进度值",
+							"use": "progress"
+						}
+					],
+					"accessibility": [
+						"每个格子提供日期与数值的文本说明，不只依赖颜色",
+						"整图提供汇总描述"
+					],
+					"responsive": [
+						"窄屏下按周横向滚动，不压缩格子尺寸"
+					],
+					"related": [
+						"chart",
+						"waffle-chart"
+					]
+				}
+			},
+			"docs": "http://127.0.0.1:5186/docs/components/contribution-graph",
+			"install": "pnpm exec valar-svelte add contribution-graph",
+			"markdown": "# ContributionGraph 贡献图\n\n按天展示活跃度的日历热力图。\n\n- 分类：展示\n- 关键词：贡献图、contribution graph、热力图、活跃度、打卡、heatmap\n- 安装：`pnpm exec valar-svelte add contribution-graph`\n\n## 何时使用\n\n- 展示一年或数月的每日活跃度\n- 需要一眼看出密度与连续性\n\n## 何时不用\n\n- 比较若干类别的数值：改用 `chart`\n- 展示单个进度值：改用 `progress`\n\n## 无障碍\n\n- 每个格子提供日期与数值的文本说明，不只依赖颜色\n- 整图提供汇总描述\n\n## 响应式\n\n- 窄屏下按周横向滚动，不压缩格子尺寸\n\n## 相关组件\n\n- `chart`\n- `waffle-chart`\n"
+		},
+		{
 			"name": "date-picker",
 			"type": "registry:ui",
 			"title": "Date Picker 日期选择器",
@@ -1547,6 +1656,60 @@
 			"rules": "# Field 设计规范\n\n- 设置行用 `appearance=\"settings\"`，16 px 行内边距、12 px 控件间距、3 px 标签与说明间距。需要窄屏堆叠时，放在 `Field.Group` 中并用 `orientation=\"responsive\"`。\n- 每个输入控件都放在 `Field.Field` 中，并用 `Field.Label for={id}` 关联控件的 `id`；不要只靠 `placeholder` 说明用途（检查规则 `valar/input-label`）。\n- 补充说明用 `Field.Description`，校验错误用 `Field.Error`，在控件上用 `aria-describedby` 关联它们。错误列表会省略空白及重复消息。必填状态由控件的 `required` 表达，可搭配 `Field.Label required` 的标记。\n- 只有说明或权限信息的设置行用 `Field.Title` 与可见说明。原生字段组的禁用语义用 `Field.Set disabled`。\n- 一组相关字段用 `Field.Set` + `Field.Legend` 包起来，多组之间用 `Field.Separator`。\n- 开关、复选框等横向排列时用 `<Field.Field orientation=\"horizontal\">`，不要手写 flex 布局。\n- 表单状态与校验交给 Form（Formsnap/Superforms）；Field 只负责布局和语义。\n"
 		},
 		{
+			"name": "file-tree",
+			"type": "registry:ui",
+			"title": "FileTree 文件树",
+			"description": "以层级结构浏览并选中文件或文件夹。",
+			"categories": [
+				"导航"
+			],
+			"registryDependencies": [
+				"button",
+				"input",
+				"empty"
+			],
+			"meta": {
+				"valar": {
+					"keywords": [
+						"文件树",
+						"file tree",
+						"目录",
+						"文件浏览",
+						"资源管理器",
+						"tree"
+					],
+					"whenToUse": [
+						"需要展示多级目录并选中其中一个节点",
+						"文件或目录需要展开与折叠"
+					],
+					"whenNotToUse": [
+						{
+							"case": "平铺的少量层级链接",
+							"use": "breadcrumb"
+						},
+						{
+							"case": "页面级导航",
+							"use": "sidebar"
+						}
+					],
+					"accessibility": [
+						"树结构使用 tree/treeitem 语义，展开状态用 aria-expanded 暴露",
+						"键盘上下移动焦点，左右键展开与折叠"
+					],
+					"responsive": [
+						"窄屏时限制缩进层级或改为逐层进入"
+					],
+					"related": [
+						"sidebar",
+						"breadcrumb"
+					]
+				}
+			},
+			"docs": "http://127.0.0.1:5186/docs/components/file-tree",
+			"install": "pnpm exec valar-svelte add file-tree",
+			"markdown": "# FileTree 文件树\n\n以层级结构浏览并选中文件或文件夹。\n\n- 分类：导航\n- 关键词：文件树、file tree、目录、文件浏览、资源管理器、tree\n- 安装：`pnpm exec valar-svelte add file-tree`\n\n## 何时使用\n\n- 需要展示多级目录并选中其中一个节点\n- 文件或目录需要展开与折叠\n\n## 何时不用\n\n- 平铺的少量层级链接：改用 `breadcrumb`\n- 页面级导航：改用 `sidebar`\n\n## 无障碍\n\n- 树结构使用 tree/treeitem 语义，展开状态用 aria-expanded 暴露\n- 键盘上下移动焦点，左右键展开与折叠\n\n## 响应式\n\n- 窄屏时限制缩进层级或改为逐层进入\n\n## 相关组件\n\n- `sidebar`\n- `breadcrumb`\n"
+		},
+		{
 			"name": "form",
 			"type": "registry:ui",
 			"title": "Form 表单（Formsnap）",
@@ -1825,6 +1988,10 @@
 			"categories": [
 				"表单"
 			],
+			"dependencies": [
+				"@ui-sdk/core@0.1.0-beta.17",
+				"@ui-sdk/svelte@0.1.0-beta.17"
+			],
 			"meta": {
 				"valar": {
 					"keywords": [
@@ -1849,7 +2016,7 @@
 						}
 					],
 					"accessibility": [
-						"基于 Bits UI PinInput，保留粘贴和键盘删除行为",
+						"基于 UI SDK OTPInput，保留整串粘贴、全角转半角与键盘删除行为",
 						"用 Field 的可见标签说明位数和用途",
 						"用 pattern 限制可输入字符（如仅数字）"
 					],
@@ -1866,7 +2033,7 @@
 			},
 			"docs": "http://127.0.0.1:5186/docs/components/input-otp",
 			"install": "pnpm exec valar-svelte add input-otp",
-			"markdown": "# Input OTP 验证码输入\n\n按位输入固定长度的验证码或一次性密码，支持整串粘贴。\n\n- 分类：表单\n- 关键词：验证码、otp、一次性密码、pin、pin input、短信验证码\n- 安装：`pnpm exec valar-svelte add input-otp`\n\n## 何时使用\n\n- 输入固定位数的短信验证码、一次性密码或 PIN\n\n## 何时不用\n\n- 长度不固定的文本：改用 `input`\n- 可步进的数值：改用 `number-field`\n\n## 无障碍\n\n- 基于 Bits UI PinInput，保留粘贴和键盘删除行为\n- 用 Field 的可见标签说明位数和用途\n- 用 pattern 限制可输入字符（如仅数字）\n\n## 响应式\n\n- 默认 inputmode=numeric，移动端弹出数字键盘\n- 格子多时窄屏注意总宽度，可用 InputOTP.Separator 分组\n\n## 相关组件\n\n- `input`\n- `field`\n- `number-field`\n",
+			"markdown": "# Input OTP 验证码输入\n\n按位输入固定长度的验证码或一次性密码，支持整串粘贴。\n\n- 分类：表单\n- 关键词：验证码、otp、一次性密码、pin、pin input、短信验证码\n- 安装：`pnpm exec valar-svelte add input-otp`\n\n## 何时使用\n\n- 输入固定位数的短信验证码、一次性密码或 PIN\n\n## 何时不用\n\n- 长度不固定的文本：改用 `input`\n- 可步进的数值：改用 `number-field`\n\n## 无障碍\n\n- 基于 UI SDK OTPInput，保留整串粘贴、全角转半角与键盘删除行为\n- 用 Field 的可见标签说明位数和用途\n- 用 pattern 限制可输入字符（如仅数字）\n\n## 响应式\n\n- 默认 inputmode=numeric，移动端弹出数字键盘\n- 格子多时窄屏注意总宽度，可用 InputOTP.Separator 分组\n\n## 相关组件\n\n- `input`\n- `field`\n- `number-field`\n",
 			"rules": "# Input OTP 设计规范\n\n- 只用于验证码、一次性密码等固定位数的输入；其他文本用 Input。\n- 显式设置 `maxlength`（默认值未必等于你的验证码位数），`InputOTP.Slot` 的数量与之相同；只允许数字时设 `pattern={REGEXP_ONLY_DIGITS}`（从 `bits-ui` 导入）。\n- 组件内有一个真实的输入框：用 `aria-label` 命名，或用 `inputId` 设它的 `id` 后由 `Field.Label for` 关联；在 `Field.Description` 中说明验证码发到了哪里。\n- 保留默认的 `autocomplete=\"one-time-code\"`，移动端才能从短信自动填入；粘贴整段验证码会自动拆分到各格，不要另做处理。\n- 分组用 `InputOTP.Group`，组间用 `InputOTP.Separator`；输满后用 `onComplete` 自动提交时，提交期间设 `disabled`。\n- 错误时给每个 `InputOTP.Slot` 设 `aria-invalid`，各格才会显示错误状态；同时用 `Field.Error` 说明原因。\n"
 		},
 		{
@@ -2443,6 +2610,55 @@
 			"rules": "# Navigation Menu 设计规范\n\n- 只用于网站的主导航（带下拉面板的顶部导航）；页面内的操作菜单用 Dropdown Menu，应用式菜单栏用 Menubar。\n- 每个入口都是 `NavigationMenu.Link`（设 `href`）；有子菜单的项用 `NavigationMenu.Trigger` + `NavigationMenu.Content`，Trigger 本身不跳转，子菜单中要包含该栏目的入口链接。\n- 当前页面的链接设 `active`（会带 `aria-current=\"page\"`），不要只改颜色。\n- 窄屏下不要强行横排：移动端改用 Sheet 或 Drawer 承载同样的链接。\n- 下拉面板默认渲染在共享的 viewport 中（`viewport`，默认开启）；不需要时设 `viewport={false}`，不要自己写定位。\n"
 		},
 		{
+			"name": "number-display",
+			"type": "registry:ui",
+			"title": "NumberDisplay 数字展示",
+			"description": "按统一格式展示数字，数值变化时可滚动过渡。",
+			"categories": [
+				"展示"
+			],
+			"meta": {
+				"valar": {
+					"keywords": [
+						"数字",
+						"number",
+						"数值展示",
+						"计数",
+						"滚动数字",
+						"统计"
+					],
+					"whenToUse": [
+						"仪表盘里展示关键数字",
+						"数值更新时需要平滑过渡"
+					],
+					"whenNotToUse": [
+						{
+							"case": "比较多个数值的趋势",
+							"use": "chart"
+						},
+						{
+							"case": "需要输入数字",
+							"use": "number-field"
+						}
+					],
+					"accessibility": [
+						"变化后的数值提供可读文本，动画不阻塞读屏",
+						"遵循系统的减少动效设置"
+					],
+					"responsive": [
+						"数字随容器缩放，不换行断开"
+					],
+					"related": [
+						"sparkline",
+						"tick-meter"
+					]
+				}
+			},
+			"docs": "http://127.0.0.1:5186/docs/components/number-display",
+			"install": "pnpm exec valar-svelte add number-display",
+			"markdown": "# NumberDisplay 数字展示\n\n按统一格式展示数字，数值变化时可滚动过渡。\n\n- 分类：展示\n- 关键词：数字、number、数值展示、计数、滚动数字、统计\n- 安装：`pnpm exec valar-svelte add number-display`\n\n## 何时使用\n\n- 仪表盘里展示关键数字\n- 数值更新时需要平滑过渡\n\n## 何时不用\n\n- 比较多个数值的趋势：改用 `chart`\n- 需要输入数字：改用 `number-field`\n\n## 无障碍\n\n- 变化后的数值提供可读文本，动画不阻塞读屏\n- 遵循系统的减少动效设置\n\n## 响应式\n\n- 数字随容器缩放，不换行断开\n\n## 相关组件\n\n- `sparkline`\n- `tick-meter`\n"
+		},
+		{
 			"name": "number-field",
 			"type": "registry:ui",
 			"title": "Number Field 数字输入",
@@ -2901,6 +3117,58 @@
 			"install": "pnpm exec valar-svelte add range-calendar",
 			"markdown": "# Range Calendar 日期范围\n\n在月历上选择开始和结束日期。\n\n- 分类：表单\n- 关键词：日期范围、range calendar、起止日期、date range、时间段\n- 安装：`pnpm exec valar-svelte add range-calendar`\n\n## 何时使用\n\n- 选择预订、报表等的起止日期\n\n## 何时不用\n\n- 只选一个日期：改用 `calendar`\n- 页面空间有限，点击后再弹出：改用 `popover`\n\n## 无障碍\n\n- 保留 Bits UI 的键盘操作（方向键移动日期、回车选择起止）\n- locale 默认 zh-CN，其他语言要设置 locale\n\n## 响应式\n\n- 显示多个月份时窄屏应减少月数\n- 用 --cell-size 控制格子大小，可按断点设置不同值\n\n## 相关组件\n\n- `calendar`\n- `popover`\n- `input`\n",
 			"rules": "# Range Calendar 设计规范\n\n- 只用于选择起止日期区间；选择单个或多个独立日期用 Calendar。\n- 值是 `{ start, end }`，两端都是 `@internationalized/date` 的日期对象；用 `bind:value` 绑定，处理时注意用户只选了起点（`end` 为空）的状态。\n- 默认 `locale=\"zh-CN\"`；其他语言的界面传对应 `locale`；需要周一开始时设 `weekStartsOn={1}`。\n- 可选范围用 `minValue`、`maxValue`，不可选的日期用 `isDateDisabled`；区间较长时用 `numberOfMonths={2}` 并排显示两个月。\n- 放在 Popover 中作为日期区间选择器时，触发按钮显示已选区间，未选完时提示“选择结束日期”。\n- `captionLayout=\"dropdown\"` 复用 Calendar 的 Valar Select，长列表在面板内滚动。月历内容宽度小于 275 px 时，年月选择器排在翻月按钮下方，留出 8 px 间距。日期仍与星期按七列对齐。用 `minValue`、`maxValue` 或 `years` 限定范围。\n- 使用样式自带的格子尺寸。需要调整时通过 `--cell-size` 显式设置。\n- 区间起止日期是实心主色底、反色数字，不要加会改文字颜色的悬停样式，否则鼠标停在上面会变成黑块。\n\n- 年月选择器与翻月箭头至少留 8 px。选择器所在月份列较窄时，箭头与年月分行。嵌入卡片时，为卡片提供受父容器约束的宽度，让日期和星期列一起缩小。\n"
+		},
+		{
+			"name": "rating",
+			"type": "registry:ui",
+			"title": "Rating 评分",
+			"description": "用星形图标给出一到五档评分，可只读展示。",
+			"categories": [
+				"表单"
+			],
+			"dependencies": [
+				"@ui-sdk/core@0.1.0-beta.17",
+				"@ui-sdk/svelte@0.1.0-beta.17"
+			],
+			"meta": {
+				"valar": {
+					"keywords": [
+						"评分",
+						"rating",
+						"星级",
+						"打分",
+						"stars"
+					],
+					"whenToUse": [
+						"收集或展示一到五档的主观评分",
+						"需要半星或只读展示"
+					],
+					"whenNotToUse": [
+						{
+							"case": "档位很多或需要精确数值",
+							"use": "slider"
+						},
+						{
+							"case": "只有开与关两个状态",
+							"use": "switch"
+						}
+					],
+					"accessibility": [
+						"使用 radiogroup 语义，方向键调整评分",
+						"只读状态提供评分文本"
+					],
+					"responsive": [
+						"触控目标不小于 24px，窄屏下换行而不缩小"
+					],
+					"related": [
+						"slider",
+						"progress"
+					]
+				}
+			},
+			"docs": "http://127.0.0.1:5186/docs/components/rating",
+			"install": "pnpm exec valar-svelte add rating",
+			"markdown": "# Rating 评分\n\n用星形图标给出一到五档评分，可只读展示。\n\n- 分类：表单\n- 关键词：评分、rating、星级、打分、stars\n- 安装：`pnpm exec valar-svelte add rating`\n\n## 何时使用\n\n- 收集或展示一到五档的主观评分\n- 需要半星或只读展示\n\n## 何时不用\n\n- 档位很多或需要精确数值：改用 `slider`\n- 只有开与关两个状态：改用 `switch`\n\n## 无障碍\n\n- 使用 radiogroup 语义，方向键调整评分\n- 只读状态提供评分文本\n\n## 响应式\n\n- 触控目标不小于 24px，窄屏下换行而不缩小\n\n## 相关组件\n\n- `slider`\n- `progress`\n"
 		},
 		{
 			"name": "resizable",
@@ -4237,6 +4505,54 @@
 			"install": "pnpm exec valar-svelte add waffle-chart",
 			"markdown": "# Waffle Chart 百格图\n\n最大余数法分配固定一百个格子的只读占比图。\n\n- 分类：展示\n- 关键词：waffle、百格图、占比、chart\n- 安装：`pnpm exec valar-svelte add waffle-chart`\n\n## 何时使用\n\n- 用一百个格子展示类别构成，旁边保留精确图例\n\n## 何时不用\n\n- 需要准确读取每个类别的数值：改用 `table`\n\n## 无障碍\n\n- 调用方提供整体 label 和精确文字图例，不依赖颜色区分\n\n## 响应式\n\n- 正方形网格随容器缩放，固定十行十列\n\n## 相关组件\n\n- `donut-chart`\n- `chart`\n",
 			"rules": "# Waffle Chart Design Rules\n\n- Supply finite data and an accessible label. Positive totals allocate exactly 100 whole cells; zero/empty data draws no cells.\n- Largest-remainder cells are approximate; keep exact values in a nearby accessible legend.\n- Colors come from caller-owned semantic series tokens; never use color as the only explanation.\n- Read-only: do not imply that cells are buttons or add hover-only information.\n"
+		},
+		{
+			"name": "wheel-picker",
+			"type": "registry:ui",
+			"title": "Wheel Picker 滚轮选择",
+			"description": "单列滚轮选择，停稳后确认当前项。",
+			"categories": [
+				"表单"
+			],
+			"meta": {
+				"valar": {
+					"keywords": [
+						"滚轮",
+						"wheel picker",
+						"选择器",
+						"时间选择",
+						"picker"
+					],
+					"whenToUse": [
+						"移动端选择时间、数量等单列取值",
+						"选项较多但顺序固定"
+					],
+					"whenNotToUse": [
+						{
+							"case": "选项少于五个",
+							"use": "select"
+						},
+						{
+							"case": "需要选择具体日期",
+							"use": "date-picker"
+						}
+					],
+					"accessibility": [
+						"滚轮支持键盘上下键，当前项可被读出",
+						"确认前不改变表单值"
+					],
+					"responsive": [
+						"触控行高不小于 32px，跟随系统字号"
+					],
+					"related": [
+						"select",
+						"date-picker"
+					]
+				}
+			},
+			"docs": "http://127.0.0.1:5186/docs/components/wheel-picker",
+			"install": "pnpm exec valar-svelte add wheel-picker",
+			"markdown": "# Wheel Picker 滚轮选择\n\n单列滚轮选择，停稳后确认当前项。\n\n- 分类：表单\n- 关键词：滚轮、wheel picker、选择器、时间选择、picker\n- 安装：`pnpm exec valar-svelte add wheel-picker`\n\n## 何时使用\n\n- 移动端选择时间、数量等单列取值\n- 选项较多但顺序固定\n\n## 何时不用\n\n- 选项少于五个：改用 `select`\n- 需要选择具体日期：改用 `date-picker`\n\n## 无障碍\n\n- 滚轮支持键盘上下键，当前项可被读出\n- 确认前不改变表单值\n\n## 响应式\n\n- 触控行高不小于 32px，跟随系统字号\n\n## 相关组件\n\n- `select`\n- `date-picker`\n"
 		}
 	],
 	"patterns": [
@@ -4837,12 +5153,5 @@
 			"markdown": "# 高风险二次确认与异步反馈（`destructive-confirm`）\n\n删除、移除、重置等不可逆操作的标准安全确认弹窗与结果反馈范式。\n\n- 分类：弹层与表单\n- 宽度模式：弹层 / 抽屉容器\n- 关键词：删除、确认、危险操作、撤销、不可逆、alert-dialog、confirm、delete、destructive\n- 常用组件：`alert-dialog`、`button`、`spinner`、`sonner`\n- 一键安装：`pnpm exec valar-svelte add alert-dialog button spinner sonner`\n\n## 何时套用\n\n- 删除项目、移除成员、重置密钥、清空数据等高风险或不可恢复操作\n\n## 何时不适用\n\n- 需要填写多个字段的普通编辑弹窗：改用 `form-dialog`\n\n## 标准骨架结构\n\n1. 居中 AlertDialog（点击遮罩不误关），AlertDialog.Title 直接写明确动作（如“删除项目”）\n2. AlertDialog.Description 一句话封顶：只写「具体对象 + 不可恢复影响」\n3. 底部固定「AlertDialog.Cancel（取消）在左，AlertDialog.Action（危险红按钮，文案带对象如“删除项目”）在右」\n4. 执行中按钮原地禁用 + Spinner；跨区域成功/失败结果用轻量 Sonner Toast 反馈（可撤销操作提供撤销按钮）\n\n## 审美与克制红线\n\n- 危险确认按钮文案严禁用笼统的“确定”，必须写明动作与对象（如“删除成员”）\n- 必须保留 AlertDialog.Cancel 给用户清晰退路\n"
 		}
 	],
-	"missingCards": [
-		"autocomplete",
-		"contribution-graph",
-		"file-tree",
-		"number-display",
-		"rating",
-		"wheel-picker"
-	]
+	"missingCards": []
 }

@@ -3,7 +3,44 @@
 	"name": "number-display",
 	"title": "NumberDisplay 数字展示",
 	"type": "registry:ui",
-	"description": "数字展示",
+	"description": "按统一格式展示数字，数值变化时可滚动过渡。",
+	"meta": {
+		"valar": {
+			"keywords": [
+				"数字",
+				"number",
+				"数值展示",
+				"计数",
+				"滚动数字",
+				"统计"
+			],
+			"whenToUse": [
+				"仪表盘里展示关键数字",
+				"数值更新时需要平滑过渡"
+			],
+			"whenNotToUse": [
+				{
+					"case": "比较多个数值的趋势",
+					"use": "chart"
+				},
+				{
+					"case": "需要输入数字",
+					"use": "number-field"
+				}
+			],
+			"accessibility": [
+				"变化后的数值提供可读文本，动画不阻塞读屏",
+				"遵循系统的减少动效设置"
+			],
+			"responsive": [
+				"数字随容器缩放，不换行断开"
+			],
+			"related": [
+				"sparkline",
+				"tick-meter"
+			]
+		}
+	},
 	"files": [
 		{
 			"content": "/* Iconiq adaptation\nMIT License\n\nCopyright (c) 2024-2026 Edwin Vakayil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n*/\nexport type NumberDisplayProps = {\n\tvalue: number;\n\trolling?: boolean;\n\tpad?: number;\n\tlocale?: string;\n\tonComplete?: () => void;\n};\nexport function format(value: number, pad?: number, locale?: string) {\n\tconst n = Number.isFinite(value) ? Math.round(value) : 0;\n\tpad = Math.min(21, Math.max(1, Math.floor(pad || 1)));\n\tif (locale) return n.toLocaleString(locale, { minimumIntegerDigits: pad });\n\treturn (n < 0 ? \"-\" : \"\") + String(Math.abs(n)).padStart(pad ?? 0, \"0\");\n}\n\nexport function roll(\n\tnode: HTMLElement,\n\tprevious: string,\n\tnext: string,\n\tcomplete: (() => void) | undefined,\n\trolling = false\n) {\n\tif (previous === next) return;\n\tconst style = getComputedStyle(node);\n\tconst token = style.getPropertyValue(\"--motion-duration-interaction\").trim();\n\tconst duration = parseFloat(token || \"160ms\") * (!token || token.endsWith(\"ms\") ? 1 : 1000);\n\tconst animations: Animation[] = [];\n\tconst preference = window.matchMedia?.bind(window);\n\tconst media = preference?.(\"(prefers-reduced-motion: reduce)\");\n\tconst reduced = () => media?.matches || document.documentElement.classList.contains(\"reduce\");\n\tif (rolling && typeof node.animate === \"function\" && !reduced()) {\n\t\tconst numeric = (text: string) => Number(text.replace(/[^0-9-]/g, \"\"));\n\t\tconst up = numeric(next) > numeric(previous);\n\t\tArray.from(node.children).forEach((cell, i) => {\n\t\t\tconst old = previous.at(i - next.length);\n\t\t\tif (!(cell instanceof HTMLElement) || old === next[i] || !/[0-9]/.test(next[i])) return;\n\t\t\tif (old && /[0-9]/.test(old)) cell.dataset.old = old;\n\t\t\tcell.style.setProperty(\"--outgoing\", up ? \"-100%\" : \"100%\");\n\t\t\tanimations.push(\n\t\t\t\tcell.animate([{ transform: `translateY(${up ? 100 : -100}%)` }, { transform: \"none\" }], {\n\t\t\t\t\tduration,\n\t\t\t\t\teasing: style.getPropertyValue(\"--motion-ease-enter\").trim() || \"ease-out\",\n\t\t\t\t})\n\t\t\t);\n\t\t});\n\t}\n\tlet cancelled = false;\n\tfunction settleIfReduced() {\n\t\tif (reduced()) animations.forEach((animation) => animation.finish());\n\t}\n\tif (animations.length) {\n\t\tmedia?.addEventListener(\"change\", settleIfReduced);\n\t\twindow.addEventListener(\"motionchange\", settleIfReduced);\n\t}\n\tfunction clear() {\n\t\tmedia?.removeEventListener(\"change\", settleIfReduced);\n\t\twindow.removeEventListener(\"motionchange\", settleIfReduced);\n\t\tnode.querySelectorAll(\"[data-old]\").forEach((cell) => cell.removeAttribute(\"data-old\"));\n\t}\n\tPromise.allSettled(animations.map((a) => a.finished)).then(() => {\n\t\tif (cancelled) return;\n\t\tclear();\n\t\tcomplete?.();\n\t});\n\treturn () => {\n\t\tcancelled = true;\n\t\tclear();\n\t\tanimations.forEach((a) => a.cancel());\n\t};\n}\n",

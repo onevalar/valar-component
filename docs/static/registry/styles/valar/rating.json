@@ -3,7 +3,51 @@
 	"name": "rating",
 	"title": "Rating 评分",
 	"type": "registry:ui",
-	"description": "评分",
+	"description": "用星形图标给出一到五档评分，可只读展示。",
+	"dependencies": [
+		"@ui-sdk/core@0.1.0-beta.17",
+		"@ui-sdk/svelte@0.1.0-beta.17"
+	],
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.17",
+		"@ui-sdk/core@0.1.0-beta.17"
+	],
+	"meta": {
+		"valar": {
+			"keywords": [
+				"评分",
+				"rating",
+				"星级",
+				"打分",
+				"stars"
+			],
+			"whenToUse": [
+				"收集或展示一到五档的主观评分",
+				"需要半星或只读展示"
+			],
+			"whenNotToUse": [
+				{
+					"case": "档位很多或需要精确数值",
+					"use": "slider"
+				},
+				{
+					"case": "只有开与关两个状态",
+					"use": "switch"
+				}
+			],
+			"accessibility": [
+				"使用 radiogroup 语义，方向键调整评分",
+				"只读状态提供评分文本"
+			],
+			"responsive": [
+				"触控目标不小于 24px，窄屏下换行而不缩小"
+			],
+			"related": [
+				"slider",
+				"progress"
+			]
+		}
+	},
 	"files": [
 		{
 			"content": "export { default as Rating } from \"./rating.svelte\";\n",
@@ -16,7 +60,7 @@
 			"target": "rating/rating-utils.ts"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { untrack } from \"svelte\";\n\timport { ratingKey, score, watchReset } from \"./rating-utils.js\";\n\n\tconst STAR_POINTS =\n\t\t\"9 1.75 11.24 6.289 16.25 7.017 12.625 10.551 13.481 15.54 9 13.185 4.519 15.54 5.375 10.551 1.75 7.017 6.76 6.289 9 1.75\";\n\n\tlet {\n\t\tvalue = $bindable<number | undefined>(undefined),\n\t\tdefaultValue = 0,\n\t\tmax: limit = 5,\n\t\treadOnly = false,\n\t\tdisabled = false,\n\t\tlabel = \"Rating\",\n\t\tname = \"\",\n\t\tonValueChange,\n\t}: {\n\t\tvalue?: number;\n\t\tdefaultValue?: number;\n\t\tmax?: number;\n\t\treadOnly?: boolean;\n\t\tdisabled?: boolean;\n\t\tlabel?: string;\n\t\tname?: string;\n\t\tonValueChange?: (value: number) => void;\n\t} = $props();\n\n\tconst max = $derived(score(limit, 100) || 1);\n\tconst initial = untrack(() => value ?? defaultValue);\n\t$effect(() =>\n\t\twatchReset(btnEls[0], () => {\n\t\t\thoverValue = null;\n\t\t\tif (value === undefined) internal = initial;\n\t\t\telse if (value !== initial) {\n\t\t\t\tvalue = initial;\n\t\t\t\tonValueChange?.(initial);\n\t\t\t}\n\t\t})\n\t);\n\tlet internal = $state(untrack(() => defaultValue));\n\tlet hoverValue = $state<number | null>(null);\n\tlet btnEls = $state<Array<HTMLButtonElement | null>>([]);\n\tconst current = $derived(score(value ?? internal, max));\n\tconst preview = $derived(readOnly || disabled ? current : (hoverValue ?? current));\n\n\tfunction update(next: number) {\n\t\tif (readOnly || disabled) return;\n\t\thoverValue = null;\n\t\tif (current === next) return;\n\t\tif (value !== undefined) value = next;\n\t\telse internal = next;\n\t\tonValueChange?.(next);\n\t}\n\n\tfunction handleKeyDown(event: KeyboardEvent, star: number) {\n\t\tconst next = ratingKey(event, star, max);\n\t\tif (next === undefined) return;\n\t\tevent.preventDefault();\n\t\tbtnEls[next === 0 ? 0 : next - 1]?.focus();\n\t\tupdate(next);\n\t}\n</script>\n\n<div\n\tclass=\"inline-flex flex-wrap text-foreground aria-disabled:opacity-50\"\n\tdata-slot=\"rating\"\n\trole=\"radiogroup\"\n\ttabindex=\"-1\"\n\taria-label={`${label}: ${current} / ${max}`}\n\taria-disabled={disabled}\n\taria-readonly={readOnly || undefined}\n\tdata-readonly={readOnly ? \"true\" : undefined}\n\tonmouseleave={() => (hoverValue = null)}\n>\n\t{#each Array.from({ length: max }, (_, i) => i) as index (index)}\n\t\t{@const star = index + 1}\n\t\t{@const isActive = index < preview}\n\t\t{@const isChecked = current === star}\n\t\t{@const tabIndex = readOnly ? -1 : isChecked || (current === 0 && index === 0) ? 0 : -1}\n\t\t<button\n\t\t\tbind:this={btnEls[index]}\n\t\t\ttype=\"button\"\n\t\t\trole=\"radio\"\n\t\t\taria-checked={isChecked}\n\t\t\taria-label={`${star} / ${max}`}\n\t\t\tdata-active={isActive ? \"true\" : \"false\"}\n\t\t\tdisabled={readOnly || disabled}\n\t\t\ttabindex={tabIndex}\n\t\t\tclass=\"group grid size-7 place-items-center rounded-md outline-none focus-visible:bg-accent focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-foreground\"\n\t\t\tonclick={() => update(isChecked ? 0 : star)}\n\t\t\tonmouseenter={() => {\n\t\t\t\tif (!readOnly && !disabled) hoverValue = star;\n\t\t\t}}\n\t\t\tonfocus={() => (hoverValue = null)}\n\t\t\tonkeydown={(event) => handleKeyDown(event, star)}\n\t\t>\n\t\t\t<span>\n\t\t\t\t<svg\n\t\t\t\t\tclass=\"size-5 stroke-current fill-none group-data-[active=true]:fill-current\"\n\t\t\t\t\tviewBox=\"0 0 18 18\"\n\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t>\n\t\t\t\t\t<polygon points={STAR_POINTS} />\n\t\t\t\t</svg>\n\t\t\t</span>\n\t\t</button>\n\t{/each}\n\t{#if name}\n\t\t<input type=\"hidden\" {name} value={current} {disabled} />\n\t{/if}\n</div>\n",
+			"content": "<script lang=\"ts\">\n\timport {\n\t\tRating as SdkRating,\n\t\tRatingItem as SdkRatingItem,\n\t} from \"@ui-sdk/svelte/rating\";\n\timport { cn } from \"$UTILS$.js\";\n\timport { score } from \"./rating-utils.js\";\n\n\tconst STAR_POINTS =\n\t\t\"9 1.75 11.24 6.289 16.25 7.017 12.625 10.551 13.481 15.54 9 13.185 4.519 15.54 5.375 10.551 1.75 7.017 6.76 6.289 9 1.75\";\n\n\tlet {\n\t\tvalue = $bindable<number | undefined>(undefined),\n\t\tdefaultValue = 0,\n\t\tmax: limit = 5,\n\t\treadOnly = false,\n\t\tdisabled = false,\n\t\tlabel = \"Rating\",\n\t\tname = \"\",\n\t\tonValueChange,\n\t}: {\n\t\tvalue?: number;\n\t\tdefaultValue?: number;\n\t\tmax?: number;\n\t\treadOnly?: boolean;\n\t\tdisabled?: boolean;\n\t\tlabel?: string;\n\t\tname?: string;\n\t\tonValueChange?: (value: number) => void;\n\t} = $props();\n\n\tconst max = $derived(score(limit, 100) || 1);\n\tconst sdkValue = $derived(\n\t\tvalue === undefined ? undefined : score(value, max) || null\n\t);\n\tconst sdkDefaultValue = $derived(score(defaultValue, max) || null);\n</script>\n\n<SdkRating\n\tvalue={sdkValue}\n\tdefaultValue={value === undefined ? sdkDefaultValue : undefined}\n\t{max}\n\tstep={1}\n\tdeselectable={true}\n\t{readOnly}\n\t{disabled}\n\tname={name || undefined}\n\taria-label={label}\n\tgetValueLabel={(v, m) => `${v} / ${m}`}\n\tonValueChange={(next) => {\n\t\tconst resolved = next === null ? 0 : score(next, max);\n\t\tif (value !== undefined) value = resolved;\n\t\tonValueChange?.(resolved);\n\t}}\n\tdata-slot=\"rating\"\n\tclass=\"inline-flex flex-wrap text-foreground data-[disabled]:opacity-50 aria-disabled:opacity-50\"\n>\n\t<SdkRatingItem\n\t\tclass=\"group relative grid size-7 place-items-center rounded-md [&_[data-slot=rating-radio]]:absolute [&_[data-slot=rating-radio]]:inset-0 [&_[data-slot=rating-radio]]:cursor-pointer [&_[data-slot=rating-radio]]:rounded-md [&_[data-slot=rating-radio]]:outline-none [&_[data-slot=rating-radio]:focus-visible]:bg-accent [&_[data-slot=rating-radio]:focus-visible]:ring-1 [&_[data-slot=rating-radio]:focus-visible]:ring-inset [&_[data-slot=rating-radio]:focus-visible]:ring-foreground [&>input]:sr-only\"\n\t>\n\t\t{#snippet children(itemState)}\n\t\t\t<span class=\"pointer-events-none\">\n\t\t\t\t<svg\n\t\t\t\t\tclass={cn(\n\t\t\t\t\t\t\"size-5 stroke-current\",\n\t\t\t\t\t\titemState.fill > 0 ? \"fill-current\" : \"fill-none\"\n\t\t\t\t\t)}\n\t\t\t\t\tviewBox=\"0 0 18 18\"\n\t\t\t\t\taria-hidden=\"true\"\n\t\t\t\t>\n\t\t\t\t\t<polygon points={STAR_POINTS} />\n\t\t\t\t</svg>\n\t\t\t</span>\n\t\t{/snippet}\n\t</SdkRatingItem>\n</SdkRating>\n",
 			"type": "registry:file",
 			"target": "rating/rating.svelte"
 		}

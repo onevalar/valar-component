@@ -247,10 +247,52 @@
 		"name": "autocomplete",
 		"title": "Autocomplete 自动补全",
 		"type": "registry:ui",
-		"description": "从建议中选择或保留自己的文字。",
+		"description": "输入时按匹配的建议补全，也允许保留自己输入的内容。",
 		"registryDependencies": [
 			"input"
 		],
+		"meta": {
+			"valar": {
+				"keywords": [
+					"自动补全",
+					"autocomplete",
+					"联想",
+					"建议",
+					"输入建议",
+					"下拉输入"
+				],
+				"whenToUse": [
+					"输入框需要按已输入内容筛选建议",
+					"用户既可以从建议中选择，也可以保留自由输入"
+				],
+				"whenNotToUse": [
+					{
+						"case": "选项固定且少于十个",
+						"use": "select"
+					},
+					{
+						"case": "需要多选并显示为标签",
+						"use": "tags-input"
+					},
+					{
+						"case": "只是普通文本输入",
+						"use": "input"
+					}
+				],
+				"accessibility": [
+					"建议列表可用方向键上下移动、回车确认、Esc 关闭",
+					"输入框保留可访问名称，建议项以 option 语义暴露"
+				],
+				"responsive": [
+					"建议列表宽度跟随输入框，窄屏下不超出视口"
+				],
+				"related": [
+					"input",
+					"combobox",
+					"tags-input"
+				]
+			}
+		},
 		"relativeUrl": "autocomplete.json"
 	},
 	{
@@ -1108,11 +1150,49 @@
 	},
 	{
 		"name": "contribution-graph",
-		"title": "ContributionGraph",
+		"title": "ContributionGraph 贡献图",
 		"type": "registry:ui",
+		"description": "按天展示活跃度的日历热力图。",
 		"registryDependencies": [
 			"empty"
 		],
+		"meta": {
+			"valar": {
+				"keywords": [
+					"贡献图",
+					"contribution graph",
+					"热力图",
+					"活跃度",
+					"打卡",
+					"heatmap"
+				],
+				"whenToUse": [
+					"展示一年或数月的每日活跃度",
+					"需要一眼看出密度与连续性"
+				],
+				"whenNotToUse": [
+					{
+						"case": "比较若干类别的数值",
+						"use": "chart"
+					},
+					{
+						"case": "展示单个进度值",
+						"use": "progress"
+					}
+				],
+				"accessibility": [
+					"每个格子提供日期与数值的文本说明，不只依赖颜色",
+					"整图提供汇总描述"
+				],
+				"responsive": [
+					"窄屏下按周横向滚动，不压缩格子尺寸"
+				],
+				"related": [
+					"chart",
+					"waffle-chart"
+				]
+			}
+		},
 		"relativeUrl": "contribution-graph.json"
 	},
 	{
@@ -1450,13 +1530,51 @@
 	},
 	{
 		"name": "file-tree",
-		"title": "FileTree",
+		"title": "FileTree 文件树",
 		"type": "registry:ui",
+		"description": "以层级结构浏览并选中文件或文件夹。",
 		"registryDependencies": [
 			"button",
 			"input",
 			"empty"
 		],
+		"meta": {
+			"valar": {
+				"keywords": [
+					"文件树",
+					"file tree",
+					"目录",
+					"文件浏览",
+					"资源管理器",
+					"tree"
+				],
+				"whenToUse": [
+					"需要展示多级目录并选中其中一个节点",
+					"文件或目录需要展开与折叠"
+				],
+				"whenNotToUse": [
+					{
+						"case": "平铺的少量层级链接",
+						"use": "breadcrumb"
+					},
+					{
+						"case": "页面级导航",
+						"use": "sidebar"
+					}
+				],
+				"accessibility": [
+					"树结构使用 tree/treeitem 语义，展开状态用 aria-expanded 暴露",
+					"键盘上下移动焦点，左右键展开与折叠"
+				],
+				"responsive": [
+					"窄屏时限制缩进层级或改为逐层进入"
+				],
+				"related": [
+					"sidebar",
+					"breadcrumb"
+				]
+			}
+		},
 		"relativeUrl": "file-tree.json"
 	},
 	{
@@ -1717,6 +1835,10 @@
 		"title": "Input OTP 验证码输入",
 		"type": "registry:ui",
 		"description": "按位输入固定长度的验证码或一次性密码，支持整串粘贴。",
+		"dependencies": [
+			"@ui-sdk/core@0.1.0-beta.17",
+			"@ui-sdk/svelte@0.1.0-beta.17"
+		],
 		"registryDependencies": [],
 		"meta": {
 			"valar": {
@@ -1742,7 +1864,7 @@
 					}
 				],
 				"accessibility": [
-					"基于 Bits UI PinInput，保留粘贴和键盘删除行为",
+					"基于 UI SDK OTPInput，保留整串粘贴、全角转半角与键盘删除行为",
 					"用 Field 的可见标签说明位数和用途",
 					"用 pattern 限制可输入字符（如仅数字）"
 				],
@@ -2305,8 +2427,45 @@
 		"name": "number-display",
 		"title": "NumberDisplay 数字展示",
 		"type": "registry:ui",
-		"description": "数字展示",
+		"description": "按统一格式展示数字，数值变化时可滚动过渡。",
 		"registryDependencies": [],
+		"meta": {
+			"valar": {
+				"keywords": [
+					"数字",
+					"number",
+					"数值展示",
+					"计数",
+					"滚动数字",
+					"统计"
+				],
+				"whenToUse": [
+					"仪表盘里展示关键数字",
+					"数值更新时需要平滑过渡"
+				],
+				"whenNotToUse": [
+					{
+						"case": "比较多个数值的趋势",
+						"use": "chart"
+					},
+					{
+						"case": "需要输入数字",
+						"use": "number-field"
+					}
+				],
+				"accessibility": [
+					"变化后的数值提供可读文本，动画不阻塞读屏",
+					"遵循系统的减少动效设置"
+				],
+				"responsive": [
+					"数字随容器缩放，不换行断开"
+				],
+				"related": [
+					"sparkline",
+					"tick-meter"
+				]
+			}
+		},
 		"relativeUrl": "number-display.json"
 	},
 	{
@@ -2740,8 +2899,48 @@
 		"name": "rating",
 		"title": "Rating 评分",
 		"type": "registry:ui",
-		"description": "评分",
+		"description": "用星形图标给出一到五档评分，可只读展示。",
+		"dependencies": [
+			"@ui-sdk/core@0.1.0-beta.17",
+			"@ui-sdk/svelte@0.1.0-beta.17"
+		],
 		"registryDependencies": [],
+		"meta": {
+			"valar": {
+				"keywords": [
+					"评分",
+					"rating",
+					"星级",
+					"打分",
+					"stars"
+				],
+				"whenToUse": [
+					"收集或展示一到五档的主观评分",
+					"需要半星或只读展示"
+				],
+				"whenNotToUse": [
+					{
+						"case": "档位很多或需要精确数值",
+						"use": "slider"
+					},
+					{
+						"case": "只有开与关两个状态",
+						"use": "switch"
+					}
+				],
+				"accessibility": [
+					"使用 radiogroup 语义，方向键调整评分",
+					"只读状态提供评分文本"
+				],
+				"responsive": [
+					"触控目标不小于 24px，窄屏下换行而不缩小"
+				],
+				"related": [
+					"slider",
+					"progress"
+				]
+			}
+		},
 		"relativeUrl": "rating.json"
 	},
 	{
@@ -3973,8 +4172,44 @@
 		"name": "wheel-picker",
 		"title": "Wheel Picker 滚轮选择",
 		"type": "registry:ui",
-		"description": "停稳后确认单列时间。",
+		"description": "单列滚轮选择，停稳后确认当前项。",
 		"registryDependencies": [],
+		"meta": {
+			"valar": {
+				"keywords": [
+					"滚轮",
+					"wheel picker",
+					"选择器",
+					"时间选择",
+					"picker"
+				],
+				"whenToUse": [
+					"移动端选择时间、数量等单列取值",
+					"选项较多但顺序固定"
+				],
+				"whenNotToUse": [
+					{
+						"case": "选项少于五个",
+						"use": "select"
+					},
+					{
+						"case": "需要选择具体日期",
+						"use": "date-picker"
+					}
+				],
+				"accessibility": [
+					"滚轮支持键盘上下键，当前项可被读出",
+					"确认前不改变表单值"
+				],
+				"responsive": [
+					"触控行高不小于 32px，跟随系统字号"
+				],
+				"related": [
+					"select",
+					"date-picker"
+				]
+			}
+		},
 		"relativeUrl": "wheel-picker.json"
 	},
 	{

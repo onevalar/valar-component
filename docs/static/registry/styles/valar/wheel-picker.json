@@ -3,7 +3,43 @@
 	"name": "wheel-picker",
 	"title": "Wheel Picker 滚轮选择",
 	"type": "registry:ui",
-	"description": "停稳后确认单列时间。",
+	"description": "单列滚轮选择，停稳后确认当前项。",
+	"meta": {
+		"valar": {
+			"keywords": [
+				"滚轮",
+				"wheel picker",
+				"选择器",
+				"时间选择",
+				"picker"
+			],
+			"whenToUse": [
+				"移动端选择时间、数量等单列取值",
+				"选项较多但顺序固定"
+			],
+			"whenNotToUse": [
+				{
+					"case": "选项少于五个",
+					"use": "select"
+				},
+				{
+					"case": "需要选择具体日期",
+					"use": "date-picker"
+				}
+			],
+			"accessibility": [
+				"滚轮支持键盘上下键，当前项可被读出",
+				"确认前不改变表单值"
+			],
+			"responsive": [
+				"触控行高不小于 32px，跟随系统字号"
+			],
+			"related": [
+				"select",
+				"date-picker"
+			]
+		}
+	},
 	"files": [
 		{
 			"content": "export { default as WheelPicker } from \"./wheel-picker.svelte\";\nexport type { WheelPickerOption, WheelPickerProps } from \"./wheel.js\";\n",

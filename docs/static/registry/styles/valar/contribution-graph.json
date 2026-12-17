@@ -1,11 +1,49 @@
 {
 	"$schema": "http://127.0.0.1:5186/schema/registry-item.json",
 	"name": "contribution-graph",
-	"title": "ContributionGraph",
+	"title": "ContributionGraph 贡献图",
 	"type": "registry:ui",
+	"description": "按天展示活跃度的日历热力图。",
 	"registryDependencies": [
 		"empty"
 	],
+	"meta": {
+		"valar": {
+			"keywords": [
+				"贡献图",
+				"contribution graph",
+				"热力图",
+				"活跃度",
+				"打卡",
+				"heatmap"
+			],
+			"whenToUse": [
+				"展示一年或数月的每日活跃度",
+				"需要一眼看出密度与连续性"
+			],
+			"whenNotToUse": [
+				{
+					"case": "比较若干类别的数值",
+					"use": "chart"
+				},
+				{
+					"case": "展示单个进度值",
+					"use": "progress"
+				}
+			],
+			"accessibility": [
+				"每个格子提供日期与数值的文本说明，不只依赖颜色",
+				"整图提供汇总描述"
+			],
+			"responsive": [
+				"窄屏下按周横向滚动，不压缩格子尺寸"
+			],
+			"related": [
+				"chart",
+				"waffle-chart"
+			]
+		}
+	},
 	"files": [
 		{
 			"content": "<script lang=\"ts\">\n\timport {\n\t\tEmpty,\n\t\tEmptyDescription,\n\t\tEmptyHeader,\n\t\tEmptyTitle,\n\t} from \"$UI$/empty/index.js\";\n\timport {\n\t\tbuildContributionGrid,\n\t\tstyles,\n\t\tgraphLabels,\n\t\trevealJitter,\n\t\ttype ContributionActivity,\n\t} from \"./model.js\";\n\n\tlet {\n\t\tdata,\n\t\tlocale,\n\t\tblockSize = 12,\n\t\tblockMargin = 4,\n\t\thideMonthLabels = false,\n\t\tonSelect,\n\t}: {\n\t\tdata: ContributionActivity[];\n\t\tlocale?: string;\n\t\tblockSize?: number;\n\t\tblockMargin?: number;\n\t\thideMonthLabels?: boolean;\n\t\tonSelect?: (activity: ContributionActivity) => void;\n\t} = $props();\n\n\tlet scrollEl = $state<HTMLDivElement | null>(null);\n\tlet tooltip = $state<{ activity: ContributionActivity; x: number; y: number } | null>(null);\n\tlet focusedDate = $state<string | null>(null);\n\n\tconst text = $derived(graphLabels(locale));\n\tconst grid = $derived(buildContributionGrid(data, 0));\n\tconst labelHeight = $derived(hideMonthLabels ? 0 : 18);\n\tconst width = $derived(Math.max(1, grid.weeks.length * (blockSize + blockMargin) - blockMargin));\n\tconst height = $derived(labelHeight + 7 * (blockSize + blockMargin) - blockMargin);\n\tconst defaultFocusDate = $derived(\n\t\tgrid.weeks[grid.weeks.length - 1]?.find((a) => a !== undefined)?.date ?? null\n\t);\n\tconst activeFocusDate = $derived(\n\t\tgrid.weeks.some((w) => w.some((a) => a?.date === focusedDate)) ? focusedDate : defaultFocusDate\n\t);\n\n\t$effect(() => {\n\t\tconst el = scrollEl;\n\t\tconst len = grid.weeks.length;\n\t\tif (el && len > 0) {\n\t\t\tel.scrollLeft = el.scrollWidth - el.clientWidth;\n\t\t}\n\t});\n\n\t$effect(() => {\n\t\tconst dismiss = () => {\n\t\t\ttooltip = null;\n\t\t};\n\t\twindow.addEventListener(\"scroll\", dismiss, true);\n\t\twindow.addEventListener(\"resize\", dismiss);\n\t\treturn () => {\n\t\t\twindow.removeEventListener(\"scroll\", dismiss, true);\n\t\t\twindow.removeEventListener(\"resize\", dismiss);\n\t\t};\n\t});\n\n\tfunction showTip(activity: ContributionActivity, target: SVGRectElement) {\n\t\tconst rect = target.getBoundingClientRect();\n\t\tconst clampedX = Math.max(112, Math.min(window.innerWidth - 112, rect.left + rect.width / 2));\n\t\ttooltip = { activity, x: clampedX, y: Math.max(42, rect.top) };\n\t}\n\n\tfunction moveFocus(nextW: number, nextD: number) {\n\t\tconst el = scrollEl?.querySelector<SVGRectElement>(`rect[data-pos=\"${nextW}-${nextD}\"]`);\n\t\tif (el) {\n\t\t\tconst date = el.getAttribute(\"data-date\");\n\t\t\tif (date) focusedDate = date;\n\t\t\tel.focus();\n\t\t}\n\t}\n\n\tfunction handleKeyDown(e: KeyboardEvent, activity: ContributionActivity, wi: number, di: number) {\n\t\tconst week = grid.weeks[wi];\n\t\tif (e.key === \"Enter\" || e.key === \" \") {\n\t\t\te.preventDefault();\n\t\t\tonSelect?.(activity);\n\t\t} else if (e.key === \"Escape\") {\n\t\t\ttooltip = null;\n\t\t} else if (e.key === \"ArrowRight\") {\n\t\t\te.preventDefault();\n\t\t\tmoveFocus(wi + 1, di);\n\t\t} else if (e.key === \"ArrowLeft\") {\n\t\t\te.preventDefault();\n\t\t\tmoveFocus(wi - 1, di);\n\t\t} else if (e.key === \"ArrowDown\") {\n\t\t\te.preventDefault();\n\t\t\tmoveFocus(wi, di + 1);\n\t\t} else if (e.key === \"ArrowUp\") {\n\t\t\te.preventDefault();\n\t\t\tmoveFocus(wi, di - 1);\n\t\t} else if (e.key === \"Home\") {\n\t\t\te.preventDefault();\n\t\t\tmoveFocus(wi, week.findIndex(Boolean));\n\t\t} else if (e.key === \"End\") {\n\t\t\te.preventDefault();\n\t\t\tmoveFocus(wi, week.length - 1);\n\t\t}\n\t}\n</script>\n\n<svelte:element this={\"style\"}>{styles}</svelte:element>\n\n{#if grid.weeks.length === 0}\n\t<Empty class=\"valar-contribution-graph-empty\" role=\"status\">\n\t\t<EmptyHeader>\n\t\t\t<EmptyTitle class=\"valar-contribution-graph-empty-title\">{text.empty}</EmptyTitle>\n\t\t\t<EmptyDescription class=\"valar-contribution-graph-empty-desc\">{text.hint}</EmptyDescription>\n\t\t</EmptyHeader>\n\t</Empty>\n{:else}\n\t<div class=\"valar-contribution-graph-cg-shell\">\n\t\t<div\n\t\t\tbind:this={scrollEl}\n\t\t\tclass=\"valar-contribution-graph-cg-scroll\"\n\t\t\tonscroll={() => (tooltip = null)}\n\t\t>\n\t\t\t<svg\n\t\t\t\tclass=\"valar-contribution-graph-cg-svg\"\n\t\t\t\t{width}\n\t\t\t\t{height}\n\t\t\t\tviewBox=\"0 0 {width} {height}\"\n\t\t\t\trole=\"grid\"\n\t\t\t\taria-label={text.name}\n\t\t\t>\n\t\t\t\t{#if !hideMonthLabels}\n\t\t\t\t\t<g aria-hidden=\"true\">\n\t\t\t\t\t\t{#each grid.monthLabels as m (m.weekIndex)}\n\t\t\t\t\t\t\t<text\n\t\t\t\t\t\t\t\tclass=\"valar-contribution-graph-cg-month\"\n\t\t\t\t\t\t\t\tx={m.weekIndex * (blockSize + blockMargin)}\n\t\t\t\t\t\t\t\ty={11}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\t{text.month(m.label)}\n\t\t\t\t\t\t\t</text>\n\t\t\t\t\t\t{/each}\n\t\t\t\t\t</g>\n\t\t\t\t{/if}\n\n\t\t\t\t{#each grid.weekdays as di (di)}\n\t\t\t\t\t<g role=\"row\">\n\t\t\t\t\t\t{#each grid.weeks as week, wi (wi)}\n\t\t\t\t\t\t\t{@const activity = week[di]}\n\t\t\t\t\t\t\t{#if activity}\n\t\t\t\t\t\t\t\t{@const delay =\n\t\t\t\t\t\t\t\t\tactivity.level === 0\n\t\t\t\t\t\t\t\t\t\t? 0\n\t\t\t\t\t\t\t\t\t\t: 160 + (activity.level - 1) * 110 + revealJitter(wi, di)}\n\t\t\t\t\t\t\t\t<rect\n\t\t\t\t\t\t\t\t\tclass=\"valar-contribution-graph-cg-cell\"\n\t\t\t\t\t\t\t\t\tdata-pos=\"{wi}-{di}\"\n\t\t\t\t\t\t\t\t\tdata-date={activity.date}\n\t\t\t\t\t\t\t\t\tdata-count={activity.count}\n\t\t\t\t\t\t\t\t\tdata-level={activity.level}\n\t\t\t\t\t\t\t\t\tx={wi * (blockSize + blockMargin)}\n\t\t\t\t\t\t\t\t\ty={labelHeight + di * (blockSize + blockMargin)}\n\t\t\t\t\t\t\t\t\twidth={blockSize}\n\t\t\t\t\t\t\t\t\theight={blockSize}\n\t\t\t\t\t\t\t\t\trx={2}\n\t\t\t\t\t\t\t\t\try={2}\n\t\t\t\t\t\t\t\t\ttabindex={activity.date === activeFocusDate ? 0 : -1}\n\t\t\t\t\t\t\t\t\trole=\"gridcell\"\n\t\t\t\t\t\t\t\t\taria-colindex={wi + 1}\n\t\t\t\t\t\t\t\t\taria-label={text.cell(activity)}\n\t\t\t\t\t\t\t\t\tstyle=\"animation-delay: {delay}ms\"\n\t\t\t\t\t\t\t\t\tonmouseenter={(e) => showTip(activity, e.currentTarget)}\n\t\t\t\t\t\t\t\t\tonmouseleave={() => (tooltip = null)}\n\t\t\t\t\t\t\t\t\tonfocus={(e) => {\n\t\t\t\t\t\t\t\t\t\tfocusedDate = activity.date;\n\t\t\t\t\t\t\t\t\t\tshowTip(activity, e.currentTarget);\n\t\t\t\t\t\t\t\t\t}}\n\t\t\t\t\t\t\t\t\tonblur={() => (tooltip = null)}\n\t\t\t\t\t\t\t\t\tonclick={() => {\n\t\t\t\t\t\t\t\t\t\tfocusedDate = activity.date;\n\t\t\t\t\t\t\t\t\t\tonSelect?.(activity);\n\t\t\t\t\t\t\t\t\t}}\n\t\t\t\t\t\t\t\t\tonkeydown={(e) => handleKeyDown(e, activity, wi, di)}\n\t\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t\t{/if}\n\t\t\t\t\t\t{/each}\n\t\t\t\t\t</g>\n\t\t\t\t{/each}\n\t\t\t</svg>\n\t\t</div>\n\n\t\t{#if tooltip}\n\t\t\t<div\n\t\t\t\tclass=\"valar-contribution-graph-cg-tooltip\"\n\t\t\t\trole=\"tooltip\"\n\t\t\t\tstyle=\"left: {tooltip.x}px; top: {tooltip.y}px\"\n\t\t\t>\n\t\t\t\t<strong>{text.count(tooltip.activity.count)}</strong>\n\t\t\t\t<span class=\"valar-contribution-graph-muted\"> {text.date(tooltip.activity.date)}</span>\n\t\t\t</div>\n\t\t{/if}\n\n\t\t<div class=\"valar-contribution-graph-cg-footer\">\n\t\t\t<span>{text.total(grid.totalCount, grid.year)}</span>\n\t\t\t<div class=\"valar-contribution-graph-cg-legend\" aria-label={text.legend}>\n\t\t\t\t<span>{text.less}</span>\n\t\t\t\t{#each [0, 1, 2, 3, 4] as level (level)}\n\t\t\t\t\t<svg width={blockSize} height={blockSize} aria-hidden=\"true\">\n\t\t\t\t\t\t<rect\n\t\t\t\t\t\t\tclass=\"valar-contribution-graph-cg-cell\"\n\t\t\t\t\t\t\tdata-level={level}\n\t\t\t\t\t\t\twidth={blockSize}\n\t\t\t\t\t\t\theight={blockSize}\n\t\t\t\t\t\t\trx={2}\n\t\t\t\t\t\t\try={2}\n\t\t\t\t\t\t\tstyle=\"animation: none; cursor: default\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t</svg>\n\t\t\t\t{/each}\n\t\t\t\t<span>{text.more}</span>\n\t\t\t</div>\n\t\t</div>\n\t</div>\n{/if}\n",
