@@ -33,6 +33,21 @@ export function radiusCss(level: RadiusLevel): string {
 /** Tailwind spacing scale step for a pixel value (4px = 1). */
 export const spacing = (px: number) => String(px / 4);
 
+/** Pixel radius of each level at the default 0.625rem base, used to read flattened `rounded-[Npx]` values back. */
+const RADIUS_LEVEL_PX: Partial<Record<RadiusLevel, number>> = {
+	none: 0,
+	sm: 6,
+	md: 8,
+	lg: 10,
+	xl: 14,
+	"2xl": 18,
+	"3xl": 22,
+	"4xl": 26,
+};
+export function radiusLevelFromPx(px: number): RadiusLevel | undefined {
+	return RADIUS_LEVELS.find((level) => RADIUS_LEVEL_PX[level] === px);
+}
+
 /** A value that matches no level (e.g. rhea's capped 4xl radius) reads as the style's own; never written back. */
 export const STYLE_VALUE = "style";
 /** Radius choices of a component editor: the style's own value or one of the levels. */

@@ -6,6 +6,7 @@ import {
 	RADIUS_LABELS,
 	RADIUS_LEVELS,
 	radiusCss,
+	radiusLevelFromPx,
 	readSlide,
 	slideClasses,
 	slideCss,
@@ -33,6 +34,14 @@ const valuesSchema = z
 export type HoverCardValues = z.infer<typeof valuesSchema>;
 export type HoverCardOverrides = Partial<HoverCardValues>;
 
+/** Reads `rounded-lg` and flattened `rounded-[8px]` alike; unknown pixel values stay style-owned. */
+function readRadius(content: string): RadiusLevel | (typeof STYLE_VALUE) {
+	const named = sourceWord(`rounded-(${RADIUS_LEVELS.join("|")})`, content) as RadiusLevel | undefined;
+	if (named) return named;
+	const px = sourceWord(String.raw`rounded-\[(\d+(?:\.\d+)?)px\]`, content);
+	return px === undefined ? STYLE_VALUE : (radiusLevelFromPx(Number(px)) ?? STYLE_VALUE);
+}
+
 /** Reads the current style's installed, flattened Hover Card source. */
 export function parseHoverCardSource(files: { target: string; content: string }[]): {
 	values: HoverCardValues;
@@ -44,9 +53,7 @@ export function parseHoverCardSource(files: { target: string; content: string }[
 	return {
 		values: {
 			padding: padding === undefined ? 16 : Number(padding) * 4,
-			radius:
-				(sourceWord(`rounded-(${RADIUS_LEVELS.join("|")})`, content) as RadiusLevel | undefined) ??
-				STYLE_VALUE,
+			radius: readRadius(content),
 			duration: (sourceWord("duration-(fast|normal|slow)", content) ??
 				STYLE_VALUE) as HoverCardValues["duration"],
 			zoom: (/data-open:zoom-in-(\d+)/.exec(content)?.[1] ?? "100") as HoverCardValues["zoom"],

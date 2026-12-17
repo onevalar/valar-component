@@ -650,7 +650,8 @@ describe("Input, Select and Textarea editors share Button's levels", () => {
 		expect(trigger).toEqual(
 			expect.arrayContaining([
 				"data-[size=sm]:h-8",
-				"data-[size=default]:h-7.5",
+				// The default size is h-8 in the current style; "default.height: style" leaves it untouched.
+				"data-[size=default]:h-8",
 				"rounded-none",
 				"data-[size=sm]:rounded-none",
 				"pl-3",
@@ -1790,7 +1791,8 @@ describe("Native Select, Input Group and Input OTP editor installation contracts
 			).toEqual({
 				slotSize: "default",
 				groupGap: 8,
-				radius: ["lg", "md", "none", "4xl", "md", "3xl", "2xl", "none"][index],
+				// The flattened slots use an 8px radius, which is the md level at a 0.625rem base.
+				radius: ["md", "md", "none", "4xl", "md", "3xl", "2xl", "none"][index],
 			});
 			let css = emptyOverrides(style);
 			for (const groupGap of [22, 2]) {
@@ -2019,7 +2021,9 @@ describe("Selection control write-back preserves state styling and linked geomet
 				for (const utility of [
 					"data-checked:bg-[color:var(--valar-checkbox-fill,var(--valar-checkbox-fill-base))]",
 					"aria-invalid:border-destructive",
-					"focus-visible:ring-inset",
+					// Focus is an inset outline now, not a ring; it still draws inside the control.
+					"focus-visible:outline-solid",
+					"focus-visible:-outline-offset-2",
 					"disabled:opacity-50",
 				])
 					expect(content).toContain(utility);
@@ -2671,7 +2675,8 @@ describe("Drawer write-back preserves directional and inset surfaces", () => {
 
 describe("Hover Card write-back", () => {
 	it("reads each style and roundtrips layout and motion through installed source", () => {
-		for (const [style, padding, radius] of [["valar", 10, "lg"]] as const) {
+		// --radius is 0.625rem, so the flattened rounded-[8px] reads as the md level.
+		for (const [style, padding, radius] of [["valar", 10, "md"]] as const) {
 			expect(parseHoverCardSource(registryFiles("hover-card", style)).values).toMatchObject({
 				padding,
 				radius,
