@@ -85,6 +85,10 @@
 	--color-code-number: var(--code-number);
 	--color-selection: var(--selection);
 	--color-selection-foreground: var(--selection-foreground);
+	--color-link: var(--link);
+	--color-muted-subtle: var(--muted-subtle);
+	--color-border-strong: var(--border-strong);
+	--color-destructive-label: var(--destructive-label);
 }
 
 :root {
@@ -146,6 +150,10 @@
 	--code-number: oklch(0.56 0 0);
 	--selection: oklch(0.57 0.191 255.5 / 22%);
 	--selection-foreground: oklch(0.218 0.003 282);
+	--link: oklch(0.552 0.224 262);
+	--muted-subtle: oklch(0.693 0.006 274.9);
+	--border-strong: oklch(0.882 0.003 282);
+	--destructive-label: oklch(0.653 0.183 23.7);
 }
 
 .dark {
@@ -204,6 +212,10 @@
 	--code-number: oklch(0.72 0 0);
 	--selection: oklch(0.587 0.197 255.457 / 32%);
 	--selection-foreground: oklch(1 0 0);
+	--link: oklch(0.729 0.141 258.3);
+	--muted-subtle: oklch(0.518 0.013 274.7);
+	--border-strong: oklch(0.372 0.016 271);
+	--destructive-label: oklch(0.655 0.201 23.348);
 }
 
 .theme-neutral {
