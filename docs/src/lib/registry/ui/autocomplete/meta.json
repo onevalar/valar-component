@@ -2,6 +2,27 @@
 	"name": "autocomplete",
 	"type": "registry:ui",
 	"title": "Autocomplete 自动补全",
-	"description": "从建议中选择或保留自己的文字。",
-	"registryDependencies": ["input"]
+	"description": "输入时按匹配的建议补全，也允许保留自己输入的内容。",
+	"registryDependencies": ["input"],
+	"categories": ["表单"],
+	"meta": {
+		"valar": {
+			"keywords": ["自动补全", "autocomplete", "联想", "建议", "输入建议", "下拉输入"],
+			"whenToUse": [
+				"输入框需要按已输入内容筛选建议",
+				"用户既可以从建议中选择，也可以保留自由输入"
+			],
+			"whenNotToUse": [
+				{ "case": "选项固定且少于十个", "use": "select" },
+				{ "case": "需要多选并显示为标签", "use": "tags-input" },
+				{ "case": "只是普通文本输入", "use": "input" }
+			],
+			"accessibility": [
+				"建议列表可用方向键上下移动、回车确认、Esc 关闭",
+				"输入框保留可访问名称，建议项以 option 语义暴露"
+			],
+			"responsive": ["建议列表宽度跟随输入框，窄屏下不超出视口"],
+			"related": ["input", "combobox", "tags-input"]
+		}
+	}
 }

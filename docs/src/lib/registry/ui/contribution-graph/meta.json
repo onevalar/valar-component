@@ -1,6 +1,24 @@
 {
 	"name": "contribution-graph",
 	"type": "registry:ui",
-	"title": "ContributionGraph",
-	"registryDependencies": ["empty"]
+	"title": "ContributionGraph 贡献图",
+	"description": "按天展示活跃度的日历热力图。",
+	"registryDependencies": ["empty"],
+	"categories": ["展示"],
+	"meta": {
+		"valar": {
+			"keywords": ["贡献图", "contribution graph", "热力图", "活跃度", "打卡", "heatmap"],
+			"whenToUse": ["展示一年或数月的每日活跃度", "需要一眼看出密度与连续性"],
+			"whenNotToUse": [
+				{ "case": "比较若干类别的数值", "use": "chart" },
+				{ "case": "展示单个进度值", "use": "progress" }
+			],
+			"accessibility": [
+				"每个格子提供日期与数值的文本说明，不只依赖颜色",
+				"整图提供汇总描述"
+			],
+			"responsive": ["窄屏下按周横向滚动，不压缩格子尺寸"],
+			"related": ["chart", "waffle-chart"]
+		}
+	}
 }

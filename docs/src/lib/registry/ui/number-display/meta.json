@@ -2,5 +2,19 @@
 	"name": "number-display",
 	"type": "registry:ui",
 	"title": "NumberDisplay 数字展示",
-	"description": "数字展示"
+	"description": "按统一格式展示数字，数值变化时可滚动过渡。",
+	"categories": ["展示"],
+	"meta": {
+		"valar": {
+			"keywords": ["数字", "number", "数值展示", "计数", "滚动数字", "统计"],
+			"whenToUse": ["仪表盘里展示关键数字", "数值更新时需要平滑过渡"],
+			"whenNotToUse": [
+				{ "case": "比较多个数值的趋势", "use": "chart" },
+				{ "case": "需要输入数字", "use": "number-field" }
+			],
+			"accessibility": ["变化后的数值提供可读文本，动画不阻塞读屏", "遵循系统的减少动效设置"],
+			"responsive": ["数字随容器缩放，不换行断开"],
+			"related": ["sparkline", "tick-meter"]
+		}
+	}
 }

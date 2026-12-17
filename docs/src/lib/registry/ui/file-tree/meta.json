@@ -1,6 +1,24 @@
 {
 	"name": "file-tree",
 	"type": "registry:ui",
-	"title": "FileTree",
-	"registryDependencies": ["button", "input", "empty"]
+	"title": "FileTree 文件树",
+	"description": "以层级结构浏览并选中文件或文件夹。",
+	"registryDependencies": ["button", "input", "empty"],
+	"categories": ["导航"],
+	"meta": {
+		"valar": {
+			"keywords": ["文件树", "file tree", "目录", "文件浏览", "资源管理器", "tree"],
+			"whenToUse": ["需要展示多级目录并选中其中一个节点", "文件或目录需要展开与折叠"],
+			"whenNotToUse": [
+				{ "case": "平铺的少量层级链接", "use": "breadcrumb" },
+				{ "case": "页面级导航", "use": "sidebar" }
+			],
+			"accessibility": [
+				"树结构使用 tree/treeitem 语义，展开状态用 aria-expanded 暴露",
+				"键盘上下移动焦点，左右键展开与折叠"
+			],
+			"responsive": ["窄屏时限制缩进层级或改为逐层进入"],
+			"related": ["sidebar", "breadcrumb"]
+		}
+	}
 }

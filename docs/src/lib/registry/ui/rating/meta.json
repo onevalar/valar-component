@@ -2,6 +2,20 @@
 	"name": "rating",
 	"type": "registry:ui",
 	"title": "Rating 评分",
-	"description": "评分",
-	"dependencies": ["@ui-sdk/core@0.1.0-beta.17", "@ui-sdk/svelte@0.1.0-beta.17"]
+	"description": "用星形图标给出一到五档评分，可只读展示。",
+	"dependencies": ["@ui-sdk/core@0.1.0-beta.17", "@ui-sdk/svelte@0.1.0-beta.17"],
+	"categories": ["表单"],
+	"meta": {
+		"valar": {
+			"keywords": ["评分", "rating", "星级", "打分", "stars"],
+			"whenToUse": ["收集或展示一到五档的主观评分", "需要半星或只读展示"],
+			"whenNotToUse": [
+				{ "case": "档位很多或需要精确数值", "use": "slider" },
+				{ "case": "只有开与关两个状态", "use": "switch" }
+			],
+			"accessibility": ["使用 radiogroup 语义，方向键调整评分", "只读状态提供评分文本"],
+			"responsive": ["触控目标不小于 24px，窄屏下换行而不缩小"],
+			"related": ["slider", "progress"]
+		}
+	}
 }

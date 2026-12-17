@@ -96,6 +96,13 @@ export const REQUIRED_CARDS = [
 	"tick-meter",
 	"texture-fill",
 	"page-layout",
+	// Opt-in components shipped after the B3 batch
+	"autocomplete",
+	"contribution-graph",
+	"file-tree",
+	"number-display",
+	"rating",
+	"wheel-picker",
 ] as const;
 
 const line = z.string().min(2).max(200);
