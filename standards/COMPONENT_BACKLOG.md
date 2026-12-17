@@ -130,3 +130,14 @@ VCOMP-005／006 不是跨框架转换，而是为替代 DialKit 控件新增的 
 5. 必要能力或验证仍缺失时写“部分实现”或“待验证”；只有满足约定范围才改为“完成”，附实现提交和验收记录。有意不做的项目记录理由和范围依据。
 
 后续出现新的跨框架差异时追加稳定编号，先区分“真实缺失、已有等价实现、能力差异、待评估”，再安排工作。不要把本清单当成上游组件目录永远不变的完整快照。
+
+## 4. AI 对话与推理原语：评估结论为暂不新增（2026-12-17）
+
+Paper 设计稿 `valar design` 的「09 AI · Conversation」「10 AI · Reasoning & Output」两页有 19 个 AI 原语：Chat、PromptInput、ModelSelector、Suggestion、Queue、Reasoning、ChainOfThought、Plan、Task、Tool、Subagent、Checkpoint、Confirmation、Sources、InlineCitation、Context、Terminal、StackTrace、TestResults。本仓库 `docs/src/lib/registry/ui/` 目前没有这些目录。
+
+核对现有产品面后发现：目前唯一的 AI 页面实现是 [agent-01](../docs/src/lib/registry/blocks/agent-01/+page.svelte)，它组合的是 13 个既有原语——Button、Attachment、Bubble、Card、Command、InputGroup、Marker、Menu、Message、Popover、MessageScroller、Tooltip、Trace。这 19 个新原语没有任何调用方。
+
+**结论：暂不新增这 19 个组件。** 它们作为设计提案保留在 Paper 稿中，等真实页面出现需要时，再按 [跨框架组件转换规范](COMPONENT_PORTING.md) 逐项评估：优先从 agent-01 现有实现中抽取，而不是按设计稿重新造一套。触发条件写成具体页面需求（例如需要独立的 Reasoning 折叠块或工具调用卡片），不按“设计稿里有”来立项。
+
+同期完成的相关工作：Paper 稿的 119 个组件已全部接入设计变量（颜色、字号、圆角、间距），并新增 4 个语义变量到 [app.css](../docs/src/app.css)——`--link`、`--muted-subtle`、`--border-strong`、`--destructive-label`，浅色在 `:root`、深色在 `.dark`，同时登记在 `@theme inline`。Paper 侧的设计稿仍不是源码的完整镜像，同步方式见后续单独安排。
+
