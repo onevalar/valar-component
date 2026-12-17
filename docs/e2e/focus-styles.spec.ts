@@ -70,9 +70,10 @@ test("keyboard focus remains visible inside buttons, inputs and compound control
 		}
 
 		await page.goto("/zh/docs/components/input-otp");
-		const otp = page.locator('input[data-slot="input-otp"]').first();
+		// The OTP root is a div; the primitive creates the input inside it.
+		const otp = page.locator('[data-slot="input-otp"]').first();
 		await otp.click();
-		await otp.press(process.platform === "darwin" ? "Meta+ArrowLeft" : "Home");
+		await page.keyboard.press(process.platform === "darwin" ? "Meta+ArrowLeft" : "Home");
 		const activeCell = page.locator('[data-slot="input-otp-slot"][data-active="true"]').first();
 		await expect(activeCell).toHaveCSS("outline-style", "solid");
 		await expect(activeCell).toHaveCSS("outline-offset", "-1px");

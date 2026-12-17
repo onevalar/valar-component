@@ -703,7 +703,8 @@ test("Sidebar editor isolates cookies, breakpoint portals and nested Escape", as
 	page,
 	context,
 }) => {
-	test.setTimeout(60_000);
+	// The sidebar docs page is the heaviest one; first paint plus networkidle needs headroom on CI.
+	test.setTimeout(120_000);
 	await context.addCookies([
 		{
 			name: "sidebar_state",
@@ -1775,7 +1776,7 @@ test("Input OTP editor retains actual paste, deletion, grouped endpoints and iso
 	await expect(slots.first()).toHaveCSS("border-top-right-radius", "0px");
 	await expect(slots.nth(2)).toHaveCSS("border-radius", "0px");
 	await expect(slots.last()).toHaveCSS("border-top-right-radius", "14px");
-	await expect(current.locator("[data-pin-input-root]").nth(1)).toHaveCSS("gap", "22px");
+	await expect(current.locator('[data-slot="input-otp"]').nth(1)).toHaveCSS("gap", "22px");
 	await editor.getByRole("radio", { name: "并排对比", exact: true }).click();
 	const before = editor.locator("[data-tuning-before]");
 	await expect(before.getByRole("textbox", { name: "连续六位", exact: true })).toHaveValue("");
