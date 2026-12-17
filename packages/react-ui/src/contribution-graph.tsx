@@ -5,8 +5,8 @@ import {
 	graphLabels,
 	revealJitter,
 	type ContributionActivity,
-} from "./contribution-graph-model";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./empty";
+} from "./contribution-graph-model.ts";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./empty.tsx";
 
 export type ContributionGraphProps = {
 	data: ContributionActivity[];
@@ -239,4 +239,4 @@ export function ContributionGraph({
 		</div>
 	);
 }
-export type { ContributionActivity } from "./contribution-graph-model";
+export type { ContributionActivity } from "./contribution-graph-model.ts";

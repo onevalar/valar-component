@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button } from "./button";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./empty";
+import { Button } from "./button.tsx";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "./empty.tsx";
 import {
 	collectAllBranchIds,
 	treeLabels,
@@ -10,8 +10,8 @@ import {
 	resolveFileIconKind,
 	updateTreeSelection,
 	type FileTreeNode,
-} from "./file-tree-model";
-import { Input } from "./input";
+} from "./file-tree-model.ts";
+import { Input } from "./input.tsx";
 
 export type FileTreeProps = {
 	items: FileTreeNode[];
@@ -330,4 +330,4 @@ export function FileTree({
 		</div>
 	);
 }
-export type { FileTreeNode } from "./file-tree-model";
+export type { FileTreeNode } from "./file-tree-model.ts";
