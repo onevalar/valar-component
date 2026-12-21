@@ -219,11 +219,52 @@
 		}
 		spin(direction);
 	}
+	let rootEl: HTMLDivElement | null = null;
+	let hovered = $state(false);
+	let focused = $state(false);
+	let overflowing = $state(false);
+	let tooltipPos = $state<{ left: number; top: number } | null>(null);
+
+	function measureOverflow() {
+		if (!ref) {
+			overflowing = false;
+			return;
+		}
+		overflowing = ref.scrollWidth > ref.clientWidth + 1;
+	}
+
+	function updateTooltipPosition() {
+		if (!rootEl) {
+			tooltipPos = null;
+			return;
+		}
+		const rect = rootEl.getBoundingClientRect();
+		const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
+		tooltipPos = {
+			left: Math.min(vw - 12, Math.max(12, rect.left + rect.width / 2)),
+			top: rect.top - 6,
+		};
+	}
+
+	const showOverflowFade = $derived(overflowing && !focused);
+	const showValueTooltip = $derived(
+		overflowing && (hovered || scrubbing) && text.trim().length > 0
+	);
+
+	$effect(() => {
+		text;
+		hovered;
+		focused;
+		scrubbing;
+		measureOverflow();
+		if (showValueTooltip) updateTooltipPosition();
+	});
+
 	function handleScrubPointerDown(
 		axis: "x" | "y",
 		event: PointerEvent & { currentTarget: HTMLElement }
 	) {
-		if ((axis === "x" && !scrub) || disabled || readonly || event.button !== 0) return;
+		if ((axis === "x" && (!scrub || layout === "scrub")) || disabled || readonly || event.button !== 0) return;
 		event.preventDefault();
 		const base = parsed !== undefined && Number.isFinite(parsed) ? parsed : (min ?? 0);
 		scrubState = {
@@ -308,7 +349,14 @@
 			}, 0);
 		}
 		owner?.addEventListener("reset", reset);
+		let ro: ResizeObserver | undefined;
+		if (typeof ResizeObserver !== "undefined" && ref) {
+			ro = new ResizeObserver(() => measureOverflow());
+			ro.observe(ref);
+		}
+		measureOverflow();
 		return () => {
+			ro?.disconnect();
 			stopRepeat();
 			clearTimeout(resetTimer);
 			owner?.removeEventListener("reset", reset);
@@ -316,20 +364,31 @@
 	});
 </script>
 
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
+	bind:this={rootEl}
 	data-slot="number-field"
 	data-layout={layout}
 	data-controls={controls}
 	data-stepper-icon={stepperIcon}
 	data-dividers={showDividers ? "true" : "false"}
-	data-scrub={scrub ? "true" : undefined}
+	data-scrub={scrub && layout !== "scrub" ? "true" : undefined}
 	data-scrubbing={scrubbing ? "true" : undefined}
+	data-overflowing={overflowing ? "true" : undefined}
 	data-disabled={disabled || undefined}
 	class={cn(
-		"group/number-field flex h-8 min-h-8 w-full items-center rounded-md border-[0.5px] border-input bg-white text-foreground transition-colors duration-150 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:ring-inset has-[>[data-slot=number-field-input]:focus-visible]:border-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-1 has-[>[data-slot=number-field-input]:focus-visible]:-outline-offset-1 has-[>[data-slot=number-field-input]:focus-visible]:outline-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-solid data-[scrubbing=true]:border-ring data-[scrubbing=true]:outline-1 data-[scrubbing=true]:-outline-offset-1 data-[scrubbing=true]:outline-ring data-[scrubbing=true]:outline-solid motion-reduce:transition-none dark:bg-[#141518] dark:has-aria-invalid:ring-destructive/40 data-[controls=hover]:not-hover:not-focus-within:[&>[data-slot=number-field-controls]]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>[data-slot=number-field-controls]]:opacity-0 pointer-coarse:[&>[data-slot=number-field-controls]]:pointer-events-auto! pointer-coarse:[&>[data-slot=number-field-controls]]:opacity-100! data-[controls=hover]:not-hover:not-focus-within:[&>button]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>button]:opacity-0 pointer-coarse:[&>button]:pointer-events-auto! pointer-coarse:[&>button]:opacity-100!",
+		"group/number-field flex h-8 min-h-8 w-full items-center rounded-md border-[0.5px] border-input bg-white text-foreground transition-colors duration-150 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:ring-inset has-[>[data-slot=number-field-input]:focus-visible]:border-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-1 has-[>[data-slot=number-field-input]:focus-visible]:-outline-offset-1 has-[>[data-slot=number-field-input]:focus-visible]:outline-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-solid data-[scrubbing=true]:border-ring data-[scrubbing=true]:outline-1 data-[scrubbing=true]:-outline-offset-1 data-[scrubbing=true]:outline-ring data-[scrubbing=true]:outline-solid motion-reduce:transition-none dark:bg-[#141518] dark:has-aria-invalid:ring-destructive/40 data-[controls=hover]:not-hover:not-focus-within:not-data-[scrubbing=true]:[&>[data-slot=number-field-controls]]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:not-data-[scrubbing=true]:[&>[data-slot=number-field-controls]]:opacity-0 pointer-coarse:[&>[data-slot=number-field-controls]]:pointer-events-auto! pointer-coarse:[&>[data-slot=number-field-controls]]:opacity-100! data-[controls=hover]:not-hover:not-focus-within:[&>button]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>button]:opacity-0 pointer-coarse:[&>button]:pointer-events-auto! pointer-coarse:[&>button]:opacity-100!",
 		"cn-number-field",
 		className
 	)}
+	onpointerenter={() => {
+		hovered = true;
+		measureOverflow();
+		updateTooltipPosition();
+	}}
+	onpointerleave={() => {
+		hovered = false;
+	}}
 >
 	{#if layout === "split"}
 		<button
@@ -371,7 +430,7 @@
 			aria-hidden="true"
 			class={cn(
 				"inline-flex h-full shrink-0 items-center ps-2.5 pe-0.5 text-xs font-medium text-muted-foreground transition-colors duration-150 select-none motion-reduce:transition-none",
-				scrub && !disabled && !readonly && "cursor-ew-resize hover:text-foreground",
+				scrub && layout !== "scrub" && !disabled && !readonly && "cursor-ew-resize hover:text-foreground",
 				scrubbing && "text-foreground"
 			)}
 			onpointerdown={(event) => handleScrubPointerDown("x", event)}
@@ -391,6 +450,7 @@
 		data-slot="number-field-input"
 		class={cn(
 			"h-full w-full min-w-0 bg-transparent px-2 text-center text-[13px] tabular-nums outline-none group-has-[>[data-slot=number-field-scrub]]/number-field:ps-1.5 group-data-[layout=inline]/number-field:ps-3 group-data-[layout=inline]/number-field:pe-1 group-data-[layout=inline]/number-field:text-start group-data-[layout=scrub]/number-field:ps-3 group-data-[layout=scrub]/number-field:pe-1 group-data-[layout=scrub]/number-field:text-start group-data-[layout=stacked]/number-field:ps-3 group-data-[layout=stacked]/number-field:pe-1 group-data-[layout=stacked]/number-field:text-start disabled:cursor-not-allowed disabled:opacity-50",
+			showOverflowFade && "[mask-image:linear-gradient(to_right,#000_calc(100%-16px),transparent_100%)]",
 			"cn-number-field-input"
 		)}
 		{form}
@@ -408,7 +468,11 @@
 			edit();
 			oninput?.(event);
 		}}
+		onfocus={() => {
+			focused = true;
+		}}
 		onblur={(event) => {
+			focused = false;
 			commit();
 			onblur?.(event);
 		}}
@@ -620,6 +684,16 @@
 		</div>
 	{/if}
 </div>
+{#if showValueTooltip && tooltipPos}
+	<div
+		role="tooltip"
+		data-slot="number-field-overflow-tooltip"
+		class="cn-tooltip-content pointer-events-none fixed z-[9999] w-fit max-w-[min(20rem,calc(100vw-1rem))] -translate-x-1/2 -translate-y-full rounded-md border border-border bg-popover px-2 py-1 font-mono text-xs tabular-nums text-popover-foreground shadow-md"
+		style={`left:${tooltipPos.left}px;top:${tooltipPos.top}px;`}
+	>
+		{text}
+	</div>
+{/if}
 {#if name}
 	<input type="hidden" {name} {form} {disabled} value={value ?? ""} />
 {/if}

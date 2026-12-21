@@ -12,10 +12,12 @@ export interface NumberFieldProps {
 	decrementLabel?: string;
 	incrementLabel?: string;
 	invalidMessage?: string;
-	layout?: "split" | "inline" | "stacked";
+	layout?: "split" | "inline" | "stacked" | "scrub";
 	controls?: "always" | "hover";
 	stepperIcon?: "plus-minus" | "arrows";
 	dividers?: boolean;
+	/** Optional short leading label (e.g. "X", "Y", "Z") displayed inside the field. Purely visual — does not attach horizontal drag. */
+	prefix?: string;
 	class?: HTMLAttributes["class"];
 	name?: string;
 	form?: string;
@@ -31,6 +33,7 @@ import { cn } from "cn";
 import {
 	computed,
 	getCurrentInstance,
+	nextTick,
 	onMounted,
 	onUnmounted,
 	ref,
@@ -60,6 +63,7 @@ const emit = defineEmits<{
 	compositionend: [event: CompositionEvent];
 }>();
 
+const root = useTemplateRef<HTMLDivElement>("root");
 const input = useTemplateRef<HTMLInputElement>("input");
 defineExpose({ input });
 // An explicitly bound undefined model is empty, not uncontrolled.
@@ -192,9 +196,14 @@ function onInput(event: Event) {
 	edit((event.currentTarget as HTMLInputElement).value);
 	emit("input", event);
 }
+function onFocus() {
+	focused.value = true;
+}
 function onBlur(event: FocusEvent) {
+	focused.value = false;
 	commit((event.currentTarget as HTMLInputElement).value);
 	emit("blur", event);
+	nextTick(measureOverflow);
 }
 function onCompositionStart(event: CompositionEvent) {
 	composing = true;
@@ -208,6 +217,126 @@ function onCompositionEnd(event: CompositionEvent) {
 
 let timer: ReturnType<typeof setTimeout>;
 let ownerDocument: Document | undefined;
+let resizeObserver: ResizeObserver | undefined;
+
+const hovered = ref(false);
+const focused = ref(false);
+const scrubbing = ref(false);
+const overflowing = ref(false);
+const tooltipPos = ref<{ left: number; top: number } | null>(null);
+
+function measureOverflow() {
+	const el = input.value;
+	if (!el) {
+		overflowing.value = false;
+		return;
+	}
+	overflowing.value = el.scrollWidth > el.clientWidth + 1;
+}
+
+function updateTooltipPosition() {
+	const el = root.value;
+	if (!el) {
+		tooltipPos.value = null;
+		return;
+	}
+	const rect = el.getBoundingClientRect();
+	const vw = typeof window !== "undefined" ? window.innerWidth : 1280;
+	const left = Math.min(vw - 12, Math.max(12, rect.left + rect.width / 2));
+	tooltipPos.value = { left, top: rect.top - 6 };
+}
+
+const showOverflowFade = computed(() => overflowing.value && !focused.value);
+const showValueTooltip = computed(
+	() => overflowing.value && (hovered.value || scrubbing.value) && text.value.trim().length > 0
+);
+
+watch([text, hovered, focused, scrubbing], () => {
+	nextTick(() => {
+		measureOverflow();
+		if (showValueTooltip.value) updateTooltipPosition();
+	});
+});
+
+function onRootPointerEnter() {
+	hovered.value = true;
+	nextTick(() => {
+		measureOverflow();
+		updateTooltipPosition();
+	});
+}
+
+function onRootPointerLeave() {
+	hovered.value = false;
+}
+
+let scrubState: {
+	pointerId: number;
+	startY: number;
+	startValue: number;
+	moved: boolean;
+	clickedUpperHalf: boolean;
+} | null = null;
+
+function restoreBodyCursor() {
+	if (typeof document === "undefined") return;
+	document.body.style.cursor = "";
+	document.body.style.userSelect = "";
+}
+
+function onScrubPointerDown(event: PointerEvent) {
+	if (props.disabled || props.readonly || event.button !== 0) return;
+	event.preventDefault();
+	const el = event.currentTarget as HTMLElement;
+	const current = parse(text.value);
+	const rect = el.getBoundingClientRect();
+	scrubState = {
+		pointerId: event.pointerId,
+		startY: event.clientY,
+		startValue: current ?? base.value,
+		moved: false,
+		clickedUpperHalf: event.clientY < rect.top + rect.height * 0.5,
+	};
+	try {
+		el.setPointerCapture(event.pointerId);
+	} catch {
+		// Synthetic events in tests may omit pointer capture support.
+	}
+	scrubbing.value = true;
+	updateTooltipPosition();
+	if (typeof document !== "undefined") {
+		document.body.style.cursor = "ns-resize";
+		document.body.style.userSelect = "none";
+	}
+}
+
+function onScrubPointerMove(event: PointerEvent) {
+	if (!scrubState || event.pointerId !== scrubState.pointerId) return;
+	const dy = scrubState.startY - event.clientY;
+	if (!scrubState.moved && Math.abs(dy) < 3) return;
+	scrubState.moved = true;
+	const multiplier = event.shiftKey ? 10 : event.altKey ? 0.2 : 1;
+	const deltaSteps = Math.round(dy / 5);
+	apply(scrubState.startValue + deltaSteps * increment.value * multiplier);
+}
+
+function onScrubPointerEnd(event: PointerEvent) {
+	if (!scrubState || event.pointerId !== scrubState.pointerId) return;
+	const session = scrubState;
+	scrubState = null;
+	scrubbing.value = false;
+	restoreBodyCursor();
+	const el = event.currentTarget as HTMLElement;
+	try {
+		if (el.hasPointerCapture(event.pointerId)) el.releasePointerCapture(event.pointerId);
+	} catch {
+		// Ignore capture release errors on synthetic events.
+	}
+	if (!session.moved) {
+		spin(session.clickedUpperHalf ? 1 : -1);
+	}
+}
+
 function handleReset(event: Event) {
 	const control = input.value;
 	if (!control || control.form !== event.target) return;
@@ -224,9 +353,19 @@ function handleReset(event: Event) {
 onMounted(() => {
 	ownerDocument = input.value?.ownerDocument;
 	ownerDocument?.addEventListener("reset", handleReset, true);
+	if (typeof ResizeObserver !== "undefined" && input.value) {
+		resizeObserver = new ResizeObserver(() => measureOverflow());
+		resizeObserver.observe(input.value);
+	}
+	nextTick(measureOverflow);
 });
 onUnmounted(() => {
 	clearTimeout(timer);
+	resizeObserver?.disconnect();
+	if (scrubState) {
+		scrubState = null;
+		restoreBodyCursor();
+	}
 	ownerDocument?.removeEventListener("reset", handleReset, true);
 });
 
@@ -239,18 +378,23 @@ const buttonClass =
 
 <template>
 	<div
+		ref="root"
 		data-slot="number-field"
 		:data-layout="layout"
 		:data-controls="controls"
 		:data-stepper-icon="stepperIcon"
 		:data-dividers="showDividers ? 'true' : 'false'"
+		:data-scrubbing="scrubbing ? 'true' : undefined"
+		:data-overflowing="overflowing ? 'true' : undefined"
 		:data-disabled="disabled || undefined"
 		:class="
 			cn(
-				'group/number-field flex h-8 min-h-8 w-full items-center rounded-md border-[0.5px] border-input bg-white text-foreground transition-colors duration-150 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:ring-inset has-[>[data-slot=number-field-input]:focus-visible]:border-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-1 has-[>[data-slot=number-field-input]:focus-visible]:-outline-offset-1 has-[>[data-slot=number-field-input]:focus-visible]:outline-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-solid motion-reduce:transition-none dark:bg-[#141518] dark:has-aria-invalid:ring-destructive/40 data-[controls=hover]:not-hover:not-focus-within:[&>[data-slot=number-field-controls]]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>[data-slot=number-field-controls]]:opacity-0 pointer-coarse:[&>[data-slot=number-field-controls]]:pointer-events-auto! pointer-coarse:[&>[data-slot=number-field-controls]]:opacity-100! data-[controls=hover]:not-hover:not-focus-within:[&>button]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>button]:opacity-0 pointer-coarse:[&>button]:pointer-events-auto! pointer-coarse:[&>button]:opacity-100!',
+				'group/number-field flex h-8 min-h-8 w-full items-center rounded-md border-[0.5px] border-input bg-white text-foreground transition-colors duration-150 has-aria-invalid:border-destructive has-aria-invalid:ring-1 has-aria-invalid:ring-destructive/20 has-aria-invalid:ring-inset has-[>[data-slot=number-field-input]:focus-visible]:border-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-1 has-[>[data-slot=number-field-input]:focus-visible]:-outline-offset-1 has-[>[data-slot=number-field-input]:focus-visible]:outline-ring has-[>[data-slot=number-field-input]:focus-visible]:outline-solid data-[scrubbing=true]:border-ring data-[scrubbing=true]:outline-1 data-[scrubbing=true]:-outline-offset-1 data-[scrubbing=true]:outline-ring data-[scrubbing=true]:outline-solid motion-reduce:transition-none dark:bg-[#141518] dark:has-aria-invalid:ring-destructive/40 data-[controls=hover]:not-hover:not-focus-within:not-data-[scrubbing=true]:[&>[data-slot=number-field-controls]]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:not-data-[scrubbing=true]:[&>[data-slot=number-field-controls]]:opacity-0 pointer-coarse:[&>[data-slot=number-field-controls]]:pointer-events-auto! pointer-coarse:[&>[data-slot=number-field-controls]]:opacity-100! data-[controls=hover]:not-hover:not-focus-within:[&>button]:pointer-events-none data-[controls=hover]:not-hover:not-focus-within:[&>button]:opacity-0 pointer-coarse:[&>button]:pointer-events-auto! pointer-coarse:[&>button]:opacity-100!',
 				props.class
 			)
 		"
+		@pointerenter="onRootPointerEnter"
+		@pointerleave="onRootPointerLeave"
 	>
 		<button
 			v-if="layout === 'split'"
@@ -280,6 +424,15 @@ const buttonClass =
 			</svg>
 			<template v-else>−</template>
 		</button>
+		<span
+			v-if="prefix || $slots.prefix"
+			data-slot="number-field-prefix"
+			aria-hidden="true"
+			class="inline-flex h-full shrink-0 items-center ps-2.5 pe-0.5 text-xs font-medium text-muted-foreground select-none"
+			@pointerdown.prevent="input?.focus()"
+		>
+			<slot name="prefix">{{ prefix }}</slot>
+		</span>
 		<input
 			v-bind="$attrs"
 			ref="input"
@@ -287,7 +440,12 @@ const buttonClass =
 			role="spinbutton"
 			inputmode="decimal"
 			data-slot="number-field-input"
-			class="h-full w-full min-w-0 bg-transparent px-2 text-center text-[13px] tabular-nums outline-none group-data-[layout=inline]/number-field:ps-3 group-data-[layout=inline]/number-field:pe-1 group-data-[layout=inline]/number-field:text-start group-data-[layout=stacked]/number-field:ps-3 group-data-[layout=stacked]/number-field:pe-1 group-data-[layout=stacked]/number-field:text-start disabled:cursor-not-allowed disabled:opacity-50"
+			:class="
+				cn(
+					'h-full w-full min-w-0 bg-transparent px-2 text-center text-[13px] tabular-nums outline-none group-has-[>[data-slot=number-field-prefix]]/number-field:ps-1.5 group-data-[layout=inline]/number-field:ps-3 group-data-[layout=inline]/number-field:pe-1 group-data-[layout=inline]/number-field:text-start group-data-[layout=scrub]/number-field:ps-3 group-data-[layout=scrub]/number-field:pe-1 group-data-[layout=scrub]/number-field:text-start group-data-[layout=stacked]/number-field:ps-3 group-data-[layout=stacked]/number-field:pe-1 group-data-[layout=stacked]/number-field:text-start disabled:cursor-not-allowed disabled:opacity-50',
+					showOverflowFade && '[mask-image:linear-gradient(to_right,#000_calc(100%-16px),transparent_100%)]'
+				)
+			"
 			:form="form"
 			:disabled="disabled"
 			:readonly="readonly"
@@ -301,6 +459,7 @@ const buttonClass =
 				invalid || ($attrs['aria-invalid'] as HTMLAttributes['aria-invalid']) || undefined
 			"
 			@input="onInput"
+			@focus="onFocus"
 			@blur="onBlur"
 			@keydown="keydown"
 			@compositionstart="onCompositionStart"
@@ -393,6 +552,41 @@ const buttonClass =
 			</button>
 		</div>
 		<div
+			v-else-if="layout === 'scrub'"
+			data-slot="number-field-controls"
+			class="flex shrink-0 items-center pe-1 transition-opacity duration-150 group-data-[dividers=true]/number-field:border-s-[0.5px] group-data-[dividers=true]/number-field:border-input group-data-[dividers=true]/number-field:ps-1 motion-reduce:transition-none"
+		>
+			<span
+				data-slot="number-field-scrub-handle"
+				aria-hidden="true"
+				:class="
+					cn(
+						'inline-flex size-6 shrink-0 items-center justify-center rounded-[5px] text-muted-foreground transition-colors duration-150 select-none motion-reduce:transition-none',
+						!disabled && !readonly && 'cursor-ns-resize hover:bg-accent hover:text-foreground',
+						scrubbing && 'bg-accent text-foreground',
+						(disabled || readonly) && 'opacity-35'
+					)
+				"
+				@pointerdown="onScrubPointerDown"
+				@pointermove="onScrubPointerMove"
+				@pointerup="onScrubPointerEnd"
+				@pointercancel="onScrubPointerEnd"
+			>
+				<svg
+					viewBox="0 0 24 24"
+					class="size-3.5"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="m7 15 5 5 5-5" />
+					<path d="m7 9 5-5 5 5" />
+				</svg>
+			</span>
+		</div>
+		<div
 			v-else
 			data-slot="number-field-controls"
 			class="flex w-6 shrink-0 flex-col self-stretch py-0.5 pe-0.5 transition-opacity duration-150 group-data-[dividers=true]/number-field:border-s-[0.5px] group-data-[dividers=true]/number-field:border-input group-data-[dividers=true]/number-field:ps-0.5 motion-reduce:transition-none"
@@ -447,6 +641,17 @@ const buttonClass =
 			</button>
 		</div>
 	</div>
+	<Teleport to="body">
+		<div
+			v-if="showValueTooltip && tooltipPos"
+			role="tooltip"
+			data-slot="number-field-overflow-tooltip"
+			class="cn-tooltip-content pointer-events-none fixed z-[9999] w-fit max-w-[min(20rem,calc(100vw-1rem))] -translate-x-1/2 -translate-y-full rounded-md border border-border bg-popover px-2 py-1 font-mono text-xs tabular-nums text-popover-foreground shadow-md"
+			:style="{ left: `${tooltipPos.left}px`, top: `${tooltipPos.top}px` }"
+		>
+			{{ text }}
+		</div>
+	</Teleport>
 	<input
 		v-if="name"
 		type="hidden"
