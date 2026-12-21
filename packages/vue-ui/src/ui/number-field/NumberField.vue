@@ -646,7 +646,7 @@ const buttonClass =
 			v-if="showValueTooltip && tooltipPos"
 			role="tooltip"
 			data-slot="number-field-overflow-tooltip"
-			class="cn-tooltip-content pointer-events-none fixed z-[9999] w-fit max-w-[min(20rem,calc(100vw-1rem))] -translate-x-1/2 -translate-y-full rounded-md border border-border bg-popover px-2 py-1 font-mono text-xs tabular-nums text-popover-foreground shadow-md"
+			class="pointer-events-none fixed z-[9999] w-fit max-w-[min(20rem,calc(100vw-1rem))] -translate-x-1/2 -translate-y-full rounded-md border border-border bg-popover px-2 py-1 font-mono text-xs tabular-nums text-popover-foreground shadow-md"
 			:style="{ left: `${tooltipPos.left}px`, top: `${tooltipPos.top}px` }"
 		>
 			{{ text }}
