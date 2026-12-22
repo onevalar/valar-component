@@ -76,9 +76,6 @@
 		"@hugeicons/core-free-icons": "^4.0.0",
 		"@hugeicons/svelte": "^1.1.2",
 		"@internationalized/date": "^3.12.0",
-		"@tiptap/core": "^3.33.1",
-		"@tiptap/pm": "^3.33.1",
-		"@tiptap/starter-kit": "^3.33.1",
 		"@internationalized/number": "^3.6.9",
 		"@lucide/svelte": "^1.27.0",
 		"@playwright/test": "1.62.0",
@@ -95,6 +92,9 @@
 		"@tabler/icons-svelte": "^3.40.0",
 		"@tailwindcss/vite": "^4.3.3",
 		"@tanstack/svelte-table": "^9.0.0",
+		"@tiptap/core": "^3.33.1",
+		"@tiptap/pm": "^3.33.1",
+		"@tiptap/starter-kit": "^3.33.1",
 		"@types/d3-scale": "^4.0.9",
 		"@types/d3-shape": "^3.1.8",
 		"@types/hast": "^3.0.4",
@@ -173,5 +173,10 @@
 		"vite": "^8.1.5",
 		"vitest": "^4.1.11",
 		"zod": "^4.6.7"
+	},
+	"dependencies": {
+		"@paper-design/shaders": "0.0.80",
+		"@types/three": "0.149.0",
+		"three": "0.149.0"
 	}
 }

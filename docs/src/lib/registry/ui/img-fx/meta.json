@@ -1,0 +1,5 @@
+{
+	"name": "img-fx", "type": "registry:ui", "title": "ImageGeneration 图片显现",
+	"description": "在加载图案和已有图片之间过渡，不调用图像生成服务。",
+	"dependencies": ["three@0.149.0"], "devDependencies": ["@types/three@0.149.0"]
+}

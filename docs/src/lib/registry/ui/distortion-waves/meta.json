@@ -1,0 +1,4 @@
+{
+	"name": "distortion-waves", "type": "registry:ui", "title": "DistortionWave 波浪转场",
+	"description": "用可反向播放和手动控制进度的波浪切换两层内容。"
+}

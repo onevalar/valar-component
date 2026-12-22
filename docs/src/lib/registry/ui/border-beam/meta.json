@@ -1,0 +1,4 @@
+{
+	"name": "border-beam", "type": "registry:ui", "title": "BorderBeam 边框流光",
+	"description": "沿卡片或按钮边缘显示流动光束，支持点阵和脉冲。"
+}

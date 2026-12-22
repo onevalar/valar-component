@@ -1,0 +1,4 @@
+{
+	"name": "voice-ring", "type": "registry:ui", "title": "VoiceRing 语音光环",
+	"description": "根据音量和传入的方向绘制语音光环或语音球。"
+}

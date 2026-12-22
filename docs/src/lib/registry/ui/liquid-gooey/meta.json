@@ -1,0 +1,4 @@
+{
+	"name": "liquid-gooey", "type": "registry:ui", "title": "Liquid 液态融合",
+	"description": "合并相邻元素的轮廓和阴影，保留可交互的文字与图标。"
+}

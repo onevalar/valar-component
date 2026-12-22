@@ -1,0 +1,4 @@
+{
+	"name": "voice-glow", "type": "registry:ui", "title": "VoiceBeam 语音光晕",
+	"description": "用音量或音频流驱动容器内的光带。"
+}

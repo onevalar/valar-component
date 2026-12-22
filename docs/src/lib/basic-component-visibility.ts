@@ -1,4 +1,5 @@
 import { stripLocale } from "./i18n/config.js";
+import { names as effectNames } from "./features/workbench/effects/fixtures.js";
 
 // Complex business modules and AI conversation primitives live in the Advanced Components gallery rather than the Basic catalog.
 export const ADVANCED_MODULE_SLUGS = new Set([
@@ -108,7 +109,7 @@ const alignedSlugs = new Set([
 ]);
 
 // Existing implementation or scenario evidence awaiting a complete component review.
-const partialSlugs = new Set<string>([]);
+const partialSlugs = new Set<string>(effectNames);
 
 export function basicComponentAlignment(slug: string): "aligned" | "partial" | "pending" {
 	if (alignedSlugs.has(slug)) return "aligned";

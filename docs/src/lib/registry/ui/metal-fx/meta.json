@@ -1,0 +1,5 @@
+{
+	"name": "metal-fx", "type": "registry:ui", "title": "MetalFx 液态金属",
+	"description": "为按钮、徽章和文字绘制金属反光。",
+	"dependencies": ["@paper-design/shaders@0.0.80"]
+}

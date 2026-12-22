@@ -395,6 +395,14 @@
 		"relativeUrl": "badge.json"
 	},
 	{
+		"name": "border-beam",
+		"title": "BorderBeam 边框流光",
+		"type": "registry:ui",
+		"description": "沿卡片或按钮边缘显示流动光束，支持点阵和脉冲。",
+		"registryDependencies": [],
+		"relativeUrl": "border-beam.json"
+	},
+	{
 		"name": "breadcrumb",
 		"title": "Breadcrumb 面包屑",
 		"type": "registry:ui",
@@ -1301,6 +1309,14 @@
 		"relativeUrl": "dialog.json"
 	},
 	{
+		"name": "distortion-waves",
+		"title": "DistortionWave 波浪转场",
+		"type": "registry:ui",
+		"description": "用可反向播放和手动控制进度的波浪切换两层内容。",
+		"registryDependencies": [],
+		"relativeUrl": "distortion-waves.json"
+	},
+	{
 		"name": "donut-chart",
 		"title": "Static Donut 静态环图",
 		"type": "registry:ui",
@@ -1721,6 +1737,20 @@
 		"relativeUrl": "hover-card.json"
 	},
 	{
+		"name": "img-fx",
+		"title": "ImageGeneration 图片显现",
+		"type": "registry:ui",
+		"description": "在加载图案和已有图片之间过渡，不调用图像生成服务。",
+		"dependencies": [
+			"three@0.149.0"
+		],
+		"devDependencies": [
+			"@types/three@0.149.0"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "img-fx.json"
+	},
+	{
 		"name": "input",
 		"title": "Input 输入框",
 		"type": "registry:ui",
@@ -2125,6 +2155,14 @@
 		"relativeUrl": "label.json"
 	},
 	{
+		"name": "liquid-gooey",
+		"title": "Liquid 液态融合",
+		"type": "registry:ui",
+		"description": "合并相邻元素的轮廓和阴影，保留可交互的文字与图标。",
+		"registryDependencies": [],
+		"relativeUrl": "liquid-gooey.json"
+	},
+	{
 		"name": "marker",
 		"title": "Marker 对话标记",
 		"type": "registry:ui",
@@ -2323,6 +2361,17 @@
 			}
 		},
 		"relativeUrl": "message-scroller.json"
+	},
+	{
+		"name": "metal-fx",
+		"title": "MetalFx 液态金属",
+		"type": "registry:ui",
+		"description": "为按钮、徽章和文字绘制金属反光。",
+		"dependencies": [
+			"@paper-design/shaders@0.0.80"
+		],
+		"registryDependencies": [],
+		"relativeUrl": "metal-fx.json"
 	},
 	{
 		"name": "native-select",
@@ -3888,6 +3937,14 @@
 		"relativeUrl": "texture-fill.json"
 	},
 	{
+		"name": "thinking-orbs",
+		"title": "ThinkingOrb 思考光球",
+		"type": "registry:ui",
+		"description": "用九种不同的粒子轨迹区分搜索、思考和聆听等状态。",
+		"registryDependencies": [],
+		"relativeUrl": "thinking-orbs.json"
+	},
+	{
 		"name": "tick-meter",
 		"title": "Tick Meter 刻度仪表",
 		"type": "registry:ui",
@@ -4130,6 +4187,22 @@
 			}
 		},
 		"relativeUrl": "trace.json"
+	},
+	{
+		"name": "voice-glow",
+		"title": "VoiceBeam 语音光晕",
+		"type": "registry:ui",
+		"description": "用音量或音频流驱动容器内的光带。",
+		"registryDependencies": [],
+		"relativeUrl": "voice-glow.json"
+	},
+	{
+		"name": "voice-ring",
+		"title": "VoiceRing 语音光环",
+		"type": "registry:ui",
+		"description": "根据音量和传入的方向绘制语音光环或语音球。",
+		"registryDependencies": [],
+		"relativeUrl": "voice-ring.json"
 	},
 	{
 		"name": "waffle-chart",
