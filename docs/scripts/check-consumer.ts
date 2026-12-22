@@ -3,6 +3,7 @@ import path from "node:path";
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
 	copyFileSync,
+	cpSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
@@ -14,6 +15,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { chromium, expect } from "@playwright/test";
 import { DEFAULT_PRESET_CONFIG, encodePreset } from "@valar/svelte-cli/preset";
+import { names as effects } from "../src/lib/features/workbench/effects/fixtures.js";
 
 const docs = fileURLToPath(new URL("..", import.meta.url));
 const root = path.resolve(docs, "..");
@@ -58,6 +60,7 @@ try {
 		"tailwindcss",
 		"@tailwindcss/vite",
 		"@internationalized/date",
+		"@fontsource-variable/inter",
 	]) {
 		pkg.devDependencies[dependency] = JSON.parse(
 			readFileSync(path.join(docs, "node_modules", dependency, "package.json"), "utf8")
@@ -143,6 +146,7 @@ try {
 			"tags-input",
 			"stepper",
 			"slider",
+			...effects,
 			"questionnaire.json",
 			"--cwd",
 			app,
@@ -157,6 +161,45 @@ try {
 	writeFileSync(
 		path.join(app, "src/routes/+page.svelte"),
 		readFileSync(path.join(docs, "e2e/fixtures/consumer.svelte"))
+	);
+	// Compile the same workbench against the installed registry, without workspace aliases.
+	const studio = path.join(docs, "src/lib/features/workbench/effects");
+	const route = path.join(app, "src/routes/effects");
+	mkdirSync(route);
+	mkdirSync(path.join(route, "capture"));
+	writeFileSync(
+		path.join(route, "capture/+page.svelte"),
+		`
+		<script lang="ts">
+			import { onMount } from "svelte";
+			import { snapshot } from "$lib/components/ui/distortion-waves/index.js";
+			let sample: HTMLDivElement;
+			onMount(async () => {
+				const { canvas } = await snapshot(sample, {width:32, height:32, scale:1, background:"black"});
+				sample.after(canvas);
+			});
+		</script>
+		<div bind:this={sample} style="width:32px;height:32px;box-sizing:border-box;background:black;border:0 solid white;border-left-width:1px"></div>
+	`
+	);
+	mkdirSync(path.join(app, "static/avatars"), { recursive: true });
+	copyFileSync(path.join(docs, "static/avatars/02.png"), path.join(app, "static/avatars/02.png"));
+	cpSync(path.join(docs, "static/effect-images"), path.join(app, "static/effect-images"), {
+		recursive: true,
+	});
+	for (const file of readdirSync(studio)) {
+		const source = readFileSync(path.join(studio, file), "utf8");
+		writeFileSync(
+			path.join(route, file),
+			source.replaceAll("../../../registry/ui/", "$lib/components/ui/")
+		);
+	}
+	writeFileSync(
+		path.join(route, "+page.svelte"),
+		readFileSync(path.join(docs, "src/routes/effects/+page.svelte"), "utf8").replaceAll(
+			"$lib/features/workbench/effects/",
+			"./"
+		)
 	);
 	// Design rules travel with the installed components (indexed in AGENTS.md) and are enforced by `lint`.
 	const agents = readFileSync(path.join(app, "AGENTS.md"), "utf8");
@@ -230,6 +273,71 @@ try {
 		const page = await browser.newPage();
 		const pageErrors: Error[] = [];
 		page.on("pageerror", (error) => pageErrors.push(error));
+		// A zero-width solid border must not turn into a white outline during the wave.
+		await page.goto("http://127.0.0.1:5199/effects/capture");
+		const edges = await page.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
+			const ctx = canvas.getContext("2d")!;
+			return [
+				[0, 16],
+				[1, 16],
+				[16, 0],
+				[16, 31],
+				[31, 16],
+			].map(([x, y]) => ctx.getImageData(x, y, 1, 1).data[0]);
+		});
+		assert.deepEqual(edges, [255, 0, 0, 0, 0]);
+		await page.goto("http://127.0.0.1:5199/effects", { waitUntil: "networkidle" });
+		await expect(page.locator("[data-effect]")).toHaveCount(8);
+		await expect(page.locator("[data-beam]")).toHaveCount(4);
+		await expect(page.locator(".fx-prompt")).toHaveCSS("width", "376px");
+		await page.locator(".fx-prompt").click();
+		await expect(page.locator("[data-beam][data-active]")).toHaveCount(0);
+		for (const name of effects) {
+			await page.locator(`[data-effect="${name}"]`).click();
+			await expect(page.locator(".fx-stage > :not(style)").first()).toBeVisible();
+			if (name === "thinking-orbs") {
+				await expect(page.locator(".fx-orbs canvas")).toHaveCount(9);
+				await expect(page.locator(".fx-orbs canvas").first()).toHaveCSS("width", "56px");
+			}
+			if (name === "liquid-gooey") {
+				await page.getByRole("button", { name: "Open menu" }).click();
+				await expect(page.getByRole("button", { name: "Add image" })).toBeEnabled();
+				await page.getByRole("button", { name: "Close menu" }).click();
+				await page.getByRole("slider", { name: "Demo slider" }).press("End");
+				await expect(page.locator(".controls output")).toHaveText("100%");
+			}
+			if (name === "voice-glow") await expect(page.locator("[data-voice-look]")).toHaveCount(2);
+			if (name === "voice-ring") await expect(page.locator(".fx-stage canvas")).toHaveCount(4);
+			if (name === "img-fx") {
+				await expect(page.locator(".image-gen-root")).toHaveCount(3);
+				await expect(page.locator(".image-gen-root").first()).toHaveCSS("width", "320px");
+			}
+			const slider = page.locator(".controls").getByRole("slider");
+			await page.locator(".controls select").selectOption({ index: name === "img-fx" ? 2 : 1 });
+			await slider.press("Home");
+			await expect(page.locator(".controls output")).toHaveText("0%");
+			if (name === "img-fx") {
+				await expect(page.locator('[data-preset="pixels-mechanic"]')).toBeVisible();
+			}
+			if (name === "metal-fx") {
+				const painted = () =>
+					page.locator(".mx-chat .metal-fx-canvas").evaluate((canvas: HTMLCanvasElement) => {
+						const pixels = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
+						return pixels.data.some((value, i) => i % 4 === 3 && value > 0);
+					});
+				await expect.poll(painted).toBe(false);
+				await slider.press("End");
+				await expect.poll(painted).toBe(true);
+			}
+		}
+		await page.locator("select").selectOption({ index: 0 });
+		await expect(page.locator("[data-distortion-wave]")).toHaveCSS("height", "447px");
+		await page.getByRole("button", { name: "Confirm" }).click();
+		await expect(page.locator('[data-dw-layer="revealed"]')).toHaveCSS("opacity", "1");
+		await page.getByRole("button", { name: "Done" }).click();
+		await expect(page.locator('[data-dw-layer="revealed"]')).toHaveCSS("opacity", "0");
+		assert.deepEqual(pageErrors, []);
+		console.log("PASS installed effects, variant updates, zero values and transition");
 		await page.goto("http://127.0.0.1:5199", { waitUntil: "networkidle" });
 		const prefs = page.getByRole("form", { name: "Plan preferences" });
 		await prefs.locator('label[for="plan-name"]').click();

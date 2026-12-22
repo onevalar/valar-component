@@ -1,5 +1,7 @@
 # Linear 组件对齐清单
 
+2026-12-22 · 共 94 个目录。[Effects 八项](porting-records/libraries-effects.md)通过 `/effects`、本地注册表及 `@valar/svelte-ui/<安装名>` 试用。已对照各官网 Preview，复核深浅主题、窄屏、图标、相邻间距、展开与拖动、自动听写、反射及照片显现。非 Linear 实页，暂不列入基础目录、导航或搜索。下一批复核真机、其他浏览器和长时间运行。
+
 2026-12-14 · `docs/src/lib/registry/ui/` 共 86 个目录。以下库存保留原有 80 项；[Iconiq 四批集成记录](porting-records/iconiq-adoption.md)单列 6 个部分验收候选，不计为 Linear 整体对齐。
 
 数字展示、评分、滚轮、自动补全、文件树与贡献热力图已有本地安装名、三端共享包入口及中英文直达文档。正式文档新增三组组合示例。三端已验独立安装、macOS Safari 取消重置、VoiceOver 字幕、Orca 英文播报、IBus 智能拼音、模拟触控变体与 iOS 模拟器滚轮，见[专项验收](porting-records/iconiq-adoption.md#正式开放前专项验收--2026-12-14)。热力图减动时关闭提示位移。未新增 Linear 实页证据；上传与流式文本仍限 Labs。下一批核对实体手机触控及实际业务场景，再逐项决定是否开放基础目录、导航及搜索。

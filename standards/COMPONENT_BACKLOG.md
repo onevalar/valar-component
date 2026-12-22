@@ -1,5 +1,7 @@
 # Valar Svelte 组件补充清单
 
+2026-12-22 · [Libraries.dev 动效](porting-records/libraries-effects.md)：按要求移除动态头像，保留 8 个 Web 组件，已接入 Svelte、工作台及本地分发，部分验收。3 个模型已评估，不进入通用分发。下一步补齐真实设备与跨浏览器验收。
+
 2026-12-14 · [Iconiq 四批集成](porting-records/iconiq-adoption.md)：[八轮评审](porting-records/iconiq-react-to-svelte-react-vue.md)的 119 个来源归入 82 项功能。45 项按已有能力复用或保留差异，16 项进入组合示例，6 项有双语直达文档并可按名称试装，上传与流式文本仅限 Labs，13 项暂缓。即时和滚动数显共用一个入口。实体手机和实际业务验收待补，六项未开放基础目录，尚未对外发布。
 
 记录日期：2026-10-31。状态：本轮约定任务已完成并提交（提交 3c8580e），未发布或部署。
@@ -140,4 +142,3 @@ Paper 设计稿 `valar design` 的「09 AI · Conversation」「10 AI · Reasoni
 **结论：暂不新增这 19 个组件。** 它们作为设计提案保留在 Paper 稿中，等真实页面出现需要时，再按 [跨框架组件转换规范](COMPONENT_PORTING.md) 逐项评估：优先从 agent-01 现有实现中抽取，而不是按设计稿重新造一套。触发条件写成具体页面需求（例如需要独立的 Reasoning 折叠块或工具调用卡片），不按“设计稿里有”来立项。
 
 同期完成的相关工作：Paper 稿的 119 个组件已全部接入设计变量（颜色、字号、圆角、间距），并新增 4 个语义变量到 [app.css](../docs/src/app.css)——`--link`、`--muted-subtle`、`--border-strong`、`--destructive-label`，浅色在 `:root`、深色在 `.dark`，同时登记在 `@theme inline`。Paper 侧的设计稿仍不是源码的完整镜像，同步方式见后续单独安排。
-

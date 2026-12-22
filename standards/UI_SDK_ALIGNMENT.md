@@ -2,7 +2,7 @@
 
 > 基准版本：`@ui-sdk/{core,svelte,react,vue}@0.1.0-beta.17`（Apache-2.0）
 > 最近全库复核：2026-12-16
-> 适用范围：`docs/src/lib/registry/ui/` 全部 86 个组件目录（并同步追踪后续跨框架收口）。
+> 适用范围：`docs/src/lib/registry/ui/` 全部 94 个组件目录（2026-12-22 增量复核 Effects 八项）。
 
 本台账用于记录全库每个组件的底层交互引擎归属、是否已统一至 `UI SDK`，以及尚未统一项的具体原因与**版本升级复核触发条件**。
 
@@ -92,7 +92,7 @@
 
 ---
 
-## 四、暂留原实现（受限于 SDK `beta.17`，需随新版复核，8 项）
+## 四、暂留原实现（受限于 SDK `beta.17`，需随新版复核，16 项）
 
 | 组件 | 当前实现 | 对应 SDK 子路径 | `beta.17` 阻塞原因（升级复核触发条件） |
 | --- | --- | --- | --- |
@@ -104,6 +104,8 @@
 | `message-scroller` | 自研 Svelte | `@ui-sdk/core` (`stick-to-bottom`) | SDK 仅含基础贴底，不支持消息 ID 锚点、历史前插定位、spacer 与虚拟列表；待新版补齐锚点滚动原语后复核 |
 | `questionnaire` | 自研 Svelte | 无专用原语 | SDK 无多步问卷原语，拆成独立 Radio/Checkbox 会破坏原生多题表单校验与跳过逻辑；待新版评估 |
 | `wheel-picker` | 自研 Svelte | 无专用原语 | SDK 暂无滚轮选择器原语；待新版新增时复核 |
+| `border-beam`、`thinking-orbs`、`liquid-gooey`、`metal-fx`、`img-fx`、`distortion-waves` | Svelte + 上游绘制引擎 | 无专用原语 | 常规布局或按钮不能提供轮廓融合、粒子、材质和图像转场。SDK 新增对应绘制能力后，按[原版对照](porting-records/libraries-effects.md)复核参数、指针、减动与释放 |
+| `voice-glow`、`voice-ring` | Svelte + Web Audio | 无专用原语 | SDK 无音频分析及可视化引擎；支持后复核共享输入、暂停及麦克风释放 |
 
 ---
 
