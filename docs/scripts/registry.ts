@@ -42,7 +42,7 @@ export async function buildRegistry(): Promise<RegistryItems> {
 }
 
 async function crawlUI(rootPath: string): Promise<RegistryItems> {
-	const dir = fs.readdirSync(rootPath, { recursive: true, withFileTypes: true });
+	const dir = fs.readdirSync(rootPath, { withFileTypes: true });
 	const dirs = dir.filter((dirent) => dirent.isDirectory());
 	return Promise.all(
 		dirs.map((dirent) => buildUIRegistry(path.resolve(rootPath, dirent.name), dirent.name))
@@ -55,6 +55,7 @@ async function buildUIRegistry(
 ): Promise<RegistryItems[number]> {
 	const dir = fs.readdirSync(componentPath, {
 		withFileTypes: true,
+		recursive: true,
 	});
 
 	const fileEntries = dir.filter((d) => d.isFile());
@@ -65,18 +66,28 @@ async function buildUIRegistry(
 
 	await Promise.all(
 		fileEntries.map(async (dirent) => {
-			const filepath = path.join(componentPath, dirent.name);
+			const filepath = path.join(dirent.parentPath, dirent.name);
 			const relativePath = path.relative(process.cwd(), filepath);
 			const source = fs.readFileSync(filepath, { encoding: "utf8" });
 
-			if (dirent.name === "meta.json") {
+			if (dirent.parentPath === componentPath && dirent.name === "meta.json") {
 				meta = registryItemSchema.parse(JSON.parse(source));
 				// dependencies that can't be inferred from imports (e.g. a hook used alongside the component)
 				meta.registryDependencies?.forEach((dep) => registryDependencies.add(dep));
 				return;
 			}
 
-			files.push({ path: relativePath, type: "registry:file" });
+			// Keep engine modules in their own directories, including nested index.ts files.
+			const location =
+				dirent.parentPath === componentPath
+					? {}
+					: {
+							target: path
+								.relative(path.dirname(componentPath), filepath)
+								.split(path.sep)
+								.join("/"),
+						};
+			files.push({ path: relativePath, type: "registry:file", ...location });
 			// Design rules (RULES.md) ship with the component but have no imports to analyze.
 			if (!/\.(svelte|ts|js)$/.test(dirent.name)) return;
 

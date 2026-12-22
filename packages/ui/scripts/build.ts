@@ -33,7 +33,7 @@ async function build() {
 	const generated = new Map<string, string>();
 	const sources = sourceDirectories
 		.flatMap((directory) => files(path.join(registry, directory)))
-		.filter((file) => /\.(svelte|ts|md|json)$/.test(file));
+		.filter((file) => /\.(svelte|ts|md|json)$/.test(file) || /^(NOTICE|LICENSE-Apache-2.0)$/.test(path.basename(file)));
 	const config = {
 		...DEFAULT_CONFIG,
 		sveltekit: false,
