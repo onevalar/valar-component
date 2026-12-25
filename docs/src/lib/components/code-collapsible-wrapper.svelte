@@ -26,7 +26,7 @@
 					variant="ghost"
 					size="sm"
 					{...props}
-					class="h-7 rounded-md px-2 text-muted-foreground"
+					class="text-muted-foreground"
 				>
 					{open ? "Collapse" : "Expand"}
 				</Button>

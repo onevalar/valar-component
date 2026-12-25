@@ -1,4 +1,4 @@
-// Selected sRGB samples from Linear live theme engine + ou.colors + standards/NEUTRAL_COLOR_SPEC.md, in light and dark order.
+// Valar color palette tokens, in light and dark order.
 export const palette = {
 	primaryBlue: ["主操作蓝", "Primary action blue", "#0074E4", "#0079ED"],
 	primaryHover: ["主操作悬停", "Primary hover", "#0067D2", "#0086FF"],
@@ -72,7 +72,7 @@ export const paletteGroups = [
 		],
 	},
 	{
-		zh: "Linear 标签与团队图标色板",
+		zh: "标签与团队图标色板",
 		en: "Labels & team icons",
 		colors: [
 			"labelTeal",

@@ -27,13 +27,19 @@
 	<Tooltip.Trigger
 		{...rp}
 		class={cn(
-			"absolute end-2 top-3 z-10 size-7 bg-code hover:opacity-100 focus-visible:opacity-100",
+			"absolute end-2 top-3 z-10 hover:opacity-100 focus-visible:opacity-100",
 			className
 		)}
 		onclick={() => clipboard.copy(text)}
 	>
 		{#snippet child({ props })}
-			<Button {...props} data-slot="copy-button" size="icon" {variant}>
+			<Button
+				{...props}
+				data-slot="copy-button"
+				size="icon-sm"
+				{variant}
+				class={cn("bg-code", props.class as string)}
+			>
 				<span class="sr-only" data-llm-ignore>{t("docs.copy")}</span>
 				{#if clipboard.copied}
 					<CheckIcon />

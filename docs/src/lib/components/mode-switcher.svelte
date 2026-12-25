@@ -14,7 +14,7 @@
 <Button
 	variant="ghost"
 	size="icon"
-	class={cn("group/toggle extend-touch-target size-8", className)}
+	class={cn("group/toggle extend-touch-target", className)}
 	onclick={toggleMode}
 	title={t("header.toggleTheme")}
 >

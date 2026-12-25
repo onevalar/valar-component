@@ -26,7 +26,7 @@ links:
 
 </ComponentPreview>
 
-设置 `appearance="project-date"` 可使用 Linear 项目目标日期的月历外观。方向键移动日期，Enter 或空格选择。标题右侧的按钮用于翻月，所选日期会显示在月历下方。
+设置 `appearance="compact"` 可使用紧凑的六行月历外观，适合目标日期选择（旧名称 `project-date` 保留兼容）。方向键移动日期，Enter 或空格选择。标题右侧的按钮用于翻月，所选日期会显示在月历下方。
 
 默认日历也使用圆形日期，星期从周一开始。可以用 `weekStartsOn` 改变周起始日，或用 `captionLayout="dropdown"` 快速选择年月。
 

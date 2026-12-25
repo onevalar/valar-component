@@ -48,7 +48,7 @@
 		"card-foreground": { zh: "卡片文字", en: "Card text" },
 		popover: { zh: "浮层与菜单表面", en: "Popover surface" },
 		"popover-foreground": { zh: "浮层文字", en: "Popover text" },
-		primary: { zh: "Linear 品牌蓝主色", en: "Linear primary blue" },
+		primary: { zh: "品牌蓝主色", en: "Primary blue" },
 		"primary-foreground": { zh: "主色按钮文字", en: "Primary ink" },
 		secondary: { zh: "次级控件表面", en: "Secondary surface" },
 		"secondary-foreground": { zh: "次级控件文字", en: "Secondary text" },
@@ -64,7 +64,7 @@
 		"warning-foreground": { zh: "警告底前景字色", en: "Warning ink" },
 		destructive: { zh: "危险操作与错误红", en: "Destructive & error" },
 		"destructive-foreground": { zh: "危险底前景字色", en: "Destructive ink" },
-		blue: { zh: "Linear 蓝（主交互）", en: "Linear blue" },
+		blue: { zh: "品牌蓝（主交互）", en: "Primary blue" },
 		teal: { zh: "青蓝标签与提示", en: "Teal label" },
 		green: { zh: "翠绿状态与标签", en: "Green label" },
 		yellow: { zh: "明黄进行中状态", en: "Yellow label" },
@@ -125,8 +125,8 @@
 		},
 		{
 			key: "spectrum",
-			zh: "Linear 标签与状态色板",
-			en: "Linear Spectrum & Labels",
+			zh: "标签与状态色板",
+			en: "Spectrum & Labels",
 			tokens: ["blue", "teal", "green", "yellow", "orange", "red", "indigo", "pink", "slate"],
 		},
 		{
@@ -233,7 +233,7 @@
 					: "All components read semantic color tokens that adapt to light and dark modes. Click any swatch to copy its variable."}
 			</p>
 			<Button href={localizeHref("/themes/palette", locale)} variant="outline" size="sm" class="shrink-0">
-				{zh ? "Linear 完整色板对照表" : "Full Linear palette"}
+				{zh ? "完整参考色板" : "Full palette"}
 				<ArrowRightIcon class="size-3.5" aria-hidden="true" />
 			</Button>
 		</div>

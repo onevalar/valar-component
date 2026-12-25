@@ -298,9 +298,7 @@
 				</Button>
 			{/snippet}
 		</Dialog.Trigger>
-		<Dialog.Content
-			class="rounded-2xl border-none bg-clip-padding shadow-2xl ring-4 ring-neutral-200/80 outline-none md:max-w-2xl dark:bg-neutral-800 dark:ring-neutral-900"
-		>
+		<Dialog.Content class="md:max-w-2xl">
 			<Dialog.Header>
 				<Dialog.Title class="capitalize">
 					{coercedActiveTheme === "neutral" ? "Neutral" : coercedActiveTheme}

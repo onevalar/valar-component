@@ -71,6 +71,7 @@ export * from "./ui/gauge";
 export * from "./ui/ruler-slider";
 export * from "./ui/sparkline";
 export * from "./ui/texture-fill";
+export * from "./ui/edge-aura";
 export * from "./ui/tick-meter";
 export * from "./ui/waffle-chart";
 export * from "./ui/code-block";

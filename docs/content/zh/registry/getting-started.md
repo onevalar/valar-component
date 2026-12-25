@@ -21,4 +21,4 @@ CLI 为仓库内的 `@valar/svelte-cli`，尚未发布。请按[安装指南](/d
 
 ## 部署状态
 
-尚未设置正式 registry 域名。部署后应同时更新目标项目 components.json 与 CLI 默认地址；不要使用上游 registry 作为回退。
+尚未设置正式 registry 域名。部署后请同时更新目标项目 components.json 与 CLI 默认地址，指向你自己的 Valar registry。

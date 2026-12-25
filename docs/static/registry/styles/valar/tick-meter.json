@@ -40,7 +40,7 @@
 			"target": "tick-meter/PROVENANCE.md"
 		},
 		{
-			"content": "# Tick Meter Design Rules\n\n- Independently authored SVG meter, not a redistributed Arc Pro component. Keep PROVENANCE.md with source.\n- Exactly 60 radial lines; filled count and aria-valuenow clamp to 0–100. Visible number retains raw overflow; valueText is preserved exactly as the localized spoken explanation.\n- Caller supplies finite value, label and valueText and handles missing data before mounting. Never turn missing into 0.\n- Accent maps to primary, danger to destructive. Keep the display read-only, without celebration, animation or circular CSS masks.\n",
+			"content": "# Tick Meter Design Rules\n\n- Exactly 60 radial lines; filled count and aria-valuenow clamp to 0–100. Visible number retains raw overflow; valueText is preserved exactly as the localized spoken explanation.\n- Caller supplies finite value, label and valueText and handles missing data before mounting. Never turn missing into 0.\n- Accent maps to primary, danger to destructive. Keep the display read-only, without celebration, animation or circular CSS masks.\n",
 			"type": "registry:file",
 			"target": "tick-meter/RULES.md"
 		},

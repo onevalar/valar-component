@@ -33,11 +33,7 @@
 			if (activeTheme) userConfig.setConfig({ activeTheme });
 		}}
 	>
-		<Select.Trigger
-			size="sm"
-			class="justify-start border-secondary bg-secondary text-secondary-foreground shadow-none"
-			id="theme-selector"
-		>
+		<Select.Trigger size="sm" class="justify-start" id="theme-selector">
 			<span class="font-medium">{editorLabel("Theme:")}</span>
 			<span class="w-12">
 				{label}

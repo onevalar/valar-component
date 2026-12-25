@@ -19,7 +19,7 @@
 <div class="grid w-full max-w-[301px] min-w-0 gap-2">
 	<Calendar
 		type="single"
-		appearance="project-date"
+		appearance="compact"
 		locale={copy.locale}
 		calendarLabel={copy.projectTargetDate}
 		weekStartsOn={1}

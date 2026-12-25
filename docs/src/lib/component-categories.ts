@@ -103,6 +103,7 @@ export const COMPONENT_CATEGORIES = [
 			"tick-meter",
 			"waffle-chart",
 			"texture-fill",
+			"edge-aura",
 		],
 	},
 	{

@@ -159,7 +159,7 @@
 	data-slot="dropdown-menu-content"
 	data-appearance={appearance}
 	class={cn(
-		"cn-dropdown-menu-content cn-dropdown-menu-content-logical cn-menu-target cn-overlay-surface cn-dropdown-menu-surface z-50 max-h-(--available-height) max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-hidden data-closed:overflow-hidden",
+		"cn-dropdown-menu-content cn-dropdown-menu-content-logical cn-menu-target cn-overlay-surface cn-dropdown-menu-surface no-scrollbar z-50 max-h-(--available-height) max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-hidden data-closed:overflow-hidden",
 		appearance === "default" ? "w-(--anchor-width)" : "animate-none!",
 		className
 	)}

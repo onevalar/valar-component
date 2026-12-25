@@ -8,4 +8,4 @@
 - 不要用 `class` 改日期格子的尺寸和圆角，它们跟随组件样式。
 - `captionLayout="dropdown"` 复用 Valar Select。菜单按可用空间定位，最高 240 px，选项在内部滚动。用 `minValue`、`maxValue` 或 `years` 限定范围。
 - 使用样式自带的格子尺寸。需要调整时通过 `--cell-size` 显式设置。
-- 日期默认使用圆形单元格。今日用中性色底和细边，选中使用强调色底和反色数字，键盘焦点画在单元格内。项目月历用 `appearance="project-date"` 获得紧凑的 26 px 日期和右侧翻月按钮。
+- 日期默认使用圆形单元格。今日用中性色底和细边，选中使用强调色底和反色数字，键盘焦点画在单元格内。紧凑月历用 `appearance="compact"` 获得 26 px 日期和右侧翻月按钮（旧名称 `project-date` 保留兼容）。

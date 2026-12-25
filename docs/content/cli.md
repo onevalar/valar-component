@@ -28,4 +28,4 @@ Pass `--no-deps-install` during init to write the configuration without installi
 
 ## Registry
 
-By default, the CLI connects only to the local Valar registry. To point it elsewhere, set the `REGISTRY_URL` environment variable or the `registry` field in the target project's `components.json`. Do not point it at an upstream registry: that installs the upstream versions instead.
+By default, the CLI connects only to the local Valar registry. To point it elsewhere, set the `REGISTRY_URL` environment variable or the `registry` field in the target project's `components.json`. Use your own Valar registry address so the right component versions are installed.

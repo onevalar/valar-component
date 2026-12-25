@@ -1917,6 +1917,19 @@ export const chineseAF = {
 			newTeam: "新建团队",
 		},
 	},
+	"edge-aura-demo": {
+		copy: {
+			title: "Edge Aura 边缘流光",
+			description: "基于 Canvas 2D 的有机边缘呼吸流光，支持 Valar 克制色板与容器/视口双模式。",
+			stateLabel: "状态",
+			stateIdle: "静息",
+			stateTyping: "输入中",
+			savePulse: "保存脉冲",
+			kindle: "点亮波纹",
+			pause: "暂停",
+			resume: "继续",
+		},
+	},
 	"empty-avatar-demo": {
 		copy: {
 			offlineUser: "离线用户",

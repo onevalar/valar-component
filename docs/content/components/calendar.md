@@ -26,7 +26,7 @@ links:
 
 </ComponentPreview>
 
-The `project-date` appearance follows the month grid in Linear’s project target date selector. Use the arrow keys to move between dates and press Enter or Space to select. The month buttons let you browse nearby months. The example displays the selected date beneath the calendar.
+The `compact` appearance provides a compact six-row month grid for target date selection (`project-date` remains supported as a legacy alias). Use the arrow keys to move between dates and press Enter or Space to select. The month buttons let you browse nearby months. The example displays the selected date beneath the calendar.
 
 The default Calendar also uses round days and starts the week on Monday. Set `weekStartsOn` to change the first day, or choose `captionLayout="dropdown"` for quick month and year navigation.
 

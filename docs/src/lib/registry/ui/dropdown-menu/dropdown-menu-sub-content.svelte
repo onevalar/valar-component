@@ -128,7 +128,7 @@
 	data-slot="dropdown-menu-sub-content"
 	data-appearance={appearance}
 	class={cn(
-		"cn-dropdown-menu-sub-content cn-dropdown-menu-content-logical cn-menu-target cn-overlay-surface cn-dropdown-menu-surface z-50 max-h-(--available-height) max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-hidden data-closed:overflow-hidden",
+		"cn-dropdown-menu-sub-content cn-dropdown-menu-content-logical cn-menu-target cn-overlay-surface cn-dropdown-menu-surface no-scrollbar z-50 max-h-(--available-height) max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-hidden data-closed:overflow-hidden",
 		appearance === "surface" && "animate-none!",
 		className
 	)}

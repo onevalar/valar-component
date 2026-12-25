@@ -11,7 +11,9 @@ for (const { colorScheme, width } of [
 		await page.setViewportSize({ width, height: 680 });
 		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
 		await page.goto("/zh/docs/components/calendar");
-		const project = page.locator('[data-slot="calendar"][data-appearance="project-date"]').first();
+		const project = page
+			.locator('[data-slot="calendar"][data-appearance="compact"], [data-slot="calendar"][data-appearance="project-date"]')
+			.first();
 		const grid = project.getByRole("grid");
 		await expect(grid.getByRole("columnheader").first()).toHaveText("周一");
 		await expect(grid.locator("[data-calendar-grid-body] tr")).toHaveCount(6);

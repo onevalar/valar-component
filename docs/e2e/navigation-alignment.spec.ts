@@ -74,7 +74,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 				await expect(notifications).toHaveCSS("padding-inline-end", "32px");
 				await expect(badge).toHaveCSS("top", "4px");
 				const scroller = nav.locator("..");
-				await expect(scroller).toHaveCSS("scrollbar-width", "thin");
+				await expect(scroller).toHaveCSS("scrollbar-width", "none");
 				if (width === 1200) {
 					await scroller.hover();
 					await page.mouse.wheel(0, 90);

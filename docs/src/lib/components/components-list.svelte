@@ -5,7 +5,6 @@
 	import * as Empty from "$lib/registry/ui/empty/index.js";
 	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
 	import { getComponentInfos, toCodeName } from "$lib/agent/knowledge.js";
-	import { basicComponentAlignment } from "$lib/basic-component-visibility.js";
 	import { DEMO_OVERRIDES } from "$lib/component-categories.js";
 	import { basicCategories } from "$lib/component-category-list.js";
 	import { localizeHref, type Locale } from "$lib/i18n/config.js";
@@ -66,22 +65,13 @@
 	});
 
 	const cards = $derived<CardItem[]>(
-		visibleDocs.map((doc) => {
-			const alignment = basicComponentAlignment(doc.slug);
-			return {
-				href: localizeHref(`/docs/components/${doc.slug}`, locale),
-				title: doc.title,
-				code: `<${toCodeName(doc.slug)} />`,
-				description: doc.description,
-				demo: DEMO_OVERRIDES[doc.slug] ?? `${doc.slug}-demo`,
-				badge:
-					alignment === "partial"
-						? { label: t("components.alignmentPartial"), variant: "secondary" }
-						: alignment === "pending"
-							? { label: t("components.alignmentPending"), variant: "outline" }
-							: undefined,
-			};
-		})
+		visibleDocs.map((doc) => ({
+			href: localizeHref(`/docs/components/${doc.slug}`, locale),
+			title: doc.title,
+			code: `<${toCodeName(doc.slug)} />`,
+			description: doc.description,
+			demo: DEMO_OVERRIDES[doc.slug] ?? `${doc.slug}-demo`,
+		}))
 	);
 </script>
 

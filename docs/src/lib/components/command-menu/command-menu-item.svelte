@@ -13,10 +13,7 @@
 
 <Command.Item
 	bind:ref
-	class={cn(
-		"h-9 rounded-md border border-transparent !px-3 font-normal data-selected:border-input data-selected:bg-input/50",
-		className
-	)}
+	class={cn("h-9 !px-3 font-normal", className)}
 	{...restProps}
 >
 	{@render children?.()}

@@ -19,4 +19,4 @@ pnpm --filter docs build:registry
 
 Use the CLI from this repository as described in the [installation guide](/docs/installation). The source for extension templates lives in `sv-addons/registry` and is not published as a public npm plugin yet.
 
-Custom items should follow the [registry item schema](/docs/registry/registry-item-json). There is no public registry domain yet, and there is no automatic fallback to the upstream service.
+Custom items should follow the [registry item schema](/docs/registry/registry-item-json). There is no public registry domain yet; the CLI only connects to your configured Valar registry address.

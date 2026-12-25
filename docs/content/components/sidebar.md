@@ -24,7 +24,7 @@ links:
 
 </ComponentPreview>
 
-Set `appearance="workspace"` on Sidebar.Provider for 28 px navigation rows with compact icons and a separate current-page highlight. Choose a view or toggle the Workspace group to try the Linear navigation states. The preview also demonstrates Valar's desktop icon collapse and mobile Sheet. Use real links with `aria-current="page"` for application routes.
+Set `appearance="workspace"` on Sidebar.Provider for 28 px navigation rows with compact icons and a separate current-page highlight. Choose a view or toggle the Workspace group to try the navigation states. The preview also demonstrates desktop icon collapse and mobile Sheet. Use real links with `aria-current="page"` for application routes.
 
 <DocsFigure caption="A sidebar that collapses to icons.">
 <ComponentPreview type="block" name="demo-sidebar-icon" title="Sidebar" class="w-full">

@@ -71,7 +71,7 @@ Use `Field.Field`, `Field.Label`, and `Field.Description` to create a textarea w
 
 ## Team description
 
-Use `appearance="settings"` for a compact settings card. It is 120 px high with 16 px padding and 13 px text. Overflow scrolls inside the field. The team description example uses the 255-character limit observed in Linear and adds a visible character count in Valar. The default appearance still grows with its contents.
+Use `appearance="settings"` for a compact settings card. It is 120 px high with 16 px padding and 13 px text. Overflow scrolls inside the field. The team description example uses a 255-character limit with a visible character count. The default appearance still grows with its contents.
 
 <ComponentPreview name="textarea-team-description" class="[&_[data-align]>*]:max-w-md">
 

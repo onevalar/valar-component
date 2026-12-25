@@ -65,10 +65,7 @@
 		{@render ChartTitle(chart)}
 	</div>
 	<div class="ms-auto flex items-center gap-2 [&>form]:flex">
-		<ChartCopyButton
-			{code}
-			class="h-6 w-6 rounded-[6px] bg-transparent text-foreground shadow-none hover:bg-muted dark:text-foreground [&_svg]:h-3 [&_svg]:w-3"
-		/>
+		<ChartCopyButton {code} size="icon-xs" />
 		<Separator
 			orientation="vertical"
 			class="mx-0 hidden md:flex data-vertical:h-4 data-vertical:self-auto"

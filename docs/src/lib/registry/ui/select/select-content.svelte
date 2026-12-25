@@ -5,6 +5,7 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { cn } from "$lib/utils.js";
+	import ScrollArea from "$lib/registry/ui/scroll-area/scroll-area.svelte";
 	import {
 		bindElementRef,
 		observeHighlightedReveal,
@@ -68,11 +69,14 @@
 			: (containerProp ?? resolvePortalContainer(portalProps?.to))
 	);
 	const resolvedKeepMounted = $derived(keepMounted ?? forceMount);
-	let stopReveal: (() => void) | undefined;
+	let scrollViewport = $state<HTMLElement | null>(null);
 	const refAttachment = bindElementRef<HTMLDivElement>((el) => {
 		ref = el;
-		stopReveal?.();
-		stopReveal = el ? observeHighlightedReveal(el) : undefined;
+	});
+	$effect(() => {
+		const target = scrollViewport;
+		if (!target) return;
+		return observeHighlightedReveal(target);
 	});
 	const compatVars =
 		"--bits-select-content-available-height:var(--available-height);--bits-select-anchor-width:var(--anchor-width);--bits-select-content-transform-origin:var(--transform-origin);";
@@ -94,7 +98,7 @@
 	container={resolvedContainer}
 	data-slot="select-content"
 	class={cn(
-		"cn-select-content cn-select-content-logical cn-menu-target cn-overlay-surface relative z-50 max-h-(--available-height) max-w-[calc(100vw-1rem)] min-w-[min(max(8rem,var(--anchor-width,8rem)),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
+		"cn-select-content cn-select-content-logical cn-menu-target cn-overlay-surface relative z-50 max-h-(--available-height) max-w-[calc(100vw-1rem)] min-w-[min(max(8rem,var(--anchor-width,8rem)),calc(100vw-1rem))] origin-(--transform-origin) overflow-hidden",
 		appearance === "settings" && "cn-select-content-settings animate-none!",
 		className
 	)}
@@ -107,9 +111,16 @@
 			{...refAttachment}
 			data-state={state.open ? "open" : "closed"}
 		>
-			<div class="cn-select-viewport w-full min-w-0 scroll-my-1 px-1.5 py-1">
-				{@render children?.()}
-			</div>
+			<ScrollArea
+				orientation="vertical"
+				overscroll="contain"
+				bind:viewportRef={scrollViewport}
+				class="max-h-[inherit]"
+			>
+				<div class="cn-select-viewport w-full min-w-0 scroll-my-1 px-1.5 py-1">
+					{@render children?.()}
+				</div>
+			</ScrollArea>
 		</div>
 	{/snippet}
 </SdkContent>

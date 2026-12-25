@@ -21,4 +21,4 @@ The CLI ships in this repository as `@valar/svelte-cli` and has not been publish
 
 ## Deployment status
 
-No production registry domain is set up yet. Once you deploy, update both `components.json` in your project and the CLI's default URL; do not use the upstream registry as a fallback.
+No production registry domain is set up yet. Once you deploy, update both `components.json` in your project and the CLI's default URL to point at your own Valar registry.

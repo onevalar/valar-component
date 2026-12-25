@@ -72,6 +72,7 @@ export * from "./gauge.tsx";
 export * from "./ruler-slider.tsx";
 export * from "./sparkline.tsx";
 export * from "./texture-fill.tsx";
+export * from "./edge-aura.tsx";
 export * from "./tick-meter.tsx";
 export * from "./waffle-chart.tsx";
 export * from "./code-block.tsx";

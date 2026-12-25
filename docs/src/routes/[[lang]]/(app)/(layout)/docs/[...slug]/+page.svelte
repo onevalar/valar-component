@@ -20,7 +20,6 @@
 	import TunerHostScope from "$lib/features/workbench/tuner-host-scope.svelte";
 	import { createTunerHost } from "$lib/features/workbench/tuner-host.svelte.js";
 	import {
-		basicComponentAlignment,
 		isAdvancedModuleSlug,
 	} from "$lib/basic-component-visibility.js";
 	import { categoryOf } from "$lib/component-categories.js";
@@ -53,7 +52,6 @@
 	const isAdvanced = $derived(isAdvancedPath || isModule);
 	const isComponent = $derived(isBasic || isAdvanced);
 	const previews = $derived(doc.previews ?? []);
-	const alignment = $derived(isBasic ? basicComponentAlignment(slug) : "aligned");
 	const category = $derived(
 		isComponent ? categoryOf(slug, isBasic ? "basic" : "advanced") : undefined
 	);
@@ -80,7 +78,7 @@
 			}
 		};
 		const heading = isComponent && hash ? findHeading(doc.toc) : undefined;
-		const guideLink = /^#(?:linear-review|when|when-not|rules|a11y|responsive|prose-\d+)$/.test(hash);
+		const guideLink = /^#(?:when|when-not|rules|a11y|responsive|prose-\d+)$/.test(hash);
 		tab = hasFramework || heading ? "usage" : guideLink || !showStates ? "guide" : "states";
 		if (heading && (!requestedFramework || requestedFramework === "svelte")) {
 			void tick().then(() => document.getElementById(heading)?.scrollIntoView());
@@ -162,15 +160,6 @@
 					<div class="flex min-w-0 flex-1 flex-col gap-1.5">
 						<div class="flex flex-wrap items-center gap-2.5">
 							<h1 class="text-3xl font-semibold tracking-tight">{doc.title}</h1>
-							{#if alignment !== "aligned"}
-								<Badge variant="outline" data-alignment-status={alignment}>
-									{t(
-										alignment === "partial"
-											? "components.alignmentPartial"
-											: "components.alignmentPending"
-									)}
-								</Badge>
-							{/if}
 						</div>
 						{#if doc.description}
 							<p class="text-sm text-muted-foreground sm:text-base">{doc.description}</p>
@@ -393,8 +382,8 @@ the docs container. The issue this resolves is prominent on slow connections (3G
 										{#if neighbors.previous}
 											<Button
 												variant="secondary"
-												size="icon"
-												class="extend-touch-target size-8 shadow-none md:size-7"
+												size="icon-sm"
+												class="extend-touch-target"
 												href={neighbors.previous.href}
 											>
 												<ArrowLeftIcon />
@@ -404,8 +393,8 @@ the docs container. The issue this resolves is prominent on slow connections (3G
 										{#if neighbors.next}
 											<Button
 												variant="secondary"
-												size="icon"
-												class="extend-touch-target size-8 shadow-none md:size-7"
+												size="icon-sm"
+												class="extend-touch-target"
 												href={neighbors.next.href}
 											>
 												<span class="sr-only">{t("docs.next")}</span>

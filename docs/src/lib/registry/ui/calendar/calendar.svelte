@@ -45,7 +45,7 @@
 		disableDaysOutsideMonth = false,
 		...restProps
 	}: WithoutChildrenOrChild<CalendarPrimitive.RootProps> & {
-		appearance?: "default" | "project-date";
+		appearance?: "default" | "compact" | "project-date";
 		buttonVariant?: ButtonVariant;
 		captionLayout?: "dropdown" | "dropdown-months" | "dropdown-years" | "label";
 		months?: CalendarPrimitive.MonthSelectProps["months"];
@@ -59,7 +59,7 @@
 
 	const locale = $derived(suppliedLocale ?? "zh-CN");
 	const chineseNavigation = $derived(/^zh(?:-|$)/i.test(suppliedLocale ?? ""));
-	const projectDate = $derived(appearance === "project-date");
+	const projectDate = $derived(appearance === "compact" || appearance === "project-date");
 	const appearanceClass = $derived(projectDate && "cn-calendar-project-date");
 	// The column header centers its band horizontally; the grid sizes it vertically.
 	const weekendBand =

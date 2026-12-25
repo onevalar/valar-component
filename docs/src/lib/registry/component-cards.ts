@@ -103,6 +103,7 @@ export const REQUIRED_CARDS = [
 	"number-display",
 	"rating",
 	"wheel-picker",
+	"edge-aura",
 ] as const;
 
 const line = z.string().min(2).max(200);

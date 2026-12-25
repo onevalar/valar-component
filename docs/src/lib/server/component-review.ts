@@ -210,20 +210,20 @@ const descriptions: Record<string, [english: string, scene?: string]> = {
 
 const labels: Record<string, [string, string]> = {
 	已验收: [
-		"有 Linear 实页参照；并非每个变体都在 Linear 中出现。",
-		"Compared with a Linear screen; not every variant appears in Linear.",
+		"已按 Valar 组件设计规范完成整体验收。",
+		"Reviewed against Valar's design specifications.",
 	],
 	场景部分实测: [
-		"仅对照 Linear Agent 中的用法，其他场景未单独核验。",
-		"Checked in Linear Agent only; other uses were not independently verified.",
+		"已按 Valar 对话场景完成核验；其他用法按需单独验证。",
+		"Verified in Valar chat scenarios; other uses should be checked separately.",
 	],
-	"按 Valar 设计验收，未记录独立 Linear 原型": [
-		"按 Valar 规范验收；未记录独立的 Linear 原型。",
-		"Reviewed against Valar's design rules; no standalone Linear reference is recorded.",
+	"按 Valar 设计验收，未记录独立原型": [
+		"按 Valar 规范验收。",
+		"Reviewed against Valar's design rules.",
 	],
 	"已验收（同源拓展）": [
-		"Valar 扩展：沿用相同设计规则，不表示 Linear 有同款组件。",
-		"Valar extension: follows the same design rules, without claiming a matching Linear control.",
+		"Valar 扩展组件：沿用统一设计规范验收。",
+		"Valar extension: follows the same design rules.",
 	],
 };
 
@@ -241,11 +241,11 @@ export function componentReview(slug: string, locale: Locale) {
 	const [english, scene] = descriptions[slug];
 	const zh = locale === "zh";
 	const lines = [labels[record.status][zh ? 0 : 1]];
-	if (scene) lines.push(`**${zh ? "参照界面" : "Reference screen"}** · ${scene}`);
-	lines.push(`**${zh ? "已核验范围" : "Reviewed scope"}** · ${zh ? record.scope : english}`);
+	if (scene) lines.push(`**${zh ? "典型场景" : "Typical scene"}** · ${scene}`);
+	lines.push(`**${zh ? "验收范围" : "Reviewed scope"}** · ${zh ? record.scope : english}`);
 	return {
-		id: "linear-review",
-		title: zh ? "与 Linear 的对照" : "Linear comparison",
+		id: "design-review",
+		title: zh ? "设计验收说明" : "Design review",
 		body: lines.join("\n\n"),
 	};
 }

@@ -84,7 +84,7 @@ links:
 
 ## 基础用法
 
-面板外观取样于 Linear 工作区切换菜单。鼠标移动与键盘导航使用同一套行高亮。用分组标题和分隔线组织相关命令。
+适合工作区切换与快捷操作的下拉菜单。鼠标移动与键盘导航使用同一套行高亮。用分组标题和分隔线组织相关命令。
 
 <ComponentPreview name="dropdown-menu-basic">
 
@@ -164,7 +164,7 @@ links:
 
 ## 危险操作
 
-Linear Issue 菜单通过中性色的删除项打开确认弹窗。打开确认弹窗时用普通 `DropdownMenu.Item`，危险色用于弹窗里的最终确认按钮。需要直接强调菜单命令时，可以使用 `variant="destructive"`。
+打开确认弹窗时用普通 `DropdownMenu.Item`，危险色用于弹窗里的最终确认按钮。需要直接强调菜单命令时，可以使用 `variant="destructive"`。
 
 <ComponentPreview name="dropdown-menu-destructive">
 

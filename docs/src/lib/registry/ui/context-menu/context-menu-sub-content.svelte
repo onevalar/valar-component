@@ -159,7 +159,7 @@
 	data-slot="context-menu-sub-content"
 	data-elevated={elevated ? "" : undefined}
 	class={cn(
-		"cn-context-menu-sub-content cn-context-menu-content-logical cn-menu-target cn-overlay-surface cn-context-menu-surface z-50 max-h-(--available-height) max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain outline-hidden",
+		"cn-context-menu-sub-content cn-context-menu-content-logical cn-menu-target cn-overlay-surface cn-context-menu-surface no-scrollbar z-50 max-h-(--available-height) max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain outline-hidden",
 		elevated && "cn-context-menu-sub-elevated",
 		className
 	)}

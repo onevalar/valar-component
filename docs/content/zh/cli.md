@@ -28,4 +28,4 @@ pnpm --filter @valar/svelte-cli start add button --cwd /absolute/path/to/your-ap
 
 ## 注册表
 
-默认只连接本地 Valar registry。其他地址可通过 `REGISTRY_URL` 环境变量设置，或在目标项目 components.json 的 registry 字段配置。请勿填写上游 registry，否则会安装上游版本。
+默认只连接本地 Valar registry。其他地址可通过 `REGISTRY_URL` 环境变量设置，或在目标项目 components.json 的 registry 字段配置为你的 Valar registry 地址。

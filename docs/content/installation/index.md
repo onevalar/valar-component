@@ -38,11 +38,11 @@ For pnpm consumers, copy the repository's dependency patches as well as the comp
 
 The patches fix two generated declaration complexity errors, a missing type import, and Avatar retaining `loaded` after its image source changes. They do not remove props or widen public types. `packageExtensions` supplies the undeclared `csstype` 3.1.3 type dependency. The CLI does not rewrite package-manager configuration or apply these patches automatically: `init`/`add` alone is not enough. Use the target project's check and build scripts to verify your installation. The repository's `test:consumer` script checks this setup using local tarballs and the Valar registry.
 
-Existing consumers must also update their copied patch files and run `pnpm install` to refresh the lockfile. Revalidate the patches when upgrading dependencies and remove fixes incorporated upstream; do not apply them to unverified versions. This does not certify all dependencies, versions or the entire docs toolchain with `skipLibCheck: false`.
+Existing consumers must also update their copied patch files and run `pnpm install` to refresh the lockfile. Revalidate the patches when upgrading dependencies and remove fixes already included in the new release; do not apply them to unverified versions. This does not certify all dependencies, versions or the entire docs toolchain with `skipLibCheck: false`.
 
 ## Registry
 
-By default the CLI only connects to the local Valar registry. To use another URL, set the `REGISTRY_URL` environment variable or the `registry` field in your project's `components.json`. Do not point it at the upstream registry, or you will install the upstream versions.
+By default the CLI only connects to the local Valar registry. To use another URL, set the `REGISTRY_URL` environment variable or the `registry` field in your project's `components.json`. Always point it at a Valar registry address.
 
 See the [registry block inventory](/docs/installation/registry-blocks) for exact block names, previews, and the closest React and Vue examples. The [advanced collection](/docs/ai-elements) has the six shared business scenes and the AI examples.
 

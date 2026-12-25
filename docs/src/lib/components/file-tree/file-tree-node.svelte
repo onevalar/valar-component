@@ -33,7 +33,7 @@
 					variant="ghost"
 					size="sm"
 					shape="square"
-					class="h-7 w-full justify-start rounded-[8px] px-2 text-[13px] font-normal text-foreground/85 hover:bg-[#F3F3F5] hover:text-foreground dark:hover:bg-[#1C1D20] aria-expanded:bg-transparent aria-expanded:hover:bg-[#F3F3F5] dark:aria-expanded:hover:bg-[#1C1D20] [&_svg:not([class*='size-'])]:size-3.5"
+					class="h-7 w-full justify-start px-2 text-[13px] font-normal text-foreground/85 hover:bg-accent hover:text-foreground aria-expanded:bg-transparent aria-expanded:hover:bg-accent [&_svg:not([class*='size-'])]:size-3.5"
 				>
 					<ChevronRightIcon class="text-muted-foreground transition-transform group-data-[state=open]/folder:rotate-90" />
 					<FolderIcon class="text-muted-foreground" />
@@ -55,9 +55,8 @@
 		size="sm"
 		shape="square"
 		class={cn(
-			"h-7 w-full justify-start rounded-[8px] px-2 text-[13px] font-normal text-foreground/85 hover:bg-[#F3F3F5] hover:text-foreground dark:hover:bg-[#1C1D20] [&_svg:not([class*='size-'])]:size-3.5",
-			selected === node.path &&
-				"bg-[#F3F3F5] font-medium text-foreground dark:bg-[#1E1F23] dark:text-foreground"
+			"h-7 w-full justify-start px-2 text-[13px] font-normal text-foreground/85 hover:bg-accent hover:text-foreground [&_svg:not([class*='size-'])]:size-3.5",
+			selected === node.path && "bg-accent font-medium text-foreground"
 		)}
 		aria-current={selected === node.path ? "true" : undefined}
 		onclick={() => onSelect(node.path)}

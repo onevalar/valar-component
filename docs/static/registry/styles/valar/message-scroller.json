@@ -77,7 +77,7 @@
 			"target": "message-scroller/message-scroller-provider.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { MessageScroller as MessageScrollerPrimitive } from \"@valar/svelte-primitives/message-scroller\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tclass: className,\n\t\tref = $bindable(null),\n\t\t\"aria-label\": ariaLabel = \"消息\",\n\t\t...restProps\n\t}: MessageScrollerPrimitive.ViewportProps = $props();\n</script>\n\n<MessageScrollerPrimitive.Viewport\n\tbind:ref\n\tdata-slot=\"message-scroller-viewport\"\n\taria-label={ariaLabel}\n\tclass={cn(\n\t\t\"size-full min-h-0 min-w-0 scroll-fade-b scrollbar-thin scrollbar-gutter-stable overflow-y-auto overscroll-contain contain-content data-autoscrolling:scrollbar-thumb-transparent data-autoscrolling:scrollbar-track-transparent data-pending-scroll:invisible\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n",
+			"content": "<script lang=\"ts\">\n\timport { MessageScroller as MessageScrollerPrimitive } from \"@valar/svelte-primitives/message-scroller\";\n\timport { cn } from \"$UTILS$.js\";\n\n\tlet {\n\t\tclass: className,\n\t\tref = $bindable(null),\n\t\t\"aria-label\": ariaLabel = \"消息\",\n\t\t...restProps\n\t}: MessageScrollerPrimitive.ViewportProps = $props();\n</script>\n\n<MessageScrollerPrimitive.Viewport\n\tbind:ref\n\tdata-slot=\"message-scroller-viewport\"\n\taria-label={ariaLabel}\n\tclass={cn(\n\t\t\"no-scrollbar size-full min-h-0 min-w-0 scroll-fade-b overflow-y-auto overscroll-contain contain-content data-pending-scroll:invisible\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n",
 			"type": "registry:file",
 			"target": "message-scroller/message-scroller-viewport.svelte"
 		},

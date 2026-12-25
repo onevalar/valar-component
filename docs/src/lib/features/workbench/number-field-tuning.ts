@@ -33,9 +33,9 @@ export function parseNumberFieldSource(
 	const source =
 		files.find((f) => f.target.split("/").at(-1) === "number-field.svelte")?.content ?? "";
 	const classes = (slot: string) => {
-		const value = new RegExp(`data-slot="${slot}"[\\s\\S]*?class=\\{cn\\(([\\s\\S]*?)\\)`).exec(
-			source
-		)?.[1];
+		const value = new RegExp(
+			`data-slot="${slot}"[\\s\\S]*?class=\\{cn\\(([\\s\\S]*?)\\)\\}`
+		).exec(source)?.[1];
 		if (value === undefined) throw new Error(`Number Field registry 缺少 ${slot} 样式`);
 		return cn(...[...value.matchAll(/"([^"]*)"/g)].map((match) => match[1]));
 	};

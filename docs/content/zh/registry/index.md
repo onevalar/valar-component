@@ -19,4 +19,4 @@ pnpm --filter docs build:registry
 
 按[安装指南](/docs/installation)使用仓库内的 CLI。扩展模板源码位于 `sv-addons/registry`，尚未作为公开 npm 插件发布。
 
-自定义条目应符合[registry item schema](/docs/registry/registry-item-json)。当前没有公开 registry 域名，也不会自动回退到上游服务。
+自定义条目应符合[registry item schema](/docs/registry/registry-item-json)。当前没有公开 registry 域名，CLI 仅连接你配置的 Valar registry 地址。

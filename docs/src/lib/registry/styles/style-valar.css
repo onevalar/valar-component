@@ -60,7 +60,7 @@
 
   .cn-alert-dialog-content {
     @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-100 data-open:zoom-in-100 duration-100 motion-reduce:animate-none;
-    @apply max-h-[calc(100dvh-2rem)] max-w-[30rem] gap-4 overflow-y-auto overscroll-contain rounded-[12px] border-[0.5px] border-[color:lch(91.9%_0_282)] bg-white p-5 text-[color:lch(10%_0_282)] shadow-lg dark:border-[color:lch(22.193%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] dark:text-white data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-[30rem];
+    @apply no-scrollbar max-h-[calc(100dvh-2rem)] max-w-[30rem] gap-4 overflow-y-auto overscroll-contain rounded-[12px] border-[0.5px] border-[color:lch(91.9%_0_282)] bg-white p-5 text-[color:lch(10%_0_282)] shadow-lg dark:border-[color:lch(22.193%_1.93_272)] dark:bg-[lch(9.232%_.85_272)] dark:text-white data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-[30rem];
   }
 
   .cn-alert-dialog-danger {
@@ -673,7 +673,7 @@
 
   .cn-dialog-content {
     @apply data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-100 data-open:zoom-in-100 duration-100 motion-reduce:animate-none;
-    @apply grid max-h-[calc(100dvh-2rem)] max-w-[min(30rem,calc(100%-2rem))] gap-4 overflow-y-auto overscroll-contain rounded-[12px] border-[0.5px] border-[color:var(--valar-dialog-border)] bg-[color:var(--valar-dialog-surface)] p-6 text-sm text-[color:var(--valar-dialog-text)] shadow-lg sm:max-w-[30rem];
+    @apply no-scrollbar grid max-h-[calc(100dvh-2rem)] max-w-[min(30rem,calc(100%-2rem))] gap-4 overflow-y-auto overscroll-contain rounded-[12px] border-[0.5px] border-[color:var(--valar-dialog-border)] bg-[color:var(--valar-dialog-surface)] p-6 text-sm text-[color:var(--valar-dialog-text)] shadow-lg sm:max-w-[30rem];
     @apply [--valar-dialog-border:lch(91.9%_0_282)] [--valar-dialog-surface:var(--valar-popover-bg,white)] [--valar-dialog-text:lch(9.794%_0_282)] dark:[--valar-dialog-border:lch(22.193%_1.93_272)] dark:[--valar-dialog-surface:var(--valar-popover-bg,lch(9.232%_.85_272))] dark:[--valar-dialog-text:lch(90.826%_1.425_272)];
     @apply [--ring:var(--valar-focus-ring,lch(46%_70_267))] dark:[--ring:var(--valar-focus-ring,lch(48%_72_267))];
   }
@@ -1194,7 +1194,7 @@
   }
 
   .cn-popover-viewport {
-    @apply max-h-[min(calc(100dvh-1rem),var(--available-height,var(--bits-popover-content-available-height,100dvh)))] max-w-[min(calc(100dvw-1rem),var(--available-width,var(--bits-popover-content-available-width,100dvw)))] overflow-y-auto overscroll-contain;
+    @apply no-scrollbar max-h-[min(calc(100dvh-1rem),var(--available-height,var(--bits-popover-content-available-height,100dvh)))] max-w-[min(calc(100dvw-1rem),var(--available-width,var(--bits-popover-content-available-width,100dvw)))] overflow-y-auto overscroll-contain;
     @apply [--valar-overlay-shadow:0_6px_18px_rgb(0_0_0/.02),0_3px_9px_rgb(0_0_0/.04),0_1px_1px_rgb(0_0_0/.04)] dark:[--valar-overlay-shadow:0_3px_8px_rgb(0_0_0/.125),0_2px_5px_rgb(0_0_0/.125),0_1px_1px_rgb(0_0_0/.125)];
   }
 
@@ -1399,7 +1399,7 @@
   }
 
   .cn-sheet-panel-scroll {
-    @apply min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain py-1;
+    @apply no-scrollbar min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain py-1;
   }
 
   .cn-sheet-close {
@@ -1432,7 +1432,7 @@
     @apply [&_[data-collapsible=icon]_[data-slot=sidebar-header]]:px-2 [&_[data-collapsible=icon]_[data-slot=sidebar-group]]:px-2 [&_[data-collapsible=icon]_[data-slot=sidebar-footer]]:px-2;
     @apply [&_[data-sidebar=group-label]]:h-7 [&_[data-sidebar=group-label]]:rounded-[8px] [&_[data-sidebar=group-label]]:px-1 [&_[data-sidebar=group-label]]:text-xs [&_[data-sidebar=group-label]]:text-(color:--sidebar-workspace-icon) [&_[data-sidebar=group-label]]:font-medium;
     @apply [&_button[data-sidebar=group-label]]:hover:bg-(--sidebar-workspace-hover) [&_button[data-sidebar=group-label]]:focus-visible:outline-1 [&_button[data-sidebar=group-label]]:focus-visible:-outline-offset-1 [&_button[data-sidebar=group-label]]:focus-visible:outline-sidebar-ring;
-    @apply [&_[data-slot=sidebar-content]]:overscroll-contain [&_[data-slot=sidebar-content]]:[scrollbar-width:thin] [&_[data-slot=sidebar-content]]:[scrollbar-color:lch(64.94%_1.25_282)_transparent] dark:[&_[data-slot=sidebar-content]]:[scrollbar-color:lch(37.275%_1.2_272)_transparent];
+    @apply [&_[data-slot=sidebar-content]]:overscroll-contain;
     @apply [&_[data-sidebar=menu-button]]:rounded-[8px] [&_[data-sidebar=menu-button]]:text-[13px] [&_[data-sidebar=menu-button]]:font-medium [&_[data-sidebar=menu-button]]:transition-[color] [&_[data-sidebar=menu-button]]:duration-150 [&_[data-sidebar=menu-button]]:motion-reduce:transition-none;
     @apply [&_[data-sidebar=menu-button]:not([data-size=lg])]:h-7 [&_[data-sidebar=menu-button]:not([data-size=lg])]:gap-1.5 [&_[data-sidebar=menu-button]:not([data-size=lg])]:py-0 [&_[data-sidebar=menu-button]:not([data-size=lg])]:ps-2;
     @apply [&_[data-sidebar=menu-item]:not(:has(>[data-sidebar=menu-action],>[data-sidebar=menu-badge]))>[data-sidebar=menu-button]:not([data-size=lg])]:pe-[9px];
@@ -1705,7 +1705,7 @@
   }
 
   .cn-textarea-appearance-settings {
-    @apply field-sizing-fixed h-30 min-h-30 resize-none overflow-y-auto rounded-lg border-[0.5px] p-4 text-[13px]/[normal] font-normal md:text-[13px]/[normal] text-[color:lch(10%_0_282)] dark:text-[color:lch(100%_0_272)] placeholder:text-[color:lch(66%_1_282)] dark:placeholder:text-[color:lch(39.452%_1.425_272)];
+    @apply no-scrollbar field-sizing-fixed h-30 min-h-30 resize-none overflow-y-auto rounded-lg border-[0.5px] p-4 text-[13px]/[normal] font-normal md:text-[13px]/[normal] text-[color:lch(10%_0_282)] dark:text-[color:lch(100%_0_272)] placeholder:text-[color:lch(66%_1_282)] dark:placeholder:text-[color:lch(39.452%_1.425_272)];
     @apply data-[slot=textarea]:focus:transition-none data-[slot=textarea]:focus:not-aria-invalid:outline-solid data-[slot=textarea]:focus:not-aria-invalid:outline-1 data-[slot=textarea]:focus:not-aria-invalid:-outline-offset-1 data-[slot=textarea]:focus:not-aria-invalid:outline-[color:var(--settings-focus,var(--valar-input-focus,var(--valar-textarea-focus-base,lch(46%_70_267))))];
   }
 

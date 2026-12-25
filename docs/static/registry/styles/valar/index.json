@@ -1458,6 +1458,54 @@
 		"relativeUrl": "dropdown-menu.json"
 	},
 	{
+		"name": "edge-aura",
+		"title": "Edge Aura 边缘流光",
+		"type": "registry:ui",
+		"description": "贴合视口或局部容器边缘的有机呼吸流光效果，支持弹簧物理反馈、色板平滑过渡与减弱动态降级。",
+		"registryDependencies": [],
+		"meta": {
+			"valar": {
+				"keywords": [
+					"流光",
+					"光晕",
+					"aura",
+					"glow",
+					"edge",
+					"ambient",
+					"ai",
+					"canvas"
+				],
+				"whenToUse": [
+					"AI 助手激活、语音听写、流式生成或保存成功的柔和环境光反馈",
+					"需要在局部卡片或全屏视口边缘提供非侵入式氛围状态提示"
+				],
+				"whenNotToUse": [
+					{
+						"case": "常规表单校验错误或聚焦边框",
+						"use": "input"
+					},
+					{
+						"case": "需要用户阅读的文字状态通知",
+						"use": "sonner"
+					}
+				],
+				"accessibility": [
+					"默认带有 aria-hidden 且完全点击穿透，不干扰键盘和读屏操作",
+					"自动响应 prefers-reduced-motion，在减弱动态模式下停留在静态微光帧"
+				],
+				"responsive": [
+					"默认 container 模式自动随父容器尺寸缩放；全屏模式请显式传 mode='viewport'"
+				],
+				"related": [
+					"texture-fill",
+					"sparkline",
+					"input-group"
+				]
+			}
+		},
+		"relativeUrl": "edge-aura.json"
+	},
+	{
 		"name": "empty",
 		"title": "Empty 空状态",
 		"type": "registry:ui",
@@ -3135,7 +3183,9 @@
 			"@ui-sdk/svelte@0.1.0-beta.17",
 			"svelte-toolbelt@0.10.6"
 		],
-		"registryDependencies": [],
+		"registryDependencies": [
+			"scroll-area"
+		],
 		"meta": {
 			"valar": {
 				"keywords": [

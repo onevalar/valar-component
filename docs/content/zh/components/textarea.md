@@ -71,7 +71,7 @@ links:
 
 ## 团队描述
 
-设置卡片使用 `appearance="settings"`。字段高 120 px，内边距 16 px，字号 13 px，超出时在框内滚动。团队描述示例沿用 Linear 实测的 255 字符上限，并在 Valar 中提供可见计数。默认外观仍随内容增长。
+设置卡片使用 `appearance="settings"`。字段高 120 px，内边距 16 px，字号 13 px，超出时在框内滚动。团队描述示例使用 255 字符上限并提供可见计数。默认外观仍随内容增长。
 
 <ComponentPreview name="textarea-team-description" class="[&_[data-align]>*]:max-w-md">
 

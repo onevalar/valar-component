@@ -92,7 +92,7 @@
 		<DropdownMenu.Root bind:open>
 			<DropdownMenu.Trigger>
 				{#snippet child({ props })}
-					<Button {...props} variant="outline" size="sm" class={cn("h-8 md:h-7", className)}>
+					<Button {...props} variant="outline" size="sm" class={className}>
 						<Menu3Icon /> {t("docs.onThisPage")}
 					</Button>
 				{/snippet}

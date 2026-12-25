@@ -5,7 +5,7 @@ import {
 } from "../src/lib/basic-component-visibility.js";
 import { componentReview } from "../src/lib/server/component-review.js";
 
-it("describes the evidence for every public guide without treating extensions as Linear samples", () => {
+it("describes the review record for every public guide without external product wording", () => {
 	const files = Object.keys(import.meta.glob("/content/components/*.md"));
 	const slugs = files
 		.map((path) => path.split("/").pop()!.slice(0, -3))
@@ -13,12 +13,13 @@ it("describes the evidence for every public guide without treating extensions as
 	for (const slug of slugs) {
 		for (const locale of ["en", "zh"] as const) {
 			expect(componentReview(slug, locale)?.body, `${locale}/${slug}`).toBeTruthy();
+			expect(componentReview(slug, locale)?.body, `${locale}/${slug}`).not.toContain("Linear");
 		}
 	}
 	expect(componentReview("button", "zh")?.body).toContain("Settings → Teams");
-	expect(componentReview("attachment", "zh")?.body).toContain("仅对照 Linear Agent");
-	expect(componentReview("drawer", "zh")?.body).toContain("未记录独立");
-	expect(componentReview("slider", "zh")?.body).toContain("Valar 扩展");
+	expect(componentReview("attachment", "zh")?.body).toContain("Valar 对话场景");
+	expect(componentReview("drawer", "zh")?.body).toContain("按 Valar 规范验收");
+	expect(componentReview("slider", "zh")?.body).toContain("Valar 扩展组件");
 	expect(componentReview("issue-detail", "zh")).toBeNull();
 });
 

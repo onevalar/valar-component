@@ -2,7 +2,7 @@
 
 > 基准版本：`@ui-sdk/{core,svelte,react,vue}@0.1.0-beta.17`（Apache-2.0）
 > 最近全库复核：2026-12-16
-> 适用范围：`docs/src/lib/registry/ui/` 全部 94 个组件目录（2026-12-22 增量复核 Effects 八项）。
+> 适用范围：`docs/src/lib/registry/ui/` 全部 95 个组件目录（2026-12-22 增量复核 Effects 八项；并含本地新增 `edge-aura`，同步追踪后续跨框架收口）。
 
 本台账用于记录全库每个组件的底层交互引擎归属、是否已统一至 `UI SDK`，以及尚未统一项的具体原因与**版本升级复核触发条件**。
 
@@ -109,10 +109,10 @@
 
 ---
 
-## 五、纯样式 / 展示 / 图表 / 业务组合（无需独立交互 SDK，31 项）
+## 五、纯样式 / 展示 / 图表 / 业务组合（无需独立交互 SDK，32 项）
 
 - **纯样式与基础布局（14 项）**：`alert`、`aspect-ratio`、`badge`、`breadcrumb`、`button-group`（已组合 SDK Separator）、`card`、`empty`、`input-group`、`item`（已组合 SDK Separator）、`kbd`、`native-select`、`page-layout`、`skeleton`、`spinner`
-- **数据展示与可视化（9 项）**：`chart`、`code-block`、`contribution-graph`、`donut-chart`、`number-display`、`sparkline`、`table`、`texture-fill`、`waffle-chart`
+- **数据展示、可视化与动效材质（10 项）**：`chart`、`code-block`、`contribution-graph`、`donut-chart`、`edge-aura`（纯 Canvas 2D 边缘流光，三端共享零依赖 MIT 引擎）、`number-display`、`sparkline`、`table`、`texture-fill`、`waffle-chart`
 - **表单组合与业务/AI 装配（8 项）**：`bubble`、`form`（Formsnap/Superforms 校验桥接）、`issue-composer`、`issue-detail`、`marker`、`message`、`sidebar`（组合已迁 Sheet/Tooltip/Collapsible）、`slider-field`（组合 Slider + NumberField）
 
 ---

@@ -43,16 +43,13 @@
 			}
 			class="gap-0"
 		>
-			<div class="flex items-center gap-2 border-b-[0.5px] border-border px-3 py-1">
-				<div class="flex size-4 items-center justify-center rounded-[1px] bg-foreground opacity-70">
+			<div class="flex items-center gap-2 border-b-[0.5px] border-border py-1.5 ps-3 pe-12">
+				<div class="flex size-4 shrink-0 items-center justify-center rounded-[1px] bg-foreground opacity-70">
 					<TerminalIcon class="size-3 text-code" />
 				</div>
-				<Tabs.List class="rounded-none bg-transparent p-0" data-llm-ignore>
+				<Tabs.List data-llm-ignore>
 					{#each PACKAGE_MANAGERS as pm (pm)}
-						<Tabs.Trigger
-							value={pm}
-							class="[&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-md border-[0.5px] border-transparent px-2 py-1 font-mono text-xs font-medium whitespace-nowrap text-muted-foreground transition-[color,box-shadow] hover:text-foreground focus-visible:border-ring focus-visible:ring-0 focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 data-[state=active]:border-black/[0.06] data-[state=active]:bg-white data-[state=active]:text-foreground data-[state=active]:shadow-2xs dark:data-[state=active]:border-white/[0.08] dark:data-[state=active]:bg-[#26272B] dark:data-[state=active]:text-foreground"
-						>
+						<Tabs.Trigger value={pm} class="px-2 font-mono text-xs">
 							{pm}
 						</Tabs.Trigger>
 					{/each}
@@ -83,9 +80,9 @@
 					<Button
 						{...props}
 						data-slot="copy-button"
-						size="icon"
+						size="icon-sm"
 						variant="ghost"
-						class="absolute end-2 top-2 z-10 size-7 opacity-70 hover:opacity-100 focus-visible:opacity-100"
+						class="absolute end-2 top-2 z-10 opacity-70 hover:opacity-100 focus-visible:opacity-100"
 					>
 						<span class="sr-only" data-llm-ignore>{t("docs.copy")}</span>
 						{#if clipboard.copied}

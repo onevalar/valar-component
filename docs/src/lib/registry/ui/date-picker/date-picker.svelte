@@ -238,7 +238,7 @@
 	{#if grain === "day"}
 		<Calendar
 			type="single"
-			appearance="project-date"
+			appearance="compact"
 			calendarLabel={label}
 			{locale}
 			fixedWeeks

@@ -27,7 +27,7 @@ export async function loadComponentGuideData(options: {
 }
 
 export function buildGuideSections(options: {
-	review: GuideSectionItem | null;
+	review?: GuideSectionItem | null;
 	info: ComponentInfo | undefined;
 	titles: Map<string, string>;
 	rules: string;
@@ -35,7 +35,7 @@ export function buildGuideSections(options: {
 }): GuideSectionItem[] {
 	const { info, titles, rules, prose } = options;
 	const list = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
-	const out: GuideSectionItem[] = options.review ? [options.review] : [];
+	const out: GuideSectionItem[] = [];
 	if (info?.whenToUse.length) {
 		out.push({ id: "when", title: "什么时候用", body: list(info.whenToUse) });
 	}
@@ -70,7 +70,7 @@ export function buildGuideSections(options: {
 }
 
 export async function buildComponentAiSpec(options: {
-	review: GuideSectionItem | null;
+	review?: GuideSectionItem | null;
 	slug: string;
 	title: string;
 	description?: string;

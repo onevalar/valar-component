@@ -501,10 +501,10 @@
 			</Command.List>
 		</Command.Root>
 		<div
-			class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium text-muted-foreground dark:border-t-neutral-700 dark:bg-neutral-800"
+			class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-border bg-muted px-4 text-xs font-medium text-muted-foreground"
 		>
 			<div class="flex items-center gap-2">
-				<Kbd.Root class="border bg-background"><CornerDownLeftIcon /></Kbd.Root>
+				<Kbd.Root><CornerDownLeftIcon /></Kbd.Root>
 				{#if selectedType === "page" || selectedType === "component" || selectedType === "search"}
 					{t("command.goToPage")}
 				{/if}
@@ -515,12 +515,12 @@
 			{#if copyPayload}
 				<Separator
 					orientation="vertical"
-					class="hidden !h-4 !self-center bg-neutral-200 sm:block dark:bg-neutral-700"
+					class="hidden !h-4 !self-center sm:block"
 				/>
 				<div class="hidden min-w-0 items-center gap-1 sm:flex">
 					<Kbd.Group
-						><Kbd.Root class="border bg-background">⌘</Kbd.Root>
-						<Kbd.Root class="border bg-background">C</Kbd.Root>
+						><Kbd.Root>⌘</Kbd.Root>
+						<Kbd.Root>C</Kbd.Root>
 					</Kbd.Group>
 					<span class="truncate" title={copyPayload}>{copyPayload}</span>
 				</div>

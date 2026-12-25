@@ -21,4 +21,4 @@ component: true
 
 Required finite `value: number`, localized `label: string` and `valueText: string`. Optional `tone='accent' | 'danger'` (accent), native div attributes/class. Exactly 60 SVG line ticks at six-degree intervals. Graphic filled count and aria-valuenow clamp to 0–100; visible rounded number retains overflow, including negatives. The exact caller valueText is preserved for spoken overflow details. Caller handles missing values; no missing-to-zero fallback.
 
-Independent implementation from product requirements, not an Arc Pro adaptation. No Pro source/CSS was read or redistributed. No circular CSS mask, motion or celebration. PROVENANCE.md ships with registry/package source.
+No circular CSS mask, motion or celebration.

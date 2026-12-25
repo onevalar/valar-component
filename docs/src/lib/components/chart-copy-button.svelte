@@ -5,11 +5,11 @@
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
-	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 
 	let {
 		class: className,
+		size = "icon-sm",
 		code,
 		...restProps
 	}: ComponentProps<typeof Button> & { code: string } = $props();
@@ -21,10 +21,10 @@
 	<Tooltip.Trigger>
 		{#snippet child({ props })}
 			<Button
-				size="icon"
+				{size}
 				variant="ghost"
 				{...props}
-				class={cn("[&_svg]-h-3.5 h-7 w-7 rounded-[6px] [&_svg]:w-3.5", className)}
+				class={className}
 				onclick={() => {
 					clipboard.copy(code);
 				}}
@@ -39,5 +39,5 @@
 			</Button>
 		{/snippet}
 	</Tooltip.Trigger>
-	<Tooltip.Content class="bg-black text-white" arrowClasses="bg-black">{t("docs.copyCode")}</Tooltip.Content>
+	<Tooltip.Content>{t("docs.copyCode")}</Tooltip.Content>
 </Tooltip.Root>

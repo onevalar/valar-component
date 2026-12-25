@@ -15,7 +15,7 @@ component: true
 
 </ComponentPreview>
 
-This preview follows Linear’s issue assignee picker. Open it to focus search, type to filter, and use the arrow keys and Enter to choose. A checkmark identifies the current assignee separately from keyboard highlight. The preview uses local example data.
+Open the picker to focus search, type to filter, and use the arrow keys and Enter to choose. A checkmark identifies the current selection separately from keyboard highlight. The preview uses local example data.
 
 ## Installation
 

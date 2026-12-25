@@ -84,7 +84,7 @@ Copy and paste the following code into your project.
 
 ## Basic
 
-A dropdown menu with the surface sampled from Linear’s workspace switcher. The same row highlight follows the pointer or the keyboard. Group labels and separators keep related commands together.
+A compact dropdown menu for workspace switching and quick actions. The same row highlight follows the pointer or the keyboard. Group labels and separators keep related commands together.
 
 <ComponentPreview name="dropdown-menu-basic">
 
@@ -164,7 +164,7 @@ Show radio options with icons.
 
 ## Destructive
 
-Linear’s issue menu opens a confirmation from a neutral Delete row. Use a neutral `DropdownMenu.Item` to open the confirmation and mark the final action as destructive in the alert dialog. `variant="destructive"` is also available for menu commands that need an explicit warning color.
+Use a neutral `DropdownMenu.Item` to open a delete confirmation dialog and mark the final action as destructive in the alert dialog. `variant="destructive"` is also available for menu commands that need an explicit warning color.
 
 <ComponentPreview name="dropdown-menu-destructive">
 

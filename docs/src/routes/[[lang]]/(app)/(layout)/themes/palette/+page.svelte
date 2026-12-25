@@ -21,8 +21,8 @@
 	const title = $derived(zh ? "配色方案" : "Color palette");
 	const description = $derived(
 		zh
-			? "查看提取自 Linear 真实应用的品牌蓝主色、语义状态、标签与工作流色板及中性色层级，以及当前默认主题的颜色。"
-			: "Explore Linear's brand blue, semantic feedback, label and workflow colors, neutral hierarchy, and current default theme."
+			? "查看 Valar 的品牌蓝主色、语义状态、标签与工作流色板、中性色层级，以及当前默认主题的颜色。"
+			: "Explore Valar's brand blue, semantic feedback, label and workflow colors, neutral hierarchy, and current default theme."
 	);
 
 	function color(key: PaletteColor) {
@@ -65,7 +65,7 @@
 			<span aria-hidden="true" class="h-14 border-b border-dashed bg-muted/40 sm:h-16"></span>
 			<span class="flex flex-col gap-1 px-3 py-2.5">
 				<span class="text-sm font-medium break-words">{label}</span>
-				<span class="text-xs text-muted-foreground">{zh ? "待取样" : "Awaiting sample"}</span>
+				<span class="text-xs text-muted-foreground">{zh ? "待补充" : "Pending"}</span>
 			</span>
 		</div>
 	{/if}
@@ -88,7 +88,7 @@
 		<Tabs.Root value="reference" class="gap-5">
 			<div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4">
 				<Tabs.List aria-label={zh ? "配色来源" : "Palette source"}>
-					<Tabs.Trigger value="reference">{zh ? "Linear 完整参考色板" : "Linear reference"}</Tabs.Trigger>
+					<Tabs.Trigger value="reference">{zh ? "完整参考色板" : "Full reference"}</Tabs.Trigger>
 					<Tabs.Trigger value="default">{zh ? "当前默认主题" : "Current default"}</Tabs.Trigger>
 				</Tabs.List>
 				<div
@@ -112,8 +112,8 @@
 			<Tabs.Content value="reference" class="space-y-6">
 				<p class="text-sm text-muted-foreground">
 					{zh
-						? "色值提取自 Linear 真实应用配色体系与截图取样，供系统及业务界面统一选用。预览只在此页生效，点击色卡可复制 HEX。"
-						: "Colors extracted from Linear's live theme system and UI references. This preview is local to the page. Select a swatch to copy its HEX value."}
+						? "供系统及业务界面统一选用的完整配色体系。预览只在此页生效，点击色卡可复制 HEX。"
+						: "Complete color system for UI surfaces and workflows. This preview is local to the page. Select a swatch to copy its HEX value."}
 				</p>
 				<section
 					aria-label={zh ? "中性色组件预览" : "Neutral component preview"}

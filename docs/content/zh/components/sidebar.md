@@ -24,7 +24,7 @@ links:
 
 </ComponentPreview>
 
-在 Sidebar.Provider 上设置 `appearance="workspace"`，即可使用 28 px 高的导航行、紧凑图标和当前页高亮。选择视图或展开、收起 Workspace 分组，可以试用 Linear 的导航状态。预览也展示 Valar 的桌面图标折叠和窄屏 Sheet。接入应用路由时，用真实链接并为当前页设置 `aria-current="page"`。
+在 Sidebar.Provider 上设置 `appearance="workspace"`，即可使用 28 px 高的导航行、紧凑图标和当前页高亮。选择视图或展开、收起 Workspace 分组，可以预览导航状态。预览也展示桌面图标折叠和窄屏 Sheet。接入应用路由时，用真实链接并为当前页设置 `aria-current="page"`。
 
 <DocsFigure caption="折叠为图标的侧边栏。">
 <ComponentPreview type="block" name="demo-sidebar-icon" title="Sidebar" class="w-full">

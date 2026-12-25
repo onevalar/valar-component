@@ -1,7 +1,7 @@
 # Textarea 设计规范
 
-- 默认表面和边缘色参考 Linear 团队设置的描述字段。通用外观使用 1 px 边框，正文和占位字沿用主题色。用 `--valar-textarea-surface` 和 `--valar-textarea-border` 可覆盖表面和边缘色。
-- 团队描述等设置字段使用 `appearance="settings"`。其 120 px 固定高度、16 px 留白、13 px 字号、400 字重、10 px 圆角和 0.5 px 描边对应 Linear 设置卡片。内容超出时在框内滚动。聚焦时使用蓝紫色 1 px 内描边，错误状态保留错误边缘。
+- 通用外观使用 1 px 边框，正文和占位字沿用主题色。用 `--valar-textarea-surface` 和 `--valar-textarea-border` 可覆盖表面和边缘色。
+- 设置卡片中的描述字段使用 `appearance="settings"`：120 px 固定高度、16 px 留白、13 px 字号、400 字重、10 px 圆角和 0.5 px 描边。内容超出时在框内滚动。聚焦时使用 1 px 内描边，错误状态保留错误边缘。
 - 默认最小高度为 64 px，高度随内容增长。聚焦改变现有边框颜色。可能输入很长内容时，可加 `max-h-*` 限制高度，超出部分在框内滚动。
 
 - 与 Input 一样需要可见标签：放在 `Field.Field` 中，用 `Field.Label for={id}` 关联 `id`（检查规则 `valar/input-label`）。

@@ -52,9 +52,9 @@
 				class="no-scrollbar max-h-[300px] min-w-0 overflow-x-auto px-4 py-3.5 outline-none has-data-highlighted-line:px-0 has-data-line-numbers:px-0 has-data-[slot=tabs]:p-0 md:max-h-[450px]">
 				<Button
 					data-slot="copy-button"
-					size="icon"
+					size="icon-sm"
 					variant="ghost"
-					class="absolute top-3 right-2 z-10 size-7 bg-code text-code-foreground shadow-none hover:opacity-100 focus-visible:opacity-100"
+					class="absolute top-3 right-2 z-10 bg-code text-code-foreground hover:opacity-100 focus-visible:opacity-100"
 					onclick={() => {
 						copyToClipboard(getThemeCodeOKLCH(activeThemeOKLCH, 0.65));
 					}}>
@@ -102,9 +102,9 @@
 				class="no-scrollbar max-h-[300px] min-w-0 overflow-x-auto px-4 py-3.5 outline-none has-data-highlighted-line:px-0 has-data-line-numbers:px-0 has-data-[slot=tabs]:p-0 md:max-h-[450px]">
 				<Button
 					data-slot="copy-button"
-					size="icon"
+					size="icon-sm"
 					variant="ghost"
-					class="absolute top-3 right-2 z-10 size-7 bg-code text-code-foreground shadow-none hover:opacity-100 focus-visible:opacity-100"
+					class="absolute top-3 right-2 z-10 bg-code text-code-foreground hover:opacity-100 focus-visible:opacity-100"
 					onclick={() => {
 						copyToClipboard(getThemeCodeHSLV4(activeTheme, 0.65));
 					}}>
@@ -156,9 +156,9 @@
 				class="no-scrollbar max-h-[300px] min-w-0 overflow-x-auto px-4 py-3.5 outline-none has-data-highlighted-line:px-0 has-data-line-numbers:px-0 has-data-[slot=tabs]:p-0 md:max-h-[450px]">
 				<Button
 					data-slot="copy-button"
-					size="icon"
+					size="icon-sm"
 					variant="ghost"
-					class="absolute top-3 right-2 z-10 size-7 bg-code text-code-foreground shadow-none hover:opacity-100 focus-visible:opacity-100"
+					class="absolute top-3 right-2 z-10 bg-code text-code-foreground hover:opacity-100 focus-visible:opacity-100"
 					onclick={() => {
 						copyToClipboard(getThemeCode(activeTheme, 0.5));
 					}}>

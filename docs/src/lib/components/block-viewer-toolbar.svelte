@@ -34,11 +34,9 @@
 
 <div class="hidden w-full items-center gap-2 ps-2 md:pe-6 lg:flex">
 	<Tabs.Root bind:value={ctx.view} class="hidden lg:flex">
-		<Tabs.List
-			class="grid !h-8 grid-cols-2 items-center rounded-lg p-1 *:data-[slot=tabs-trigger]:h-6 *:data-[slot=tabs-trigger]:rounded-sm *:data-[slot=tabs-trigger]:px-2 *:data-[slot=tabs-trigger]:text-xs"
-		>
-			<Tabs.Trigger value="preview">{t("docs.preview")}</Tabs.Trigger>
-			<Tabs.Trigger value="code">{t("docs.code")}</Tabs.Trigger>
+		<Tabs.List>
+			<Tabs.Trigger value="preview" class="px-2.5 text-xs">{t("docs.preview")}</Tabs.Trigger>
+			<Tabs.Trigger value="code" class="px-2.5 text-xs">{t("docs.code")}</Tabs.Trigger>
 		</Tabs.List>
 	</Tabs.Root>
 	<Separator orientation="vertical" class="mx-2 data-vertical:h-4 data-vertical:self-auto" />
@@ -49,16 +47,17 @@
 		{ctx.item.description?.replace(/\.$/, "")}
 	</a>
 	<div class="ms-auto flex items-center gap-2">
-		<div class="flex h-8 items-center gap-1 rounded-[8px] border-[0.5px] border-border bg-[#EFEFF1] p-[3px] dark:bg-[#161719]">
+		<div class="flex h-8 items-center gap-1 rounded-lg border-[0.5px] border-border bg-muted p-[3px]">
 			<ToggleGroup.Root
 				type="single"
+				appearance="toolbar"
 				value="100"
 				onValueChange={(value) => {
 					if (ctx.resizablePaneRef) {
 						ctx.resizablePaneRef.resize(parseInt(value));
 					}
 				}}
-				class="gap-1 *:data-[slot=toggle-group-item]:!size-6 *:data-[slot=toggle-group-item]:!rounded-[5px]"
+				class="gap-1"
 			>
 				<ToggleGroup.Item value="100" title={t("docs.desktop")}>
 					<MonitorIcon />
@@ -71,9 +70,8 @@
 				</ToggleGroup.Item>
 				<Separator orientation="vertical" class="data-vertical:h-4 data-vertical:self-auto" />
 				<Button
-					size="icon"
+					size="icon-xs"
 					variant="ghost"
-					class="size-6 rounded-sm p-0"
 					title={t("common.openInNewTab")}
 					href={localizeHref(`/view/${ctx.item.name}`, getLocale())}
 					target="_blank"
@@ -83,9 +81,8 @@
 				</Button>
 				<Separator orientation="vertical" class="data-vertical:h-4 data-vertical:self-auto" />
 				<Button
-					size="icon"
+					size="icon-xs"
 					variant="ghost"
-					class="size-6 rounded-sm p-0"
 					title={t("docs.refreshPreview")}
 					onclick={() => {
 						ctx.iframeKey = ctx.iframeKey + 1;
@@ -99,7 +96,7 @@
 		<Separator orientation="vertical" class="mx-1 data-vertical:h-4 data-vertical:self-auto" />
 		<Button
 			variant="outline"
-			class="w-fit gap-1 px-2 shadow-none"
+			class="w-fit gap-1 px-2.5"
 			size="sm"
 			onclick={() => clipboard.copy(command)}
 		>

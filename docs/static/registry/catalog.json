@@ -157,7 +157,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/alert-dialog",
 			"install": "pnpm exec valar-svelte add alert-dialog",
 			"markdown": "# Alert Dialog 确认对话框\n\n打断用户、要求确认的对话框，用于不可撤销或重要的操作。\n\n- 分类：弹层\n- 关键词：确认、alert dialog、二次确认、删除确认、警告\n- 安装：`pnpm exec valar-svelte add alert-dialog`\n\n## 何时使用\n\n- 删除、覆盖、发布等不可撤销操作前确认\n\n## 何时不用\n\n- 普通表单或内容：改用 `dialog`\n- 操作后的结果通知：改用 `sonner`\n\n## 无障碍\n\n- 必须有标题和说明\n- 点击遮罩不会关闭，必须明确选择\n\n## 响应式\n\n- 窄屏下按钮纵向排列，主操作在最下方便于拇指点击\n\n## 相关组件\n\n- `dialog`\n- `button`\n",
-			"rules": "# Alert Dialog 设计规范\n\n- 只用于需要用户明确确认的操作，如删除、覆盖、放弃未保存的修改；普通表单和内容用 Dialog，操作结果的通知用 Sonner。\n- 必须有 `AlertDialog.Title` 和 `AlertDialog.Description`：标题直接问要做的事（“删除这个项目？”），说明写清后果以及能否撤销（检查规则 `valar/overlay-title`）。\n- 必须有 `AlertDialog.Cancel`：点击遮罩不会关闭，用户只能按 Esc 或点按钮离开（检查规则 `valar/alert-dialog-cancel`）。\n- 普通确认和 `appearance=\"confirmation\"` 使用同一套 480 px 宽、12 px 圆角、20 px 内边距和透明底操作栏。丢弃草稿或删除时可通过 `focusCancel` 把初始焦点放在安全操作上。传入 `onOpenAutoFocus` 时仍可自行指定焦点。\n- 对照 Linear 删除确认时可用 `appearance=\"danger\"` 与 `variant=\"destructive\"`。弹窗最大宽 480 px，圆角 12 px，水平留白 24 px，操作按钮高 32 px。危险按钮两主题均用 `lch(58% 73 29)`。\n- 按钮文字写具体动作（“删除”“放弃修改”），不要写“确定”“是”。危险操作的 `AlertDialog.Action` 设 `variant=\"destructive\"`；Action 和 Cancel 的尺寸只用 `size` 属性（检查规则 `valar/button-size-via-prop`）。\n- `AlertDialog.Action` 的业务操作成功后通过 `bind:open` 关闭。异步操作期间可用 `loading` 阻止重复触发并保留焦点，配合文案和 Spinner。失败时保留对话框并就地提供错误原因和重试。\n- 按钮放在 `AlertDialog.Footer`。普通确认把 Cancel 放在主操作前；草稿确认把次要的丢弃动作放在 Cancel 前。窄屏时按原有顺序换行。\n- 简短的确认用 `<AlertDialog.Content size=\"sm\">`；需要图标时放进 `AlertDialog.Media`，不要自己写带颜色的图标容器。\n- 打开它的按钮通过 `AlertDialog.Trigger` 的 `child` snippet 渲染 Button（检查规则 `valar/trigger-child-snippet`）。\n"
+			"rules": "# Alert Dialog 设计规范\n\n- 只用于需要用户明确确认的操作，如删除、覆盖、放弃未保存的修改；普通表单和内容用 Dialog，操作结果的通知用 Sonner。\n- 必须有 `AlertDialog.Title` 和 `AlertDialog.Description`：标题直接问要做的事（“删除这个项目？”），说明写清后果以及能否撤销（检查规则 `valar/overlay-title`）。\n- 必须有 `AlertDialog.Cancel`：点击遮罩不会关闭，用户只能按 Esc 或点按钮离开（检查规则 `valar/alert-dialog-cancel`）。\n- 普通确认和 `appearance=\"confirmation\"` 使用同一套 480 px 宽、12 px 圆角、20 px 内边距和透明底操作栏。丢弃草稿或删除时可通过 `focusCancel` 把初始焦点放在安全操作上。传入 `onOpenAutoFocus` 时仍可自行指定焦点。\n- 危险删除确认可用 `appearance=\"danger\"` 与 `variant=\"destructive\"`。弹窗最大宽 480 px，圆角 12 px，水平留白 24 px，操作按钮高 32 px。危险按钮两主题均用 `lch(58% 73 29)`。\n- 按钮文字写具体动作（“删除”“放弃修改”），不要写“确定”“是”。危险操作的 `AlertDialog.Action` 设 `variant=\"destructive\"`；Action 和 Cancel 的尺寸只用 `size` 属性（检查规则 `valar/button-size-via-prop`）。\n- `AlertDialog.Action` 的业务操作成功后通过 `bind:open` 关闭。异步操作期间可用 `loading` 阻止重复触发并保留焦点，配合文案和 Spinner。失败时保留对话框并就地提供错误原因和重试。\n- 按钮放在 `AlertDialog.Footer`。普通确认把 Cancel 放在主操作前；草稿确认把次要的丢弃动作放在 Cancel 前。窄屏时按原有顺序换行。\n- 简短的确认用 `<AlertDialog.Content size=\"sm\">`；需要图标时放进 `AlertDialog.Media`，不要自己写带颜色的图标容器。\n- 打开它的按钮通过 `AlertDialog.Trigger` 的 `child` snippet 渲染 Button（检查规则 `valar/trigger-child-snippet`）。\n"
 		},
 		{
 			"name": "aspect-ratio",
@@ -431,7 +431,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/badge",
 			"install": "pnpm exec valar-svelte add badge",
 			"markdown": "# Badge 徽标\n\n简短的状态、分类或计数标签。\n\n- 分类：展示\n- 关键词：徽标、badge、标签、状态、tag\n- 安装：`pnpm exec valar-svelte add badge`\n\n## 何时使用\n\n- 显示状态、分类或数量\n- 用 href 渲染为链接\n\n## 何时不用\n\n- 用户输入、可删除的多个标签：改用 `tags-input`\n- 需要说明的提示信息：改用 `alert`\n- 可点击的操作：改用 `button`\n\n## 无障碍\n\n- 含义要用文字表达，不能只靠颜色\n- 作为链接时文字要说明去向\n\n## 响应式\n\n- 文字保持简短，避免换行\n\n## 相关组件\n\n- `button`\n- `tags-input`\n- `avatar`\n",
-			"rules": "# Badge 设计规范\n\n- 用于状态、分类、计数等简短标记；用 `variant` 选择用途相符的样式。\n- 已应用的问题标签用 `variant=\"label\"`。胶囊高 24 px，左右留白 8 px，文字 12 px／450。可传入标签数据中的 `labelColor`，在 14 px 标记位内绘制 9 px 圆点，和文字相隔 6 px。浅深色沿用 My issues 实测值，描边为 0.5 CSS px，设备像素对齐由浏览器处理。\n- 标签的描边色、文字色和底色过渡为 150 ms。开启系统的减少动态效果后即时切换。\n- Badge 不是按钮：需要点击执行操作时用 `Button size=\"xs\"` 等小号按钮；需要跳转时给 Badge 设 `href`，它会渲染为链接。\n- 文字保持一两个词；用颜色表示状态时文字本身也要说明状态（“已失败”），不要只靠颜色。\n"
+			"rules": "# Badge 设计规范\n\n- 用于状态、分类、计数等简短标记；用 `variant` 选择用途相符的样式。\n- 已应用的问题标签用 `variant=\"label\"`。胶囊高 24 px，左右留白 8 px，文字 12 px／450。可传入标签数据中的 `labelColor`，在 14 px 标记位内绘制 9 px 圆点，和文字相隔 6 px。描边为 0.5 CSS px，设备像素对齐由浏览器处理。\n- 标签的描边色、文字色和底色过渡为 150 ms。开启系统的减少动态效果后即时切换。\n- Badge 不是按钮：需要点击执行操作时用 `Button size=\"xs\"` 等小号按钮；需要跳转时给 Badge 设 `href`，它会渲染为链接。\n- 文字保持一两个词；用颜色表示状态时文字本身也要说明状态（“已失败”），不要只靠颜色。\n"
 		},
 		{
 			"name": "breadcrumb",
@@ -647,7 +647,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/button-group",
 			"install": "pnpm exec valar-svelte add button-group",
 			"markdown": "# Button Group 按钮组\n\n把相关的操作按钮组合在一起，样式连贯。\n\n- 分类：操作\n- 关键词：按钮组、button group、分段按钮、split button、工具栏\n- 安装：`pnpm exec valar-svelte add button-group`\n\n## 何时使用\n\n- 把相关操作的按钮组合在一起，如按钮加下拉菜单\n\n## 何时不用\n\n- 切换状态而不是执行操作：改用 `toggle-group`\n- 输入框旁边的按钮：改用 `input-group`\n\n## 无障碍\n\n- 根元素 role=group，用 aria-label 或 aria-labelledby 命名\n- 用 Tab 在按钮间移动\n\n## 响应式\n\n- 窄屏可改 orientation=vertical\n- 嵌套 ButtonGroup 形成带间距的分组\n\n## 相关组件\n\n- `button`\n- `toggle-group`\n- `input-group`\n",
-			"rules": "# Button Group 设计规范\n\n- 用于一组紧密相关、连在一起的按钮（如分段操作、按钮加下拉菜单）；只是并排的独立按钮用普通 flex 间距排列即可。\n- `ButtonGroup.Root` 渲染 `role=\"group\"`，要用 `aria-label` 说明这组按钮做什么。\n- 组内按钮使用相同的 `size`；方向用 `orientation`，组之间需要间距时嵌套多个 ButtonGroup，不要给按钮单独改圆角或边框（组件已处理相邻按钮的圆角和边框）。\n- 组内的说明文字用 `ButtonGroup.Text`，分隔用 `ButtonGroup.Separator`；Input、Select 等控件也可以放进组内。\n- 横向胶囊拆分按钮使用 `variant=\"pill\"`，配两个 `size=\"icon-sm\"` 的图标按钮和 `ButtonGroup.Separator`。样式参考 Linear Issue 顶栏的提示词操作组。两个动作各自命名，键盘焦点在按钮边界内显示。\n"
+			"rules": "# Button Group 设计规范\n\n- 用于一组紧密相关、连在一起的按钮（如分段操作、按钮加下拉菜单）；只是并排的独立按钮用普通 flex 间距排列即可。\n- `ButtonGroup.Root` 渲染 `role=\"group\"`，要用 `aria-label` 说明这组按钮做什么。\n- 组内按钮使用相同的 `size`；方向用 `orientation`，组之间需要间距时嵌套多个 ButtonGroup，不要给按钮单独改圆角或边框（组件已处理相邻按钮的圆角和边框）。\n- 组内的说明文字用 `ButtonGroup.Text`，分隔用 `ButtonGroup.Separator`；Input、Select 等控件也可以放进组内。\n- 横向胶囊拆分按钮使用 `variant=\"pill\"`，配两个 `size=\"icon-sm\"` 的图标按钮和 `ButtonGroup.Separator`。两个动作各自命名，键盘焦点在按钮边界内显示。\n"
 		},
 		{
 			"name": "calendar",
@@ -699,7 +699,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/calendar",
 			"install": "pnpm exec valar-svelte add calendar",
 			"markdown": "# Calendar 日历\n\n在页面上展示月历并选择日期。\n\n- 分类：表单\n- 关键词：日历、calendar、日期选择、date picker、选择日期\n- 安装：`pnpm exec valar-svelte add calendar`\n\n## 何时使用\n\n- 直接在页面上选择一个或多个日期\n- 与 popover 组合成日期选择器\n- captionLayout=dropdown 用下拉选择月份和年份\n\n## 何时不用\n\n- 选择开始和结束日期：改用 `range-calendar`\n- 页面空间有限，点击后再弹出日历：改用 `popover`\n\n## 无障碍\n\n- 保留 Bits UI 的键盘操作（方向键移动日期、回车选择）\n- locale 默认 zh-CN，其他语言要设置 locale，日期使用 @internationalized/date\n\n## 响应式\n\n- 用 --cell-size 控制格子大小，可按断点设置不同值\n- 显示多个月份时窄屏应减少月数\n\n## 相关组件\n\n- `range-calendar`\n- `popover`\n- `input`\n",
-			"rules": "# Calendar 设计规范\n\n- 值是 `@internationalized/date` 的日期对象（如 `CalendarDate`、`today(getLocalTimeZone())`），不是 JavaScript `Date`；用 `bind:value` 绑定，并设 `type=\"single\"` 或 `type=\"multiple\"`。\n- 默认 `locale=\"zh-CN\"`，星期从周一开始。其他语言或周起始日通过 `locale` 和 `weekStartsOn` 指定。\n- 可选范围用 `minValue`、`maxValue`，不可选的日期用 `isDateDisabled`；不要只在提交时才拒绝。\n- 生日等跨度很大的日期用 `captionLayout=\"dropdown\"` 提供年月下拉，不要让用户一个月一个月翻。\n- 日期选择框（Date Picker）用 Popover + Calendar，触发按钮显示已选日期，照日期选择器文档的组合写法；选择日期区间用 Range Calendar。\n- 不要用 `class` 改日期格子的尺寸和圆角，它们跟随组件样式。\n- `captionLayout=\"dropdown\"` 复用 Valar Select。菜单按可用空间定位，最高 240 px，选项在内部滚动。用 `minValue`、`maxValue` 或 `years` 限定范围。\n- 使用样式自带的格子尺寸。需要调整时通过 `--cell-size` 显式设置。\n- 日期默认使用圆形单元格。今日用中性色底和细边，选中使用强调色底和反色数字，键盘焦点画在单元格内。项目月历用 `appearance=\"project-date\"` 获得紧凑的 26 px 日期和右侧翻月按钮。\n"
+			"rules": "# Calendar 设计规范\n\n- 值是 `@internationalized/date` 的日期对象（如 `CalendarDate`、`today(getLocalTimeZone())`），不是 JavaScript `Date`；用 `bind:value` 绑定，并设 `type=\"single\"` 或 `type=\"multiple\"`。\n- 默认 `locale=\"zh-CN\"`，星期从周一开始。其他语言或周起始日通过 `locale` 和 `weekStartsOn` 指定。\n- 可选范围用 `minValue`、`maxValue`，不可选的日期用 `isDateDisabled`；不要只在提交时才拒绝。\n- 生日等跨度很大的日期用 `captionLayout=\"dropdown\"` 提供年月下拉，不要让用户一个月一个月翻。\n- 日期选择框（Date Picker）用 Popover + Calendar，触发按钮显示已选日期，照日期选择器文档的组合写法；选择日期区间用 Range Calendar。\n- 不要用 `class` 改日期格子的尺寸和圆角，它们跟随组件样式。\n- `captionLayout=\"dropdown\"` 复用 Valar Select。菜单按可用空间定位，最高 240 px，选项在内部滚动。用 `minValue`、`maxValue` 或 `years` 限定范围。\n- 使用样式自带的格子尺寸。需要调整时通过 `--cell-size` 显式设置。\n- 日期默认使用圆形单元格。今日用中性色底和细边，选中使用强调色底和反色数字，键盘焦点画在单元格内。紧凑月历用 `appearance=\"compact\"` 获得 26 px 日期和右侧翻月按钮（旧名称 `project-date` 保留兼容）。\n"
 		},
 		{
 			"name": "card",
@@ -911,7 +911,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/checkbox",
 			"install": "pnpm exec valar-svelte add checkbox",
 			"markdown": "# Checkbox 复选框\n\n勾选或取消勾选一项，可多选。\n\n- 分类：表单\n- 关键词：复选框、checkbox、勾选、多选、同意条款\n- 安装：`pnpm exec valar-svelte add checkbox`\n\n## 何时使用\n\n- 从多个选项中选任意个\n- 表单提交前确认一项（如同意条款）\n\n## 何时不用\n\n- 立即生效的开关设置：改用 `switch`\n- 只能选一个：改用 `radio-group`\n\n## 无障碍\n\n- 每个复选框都有可点击的标签\n- 一组复选框用 FieldSet 和 legend 说明\n\n## 响应式\n\n- 标签区域可点击，扩大触控范围\n\n## 相关组件\n\n- `switch`\n- `radio-group`\n- `field`\n",
-			"rules": "# Checkbox 设计规范\n\n- Valar 默认复选框参考 Linear 的 Issue labels 列表。方框为 14 × 14 px、圆角 3 px、描边 1 px，未选中底色透明，选中时使用主题蓝紫色及 10 px 浅色勾选图标。\n- 单项复选框使用边界内的焦点提示。方框与勾选标记即时切换。Valar 采用同一强调底色和短横线表达部分选中，禁用与错误沿用表单规则。\n- 每个 Checkbox 都要有可点击的标签：给 Checkbox 设 `id`，用 `Field.Label for={id}`（或 Label）关联，并放在 `<Field.Field orientation=\"horizontal\">` 中（检查规则 `valar/input-label`）。\n- 一组相关的复选框用 `Field.Set` + `Field.Legend` 说明这一组是什么。\n- 用于需要点“保存”“提交”才生效的选项；立即生效的设置用 Switch，多选一用 Radio Group。\n- 状态用 `bind:checked`；部分选中（如“全选”下只选了一部分）用 `indeterminate`，不要换图标模拟。\n- 放在原生表单中提交时设 `name` 和 `value`。错误状态用 `aria-invalid=\"true\"` 加 `Field.Error`（检查规则 `valar/invalid-via-aria`）。\n"
+			"rules": "# Checkbox 设计规范\n\n- 默认复选框方框为 14 × 14 px、圆角 3 px、描边 1 px，未选中底色透明，选中时使用主题强调色及 10 px 浅色勾选图标。\n- 单项复选框使用边界内的焦点提示。方框与勾选标记即时切换。Valar 采用同一强调底色和短横线表达部分选中，禁用与错误沿用表单规则。\n- 每个 Checkbox 都要有可点击的标签：给 Checkbox 设 `id`，用 `Field.Label for={id}`（或 Label）关联，并放在 `<Field.Field orientation=\"horizontal\">` 中（检查规则 `valar/input-label`）。\n- 一组相关的复选框用 `Field.Set` + `Field.Legend` 说明这一组是什么。\n- 用于需要点“保存”“提交”才生效的选项；立即生效的设置用 Switch，多选一用 Radio Group。\n- 状态用 `bind:checked`；部分选中（如“全选”下只选了一部分）用 `indeterminate`，不要换图标模拟。\n- 放在原生表单中提交时设 `name` 和 `value`。错误状态用 `aria-invalid=\"true\"` 加 `Field.Error`（检查规则 `valar/invalid-via-aria`）。\n"
 		},
 		{
 			"name": "code-block",
@@ -1184,7 +1184,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/command",
 			"install": "pnpm exec valar-svelte add command",
 			"markdown": "# Command 命令菜单\n\n可输入筛选的命令列表，用于命令面板（⌘K）和快速搜索选择。\n\n- 分类：操作\n- 关键词：命令面板、command、command palette、cmdk、搜索、快速操作、combobox\n- 安装：`pnpm exec valar-svelte add command`\n\n## 何时使用\n\n- 命令面板：搜索并执行操作或跳转页面（Command.Dialog）\n- 在大量选项中按关键字筛选，可放进 popover 组成可搜索的选择框\n\n## 何时不用\n\n- 选项不多、不需要搜索的选择：改用 `select`\n- 少量固定操作：改用 `dropdown-menu`\n- 页面主导航：改用 `navigation-menu`\n\n## 无障碍\n\n- 保留 Bits UI 的键盘操作（上下键移动、回车选择）和输入过滤\n- Command.Dialog 自带视觉隐藏的标题和描述，默认中文，可传入 title、description 改\n- 用 Command.Empty 告知没有匹配结果\n\n## 响应式\n\n- 列表在固定高度内滚动\n- ⌘K 快捷键在触屏设备上不可用，要提供可见的打开按钮\n\n## 相关组件\n\n- `dialog`\n- `popover`\n- `select`\n",
-			"rules": "# Command 设计规范\n\n- 用于可搜索的命令或选项列表：命令面板用 `Command.Dialog`，可搜索的下拉选择（Combobox）用 Popover + `Command.Root`。选项少、不需要搜索时用 Select。\n- 列表必须有 `Command.Empty`，写明没有结果时该怎么做（如“没有匹配的项目，换个关键词试试”）。\n- `Command.Input` 的 `placeholder` 说明能搜什么；它不是标签，需要时用 `aria-label` 命名。\n- 每个 `Command.Item` 设稳定的 `value`，搜索不到的同义词放在 `keywords`；选中后的动作写在 `onSelect`。跳转页面用 `Command.LinkItem`。\n- `Command.Dialog` 的 `title`、`description` 只给读屏器读，默认是“命令面板”“搜索要执行的命令”；能更具体时传自己的值。可用 `trigger` 片段提供触发按钮，转发片段的 `props` 以保留焦点恢复。打开面板的快捷键由宿主绑定，`Command.Shortcut` 只显示文字。\n- 用分组 `Command.Group`（设 `heading`）和 `Command.Separator` 组织长列表；异步加载时用 `Command.Loading`。\n- 全局命令面板参考 Linear 的 Cmd+K，桌面宽度上限 720 px、面板高度上限 450 px，结果行最小高 46 px。焦点保留在搜索框，长结果在搜索框下方滚动。方向键移动选项高亮，Enter 执行，Escape 关闭。\n- 工具栏筛选可在 Popover 内使用 `Command.Root appearance=\"compact\"`。搜索框高 36 px，选项最小高 32 px，输入和选项均使用 13 px 文字。浮层表面由 Popover 提供。内联调用继续使用默认密度。\n"
+			"rules": "# Command 设计规范\n\n- 用于可搜索的命令或选项列表：命令面板用 `Command.Dialog`，可搜索的下拉选择（Combobox）用 Popover + `Command.Root`。选项少、不需要搜索时用 Select。\n- 列表必须有 `Command.Empty`，写明没有结果时该怎么做（如“没有匹配的项目，换个关键词试试”）。\n- `Command.Input` 的 `placeholder` 说明能搜什么；它不是标签，需要时用 `aria-label` 命名。\n- 每个 `Command.Item` 设稳定的 `value`，搜索不到的同义词放在 `keywords`；选中后的动作写在 `onSelect`。跳转页面用 `Command.LinkItem`。\n- `Command.Dialog` 的 `title`、`description` 只给读屏器读，默认是“命令面板”“搜索要执行的命令”；能更具体时传自己的值。可用 `trigger` 片段提供触发按钮，转发片段的 `props` 以保留焦点恢复。打开面板的快捷键由宿主绑定，`Command.Shortcut` 只显示文字。\n- 用分组 `Command.Group`（设 `heading`）和 `Command.Separator` 组织长列表；异步加载时用 `Command.Loading`。\n- 全局命令面板桌面宽度上限 720 px、面板高度上限 450 px，结果行最小高 46 px。焦点保留在搜索框，长结果在搜索框下方滚动。方向键移动选项高亮，Enter 执行，Escape 关闭。\n- 工具栏筛选可在 Popover 内使用 `Command.Root appearance=\"compact\"`。搜索框高 36 px，选项最小高 32 px，输入和选项均使用 13 px 文字。浮层表面由 Popover 提供。内联调用继续使用默认密度。\n"
 		},
 		{
 			"name": "context-menu",
@@ -1244,7 +1244,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/context-menu",
 			"install": "pnpm exec valar-svelte add context-menu",
 			"markdown": "# Context Menu 右键菜单\n\n在区域内右键（触屏长按）打开的操作菜单。\n\n- 分类：弹层\n- 关键词：右键菜单、context menu、上下文菜单、快捷菜单、长按菜单\n- 安装：`pnpm exec valar-svelte add context-menu`\n\n## 何时使用\n\n- 为文件、列表项、画布元素等区域提供右键快捷操作\n- 需要复选项、单选项或子菜单的上下文操作\n\n## 何时不用\n\n- 页面上唯一的操作入口（右键难以被发现）：改用 `dropdown-menu`\n- 桌面应用顶部常驻的命令菜单：改用 `menubar`\n- 搜索并执行大量命令：改用 `command`\n\n## 无障碍\n\n- 触发区域聚焦后支持 Shift+F10 和菜单键，菜单内支持方向键、回车、Esc 和子菜单导航\n- 同样的操作应在可见的按钮或菜单中也能完成；Shortcut 只是快捷键提示，快捷键需另行实现\n\n## 响应式\n\n- 触屏通过长按打开，用户不易发现，移动端要提供可见入口\n- 菜单靠近边缘时自动调整位置保持在视口内\n\n## 相关组件\n\n- `dropdown-menu`\n- `menubar`\n- `command`\n",
-			"rules": "# Context Menu 设计规范\n\n- 默认外观参考 Linear 问题列表的右键菜单。实色面板圆角 12 px，选项高至少 32 px，行内圆角 8 px，图文间距 8 px。普通操作起止留白 8／12 px，选择行给行尾勾选预留 32 px。键盘高亮留在选项内部。面板与子菜单使用同一浅深配色。\n\n- 右键（触屏为长按）菜单不容易被发现：菜单里的每个操作都必须在界面其他地方也能完成，如工具栏按钮或 Dropdown Menu。\n- `ContextMenu.Trigger` 包住响应右键的区域。需要将普通容器加入键盘顺序时，添加 `tabindex={0}` 和可访问名称。聚焦后可按 Shift+F10 或菜单键，Escape 关闭并归焦。\n- 操作用 `onSelect`，复选和单选分别用 `CheckboxItem` 和 `RadioItem`。行尾的 `ContextMenu.Shortcut` 仅提示快捷键。确认流程可以由中性色菜单项打开，确认按钮再使用危险色。\n- 父菜单与子菜单根据锚点和可用空间定位，内容过长时在各自的菜单内滚动。\n- 可搜索的子面板用 `SubTrigger aria-haspopup=\"dialog\"` 和具名的 `SubContent role=\"dialog\"`，内部放 Command 输入与选项列表。打开时聚焦输入，确认后关闭主菜单，Escape 返回子菜单入口。\n- 不要用它替代浏览器在输入框、链接上的原生右键菜单。\n"
+			"rules": "# Context Menu 设计规范\n\n- 默认实色面板圆角 12 px，选项高至少 32 px，行内圆角 8 px，图文间距 8 px。普通操作起止留白 8／12 px，选择行给行尾勾选预留 32 px。键盘高亮留在选项内部。面板与子菜单使用同一浅深配色。\n\n- 右键（触屏为长按）菜单不容易被发现：菜单里的每个操作都必须在界面其他地方也能完成，如工具栏按钮或 Dropdown Menu。\n- `ContextMenu.Trigger` 包住响应右键的区域。需要将普通容器加入键盘顺序时，添加 `tabindex={0}` 和可访问名称。聚焦后可按 Shift+F10 或菜单键，Escape 关闭并归焦。\n- 操作用 `onSelect`，复选和单选分别用 `CheckboxItem` 和 `RadioItem`。行尾的 `ContextMenu.Shortcut` 仅提示快捷键。确认流程可以由中性色菜单项打开，确认按钮再使用危险色。\n- 父菜单与子菜单根据锚点和可用空间定位，内容过长时在各自的菜单内滚动。\n- 可搜索的子面板用 `SubTrigger aria-haspopup=\"dialog\"` 和具名的 `SubContent role=\"dialog\"`，内部放 Command 输入与选项列表。打开时聚焦输入，确认后关闭主菜单，Escape 返回子菜单入口。\n- 不要用它替代浏览器在输入框、链接上的原生右键菜单。\n"
 		},
 		{
 			"name": "contribution-graph",
@@ -1560,6 +1560,59 @@
 			"install": "pnpm exec valar-svelte add dropdown-menu",
 			"markdown": "# Dropdown Menu 下拉菜单\n\n点击按钮后展开的操作列表。\n\n- 分类：导航\n- 关键词：菜单、dropdown、更多操作、操作列表、menu\n- 安装：`pnpm exec valar-svelte add dropdown-menu`\n\n## 何时使用\n\n- 收纳一组相关操作，如“更多”菜单\n\n## 何时不用\n\n- 为表单选值：改用 `select`\n- 右键菜单：改用 `context-menu`\n- 站点导航：改用 `navigation-menu`\n\n## 无障碍\n\n- 方向键在菜单项间移动，Esc 关闭\n- 危险操作项使用 destructive 样式\n\n## 响应式\n\n- 窄屏下菜单保持在视口内\n\n## 相关组件\n\n- `context-menu`\n- `select`\n- `popover`\n",
 			"rules": "# Dropdown Menu 设计规范\n\n- 用于点击按钮后展开的一组操作命令；为表单选值用 Select，右键菜单用 Context Menu，站点导航用 Navigation Menu。\n- 打开菜单的按钮通过 `DropdownMenu.Trigger` 的 `{#snippet child({ props })}` 渲染 Button；只有图标的触发按钮要有 `aria-label`（检查规则 `valar/trigger-child-snippet`、`valar/icon-button-label`）。\n- 操作用 `DropdownMenu.Item` 的 `onSelect`；跳转页面用 `child` snippet 把 `props` 传给 `<a href>`，不要在 Item 里再嵌套链接或按钮。\n- 删除等不可撤销的操作放在末尾，用 `DropdownMenu.Separator` 分组。普通菜单项打开 Alert Dialog，危险色用于最终确认。需要直接强调菜单命令时可以使用 `variant=\"destructive\"`。\n- 可勾选的设置用 `DropdownMenu.CheckboxItem`，多选一用 `DropdownMenu.RadioGroup` 与 `DropdownMenu.RadioItem`。行尾符号表达已选或半选状态，行底色随鼠标和键盘焦点移动。选择后默认保持打开，可按流程设置 `closeOnSelect`。\n- 分组标题用 `DropdownMenu.Label`（或 Group 里的 `GroupHeading`），没有图标的项需要与有图标的项对齐时设 `inset`。\n- `DropdownMenu.Shortcut` 只显示快捷键文字，不会绑定按键；显示的快捷键必须在别处真正实现。\n- 菜单宽度默认与触发按钮一致；需要更宽时用 `min-w-*` 档位，位置用 `align`、`side` 属性，不要写像素值。\n- 主菜单和子菜单默认采用 12 px 圆角的实色面板与 0.5 px 描边。操作行和 Context Menu 一致，最小高度 32 px、圆角 8 px、图文间距 8 px，行内起止留白为 8／12 px。单选和复选给勾选符号预留 32 px，分隔区高 12 px。操作文字为 13 px／450。`appearance=\"surface\"` 按内容定宽。主菜单和子菜单应使用同一个主题 Portal。\n- 菜单根据可用空间翻转或收窄，长菜单在面板内滚动。用方向键移动焦点，侧向方向键打开和返回子菜单，Escape 关闭菜单并返回触发器。\n"
+		},
+		{
+			"name": "edge-aura",
+			"type": "registry:ui",
+			"title": "Edge Aura 边缘流光",
+			"description": "贴合视口或局部容器边缘的有机呼吸流光效果，支持弹簧物理反馈、色板平滑过渡与减弱动态降级。",
+			"categories": [
+				"展示"
+			],
+			"meta": {
+				"valar": {
+					"keywords": [
+						"流光",
+						"光晕",
+						"aura",
+						"glow",
+						"edge",
+						"ambient",
+						"ai",
+						"canvas"
+					],
+					"whenToUse": [
+						"AI 助手激活、语音听写、流式生成或保存成功的柔和环境光反馈",
+						"需要在局部卡片或全屏视口边缘提供非侵入式氛围状态提示"
+					],
+					"whenNotToUse": [
+						{
+							"case": "常规表单校验错误或聚焦边框",
+							"use": "input"
+						},
+						{
+							"case": "需要用户阅读的文字状态通知",
+							"use": "sonner"
+						}
+					],
+					"accessibility": [
+						"默认带有 aria-hidden 且完全点击穿透，不干扰键盘和读屏操作",
+						"自动响应 prefers-reduced-motion，在减弱动态模式下停留在静态微光帧"
+					],
+					"responsive": [
+						"默认 container 模式自动随父容器尺寸缩放；全屏模式请显式传 mode='viewport'"
+					],
+					"related": [
+						"texture-fill",
+						"sparkline",
+						"input-group"
+					]
+				}
+			},
+			"docs": "http://127.0.0.1:5186/docs/components/edge-aura",
+			"install": "pnpm exec valar-svelte add edge-aura",
+			"markdown": "# Edge Aura 边缘流光\n\n贴合视口或局部容器边缘的有机呼吸流光效果，支持弹簧物理反馈、色板平滑过渡与减弱动态降级。\n\n- 分类：展示\n- 关键词：流光、光晕、aura、glow、edge、ambient、ai、canvas\n- 安装：`pnpm exec valar-svelte add edge-aura`\n\n## 何时使用\n\n- AI 助手激活、语音听写、流式生成或保存成功的柔和环境光反馈\n- 需要在局部卡片或全屏视口边缘提供非侵入式氛围状态提示\n\n## 何时不用\n\n- 常规表单校验错误或聚焦边框：改用 `input`\n- 需要用户阅读的文字状态通知：改用 `sonner`\n\n## 无障碍\n\n- 默认带有 aria-hidden 且完全点击穿透，不干扰键盘和读屏操作\n- 自动响应 prefers-reduced-motion，在减弱动态模式下停留在静态微光帧\n\n## 响应式\n\n- 默认 container 模式自动随父容器尺寸缩放；全屏模式请显式传 mode='viewport'\n\n## 相关组件\n\n- `texture-fill`\n- `sparkline`\n- `input-group`\n",
+			"rules": "# Edge Aura 设计规范\n\n- 默认使用 `mode=\"container\"` 贴合父容器边缘（父容器需设 `position: relative`）；需要铺满整个浏览器窗口时显式传入 `mode=\"viewport\"`。\n- 默认采用克制的 `palette=\"valar\"`（品牌蓝与冷中性色循环），与 Valar 的极简表面协调；需要氛围区分时可切换 `opal`、`aurora`、`ocean`、`sunset`、`sakura`、`ember`、`ultraviolet` 或传入自定义色标数组。\n- 属于纯装饰与氛围状态反馈，不替代文字提示或无障碍播报；开启系统“减弱动态效果”时自动降级为静态微光帧。\n- 来源：`takuyajodai/edge-aura` v0.6.0（MIT License），保留同目录 `LICENSE.md`。\n"
 		},
 		{
 			"name": "empty",
@@ -1921,7 +1974,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/input",
 			"install": "pnpm exec valar-svelte add input",
 			"markdown": "# Input 输入框\n\n单行文本输入，用于姓名、邮箱、搜索词等短文本。\n\n- 分类：表单\n- 关键词：输入框、input、文本框、表单、text field\n- 安装：`pnpm exec valar-svelte add input`\n\n## 何时使用\n\n- 输入一行短文本\n- 邮箱、密码、数字等带 type 的输入\n\n## 何时不用\n\n- 多行长文本：改用 `textarea`\n- 从固定选项中选择：改用 `select`\n- 调整一个数值范围：改用 `slider-field`\n\n## 无障碍\n\n- 必须有可见标签（用 Field 包裹）\n- 错误信息用 aria-invalid 并关联说明文字\n\n## 响应式\n\n- 窄屏下占满容器宽度\n- 移动端设置合适的 type 与 inputmode 以弹出正确键盘\n\n## 相关组件\n\n- `field`\n- `textarea`\n- `input-group`\n",
-			"rules": "# Input 设计规范\n\n- 每个 Input 都要有可见标签：放在 `Field.Field` 中，用 `Field.Label for={id}` 关联 Input 的 `id`；`placeholder` 只写示例，不能代替标签（检查规则 `valar/input-label`）。\n- 默认高度 32 px，圆角使用 `md` 档（默认主题为 8 px），水平留白 12 px。Linear Profile 实测浅色底白色、边框 `lch(86.5% 0 282)`，深色底 `lch(9.232% .85 272)`、边框 `lch(30.833% 1.93 272)`。浅深主题的声明描边均为 0.5 px。桌面正文为 13 px，窄屏为 16 px。\n- 点击或用 Tab 聚焦时，沿边框内侧绘制 1 px 蓝紫描边。边框用同主题的聚焦色阶，焦点即时出现。用 `readonly` 允许聚焦、选择、复制及表单提交，用 `disabled` 禁止编辑并跳过 Tab 和表单提交。\n- 使用原生 `required`、`maxlength` 和类型约束。错误状态用 `aria-invalid=\"true\"` 加 `Field.Error`，用 `aria-describedby` 关联错误文字。普通错误有危险色边框，焦点进入时以内侧描边区分。值修正后移除错误状态和对应的引用（检查规则 `valar/invalid-via-aria`）。\n- Linear 新建团队用 32 px 高的标识符输入框搭配左侧标题和说明。上限 7 字符、转为大写并更新示例前缀是该表单的规则，由调用方实现。\n- 按内容设置 `type`、`inputmode` 和 `autocomplete`（如 `type=\"email\"`、`autocomplete=\"email\"`），移动端才会弹出正确的键盘并允许自动填充。\n- 有范围、步长或需要按地区格式化的数字用 Number Field，不要用 `type=\"number\"`；多行文本用 Textarea；从固定选项中选择用 Select。\n- 选择文件用 `<Input type=\"file\" bind:files />`，不要自己写原生 `<input>`（检查规则 `valar/use-form-component`）。\n- 高度、圆角、内边距跟随组件样式和组件参数（与 Button 同一套尺寸、圆角档位）；不要用 `class` 改 `rounded-*`、`px-*`。必须与同一行的小号按钮对齐时，只用与该按钮相同的高度档位类，不写像素值。\n- 前后要加图标、文字或按钮时用 Input Group，不要用绝对定位把图标压在 Input 上。\n"
+			"rules": "# Input 设计规范\n\n- 每个 Input 都要有可见标签：放在 `Field.Field` 中，用 `Field.Label for={id}` 关联 Input 的 `id`；`placeholder` 只写示例，不能代替标签（检查规则 `valar/input-label`）。\n- 默认高度 32 px，圆角使用 `md` 档（默认主题为 8 px），水平留白 12 px。浅色底白色、边框 `lch(86.5% 0 282)`，深色底 `lch(9.232% .85 272)`、边框 `lch(30.833% 1.93 272)`。浅深主题的声明描边均为 0.5 px。桌面正文为 13 px，窄屏为 16 px。\n- 点击或用 Tab 聚焦时，沿边框内侧绘制 1 px 蓝紫描边。边框用同主题的聚焦色阶，焦点即时出现。用 `readonly` 允许聚焦、选择、复制及表单提交，用 `disabled` 禁止编辑并跳过 Tab 和表单提交。\n- 使用原生 `required`、`maxlength` 和类型约束。错误状态用 `aria-invalid=\"true\"` 加 `Field.Error`，用 `aria-describedby` 关联错误文字。普通错误有危险色边框，焦点进入时以内侧描边区分。值修正后移除错误状态和对应的引用（检查规则 `valar/invalid-via-aria`）。\n- 标识符输入场景可使用 32 px 高的输入框搭配左侧标题和说明；长度上限、大小写转换及预览前缀由调用方表单规则实现。\n- 按内容设置 `type`、`inputmode` 和 `autocomplete`（如 `type=\"email\"`、`autocomplete=\"email\"`），移动端才会弹出正确的键盘并允许自动填充。\n- 有范围、步长或需要按地区格式化的数字用 Number Field，不要用 `type=\"number\"`；多行文本用 Textarea；从固定选项中选择用 Select。\n- 选择文件用 `<Input type=\"file\" bind:files />`，不要自己写原生 `<input>`（检查规则 `valar/use-form-component`）。\n- 高度、圆角、内边距跟随组件样式和组件参数（与 Button 同一套尺寸、圆角档位）；不要用 `class` 改 `rounded-*`、`px-*`。必须与同一行的小号按钮对齐时，只用与该按钮相同的高度档位类，不写像素值。\n- 前后要加图标、文字或按钮时用 Input Group，不要用绝对定位把图标压在 Input 上。\n"
 		},
 		{
 			"name": "input-group",
@@ -2230,7 +2283,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/kbd",
 			"install": "pnpm exec valar-svelte add kbd",
 			"markdown": "# Kbd 按键\n\n显示键盘按键或快捷键。\n\n- 分类：展示\n- 关键词：按键、kbd、快捷键、keyboard、shortcut\n- 安装：`pnpm exec valar-svelte add kbd`\n\n## 何时使用\n\n- 在按钮、提示、输入组中显示快捷键，如 ⌘K\n\n## 何时不用\n\n- 代码片段：改用 `code-block`\n- 状态标签：改用 `badge`\n\n## 无障碍\n\n- 渲染为 kbd 元素；⌘ 等符号读屏可能读不出，需配合文字说明\n\n## 响应式\n\n- 触屏设备上快捷键无意义，窄屏可隐藏\n\n## 相关组件\n\n- `button`\n- `tooltip`\n- `command`\n",
-			"rules": "# Kbd 设计规范\n\n- 只用于显示键盘按键或快捷键；组合键用 `Kbd.Group` 包住多个 `Kbd`，不要写成一整段文字。\n- 显示的快捷键必须真正可用；区分平台时按 macOS（⌘、⌥）和其他系统（Ctrl、Alt）分别显示。\n- 默认键帽参考 Linear 快捷键面板。高 21 px、最小宽度 20 px、水平留白 4 px、圆角 3 px，组合键间隔 3 px。透明底，浅深主题使用各自的文字和细描边。\n- 菜单项尾部使用 `appearance=\"inline\"`，字号 11 px，行高 12.1 px，字重 500。没有描边和内边距。\n- 工作区工具提示使用 `Tooltip.Hint`，内置 `appearance=\"compact\"` 键帽。高 17.1 px、最小宽度 18 px、圆角 4 px、水平留白 2 px，字重 400。\n- 键帽是静态提示，随相邻的动作说明一起展示。通过带标签的动作响应按键，键帽本身无需获取焦点。\n"
+			"rules": "# Kbd 设计规范\n\n- 只用于显示键盘按键或快捷键；组合键用 `Kbd.Group` 包住多个 `Kbd`，不要写成一整段文字。\n- 显示的快捷键必须真正可用；区分平台时按 macOS（⌘、⌥）和其他系统（Ctrl、Alt）分别显示。\n- 默认键帽高 21 px、最小宽度 20 px、水平留白 4 px、圆角 3 px，组合键间隔 3 px。透明底，浅深主题使用各自的文字和细描边。\n- 菜单项尾部使用 `appearance=\"inline\"`，字号 11 px，行高 12.1 px，字重 500。没有描边和内边距。\n- 工作区工具提示使用 `Tooltip.Hint`，内置 `appearance=\"compact\"` 键帽。高 17.1 px、最小宽度 18 px、圆角 4 px、水平留白 2 px，字重 400。\n- 键帽是静态提示，随相邻的动作说明一起展示。通过带标签的动作响应按键，键帽本身无需获取焦点。\n"
 		},
 		{
 			"name": "label",
@@ -2280,7 +2333,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/label",
 			"install": "pnpm exec valar-svelte add label",
 			"markdown": "# Label 标签\n\n与控件关联的无障碍文字标签。\n\n- 分类：表单\n- 关键词：标签、label、表单标签、字段名\n- 安装：`pnpm exec valar-svelte add label`\n\n## 何时使用\n\n- 为单个控件提供可见、可点击的标签\n\n## 何时不用\n\n- 完整的表单字段（标签、说明、错误）：改用 `field`\n\n## 无障碍\n\n- 用 for 关联控件的 id\n- 不要用 placeholder 代替标签\n\n## 响应式\n\n- 窄屏下放在控件上方\n\n## 相关组件\n\n- `field`\n- `input`\n- `checkbox`\n",
-			"rules": "# Label 设计规范\n\n- 默认标签采用 Linear 设置表单取样的 13 px／500、常规行高。浅色文字 `lch(10% 0 282)`，深色文字 `lch(100% 0 272)`。独立设置行可用 `appearance=\"settings\"`。\n- 表单里优先用 `Field.Label`，它已包含 Label；只在 Field 之外的简单场景直接用 Label。\n- 必须用 `for` 指向控件的 `id`，或把控件包在 Label 里，点击标签才能聚焦或切换控件。\n- 标签写控件的用途。为控件设置原生 `required` 或适用的 `aria-required`。可同时给 Label 传 `required` 显示星号。受限设置项的标题用 Field.Title。独立禁用控件可在标签上设 `data-disabled=\"true\"`，并在控件本身设 `disabled`。\n"
+			"rules": "# Label 设计规范\n\n- 默认标签为 13 px／500、常规行高。浅色文字 `lch(10% 0 282)`，深色文字 `lch(100% 0 272)`。独立设置行可用 `appearance=\"settings\"`。\n- 表单里优先用 `Field.Label`，它已包含 Label；只在 Field 之外的简单场景直接用 Label。\n- 必须用 `for` 指向控件的 `id`，或把控件包在 Label 里，点击标签才能聚焦或切换控件。\n- 标签写控件的用途。为控件设置原生 `required` 或适用的 `aria-required`。可同时给 Label 传 `required` 显示星号。受限设置项的标题用 Field.Title。独立禁用控件可在标签上设 `data-disabled=\"true\"`，并在控件本身设 `disabled`。\n"
 		},
 		{
 			"name": "marker",
@@ -2717,7 +2770,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/number-field",
 			"install": "pnpm exec valar-svelte add number-field",
 			"markdown": "# Number Field 数字输入\n\n可编辑、可步进的本地化数值输入，支持原生表单提交。\n\n- 分类：表单\n- 关键词：数字输入、number field、数量、步进、stepper input、金额、百分比\n- 安装：`pnpm exec valar-svelte add number-field`\n\n## 何时使用\n\n- 输入数量、金额、百分比等可步进的数值\n- 需要按地区格式化显示（formatOptions），提交时仍是纯数值\n\n## 何时不用\n\n- 已知范围、希望拖动调整：改用 `slider-field`\n- 验证码等逐位输入的数字：改用 `input-otp`\n- 电话号码、编号等不做运算的数字串：改用 `input`\n- 任意精度的金融运算（组件使用 JavaScript number）\n\n## 无障碍\n\n- 上下键步进，PageUp／PageDown 十格，Home／End 到最小／最大值\n- 加减按钮名称用 decrementLabel、incrementLabel 本地化\n- 无效输入设置 aria-invalid 并阻止提交，不静默恢复旧值\n\n## 响应式\n\n- 不响应滚轮和长按自动重复，避免滚动页面时误改数值\n- 加减按钮是原生按钮，支持触摸点击\n\n## 相关组件\n\n- `slider-field`\n- `input`\n- `field`\n",
-			"rules": "# Number Field 设计规范\n\n- 用于需要精确输入的数字（数量、金额、端口号），代替 `<Input type=\"number\">`；有明确范围且适合拖动时用 Slider Field。\n- 需要简洁无分割线的外观时，用 `controls=\"hover\"`（悬停或聚焦时显示步进按钮，默认隐藏竖向分割线），按需搭配 `stepperIcon=\"arrows\"`（左右方向箭头）或 `dividers={false}`。\n- 在桌面表单行或参数面板中需要与普通输入框左对齐时，优先用 `layout=\"inline\"`（数字靠左 + 右侧横向并排 24×24 px 按钮，更好点按）；横向空间极窄时用 `layout=\"stacked\"`（右侧上下微调箭头）。两者均默认无分割线，可配合 `controls=\"hover\"`。\n- 高频调参遵循职责分离：用 `layout=\"scrub\"` 提供右侧单一整体上下拖动手柄；或用 `prefix` + `scrub` 负责左侧水平拖动、右侧按钮（`repeat`）专职点按与长按连发，不在步进按钮上混入拖拽。\n- 设 `id` 并用 `Field.Label for={id}` 关联可见标签（检查规则 `valar/input-label`）。\n- 按需设 `min`、`max`、`step`；超出范围或无法解析的输入会自动标为无效，不要再自己用颜色标错（检查规则 `valar/invalid-via-aria`）。\n- 加减按钮名称（`decrementLabel`、`incrementLabel`）和 `invalidMessage` 默认是中文，其他语言的界面传对应文案；数字格式默认 `locale=\"zh-CN\"`，其他语言的界面传对应 `locale`。\n- 金额、百分比、单位用 `formatOptions`（`Intl.NumberFormatOptions`）格式化，不要把单位拼进值里；值始终是数字或 `undefined`（输入框为空）。\n- 放在表单中提交时设 `name`，提交的是未格式化的数字。\n"
+			"rules": "# Number Field 设计规范\n\n- 用于需要精确输入的数字（数量、金额、端口号），代替 `<Input type=\"number\">`；有明确范围且适合拖动时用 Slider Field。\n- 需要简洁无分割线的外观时，用 `controls=\"hover\"`（悬停或聚焦时显示步进按钮，默认隐藏竖向分割线），按需搭配 `stepperIcon=\"arrows\"`（左右方向箭头）或 `dividers={false}`。\n- 在桌面表单行或参数面板中需要与普通输入框左对齐时，优先用 `layout=\"inline\"`（数字靠左 + 右侧横向并排 24×24 px 按钮，更好点按）；横向空间极窄时用 `layout=\"stacked\"`（右侧上下微调箭头）。两者均默认无分割线，可配合 `controls=\"hover\"`。\n- 高频调参遵循单一拖拽方向：用 `layout=\"scrub\"` 提供右侧单一整体上下拖动手柄；配合 `prefix` 显示简短字母或符号前缀时，前缀仅作静态视觉标识（不叠加左右拖动，避免同一小组件上出现上下+左右双轴拖动造成困惑）。\n- 数值过长超出输入框可视宽度时，非聚焦状态下输入框右侧自动应用渐隐遮罩；鼠标悬停及拖动调节过程中通过 Tooltip 实时展示完整数值。\n- 设 `id` 并用 `Field.Label for={id}` 关联可见标签（检查规则 `valar/input-label`）。\n- 按需设 `min`、`max`、`step`；超出范围或无法解析的输入会自动标为无效，不要再自己用颜色标错（检查规则 `valar/invalid-via-aria`）。\n- 加减按钮名称（`decrementLabel`、`incrementLabel`）和 `invalidMessage` 默认是中文，其他语言的界面传对应文案；数字格式默认 `locale=\"zh-CN\"`，其他语言的界面传对应 `locale`。\n- 金额、百分比、单位用 `formatOptions`（`Intl.NumberFormatOptions`）格式化，不要把单位拼进值里；值始终是数字或 `undefined`（输入框为空）。\n- 放在表单中提交时设 `name`，提交的是未格式化的数字。\n"
 		},
 		{
 			"name": "page-layout",
@@ -3943,7 +3996,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/switch",
 			"install": "pnpm exec valar-svelte add switch",
 			"markdown": "# Switch 开关\n\n立即开启或关闭一个设置。\n\n- 分类：表单\n- 关键词：开关、switch、toggle、启用、设置\n- 安装：`pnpm exec valar-svelte add switch`\n\n## 何时使用\n\n- 改动立即生效的二元设置\n\n## 何时不用\n\n- 需要点提交才生效的选项：改用 `checkbox`\n- 多个互斥选项：改用 `radio-group`\n\n## 无障碍\n\n- 开关有可见标签说明它控制什么\n- 状态由 aria-checked 表达，不只靠颜色\n\n## 响应式\n\n- 设置列表中标签在左、开关在右\n\n## 相关组件\n\n- `checkbox`\n- `toggle`\n",
-			"rules": "# Switch 设计规范\n\n- 用于立即生效的开关设置；需要点“保存”才生效的选项用 Checkbox。\n- 每个 Switch 都要有可见标签说明它控制什么：设 `id`，用 `Field.Label for={id}` 关联，放在 `<Field.Field orientation=\"horizontal\">` 中，标签在前、开关在后（检查规则 `valar/input-label`）。\n- 标签写被控制的功能（“邮件通知”），不要写“开启／关闭”；状态由组件的 `aria-checked` 表达，不要在旁边再加“已开启”文字代替标签。\n- 状态用 `bind:checked`；切换会触发耗时请求时，请求期间设 `disabled`，失败时恢复原值并提示。\n- 尺寸只用 `size` 属性（`sm`、`default`），不要用 `class` 改宽高。\n- `default` 用于设置行，轨道 30 × 20 px、滑块 14 × 14 px。`sm` 用于紧凑工具栏或弹窗底部，轨道 22 × 14 px、滑块 10 × 10 px。弹窗底部将短标签与 Switch 同行，再与主操作分组。\n- 轨道背景与透明度使用 150 ms `ease-out`。减少动态效果时立即切换。实测参考与后续滑块动效对齐见 `standards/DESIGN.md`。\n- 关闭时使用灰色轨道，开启时使用强调色。滑块两侧各过渡 100 ms，其中一侧延迟 50 ms，切换方向时交换延迟。设置区可通过 `--settings-switch-off`、`--settings-switch-on` 与 `--settings-focus` 提供主题色。\n- 键盘焦点描边向内收 1 px。关闭时用强调色，开启时用白色与轨道区分，错误状态用错误色。禁用、等待和错误示例采用 Valar 的表单反馈规则。\n"
+			"rules": "# Switch 设计规范\n\n- 用于立即生效的开关设置；需要点“保存”才生效的选项用 Checkbox。\n- 每个 Switch 都要有可见标签说明它控制什么：设 `id`，用 `Field.Label for={id}` 关联，放在 `<Field.Field orientation=\"horizontal\">` 中，标签在前、开关在后（检查规则 `valar/input-label`）。\n- 标签写被控制的功能（“邮件通知”），不要写“开启／关闭”；状态由组件的 `aria-checked` 表达，不要在旁边再加“已开启”文字代替标签。\n- 状态用 `bind:checked`；切换会触发耗时请求时，请求期间设 `disabled`，失败时恢复原值并提示。\n- 尺寸只用 `size` 属性（`sm`、`default`），不要用 `class` 改宽高。\n- `default` 用于设置行，轨道 30 × 20 px、滑块 14 × 14 px。`sm` 用于紧凑工具栏或弹窗底部，轨道 22 × 14 px、滑块 10 × 10 px。弹窗底部将短标签与 Switch 同行，再与主操作分组。\n- 轨道背景与透明度使用 150 ms `ease-out`。减少动态效果时立即切换。\n- 关闭时使用灰色轨道，开启时使用强调色。滑块两侧各过渡 100 ms，其中一侧延迟 50 ms，切换方向时交换延迟。设置区可通过 `--settings-switch-off`、`--settings-switch-on` 与 `--settings-focus` 提供主题色。\n- 键盘焦点描边向内收 1 px。关闭时用强调色，开启时用白色与轨道区分，错误状态用错误色。禁用、等待和错误示例采用 Valar 的表单反馈规则。\n"
 		},
 		{
 			"name": "table",
@@ -4048,7 +4101,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/tabs",
 			"install": "pnpm exec valar-svelte add tabs",
 			"markdown": "# Tabs 标签页\n\n在同一位置切换显示几组相关内容。\n\n- 分类：导航\n- 关键词：标签页、tabs、选项卡、切换\n- 安装：`pnpm exec valar-svelte add tabs`\n\n## 何时使用\n\n- 同一层级、互相独立的几块内容\n\n## 何时不用\n\n- 步骤有先后顺序：改用 `stepper`\n- 表单单选：改用 `radio-group`\n- 内容需要同时比较\n\n## 无障碍\n\n- 方向键切换标签\n- 每个面板与标签关联\n\n## 响应式\n\n- 标签过多时横向滚动，不要换成多行\n\n## 相关组件\n\n- `toggle-group`\n- `accordion`\n",
-			"rules": "# Tabs 设计规范\n\n- 用于在同一位置切换同级内容。跨页面用导航链接，有先后顺序的步骤用 Stepper，表单中的单选用 Radio Group。\n- 每个 `Tabs.Trigger` 与对应的 `Tabs.Content` 用相同的 `value`；用 `bind:value` 绑定当前标签，需要时同步到网址查询参数。\n- 样式只用 `Tabs.List` 的 `variant`（`default`、`line`、`capsule`），不要自己写下划线或背景。\n- `capsule` 参考 Linear 项目时间线的 Health／Leads 侧栏，列表高 32 px，圆角 5 px，标签间距 2 px。触发器高 28 px，标签横向留白 12 px，字为 12 px／500。水平列表占满可用宽度，短标签均分空间。手动模式下方向键只移动焦点，由 Space 或 Enter 激活。默认、线型与胶囊的水平触发器均为 28 px 高，列表高 32 px。垂直列表按内容排列。\n- 为 `Tabs.List` 设置可访问名称。水平列表宽度受父容器约束，超出时横向滚动并露出键盘焦点。Home／End 到达第一个和最后一个可用标签，禁用项跳过。垂直列表用上、下方向键。焦点轮廓向内绘制，减少动态效果时停用标签与指示线的过渡。\n"
+			"rules": "# Tabs 设计规范\n\n- 用于在同一位置切换同级内容。跨页面用导航链接，有先后顺序的步骤用 Stepper，表单中的单选用 Radio Group。\n- 每个 `Tabs.Trigger` 与对应的 `Tabs.Content` 用相同的 `value`；用 `bind:value` 绑定当前标签，需要时同步到网址查询参数。\n- 样式只用 `Tabs.List` 的 `variant`（`default`、`line`、`capsule`），不要自己写下划线或背景。\n- `capsule` 列表高 32 px，圆角 5 px，标签间距 2 px。触发器高 28 px，标签横向留白 12 px，字为 12 px／500。水平列表占满可用宽度，短标签均分空间。手动模式下方向键只移动焦点，由 Space 或 Enter 激活。默认、线型与胶囊的水平触发器均为 28 px 高，列表高 32 px。垂直列表按内容排列。\n- 为 `Tabs.List` 设置可访问名称。水平列表宽度受父容器约束，超出时横向滚动并露出键盘焦点。Home／End 到达第一个和最后一个可用标签，禁用项跳过。垂直列表用上、下方向键。焦点轮廓向内绘制，减少动态效果时停用标签与指示线的过渡。\n"
 		},
 		{
 			"name": "tags-input",
@@ -4156,7 +4209,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/textarea",
 			"install": "pnpm exec valar-svelte add textarea",
 			"markdown": "# Textarea 多行输入\n\n多行文本输入，用于备注、描述、留言等较长内容。\n\n- 分类：表单\n- 关键词：多行输入、textarea、备注、描述、留言\n- 安装：`pnpm exec valar-svelte add textarea`\n\n## 何时使用\n\n- 输入可能超过一行的文本\n\n## 何时不用\n\n- 一行即可的短文本：改用 `input`\n- 需要格式化的富文本\n\n## 无障碍\n\n- 必须有可见标签（用 Field 包裹）\n- 有字数限制时显示剩余字数\n\n## 响应式\n\n- 窄屏下占满容器宽度\n- 高度随内容增长时设置最大高度\n\n## 相关组件\n\n- `field`\n- `input`\n",
-			"rules": "# Textarea 设计规范\n\n- 默认表面和边缘色参考 Linear 团队设置的描述字段。通用外观使用 1 px 边框，正文和占位字沿用主题色。用 `--valar-textarea-surface` 和 `--valar-textarea-border` 可覆盖表面和边缘色。\n- 团队描述等设置字段使用 `appearance=\"settings\"`。其 120 px 固定高度、16 px 留白、13 px 字号、400 字重、10 px 圆角和 0.5 px 描边对应 Linear 设置卡片。内容超出时在框内滚动。聚焦时使用蓝紫色 1 px 内描边，错误状态保留错误边缘。\n- 默认最小高度为 64 px，高度随内容增长。聚焦改变现有边框颜色。可能输入很长内容时，可加 `max-h-*` 限制高度，超出部分在框内滚动。\n\n- 与 Input 一样需要可见标签：放在 `Field.Field` 中，用 `Field.Label for={id}` 关联 `id`（检查规则 `valar/input-label`）。\n- 错误状态用 `aria-invalid=\"true\"` 加 `Field.Error`，用 `aria-describedby` 关联错误文字（检查规则 `valar/invalid-via-aria`）。只读值可以选取和复制，禁用字段不进入 Tab 顺序。\n- 有字数上限时设 `maxlength` 并提供可见计数或说明。团队描述用 255 字符限制；计数、禁用、只读和字段内错误样式采用 Valar 的通用规则。\n- 一行即可的短文本用 Input；需要格式化的富文本不要用 Textarea 模拟。\n- 前后要加按钮或提示文字时用 Input Group 的 `InputGroup.Textarea`。\n"
+			"rules": "# Textarea 设计规范\n\n- 通用外观使用 1 px 边框，正文和占位字沿用主题色。用 `--valar-textarea-surface` 和 `--valar-textarea-border` 可覆盖表面和边缘色。\n- 设置卡片中的描述字段使用 `appearance=\"settings\"`：120 px 固定高度、16 px 留白、13 px 字号、400 字重、10 px 圆角和 0.5 px 描边。内容超出时在框内滚动。聚焦时使用 1 px 内描边，错误状态保留错误边缘。\n- 默认最小高度为 64 px，高度随内容增长。聚焦改变现有边框颜色。可能输入很长内容时，可加 `max-h-*` 限制高度，超出部分在框内滚动。\n\n- 与 Input 一样需要可见标签：放在 `Field.Field` 中，用 `Field.Label for={id}` 关联 `id`（检查规则 `valar/input-label`）。\n- 错误状态用 `aria-invalid=\"true\"` 加 `Field.Error`，用 `aria-describedby` 关联错误文字（检查规则 `valar/invalid-via-aria`）。只读值可以选取和复制，禁用字段不进入 Tab 顺序。\n- 有字数上限时设 `maxlength` 并提供可见计数或说明。团队描述用 255 字符限制；计数、禁用、只读和字段内错误样式采用 Valar 的通用规则。\n- 一行即可的短文本用 Input；需要格式化的富文本不要用 Textarea 模拟。\n- 前后要加按钮或提示文字时用 Input Group 的 `InputGroup.Textarea`。\n"
 		},
 		{
 			"name": "texture-fill",
@@ -4241,7 +4294,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/tick-meter",
 			"install": "pnpm exec valar-svelte add tick-meter",
 			"markdown": "# Tick Meter 刻度仪表\n\n独立原创的六十条径向 SVG 刻度仪表，保留原始超限读数。\n\n- 分类：展示\n- 关键词：tick、meter、刻度、百分比\n- 安装：`pnpm exec valar-svelte add tick-meter`\n\n## 何时使用\n\n- 需要无动效的只读径向配额刻度和原始超限读数\n\n## 何时不用\n\n- 需要连续弧线而不是离散刻度：改用 `gauge`\n\n## 无障碍\n\n- 调用方提供 label 和原样保留的 valueText；图形与 aria-valuenow 限制在 0–100\n\n## 响应式\n\n- 正方形 SVG 随容器缩放，不使用圆形 CSS mask\n\n## 相关组件\n\n- `gauge`\n- `progress`\n",
-			"rules": "# Tick Meter Design Rules\n\n- Independently authored SVG meter, not a redistributed Arc Pro component. Keep PROVENANCE.md with source.\n- Exactly 60 radial lines; filled count and aria-valuenow clamp to 0–100. Visible number retains raw overflow; valueText is preserved exactly as the localized spoken explanation.\n- Caller supplies finite value, label and valueText and handles missing data before mounting. Never turn missing into 0.\n- Accent maps to primary, danger to destructive. Keep the display read-only, without celebration, animation or circular CSS masks.\n"
+			"rules": "# Tick Meter Design Rules\n\n- Exactly 60 radial lines; filled count and aria-valuenow clamp to 0–100. Visible number retains raw overflow; valueText is preserved exactly as the localized spoken explanation.\n- Caller supplies finite value, label and valueText and handles missing data before mounting. Never turn missing into 0.\n- Accent maps to primary, danger to destructive. Keep the display read-only, without celebration, animation or circular CSS masks.\n"
 		},
 		{
 			"name": "toggle",
@@ -4354,7 +4407,7 @@
 			"docs": "http://127.0.0.1:5186/docs/components/toggle-group",
 			"install": "pnpm exec valar-svelte add toggle-group",
 			"markdown": "# Toggle Group 切换按钮组\n\n一组切换按钮，可单选（如对齐方式）或多选（如文字样式）。\n\n- 分类：操作\n- 关键词：切换按钮组、toggle group、分段控制、segmented control、对齐方式\n- 安装：`pnpm exec valar-svelte add toggle-group`\n\n## 何时使用\n\n- 一组相关的状态按钮，type=single 单选或 type=multiple 多选\n\n## 何时不用\n\n- 执行操作的按钮组：改用 `button-group`\n- 表单中的单选项：改用 `radio-group`\n- 切换页面内的内容面板：改用 `tabs`\n\n## 无障碍\n\n- 保留 Bits UI 的方向键移动焦点\n- 用 aria-label 命名整组和只有图标的项\n\n## 响应式\n\n- 项较多时窄屏可改 orientation=vertical\n- spacing 控制项之间的间距\n\n## 相关组件\n\n- `toggle`\n- `button-group`\n- `tabs`\n",
-			"rules": "# Toggle Group 设计规范\n\n- `ToggleGroup.Root` 必须设 `type=\"single\"`（多选一，如对齐方式）或 `type=\"multiple\"`（如加粗、斜体）；用 `bind:value` 绑定。\n- 整组用 `aria-label` 说明用途；只有图标的 `ToggleGroup.Item` 都要有 `aria-label`。\n- 默认外观的 `variant`、`size` 设在 Root 上，所有项保持一致；需要项之间留空时用 `spacing`，不要给项单独改圆角或边框。\n- 切换视图或模式且各视图内容差异较大时用 Tabs。\n\n- 富文本格式组使用 `appearance=\"toolbar\"`。参考 Linear 选中文本后的浮动工具栏，按钮为 26 × 26 px、圆角 4 px、图标 16 px，默认间距 6 px。多个格式可同时选中，按下项用底色区分；透明度过渡为 100 ms，系统开启减少动态效果时取消过渡。键盘焦点使用内描边。\n"
+			"rules": "# Toggle Group 设计规范\n\n- `ToggleGroup.Root` 必须设 `type=\"single\"`（多选一，如对齐方式）或 `type=\"multiple\"`（如加粗、斜体）；用 `bind:value` 绑定。\n- 整组用 `aria-label` 说明用途；只有图标的 `ToggleGroup.Item` 都要有 `aria-label`。\n- 默认外观的 `variant`、`size` 设在 Root 上，所有项保持一致；需要项之间留空时用 `spacing`，不要给项单独改圆角或边框。\n- 切换视图或模式且各视图内容差异较大时用 Tabs。\n\n- 富文本格式组使用 `appearance=\"toolbar\"`：按钮为 26 × 26 px、圆角 4 px、图标 16 px，默认间距 6 px。多个格式可同时选中，按下项用底色区分；透明度过渡为 100 ms，系统开启减少动态效果时取消过渡。键盘焦点使用内描边。\n"
 		},
 		{
 			"name": "tooltip",
