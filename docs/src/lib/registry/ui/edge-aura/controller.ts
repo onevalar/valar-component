@@ -1,5 +1,6 @@
 import {
 	createAuraEngine,
+	EDGE_AURA_DEFAULTS,
 	type AuraEngine,
 	type EdgeAuraOptions,
 	type EdgeAuraPaletteStops,
@@ -47,6 +48,35 @@ export function resolvePaletteStops(
 function resolveQuiescentFps(v: number | false): number | false {
 	if (v === false) return false;
 	return Number.isFinite(v) ? Math.max(MIN_QUIESCENT_FPS, v) : DEFAULT_QUIESCENT_FPS;
+}
+
+// Engine updates are partial. A replaced options prop can also remove keys, so restore
+// omitted values instead of carrying them over from an earlier preview or preset.
+function changedOptions(
+	previous: EdgeAuraOptions = {},
+	next: EdgeAuraOptions = {}
+): EdgeAuraOptions {
+	const update: EdgeAuraOptions = {};
+	for (const group of ["geometry", "palette", "motion", "input"] as const) {
+		const before: Record<string, unknown> = { ...previous[group] };
+		const after: Record<string, unknown> = { ...next[group] };
+		const defaults: Record<string, unknown> = EDGE_AURA_DEFAULTS[group];
+		const patch: Record<string, unknown> = {};
+		for (const key of Object.keys({ ...before, ...after })) {
+			// Palette stops belong to the dedicated palette prop.
+			if (key === "stops" || Object.is(before[key], after[key])) continue;
+			if (group === "motion" && key === "highlight") {
+				patch[key] = after[key];
+			} else if (group === "palette" && (key === "normalizeTarget" || key === "coreWhiten")) {
+				// Removing an explicit value must restore both the light AND dark defaults.
+				patch[key] = after[key];
+			} else if (Object.hasOwn(defaults, key)) {
+				patch[key] = after[key] ?? defaults[key];
+			}
+		}
+		if (Object.keys(patch).length) update[group] = patch;
+	}
+	return update;
 }
 
 export function mountAuraController(
@@ -249,11 +279,23 @@ export function mountAuraController(
 				wake();
 			}
 
+			if (next.options !== cfg.options) {
+				const patch = changedOptions(cfg.options, next.options);
+				if (Object.keys(patch).length) {
+					engine.updateOptions(patch);
+					wake();
+					if (reducedMotion) drawStatic();
+					else if (!next.active) engine.render();
+				}
+			}
+
 			if (next.palette !== prevPalette) {
 				prevPalette = next.palette;
-				engine.setPalette(resolvePaletteStops(next.palette), { crossfadeMs: 350 });
+				engine.setPalette(resolvePaletteStops(next.palette), {
+					crossfadeMs: next.active && !reducedMotion ? 350 : 0,
+				});
 				wake();
-				if (!shouldRun()) {
+				if (!next.active || reducedMotion || document.hidden) {
 					if (reducedMotion) drawStatic();
 					else engine.render();
 				}

@@ -46,16 +46,21 @@
 	<span class="inline-flex size-3.5 shrink-0 items-center justify-center" aria-hidden="true">
 		{#if value === "urgent"}
 			<span
-				class="grid size-3.5 place-items-center rounded-[3px] bg-orange-600 text-[10px] leading-none font-semibold text-white"
-				>!</span
+				class="grid size-full place-items-center rounded-[3px] bg-orange-600 leading-none font-semibold text-white"
+				style:font-size="calc(10 * var(--issue-glyph-unit, 1px))">!</span
 			>
 		{:else if value === "none"}
-			<span class="text-xs leading-none tracking-tighter">···</span>
+			<span
+				class="leading-none tracking-tighter"
+				style:font-size="calc(12 * var(--issue-glyph-unit, 1px))">···</span
+			>
 		{:else if value === "high" || value === "medium" || value === "low"}
 			{#each [1, 2, 3] as bar (bar)}
 				<span
-					class="mx-px w-0.5 self-end rounded-full bg-current"
-					style:height={`${3 + bar * 3}px`}
+					class="self-end rounded-full bg-current"
+					style:margin-inline="var(--issue-glyph-unit, 1px)"
+					style:width="calc(2 * var(--issue-glyph-unit, 1px))"
+					style:height={`calc(${3 + bar * 3} * var(--issue-glyph-unit, 1px))`}
 					style:opacity={bar <= levels[value] ? 1 : 0.25}
 				></span>
 			{/each}

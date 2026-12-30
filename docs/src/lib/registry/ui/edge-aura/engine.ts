@@ -490,14 +490,8 @@ function oklabToSrgb255(L: number, a: number, b: number): { r: number; g: number
 // ---------------------------------------------------------------------------
 const LUT_SIZE = 256;
 
-// Dark-mode alpha response LUT resolution (I2). The response curve
-// pow(coverage, gamma) is sampled at DARK_ALPHA_LUT_SIZE input points and
-// indexed by (aGeom * DARK_ALPHA_LUT_MAX) | 0 — the INPUT coverage is
-// quantized to this many levels BEFORE the pow, not to 8 bits. 4096 makes the
-// smallest nonzero dark alpha pow(1/4095, 0.55)·… ≈ 2.6/255 (vs ~12/255 at
-// 256), so the dark inner-edge terminus no longer ends in an ~11/255 stippled
-// cliff; the output ordered dither then dissolves what remains. Cost is one
-// lookup (unchanged) and 16 KB per instance.
+// Interpolate adjacent samples of pow(coverage, gamma). Rounding the input
+// down to a table index clips the faint end of a wide, dark glow.
 const DARK_ALPHA_LUT_SIZE = 4096;
 const DARK_ALPHA_LUT_MAX = DARK_ALPHA_LUT_SIZE - 1;
 
@@ -800,8 +794,14 @@ const P3_NORM_LUT: Float32Array = (() => {
   return a;
 })();
 const p3Norm = (sumP: number): number => {
-  const j = (Math.sqrt(sumP) * P3_LUT_SIZE) | 0;
-  return j >= P3_LUT_SIZE ? 1 : P3_NORM_LUT[j];
+  if (sumP <= 0) return 0;
+  const pos = Math.sqrt(sumP) * P3_LUT_SIZE;
+  if (pos >= P3_LUT_SIZE) return 1;
+  // Below the first sample, flooring would erase a still-visible corner
+  // before the straight edge reaches transparency. Use the exact curve.
+  if (pos < 1) return Math.cbrt(sumP);
+  const j = pos | 0;
+  return P3_NORM_LUT[j] + (P3_NORM_LUT[j + 1] - P3_NORM_LUT[j]) * (pos - j);
 };
 
 // Explicit S3 bend-interior concentration ceiling: the additive combined
@@ -954,14 +954,14 @@ export function createAuraEngine(
       const w = canvas.clientWidth || canvas.parentElement?.clientWidth || 0;
       if (w > 0) return w;
     }
-    return getSurfaceWidth();
+    return canvas.ownerDocument?.defaultView?.innerWidth || window.innerWidth;
   }
   function getSurfaceHeight(): number {
     if (boundsMode === "container") {
       const h = canvas.clientHeight || canvas.parentElement?.clientHeight || 0;
       if (h > 0) return h;
     }
-    return getSurfaceHeight();
+    return canvas.ownerDocument?.defaultView?.innerHeight || window.innerHeight;
   }
 
   // -- Resolve options against defaults (per-instance, MUTABLE: updateOptions
@@ -1010,6 +1010,7 @@ export function createAuraEngine(
   let INSET = 0, CR = 0, RIM = 0, BAND = 0, TOP_FADE = 0, TOP_CORNER_FADE = 0;
   let CQ = 0, ARC = 0;
   let CORE_SIGMA_BASE = 0, CORE_SIGMA_VAR = 0;
+  let innerEnd = 0, featherScale = 0;
   let INNER_SOFT_BASE = 0, INNER_SOFT_VAR = 0, INNER_SIGMA_MAX = 0;
   // Corner fill (opt-in): when true the corner is a crisp BAND-UNION fill —
   // the same additive branch maps as round mode (arc radial metric kept), but
@@ -1102,6 +1103,8 @@ export function createAuraEngine(
     CR = clampOpt(geo.cornerRadius, 0, DEF_GEO.cornerRadius);
     RIM = INSET + CR;
     BAND = clampOpt(geo.band, 8, DEF_GEO.band);
+    innerEnd = BAND - INSET - 0.5;
+    featherScale = 1 / Math.max(0.5, Math.min(innerEnd, Math.max(5, 0.2 * BAND)));
     TOP_FADE = geo.topEdgeFade ?? 0;
     TOP_CORNER_FADE = geo.topCornerFade ?? 0;
     CQ = RIM;
@@ -1329,13 +1332,15 @@ export function createAuraEngine(
   let DARK_CHROMA: number = EDGE_AURA_DEFAULTS.palette.darkChroma;
   let BLEND_MODE: "source-over" | "screen" | "plus-lighter" = "source-over";
 
-  // Dark-mode alpha response LUT: darkAlphaLut[i] = pow(i/DARK_ALPHA_LUT_MAX,
-  // gamma), indexed by (aGeom * DARK_ALPHA_LUT_MAX) | 0 — the coverage is
-  // quantized to DARK_ALPHA_LUT_SIZE input levels BEFORE the pow, so the faint
-  // dark terminus resolves finely (see the const's note). Refilled by
-  // derivePalette (gamma may change on update); read only on dark backgrounds —
-  // the light hot path never touches it, and gamma 1 makes it the identity.
+  // Refilled when the dark response changes. Only used for dark backgrounds.
   const darkAlphaLut = new Float32Array(DARK_ALPHA_LUT_SIZE);
+
+  const darkAlpha = (coverage: number) => {
+    const pos = coverage * DARK_ALPHA_LUT_MAX;
+    const i = pos | 0;
+    if (i >= DARK_ALPHA_LUT_MAX) return 1;
+    return darkAlphaLut[i] + (darkAlphaLut[i + 1] - darkAlphaLut[i]) * (pos - i);
+  };
 
   const derivePalette = () => {
     DARK_BG = pal.background === "dark";
@@ -1658,6 +1663,12 @@ export function createAuraEngine(
   // midpoint convergence) is gone — the additive field is a pure function of
   // position, so it is seamless across ownership boundaries by construction.
 
+  // The last sample of a strip must be transparent, even when a wide
+  // core or the dark response lifts the halo above the usual cutoff.
+  const innerFeather = (tIn: number): number => {
+    return tIn <= 0 ? 1 : smoothstep01((innerEnd - tIn) * featherScale);
+  };
+
   // Scratch outputs of evalCov (coverage = core + bloom, and core alone), to
   // avoid a per-call tuple allocation in the hot loop.
   let covOut = 0, coreOut = 0;
@@ -1669,7 +1680,7 @@ export function createAuraEngine(
   const evalCov = (tIn: number, prof: Float32Array, o: number): void => {
     const t = tIn < 0 ? 0 : tIn;
     const tt = t * t;
-    const core = tt < 40 ? prof[o] * Math.exp(-tt / prof[o + 1]) : 0;
+    const core = tt < 16 * prof[o + 1] ? prof[o] * Math.exp(-tt / prof[o + 1]) : 0;
     let bloom: number;
     if (t > 0) {
       const u = 1 + tt / prof[o + 3];
@@ -1825,10 +1836,11 @@ export function createAuraEngine(
     // ~+69..85 %). Per-corner spread is dominated by the ring's slow organic
     // brightness noise (±40–60 % even with the pile off), so S3 is asserted pooled.
     const a = (DARK_BG
-      ? darkAlphaLut[(aGeom * DARK_ALPHA_LUT_MAX) | 0] * frameIntensity * env
-      : aGeom * frameIntensity * env) * outwardFade;
+      ? darkAlpha(aGeom) * frameIntensity * env
+      : aGeom * frameIntensity * env) * outwardFade *
+      innerFeather(Math.min(hTIn[kind][ly], vTIn[kind][lx]));
     if (a >= ALPHA_EPS) {
-      let r = rAcc * inv, g = gAcc * inv, b = bAcc * inv;
+      const r = rAcc * inv, g = gAcc * inv, b = bAcc * inv;
       const wm = CORE_WHITEN * p3Norm(sumCoreP);
       data[idx] = r + (255 - r) * wm;
       data[idx + 1] = g + (255 - g) * wm;
@@ -1919,7 +1931,7 @@ export function createAuraEngine(
         store(vProf, k);
       }
       // Shared clip depth: reach of the widest inward σ (bloomDenIn = 2σ²), the
-      // same 7σ rule the strips use; both owning strips clip a near-corner column
+      // same rule the strips use; both owning strips clip a near-corner column
       // here so neither leaves a faint tail the other stops short of.
       cornerReach[kind] = reach(Math.sqrt(maxBloomIn * 0.5));
     }
@@ -2075,10 +2087,9 @@ export function createAuraEngine(
     {
       const t = tIn < 0 ? 0 : tIn;
       const tt = t * t;
-      // Core is negligible past tt ≈ 40 (exp(−40/5.8) < 0.001) — skipping the
-      // exp matters because the long inner tail makes deep pixels the
-      // majority of the loop.
-      core = tt < 40 ? np.Ac * Math.exp(-tt / np.coreDen) : 0;
+      // A fixed distance would slice through a wider user-selected core.
+      // At exp(-16) the residual is negligible even with dark compensation.
+      core = tt < 16 * np.coreDen ? np.Ac * Math.exp(-tt / np.coreDen) : 0;
       if (t > 0) {
         // Long-tailed rational falloff: (1 + t²/2σ²)^−1.5, computed as
         // u·√u (no Math.pow). The inner window (G2a) eases it to exactly 0 at
@@ -2108,9 +2119,10 @@ export function createAuraEngine(
         }
       }
     }
+    outwardFade *= innerFeather(tIn);
     const aGeom = Math.min(1, core + bloom);
     const a = DARK_BG
-      ? darkAlphaLut[(aGeom * DARK_ALPHA_LUT_MAX) | 0] * frameIntensity * np.env * outwardFade
+      ? darkAlpha(aGeom) * frameIntensity * np.env * outwardFade
       : aGeom * frameIntensity * np.env * outwardFade;
     if (a >= ALPHA_EPS) {
       const wm = CORE_WHITEN * core;
@@ -2181,10 +2193,11 @@ export function createAuraEngine(
     }
   };
 
-  // Bloom reach (px from the screen edge) for the current inward sigma.
-  // The rational tail stays visible to roughly 7σ (vs 3σ for a Gaussian);
-  // the early-break in writeColumn trims whatever ends sooner.
-  const reach = (sbIn: number) => Math.min(BAND, Math.ceil(INSET + 7 * sbIn));
+  // Dark compensation can lift the rational tail well beyond the light
+  // cutoff. Let writeColumn stop once the compensated alpha is negligible.
+  const reach = (sbIn: number) => DARK_BG ? BAND : Math.min(
+    BAND, Math.ceil(INSET + Math.max(9 * sbIn, 4 * (CORE_SIGMA_BASE + CORE_SIGMA_VAR))),
+  );
 
   // -------------------------------------------------------------------------
   // drawFrame stages
@@ -2719,8 +2732,12 @@ export function createAuraEngine(
       // the mix-blend-mode. setPalette remains the only crossfading path.
       if (partial.palette) {
         if (partial.palette.stops !== undefined) validatePaletteStops(partial.palette.stops);
-        if (partial.palette.normalizeTarget !== undefined) userSetNormalizeTarget = true;
-        if (partial.palette.coreWhiten !== undefined) userSetCoreWhiten = true;
+        if (Object.hasOwn(partial.palette, "normalizeTarget")) {
+          userSetNormalizeTarget = partial.palette.normalizeTarget !== undefined;
+        }
+        if (Object.hasOwn(partial.palette, "coreWhiten")) {
+          userSetCoreWhiten = partial.palette.coreWhiten !== undefined;
+        }
         pal = { ...pal, ...partial.palette };
         derivePalette();
         applyPalette();

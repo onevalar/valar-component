@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { onMount, untrack } from "svelte";
-	import type { HTMLAttributes } from "svelte/elements";
+	import { untrack } from "svelte";
 	import { cn } from "$lib/utils.js";
 	import {
 		mountAuraController,
@@ -10,6 +9,7 @@
 	} from "./controller.js";
 	import type { EdgeAuraOptions, EdgeAuraPaletteStops } from "./engine.js";
 	import type { EdgeAuraPaletteName } from "./palettes.js";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		mode = "container",
@@ -51,7 +51,11 @@
 		controller?.kindle(x, y);
 	}
 
-	onMount(() => {
+	// Bounds and noise phases are fixed when the engine is constructed.
+	const seed = $derived(options?.seed);
+	$effect(() => {
+		void mode;
+		void seed;
 		if (!canvasEl) return;
 		controller = mountAuraController(
 			canvasEl,
@@ -100,8 +104,5 @@
 	)}
 	{...restProps}
 >
-	<canvas
-		bind:this={canvasEl}
-		class="edge-aura-canvas absolute inset-0 block size-full"
-	></canvas>
+	<canvas bind:this={canvasEl} class="edge-aura-canvas absolute inset-0 block size-full"></canvas>
 </div>

@@ -1,8 +1,8 @@
-import type { Locale } from "./config.js";
 import { isBlock } from "$lib/blocks.js";
 import { chineseAF } from "./preview-af.js";
 import { chineseGR } from "./preview-gr.js";
 import { chineseSZ } from "./preview-sz.js";
+import type { Locale } from "./config.js";
 
 // The examples have standalone English defaults. Only the docs preview supplies translated
 // copy; copied code and installed components do not depend on the site locale.
@@ -26,6 +26,7 @@ const chinese: Readonly<Record<string, Record<string, unknown>>> = {
 	"scroll-progress-01": { chinese: true },
 	"sorted-table-01": { chinese: true },
 	"timezone-01": { chinese: true },
+	"issue-composer-demo": { chinese: true },
 	"accordion-demo": {
 		items: [
 			{

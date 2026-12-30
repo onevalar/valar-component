@@ -1971,6 +1971,7 @@
 			"tooltip",
 			"button",
 			"input",
+			"scroll-area",
 			"switch",
 			"textarea"
 		],
