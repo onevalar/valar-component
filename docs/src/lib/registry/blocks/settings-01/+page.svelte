@@ -199,7 +199,7 @@
 										appearance="settings"
 										portalProps={{ to: `[id="${shellId}"]` }}
 										align="end"
-										class="w-[202px] [&>div]:px-0"
+										class="w-[202px] [&_div:has(>[data-slot=select-item])]:px-0"
 									>
 										{#each themes as item (item.value)}
 											<Select.Item
