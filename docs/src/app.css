@@ -13,7 +13,9 @@
 
 @custom-variant style-valar (&:where(.style-valar *));
 
-@custom-variant dark (&:is(.dark *));
+/* A light Playground can be nested inside a dark docs page. Preserve the existing
+   selector specificity everywhere outside its canvas, including the inspector. */
+@custom-variant dark (&:is(.dark *):not(:where(.playground-light, .playground-light *)));
 @custom-variant fixed (&:is(.layout-fixed *));
 
 @theme inline {

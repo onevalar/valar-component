@@ -279,7 +279,7 @@ test("local CLI tarball installs into an independent, checked and built consumer
 	});
 });
 
-test("homepage exposes five-section nav and requires model configuration before chatting", async ({
+test("homepage exposes the Theme Studio entry in the main nav and requires model configuration before chatting", async ({
 	page,
 }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
@@ -289,9 +289,14 @@ test("homepage exposes five-section nav and requires model configuration before 
 		"AI 对话",
 		"基础组件",
 		"高级组件",
+		"主题设计",
 		"设计规范",
 		"说明文档",
 	]);
+	await expect(nav.getByRole("link", { name: "主题设计" })).toHaveAttribute(
+		"href",
+		"/zh/themes/studio"
+	);
 	await expect(page.getByRole("heading", { level: 1, name: "想设计点什么？" })).toBeVisible();
 	const suggestion = page.getByRole("button", {
 		name: "设计一个工作区设置页，包含通知开关和基本信息",

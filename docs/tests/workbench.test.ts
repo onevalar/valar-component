@@ -667,11 +667,13 @@ describe("Input, Select and Textarea editors share Button's levels", () => {
 			write("valar", selectOverrideClasses({ "default.height": "lg" }, context)),
 			"select/select-trigger.svelte"
 		);
-		expect(resized).toEqual(expect.arrayContaining([
-			"data-[size=default]:h-9",
-			"data-[size=settings]:h-9",
-			"data-[size=sm]:h-7",
-		]));
+		expect(resized).toEqual(
+			expect.arrayContaining([
+				"data-[size=default]:h-9",
+				"data-[size=settings]:h-9",
+				"data-[size=sm]:h-7",
+			])
+		);
 		const textarea = installed(
 			"valar",
 			write("valar", textareaOverrideClasses({ radius: "xl", paddingY: 12 })),
@@ -1797,6 +1799,12 @@ describe("Native Select, Input Group and Input OTP editor installation contracts
 			let css = emptyOverrides(style);
 			for (const groupGap of [22, 2]) {
 				const change = { slotSize: "default", groupGap, radius: "xl" } as const;
+				const preview = INPUT_OTP_SPEC.previewCss(".draft", change, custom);
+				const saved = INPUT_OTP_SPEC.pageCss!(change, custom);
+				const root = '[data-slot="input-otp"]';
+				const outsideTuner = ":not([data-component-tuner]):not([data-component-tuner] *)";
+				expect(declarations(preview, `.draft ${root}`).gap).toBe(`${groupGap}px`);
+				expect(declarations(saved, root + outsideTuner).gap).toBe(`${groupGap}px`);
 				css = write(style, inputOtpOverrideClasses(change, custom), css);
 				const files = filesAfter("input-otp", style, css);
 				expect(parseInputOtpSource(files, custom).values).toEqual(change);
@@ -2468,7 +2476,9 @@ describe("Dropdown Menu write-back into Valar style overrides", () => {
 		);
 		// Inset rows keep lining up with icon rows: 10px padding + 16px icon + 8px gap = 34px.
 		const item = part("valar", css, "item");
-		expect(item).toEqual(expect.arrayContaining(["ps-2.5", "pe-3.5", "gap-2", "data-inset:ps-8.5", "py-1"]));
+		expect(item).toEqual(
+			expect.arrayContaining(["ps-2.5", "pe-3.5", "gap-2", "data-inset:ps-8.5", "py-1"])
+		);
 		expect(item).not.toContain("data-inset:pl-7");
 		const checkbox = part("valar", css, "checkbox-item");
 		// Checkbox rows move only their leading padding; the indicator side stays.

@@ -1,28 +1,27 @@
 <script lang="ts">
 	import { browser } from "$app/environment";
+	import { replaceState } from "$app/navigation";
 	import { page } from "$app/state";
 	import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
 	import SlidersHorizontalIcon from "@lucide/svelte/icons/sliders-horizontal";
-	import { tick } from "svelte";
+	import { tick, untrack } from "svelte";
 	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
-	import * as NativeSelect from "$lib/registry/ui/native-select/index.js";
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import ComponentCodeViewer from "$lib/components/component-code-viewer/component-code-viewer.svelte";
 	import ComponentGuide from "$lib/components/component-guide.svelte";
 	import ComponentState from "$lib/components/component-state.svelte";
 	import DocsCopyPage from "$lib/components/docs-copy-page.svelte";
-	import DocsToc, { type TocItem } from "$lib/components/docs-toc.svelte";
 	import FrameworkUsage from "$lib/components/framework-usage.svelte";
 	import Metadata from "$lib/components/metadata.svelte";
 	import NativeFrameworkPreview from "$lib/components/native-framework-preview.svelte";
+	import VersionChoice from "$lib/features/workbench/studio/version-choice.svelte";
 	import TunerHostScope from "$lib/features/workbench/tuner-host-scope.svelte";
-	import { createTunerHost } from "$lib/features/workbench/tuner-host.svelte.js";
-	import {
-		isAdvancedModuleSlug,
-	} from "$lib/basic-component-visibility.js";
+	import { isAdvancedModuleSlug } from "$lib/basic-component-visibility.js";
 	import { categoryOf } from "$lib/component-categories.js";
+	import DocsToc, { type TocItem } from "$lib/components/docs-toc.svelte";
+	import { createTunerHost } from "$lib/features/workbench/tuner-host.svelte.js";
 	import { localeFromPathname, localizeHref } from "$lib/i18n/config.js";
 	import { t } from "$lib/i18n/index.js";
 	import { findNeighbors } from "$lib/navigation.js";
@@ -62,6 +61,31 @@
 	const tunerHost = createTunerHost(() => slug);
 	const hostedTuner = $derived(tunerHost.active);
 	let headerTunerButton = $state<HTMLElement | null>(null);
+	// Keep a direct link to the active component. A nested example must not claim the page.
+	let openedPath = $state("");
+	$effect(() => {
+		const tuner = hostedTuner;
+		if (!tuner?.mounted || tuner.component !== slug || tuner.loading) return;
+		// SvelteKit shallow navigation keeps page.url at the original route URL.
+		const url = new URL(window.location.href);
+		const requested = url.searchParams.get("playground") === "1";
+		if (tuner.editing) {
+			openedPath = path;
+			if (!requested) {
+				url.searchParams.set("playground", "1");
+				replaceState(url, page.state);
+			}
+		} else if (requested && openedPath !== path) {
+			openedPath = path;
+			untrack(() => tuner.begin());
+		} else if (openedPath === path) {
+			openedPath = "";
+			if (requested) {
+				url.searchParams.delete("playground");
+				replaceState(url, page.state);
+			}
+		}
+	});
 	$effect(() => {
 		hostedTuner?.setOpenButton(headerTunerButton);
 	});
@@ -175,13 +199,7 @@
 							onclick={() => hostedTuner.begin()}
 						>
 							<SlidersHorizontalIcon aria-hidden="true" />
-							{hostedTuner.loading
-								? locale === "zh"
-									? "加载中…"
-									: "Loading…"
-								: locale === "zh"
-									? "样式调节器"
-									: "Style tuner"}
+							{hostedTuner.loading ? (locale === "zh" ? "加载中…" : "Loading…") : "Playground"}
 						</Button>
 					{/if}
 				</div>
@@ -227,38 +245,21 @@
 										<div
 											class="flex flex-wrap items-center justify-between gap-3 rounded-xl border-[0.5px] border-border bg-muted/40 px-3.5 py-2.5"
 										>
-											<div class="flex flex-wrap items-center gap-2.5">
+											<div class="flex max-w-full min-w-0 flex-wrap items-center gap-2.5">
 												<span class="text-xs font-medium text-muted-foreground">
 													{locale === "zh" ? "当前样式版本" : "Style version"}
 												</span>
-												<NativeSelect.Root
-													size="sm"
-													aria-label={locale === "zh"
-														? `${hostedTuner.title} 使用版本`
-														: `${hostedTuner.title} active version`}
-													bind:value={
-														() => hostedTuner.selected,
-														(value) => hostedTuner.selectVersion(value ?? "")
-													}
+												<VersionChoice
+													title={hostedTuner.title}
+													versions={hostedTuner.versions}
+													value={hostedTuner.selected}
+													onselect={hostedTuner.selectVersion}
 													disabled={hostedTuner.editing}
-												>
-													<NativeSelect.Option value="">
-														{locale === "zh" ? "默认样式" : "Default style"}
-													</NativeSelect.Option>
-													{#each hostedTuner.versions as version (version.id)}
-														<NativeSelect.Option value={version.id}>
-															{version.name}
-														</NativeSelect.Option>
-													{/each}
-												</NativeSelect.Root>
+												/>
 											</div>
 											{#if hostedTuner.active}
 												<div class="flex flex-wrap items-center gap-1.5">
-													<Button
-														variant="ghost"
-														size="sm"
-														onclick={() => hostedTuner.download()}
-													>
+													<Button variant="ghost" size="sm" onclick={() => hostedTuner.download()}>
 														{locale === "zh" ? "导出当前版本" : "Export current version"}
 													</Button>
 													<Button

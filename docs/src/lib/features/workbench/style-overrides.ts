@@ -1,5 +1,7 @@
 import { mergeClasses, parseStyleCss } from "@valar/svelte-parity/inject-style-classes";
 import { z } from "zod";
+import { buttonDesign } from "./design/button.js";
+import { cardDesign } from "./design/card.js";
 
 /**
  * Component-level write-back into `src/lib/registry/styles/valar/style-<style>.css`.
@@ -367,14 +369,23 @@ export const OVERRIDE_RULES: Record<string, RegExp> = {
 export const styleOverridePayloadSchema = z
 	.object({
 		style: z.string().regex(/^[a-z]+$/),
-		classes: z.record(z.string(), z.string().max(600)).refine(
+		classes: z.record(z.string(), z.string().max(4800)).refine(
 			(classes) =>
 				Object.entries(classes).every(([className, value]) => {
 					const rule = OVERRIDE_RULES[className];
+					if (value.length > 600 && !/^cn-(card|button)(?:-|$)/.test(className)) return false;
 					const tokens = value.trim().split(/\s+/);
-					return rule && tokens[0] !== "" && tokens.every((token) => rule.test(token));
+					return (
+						tokens[0] !== "" &&
+						tokens.every(
+							(token) =>
+								(Object.hasOwn(OVERRIDE_RULES, className) && rule?.test(token)) ||
+								(className.startsWith("cn-card") && cardDesign.accepts(className, token)) ||
+								(className.startsWith("cn-button") && buttonDesign.accepts(className, token))
+						)
+					);
 				}),
-			"只允许组件自己的尺寸、间距、圆角档位和动效档位工具类"
+			"只允许组件已登记的局部设计参数及主题引用"
 		),
 	})
 	.strict();

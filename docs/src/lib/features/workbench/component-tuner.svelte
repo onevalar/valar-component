@@ -1,36 +1,52 @@
 <!--
 	Full-screen component editor shell shared by Button, Dialog, …: page sample with saved
-	versions, editor with live canvas (draft / side-by-side, light / dark), DialKit panel,
+	versions, editor with live canvas (draft / side-by-side, light / dark), scoped controls,
 	changed list, read-only global tokens, version backup and dev-only write-back.
 	Everything component-specific comes from `spec` and the `canvas` / `probe` snippets.
 -->
 <script lang="ts" generics="V extends TunerValues, C">
 	import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
 	import BookmarkIcon from "@lucide/svelte/icons/bookmark";
+	import Columns from "@lucide/svelte/icons/columns-2";
+	import CopyIcon from "@lucide/svelte/icons/copy";
 	import DownloadIcon from "@lucide/svelte/icons/download";
-	import InfoIcon from "@lucide/svelte/icons/info";
+	import Moon from "@lucide/svelte/icons/moon";
+	import RedoIcon from "@lucide/svelte/icons/redo-2";
+	import Square from "@lucide/svelte/icons/square";
+	import Sun from "@lucide/svelte/icons/sun";
+	import UndoIcon from "@lucide/svelte/icons/undo-2";
 	import UploadIcon from "@lucide/svelte/icons/upload";
-	import { onMount, tick, type Component, type Snippet } from "svelte";
+	import { onMount, tick, type Snippet } from "svelte";
 	import * as AlertDialog from "$lib/registry/ui/alert-dialog/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
-	import * as NativeSelect from "$lib/registry/ui/native-select/index.js";
 	import * as Popover from "$lib/registry/ui/popover/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
 	import { getComponentInfos } from "$lib/agent/knowledge.js";
 	import { wb, workbenchChinese } from "$lib/features/workbench/copy.js";
 	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
+	import { ScrollArea } from "$lib/registry/ui/scroll-area/index.js";
+	import VersionChoice from "./studio/version-choice.svelte";
+	import {
+		editParameters,
+		resetParameters,
+		startGesture,
+		finishGesture,
+		travel,
+		type ParameterState,
+	} from "./parameter-engine.js";
 	import { localizedSpec } from "./spec-copy.js";
+	import { readTheme } from "./studio/theme.js";
 	import { styleOverridePath } from "./style-overrides.js";
-	import { VALAR_TOKEN_DEFAULTS } from "./token-overrides.js";
+	import { COLOR_TOKENS, VALAR_TOKEN_DEFAULTS } from "./token-overrides.js";
 	import { getTunerHost } from "./tuner-host.svelte.js";
 	import {
 		changedValues,
+		componentParameters,
 		versionSchemas,
 		type TunerCanvasState,
-		type TunerSpec,
+		type PlaygroundSpec,
 		type TunerValues,
 		type TunerVersion,
 	} from "./tuner.js";
@@ -40,8 +56,15 @@
 		children,
 		canvas,
 		probe: probeSnippet,
+		previewControls,
+		visibleKeys,
+		focused = false,
 	}: {
-		spec: TunerSpec<V, C>;
+		spec: PlaygroundSpec<V, C>;
+		/** Preview-only options never enter the style schema or the version file. */
+		previewControls?: Snippet<[HTMLElement | null]>;
+		visibleKeys?: readonly (keyof V & string)[];
+		focused?: boolean;
 		/** The docs example shown on the page. */
 		children: Snippet<[state: TunerCanvasState<V>]>;
 		/** Editor canvas content for one pane; overrides are applied by CSS scoped to the pane. */
@@ -51,16 +74,25 @@
 	} = $props();
 	const spec = $derived(localizedSpec(sourceSpec, getLocale()));
 	const id = $props.id();
-	const canWrite = import.meta.env.DEV;
+	const canWrite = $derived(import.meta.env.DEV && !!spec.overrideClasses);
+	const visible = $derived(
+		spec.parameters.filter((p) => !visibleKeys || visibleKeys.includes(p.key))
+	);
 	const title = $derived(spec.title);
 	const displayTitle = $derived(
 		getComponentInfos(getLocale()).find((item) => item.slug === spec.component)?.title ?? title
 	);
 	const FLASH_KEY = $derived(`valar.${spec.component}-writeback.flash`);
-	const schemas = $derived(versionSchemas(spec.component, spec.valuesSchema));
-	const LABELS = $derived(
-		Object.fromEntries(spec.parameters.map((parameter) => [parameter.key, parameter.label]))
+	const schemas = $derived(
+		versionSchemas(spec.component, spec.valuesSchema, spec.extensionDefaults)
 	);
+	const fieldsByKey = $derived(Object.fromEntries(spec.parameters.map((p) => [p.key, p])));
+	function valueLabel(key: string, value?: string | number) {
+		const field = fieldsByKey[key];
+		return field?.kind === "select"
+			? (field.options.find((o) => o.value === value)?.label ?? value)
+			: value;
+	}
 	type Draft = Partial<TunerValues>;
 	let probe = $state<HTMLDivElement>();
 	let openButton = $state<HTMLElement | null>(null);
@@ -68,12 +100,22 @@
 	let editing = $state(false);
 	let loading = $state(false);
 	let pageDark = $state(false);
-	let mode = $state<"light" | "dark">("light");
+
 	let source = $state<TunerVersion["source"]>();
 	let baseline = $state<TunerValues>();
 	let context = $state<C>();
 	let tokens = $state<{ name: string; label: string; value: string }[]>([]);
-	let draft = $state<Draft>({});
+	let parameters = $state.raw<ParameterState<TunerValues>>();
+	const draft: Draft = $derived(
+		parameters ? changedValues(parameters.spec.baseline, parameters.values) : {}
+	);
+	function historyStep(direction: "undo" | "redo") {
+		if (!parameters) return;
+		parameters = travel(parameters, direction);
+	}
+	function finishDrag() {
+		if (parameters?.gesture) parameters = finishGesture(parameters);
+	}
 	let versions = $state<TunerVersion[]>([]);
 	let selected = $state("");
 	let comparison = $state("");
@@ -84,24 +126,68 @@
 	let versionMenuOpen = $state(false);
 	let dialogEl = $state<HTMLElement | null>(null);
 	let fileInput = $state<HTMLInputElement | null>(null);
-	let panelKey = $state(0);
 	let view = $state<"draft" | "compare">("draft");
+	let swatches = $state<Record<string, string>>({});
 	let canvasMode = $state<"light" | "dark">("light");
-	let Panel = $state<
-		Component<{
-			group: string;
-			parameters: TunerSpec["parameters"];
-			initial: TunerValues;
-			theme: "light" | "dark";
-			testid: string;
-			tokens?: readonly { name: string; label: string; value: string }[];
-			tokensHref?: string;
-			onchange: (values: TunerValues) => void;
-		}>
-	>();
+	let Panel = $state<typeof import("./parameter-dials.svelte").default>();
+	const lightColors = $derived.by(() => {
+		if (!editing || canvasMode !== "light" || !pageDark) return "";
+		const palette = readTheme("neutral");
+		return COLOR_TOKENS.map((key) => "--" + key + ":" + palette["light." + key] + ";").join("");
+	});
+	// Read the live canvas, including its active light or dark palette, never the docs toolbar.
+	$effect(() => {
+		void canvasMode;
+		void lightColors;
+		void pageDark;
+		const root = dialogEl;
+		if (!editing || !root) return;
+		let cancelled = false;
+		tick().then(() => {
+			if (cancelled) return;
+			const el = root.querySelector("[data-tuning-current]");
+			if (!el) return;
+			const computed = getComputedStyle(el);
+			const names = new Set(
+				spec.parameters.flatMap((p) =>
+					p.kind === "select" ? p.options.flatMap((o) => (o.swatch ? [o.swatch] : [])) : []
+				)
+			);
+			swatches = Object.fromEntries(
+				[...names].map((name) => [name, computed.getPropertyValue(name).trim()])
+			);
+			tokens = spec.tokens.map(([name, label]) => {
+				const raw = computed.getPropertyValue(name).trim();
+				const fallback = VALAR_TOKEN_DEFAULTS[name.slice(2) as keyof typeof VALAR_TOKEN_DEFAULTS];
+				const value = raw || (fallback ? fallback + wb("（默认）", " (default)") : "");
+				return { name, label, value };
+			});
+		});
+		return () => {
+			cancelled = true;
+		};
+	});
 	const compatible = $derived(versions.filter((version) => version.source.style === source?.style));
-	const active = $derived(compatible.find((version) => version.id === selected));
-	const previous = $derived(compatible.find((version) => version.id === comparison));
+	// Old backups may contain individually valid dimensions that no longer fit together.
+	// Resolve just those dependent values for the real preview, comparison and imported copy.
+	function resolveVersion(version: TunerVersion) {
+		if (!spec.parameters.some((p) => p.bounds)) return version;
+		const base = (baseline ?? version.baseline) as V;
+		const { values } = componentParameters(spec, base, version.overrides);
+		const overrides = { ...version.overrides };
+		for (const field of spec.parameters) {
+			if (!field.bounds) continue;
+			const key = field.key;
+			if (values[key] !== (overrides[key] ?? base[key])) overrides[key] = values[key]!;
+		}
+		return { ...version, overrides };
+	}
+	function resolvedChoice(id: string) {
+		const version = compatible.find((v) => v.id === id);
+		return version && resolveVersion(version);
+	}
+	const active = $derived(resolvedChoice(selected));
+	const previous = $derived(resolvedChoice(comparison));
 	const currentOverrides = $derived(editing ? draft : (active?.overrides ?? {}));
 	const initial = $derived(baseline ? ({ ...baseline, ...draft } as TunerValues) : undefined);
 	const changed = $derived(Object.keys(draft));
@@ -202,9 +288,9 @@
 		syncTheme();
 		const observer = new MutationObserver(syncTheme);
 		observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-		message = sessionStorage.getItem(FLASH_KEY) ?? "";
-		sessionStorage.removeItem(FLASH_KEY);
 		try {
+			message = sessionStorage.getItem(FLASH_KEY) ?? "";
+			sessionStorage.removeItem(FLASH_KEY);
 			versions = schemas.versions.parse(
 				JSON.parse(localStorage.getItem(spec.storageKey) ?? "[]")
 			) as TunerVersion[];
@@ -217,7 +303,10 @@
 		source = readSource();
 		// Page-level version CSS needs the style context too.
 		measureBaseline(source.style).then(
-			(result) => (context ??= result.context),
+			(result) => {
+				context ??= result.context;
+				baseline ??= result.values;
+			},
 			() => {}
 		);
 		return () => observer.disconnect();
@@ -235,36 +324,17 @@
 		try {
 			Panel = (await import("./parameter-dials.svelte")).default;
 			source = readSource();
-			mode = document.documentElement.classList.contains("dark") ? "dark" : "light";
-			canvasMode = mode;
+			canvasMode = document.documentElement.classList.contains("dark") ? "dark" : "light";
 			view = "draft";
 			const result = await measureBaseline(source.style);
 			baseline = result.values;
 			context = result.context;
-			const computed = getComputedStyle(probe!);
-			// Motion and border tokens are optional: unset means the built-in default applies.
-			tokens = spec.tokens.map(([name, label]) => {
-				const value = computed.getPropertyValue(name).trim();
-				const fallback = VALAR_TOKEN_DEFAULTS[name.slice(2) as keyof typeof VALAR_TOKEN_DEFAULTS];
-				return {
-					name,
-					label,
-					value:
-						value ||
-						(fallback
-							? workbenchChinese()
-								? `${fallback}（默认）`
-								: `${fallback} (default)`
-							: ""),
-				};
-			});
-			draft = { ...active?.overrides };
+			parameters = componentParameters(spec, result.values, active?.overrides);
 			comparison = selected;
 			name = "";
 			confirming = false;
 			versionMenuOpen = false;
 			editing = true;
-			panelKey++;
 		} catch {
 			message = wb("参数面板加载失败，请重试。", "Could not load the parameter panel. Try again.");
 		} finally {
@@ -275,7 +345,7 @@
 	async function close() {
 		editing = false;
 		versionMenuOpen = false;
-		draft = {};
+		parameters = undefined;
 		confirming = false;
 		await tick();
 		openButton?.focus({ preventScroll: true });
@@ -341,7 +411,38 @@
 		}
 	}
 
+	async function copyUsage() {
+		if (!spec.usage || !initial) return;
+		try {
+			await navigator.clipboard.writeText(
+				spec.usage(spec.valuesSchema.parse(initial), { dark: canvasMode === "dark", tokens })
+			);
+			message = wb("已复制组件用法", "Usage copied");
+			versionMenuOpen = false;
+		} catch {
+			message = wb("复制失败，可在下方选择代码。", "Could not copy. Select the code below.");
+		}
+	}
+	function keyboard(event: KeyboardEvent) {
+		if (
+			event.defaultPrevented ||
+			event.isComposing ||
+			!(event.ctrlKey || event.metaKey) ||
+			event.altKey
+		)
+			return;
+		if (
+			event.target instanceof Element &&
+			event.target.closest("input, textarea, [contenteditable]")
+		)
+			return;
+		const key = event.key.toLowerCase();
+		if (key !== "z" && key !== "y") return;
+		event.preventDefault();
+		historyStep(key === "y" || event.shiftKey ? "redo" : "undo");
+	}
 	async function writeBack() {
+		if (!canWrite || !changed.length || !spec.overrideClasses || writing) return;
 		writing = true;
 		message = wb(
 			"正在写回并重建 registry，约需 10 秒…",
@@ -358,13 +459,24 @@
 			});
 			const body = await response.json().catch(() => ({}));
 			if (!response.ok) throw new Error(body.error ?? `HTTP ${response.status}`);
-			sessionStorage.setItem(
-				FLASH_KEY,
-				workbenchChinese()
-					? `已写回 ${body.file}，${title} 默认样式已更新，registry 已重建。改动尚未提交到 Git。`
-					: `Updated ${body.file} and the default ${title} style. The registry was rebuilt. Changes are not committed to Git.`
-			);
-			location.reload();
+			// Persistence succeeded even when a private browser blocks the one-time notice.
+			try {
+				sessionStorage.setItem(
+					FLASH_KEY,
+					workbenchChinese()
+						? `已写回 ${body.file}，${title} 默认样式已更新，registry 已重建。改动尚未提交到 Git。`
+						: `Updated ${body.file} and the default ${title} style. The registry was rebuilt. Changes are not committed to Git.`
+				);
+			} catch {
+				// The refreshed docs still show the written defaults.
+			}
+			const target = new URL(location.href);
+			if (target.searchParams.has("playground")) {
+				target.searchParams.delete("playground");
+				location.replace(target.href);
+			} else {
+				location.reload();
+			}
 		} catch (error) {
 			message = workbenchChinese()
 				? `写回失败：${error instanceof Error ? error.message : "未知错误"}。草稿仍保留。`
@@ -413,7 +525,15 @@
 			const version = schemas.version.parse(JSON.parse(await file.text())) as TunerVersion;
 			if (version.source.style !== source?.style)
 				throw new Error(wb("样式与当前示例不匹配", "Style does not match this example"));
-			persist({ ...version, id: crypto.randomUUID() });
+			const imported = resolveVersion(version);
+			const next =
+				parameters &&
+				editParameters(parameters, {
+					...parameters.spec.baseline,
+					...imported.overrides,
+				});
+			persist({ ...imported, id: crypto.randomUUID() });
+			parameters = next;
 			versionMenuOpen = false;
 			message = workbenchChinese() ? `已导入「${version.name}」。` : `Imported “${version.name}”.`;
 		} catch {
@@ -427,10 +547,16 @@
 	}
 </script>
 
+<svelte:window onpointerup={finishDrag} onpointercancel={finishDrag} onblur={finishDrag} />
+
 {#snippet grid(pane: "current" | "before", caption?: string)}
 	<figure
+		style={lightColors}
+		style:color-scheme={canvasMode}
 		class={[
-			"min-w-0 overflow-hidden rounded-xl border-[0.5px] border-border bg-background text-foreground shadow-2xs",
+			"min-w-0 text-foreground",
+			!focused &&
+				"overflow-hidden rounded-xl border-[0.5px] border-border bg-background shadow-2xs",
 			canvasMode === "dark" && "dark",
 		]}
 		data-tuning-current={pane === "current" ? "" : undefined}
@@ -438,7 +564,7 @@
 	>
 		{#if caption}
 			<figcaption
-				class="border-b-[0.5px] border-border bg-muted/25 px-4 py-2 text-xs font-medium text-muted-foreground"
+				class="mb-2 min-w-0 px-4 py-2 text-center text-xs font-medium [overflow-wrap:anywhere] text-muted-foreground"
 			>
 				{caption}
 			</figcaption>
@@ -449,6 +575,7 @@
 				: (previous?.overrides ?? {})) as Partial<V>,
 			style: source?.style ?? "style-valar",
 			dark: canvasMode === "dark",
+			tokens,
 			requestClose: () => {
 				if (!confirming && !writing) close();
 			},
@@ -456,13 +583,37 @@
 	</figure>
 {/snippet}
 
+{#snippet historyButtons()}
+	<Button
+		size="icon-sm"
+		variant="ghost"
+		disabled={!parameters?.past.length}
+		aria-label={wb("撤销参数修改", "Undo parameter change")}
+		title={wb("撤销参数修改", "Undo parameter change")}
+		onclick={() => historyStep("undo")}><UndoIcon /></Button
+	>
+	<Button
+		size="icon-sm"
+		variant="ghost"
+		disabled={!parameters?.future.length}
+		aria-label={wb("重做参数修改", "Redo parameter change")}
+		title={wb("重做参数修改", "Redo parameter change")}
+		onclick={() => historyStep("redo")}><RedoIcon /></Button
+	>
+{/snippet}
+
 {#snippet status()}
 	{#if message}<p role="status" class="notice">{message}</p>{/if}
 {/snippet}
 
-{#if hosted}
-	<div class="tuner" data-component-tuner={id}>
-		<div class="sample" class:sample-unclipped={spec.component === "chart"} data-tuning-current>
+{#snippet sample()}
+	<ScrollArea
+		type="hover"
+		orientation="both"
+		appearance="settings"
+		class={spec.component === "chart" ? "rounded-xl border" : "max-h-[28rem] rounded-xl border"}
+	>
+		<div class="sample" data-tuning-current>
 			{@render children({
 				overrides: currentOverrides as Partial<V>,
 				style: source?.style ?? "style-valar",
@@ -470,6 +621,12 @@
 				requestClose: () => {},
 			})}
 		</div>
+	</ScrollArea>
+{/snippet}
+
+{#if hosted}
+	<div class="tuner" data-component-tuner={id}>
+		{@render sample()}
 		<!-- Unmodified instances supply the rendered values of every size and the radius levels. -->
 		<div class="probe" bind:this={probe} aria-hidden="true" inert>
 			{@render probeSnippet?.()}
@@ -483,24 +640,19 @@
 		aria-label={workbenchChinese() ? `${title} 样式调节` : `${title} style settings`}
 	>
 		<div class="bar">
-			<NativeSelect.Root
-				size="sm"
-				aria-label={workbenchChinese() ? `${title} 使用版本` : `${title} active version`}
-				bind:value={selected}
+			<VersionChoice
+				{title}
+				versions={compatible}
+				value={selected}
 				disabled={editing}
-			>
-				<NativeSelect.Option value="">{wb("默认样式", "Default style")}</NativeSelect.Option>
-				{#each compatible as version (version.id)}
-					<NativeSelect.Option value={version.id}>{version.name}</NativeSelect.Option>
-				{/each}
-			</NativeSelect.Root>
+				onselect={(next) => (selected = next)}
+			/>
 			<Button
 				variant="outline"
 				size="sm"
 				bind:ref={openButton}
 				onclick={begin}
-				disabled={!mounted || loading}
-				>{loading ? wb("加载中…", "Loading…") : wb("样式调节器", "Style tuner")}</Button
+				disabled={!mounted || loading}>{loading ? wb("加载中…", "Loading…") : "Playground"}</Button
 			>
 			{#if active}
 				<Button variant="ghost" size="sm" onclick={download}
@@ -509,14 +661,7 @@
 			{/if}
 		</div>
 		{#if !editing}{@render status()}{/if}
-		<div class="sample" class:sample-unclipped={spec.component === "chart"} data-tuning-current>
-			{@render children({
-				overrides: currentOverrides as Partial<V>,
-				style: source?.style ?? "style-valar",
-				dark: pageDark,
-				requestClose: () => {},
-			})}
-		</div>
+		{@render sample()}
 		<!-- Unmodified instances supply the rendered values of every size and the radius levels. -->
 		<div class="probe" bind:this={probe} aria-hidden="true" inert>
 			{@render probeSnippet?.()}
@@ -533,114 +678,137 @@
 >
 	<Dialog.Content
 		bind:ref={dialogEl}
+		onkeydown={keyboard}
+		onEscapeKeydown={(event) => {
+			if (dialogEl?.querySelector("[data-parameter-search]:focus")) event.preventDefault();
+		}}
+		data-playground={spec.component}
 		data-component-tuner={id}
 		portalProps={mounted ? { to: "body" } : undefined}
 		showCloseButton={false}
-		class="flex h-dvh max-h-dvh w-screen max-w-none flex-col gap-0 rounded-none border-0 p-0 ring-0 sm:max-w-none"
+		class="flex h-dvh max-h-dvh w-screen max-w-none flex-col gap-0 rounded-none border-0 p-0 ring-0 focus:outline-none sm:max-w-none"
+		tabindex={-1}
+		onOpenAutoFocus={(event) => {
+			if (!dialogEl) return;
+			event.preventDefault();
+			dialogEl.focus({ preventScroll: true });
+		}}
 		onCloseAutoFocus={(event) => {
 			event.preventDefault();
 			openButton?.focus({ preventScroll: true });
 		}}
 	>
 		<header
-			class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b-[0.5px] border-border bg-background px-3 py-2.5 md:px-4"
+			class="flex h-[54px] shrink-0 items-center gap-1 border-b bg-card px-2 sm:gap-2 sm:px-4"
 		>
-			<div class="flex min-w-0 items-center gap-2.5">
-				<Button
-					variant="ghost"
-					size="sm"
-					class="gap-1.5 px-2 text-muted-foreground hover:text-foreground"
-					aria-label={wb("关闭", "Close")}
-					onclick={close}
-				>
-					<ArrowLeftIcon class="size-3.5" aria-hidden="true" />
-					<span aria-hidden="true">{wb("返回", "Back")}</span>
-				</Button>
-				<span class="h-4 w-[0.5px] shrink-0 bg-border" aria-hidden="true"></span>
-				<div class="flex min-w-0 items-center gap-1.5">
-					<Dialog.Title class="sr-only">
-						{title}
-						{wb("· 组件参数", "· Component parameters")}
-					</Dialog.Title>
-					<Dialog.Description class="sr-only">{spec.description}</Dialog.Description>
-					<span class="truncate text-sm font-semibold text-foreground">{displayTitle}</span>
-					<span class="hidden text-xs text-muted-foreground sm:inline"
-						>{wb("样式调节", "Style tuner")}</span
-					>
-					<Tooltip.Root>
-						<Tooltip.Trigger
-							aria-label={wb("查看参数范围说明", "View parameter scope")}
-							class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring"
-						>
-							<InfoIcon class="size-3.5" aria-hidden="true" />
-						</Tooltip.Trigger>
-						<Tooltip.Content side="bottom" class="max-w-xs text-xs leading-relaxed">
-							{spec.description}
-						</Tooltip.Content>
-					</Tooltip.Root>
-				</div>
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				aria-label={wb("关闭", "Close")}
+				title={wb("返回组件文档", "Back to component")}
+				onclick={close}
+			>
+				<ArrowLeftIcon />
+			</Button>
+			<Dialog.Title class="sr-only"
+				>{title} {wb("· 组件参数", "· Component parameters")}</Dialog.Title
+			>
+			<Dialog.Description class="sr-only">{spec.description}</Dialog.Description>
+			<span class="min-w-0 truncate text-sm font-semibold" title={displayTitle}>{displayTitle}</span
+			>
+			<span class="hidden text-sm text-muted-foreground/40 md:inline">/</span>
+			<span class="hidden text-[13px] text-muted-foreground md:inline">Playground</span>
+			<div class="flex-1"></div>
+			<div class="hidden gap-0.5 min-[540px]:flex">
+				{@render historyButtons()}
 			</div>
-
-			<div class="order-3 flex w-full flex-wrap items-center gap-2 md:order-2 md:mx-auto md:w-auto">
-				<ToggleGroup.Root
-					type="single"
-					variant="outline"
-					size="sm"
-					value={view}
-					onValueChange={(value) => value && (view = value as typeof view)}
-					aria-label={wb("预览方式", "Preview mode")}
+			<div class="hidden h-4 border-l min-[540px]:block"></div>
+			<ToggleGroup.Root
+				type="single"
+				size="sm"
+				variant="outline"
+				value={view}
+				onValueChange={(value) => value && (view = value as typeof view)}
+				aria-label={wb("预览方式", "Preview mode")}
+			>
+				<ToggleGroup.Item
+					value="draft"
+					title={wb("预览", "Preview")}
+					aria-label={wb("仅草稿", "Draft only")}
+					class="px-2"
 				>
-					<ToggleGroup.Item value="draft">{wb("仅草稿", "Draft only")}</ToggleGroup.Item>
-					<ToggleGroup.Item value="compare">{wb("并排对比", "Side by side")}</ToggleGroup.Item>
-				</ToggleGroup.Root>
-				{#if view === "compare"}
-					<NativeSelect.Root
-						size="sm"
-						aria-label={workbenchChinese() ? `${title} 对比版本` : `${title} comparison version`}
-						bind:value={comparison}
+					<Square class="size-3.5 sm:hidden" /><span class="hidden sm:inline"
+						>{wb("预览", "Preview")}</span
 					>
-						<NativeSelect.Option value=""
-							>{wb("当前组件库样式", "Current library style")}</NativeSelect.Option
-						>
-						{#each compatible as version (version.id)}
-							<NativeSelect.Option value={version.id}>{version.name}</NativeSelect.Option>
-						{/each}
-					</NativeSelect.Root>
-				{/if}
-				<ToggleGroup.Root
-					type="single"
-					variant="outline"
-					size="sm"
-					value={canvasMode}
-					onValueChange={(value) => value && (canvasMode = value as typeof canvasMode)}
-					aria-label={wb("画布明暗", "Canvas theme")}
+				</ToggleGroup.Item>
+				<ToggleGroup.Item
+					value="compare"
+					title={wb("并排对比", "Side by side")}
+					aria-label={wb("并排对比", "Side by side")}
+					class="px-2"
 				>
-					<ToggleGroup.Item value="light">{wb("浅色", "Light")}</ToggleGroup.Item>
-					<ToggleGroup.Item value="dark">{wb("深色", "Dark")}</ToggleGroup.Item>
-				</ToggleGroup.Root>
-			</div>
+					<Columns class="size-3.5 sm:hidden" /><span class="hidden sm:inline"
+						>{wb("对比", "Compare")}</span
+					>
+				</ToggleGroup.Item>
+			</ToggleGroup.Root>
+			<ToggleGroup.Root
+				type="single"
+				size="sm"
+				variant="outline"
+				value={canvasMode}
+				onValueChange={(value) => value && (canvasMode = value as typeof canvasMode)}
+				aria-label={wb("画布明暗", "Canvas theme")}
+			>
+				<ToggleGroup.Item
+					value="light"
+					aria-label={wb("浅色", "Light")}
+					title={wb("浅色", "Light")}
+					class="px-2"><Sun class="size-3.5" /></ToggleGroup.Item
+				>
+				<ToggleGroup.Item
+					value="dark"
+					aria-label={wb("深色", "Dark")}
+					title={wb("深色", "Dark")}
+					class="px-2"><Moon class="size-3.5" /></ToggleGroup.Item
+				>
+			</ToggleGroup.Root>
+			<input
+				bind:this={fileInput}
+				class="hidden"
+				aria-label={workbenchChinese() ? `导入 ${title} 版本` : `Import ${title} version`}
+				type="file"
+				accept=".json,application/json"
+				onchange={importVersion}
+			/>
 
-			<div class="order-2 ml-auto flex flex-wrap items-center gap-2 md:order-3 md:ml-0">
-				<input
-					bind:this={fileInput}
-					class="sr-only"
-					aria-label={workbenchChinese() ? `导入 ${title} 版本` : `Import ${title} version`}
-					type="file"
-					accept=".json,application/json"
-					onchange={importVersion}
-				/>
-
-				<Popover.Root bind:open={versionMenuOpen}>
-					<Popover.Trigger>
-						{#snippet child({ props })}
-							<Button variant="outline" size="sm" {...props}>
-								<BookmarkIcon class="size-3.5" aria-hidden="true" />
-								{wb("版本与备份", "Versions")}
-							</Button>
-						{/snippet}
-					</Popover.Trigger>
-					<Popover.Content align="end" sideOffset={6} container={dialogEl} class="z-60 w-72 p-3.5">
-						<div class="flex flex-col gap-3">
+			<Popover.Root bind:open={versionMenuOpen}>
+				<Popover.Trigger>
+					{#snippet child({ props })}
+						<Button
+							size="sm"
+							aria-label={wb("版本与备份", "Versions")}
+							title={wb("版本与备份", "Versions")}
+							{...props}
+						>
+							<BookmarkIcon class="size-3.5" aria-hidden="true" />
+							{wb("保存", "Save")}
+						</Button>
+					{/snippet}
+				</Popover.Trigger>
+				<Popover.Content
+					align="end"
+					sideOffset={6}
+					container={dialogEl}
+					class="z-60 w-72 max-w-[calc(100vw-20px)] p-0"
+				>
+					<ScrollArea
+						appearance="settings"
+						type="hover"
+						overscroll="contain"
+						class="max-h-[min(560px,calc(100dvh-80px))]"
+					>
+						<div class="flex flex-col gap-3 p-3.5">
 							{#if versionMenuOpen}{@render status()}{/if}
 							<div class="flex flex-col gap-2">
 								<p class="text-xs font-medium text-foreground">
@@ -682,6 +850,37 @@
 									</Button>
 								</div>
 							</div>
+							{#if spec.usage && initial}
+								<div class="grid gap-2 border-t pt-2">
+									<Button size="sm" variant="outline" onclick={copyUsage}
+										><CopyIcon />{wb("复制用法", "Copy usage")}</Button
+									>
+									<code
+										class="block rounded-md bg-muted p-2 text-[11px] [overflow-wrap:anywhere] whitespace-pre-wrap select-all"
+										>{spec.usage(spec.valuesSchema.parse(initial), {
+											dark: canvasMode === "dark",
+											tokens,
+										})}</code
+									>
+								</div>
+							{:else if canWrite}
+								<Button
+									size="sm"
+									variant="outline"
+									disabled={!changed.length || writing}
+									onclick={() => {
+										versionMenuOpen = false;
+										confirming = true;
+									}}>{wb("写回组件库…", "Write to library…")}</Button
+								>
+							{:else}
+								<p class="text-xs text-muted-foreground">
+									{wb(
+										"写回只在本地开发站提供。",
+										"Writing to the library requires the local development server."
+									)}
+								</p>
+							{/if}
 							<p class="text-[11px] leading-relaxed text-muted-foreground">
 								{wb(
 									"本地版本仅保存在当前浏览器（最多 50 个），不会覆盖旧版本。",
@@ -689,77 +888,100 @@
 								)}
 							</p>
 						</div>
-					</Popover.Content>
-				</Popover.Root>
-
-				{#if canWrite}
-					<Button
-						size="sm"
-						onclick={() => (confirming = true)}
-						disabled={!changed.length || writing}>{wb("写回组件库…", "Write to library…")}</Button
-					>
-				{/if}
-			</div>
+					</ScrollArea>
+				</Popover.Content>
+			</Popover.Root>
 		</header>
-		<div
-			class="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_304px] lg:overflow-hidden"
-		>
-			<section
-				aria-label={wb("预览", "Preview")}
-				class="flex min-w-0 flex-col bg-muted/35 p-4 md:p-6 lg:overflow-y-auto dark:bg-muted/15"
+		<div class="playground-layout">
+			<ScrollArea
+				type="hover"
+				appearance="settings"
+				overscroll="contain"
+				viewportLabel={wb("预览", "Preview")}
+				class={["min-h-0 min-w-0", canvasMode === "dark" ? "dark" : "playground-light"]}
+				style={lightColors + "background-color: var(--background);color-scheme:" + canvasMode}
 			>
-				<div
-					class={[
-						"mx-auto grid w-full max-w-5xl gap-4",
-						view === "compare" && "2xl:max-w-none 2xl:grid-cols-2",
-					]}
-				>
-					<!-- Keyed by pane so the live draft canvas keeps its state when comparison opens. -->
-					{#each panes as pane (pane)}
-						{@render grid(
-							pane,
-							view !== "compare"
-								? undefined
-								: pane === "before"
-									? `${wb("对比基线", "Baseline")} · ${previous?.name ?? wb("当前组件库样式", "Current library style")}`
-									: wb("当前草稿", "Current draft")
-						)}
-					{/each}
+				<div class={["canvas", focused && "focused", view === "compare" && "comparing"]}>
+					<div class="grid w-full min-w-0 grid-cols-1 gap-4">
+						{#if view === "compare" && compatible.length}
+							<VersionChoice
+								comparison
+								{title}
+								versions={compatible}
+								value={comparison}
+								container={dialogEl}
+								onselect={(next) => (comparison = next)}
+							/>
+						{/if}
+						<div class="panes">
+							{#each panes as pane (pane)}
+								{@render grid(
+									pane,
+									view !== "compare"
+										? undefined
+										: pane === "before"
+											? `${wb("对比基线", "Baseline")} · ${previous?.name ?? wb("当前组件库样式", "Current library style")}`
+											: wb("当前草稿", "Current draft")
+								)}
+							{/each}
+						</div>
+					</div>
 				</div>
-			</section>
-			<aside
-				aria-label={wb("参数", "Parameters")}
-				class="flex min-w-0 flex-col gap-5 border-t-[0.5px] border-border bg-background p-4 lg:overflow-y-auto lg:border-t-0 lg:border-l-[0.5px]"
+			</ScrollArea>
+			<ScrollArea
+				type="hover"
+				appearance="settings"
+				overscroll="contain"
+				class="controls min-h-0 min-w-0 bg-card"
+				viewportLabel={wb("调参区", "Parameter controls")}
 			>
-				{#if !versionMenuOpen}{@render status()}{/if}
-				{#if Panel && initial && baseline}
-					{#key `${panelKey}:${getLocale()}`}
+				<aside
+					aria-label={wb("参数", "Parameters")}
+					onpointerdowncapture={(event) => {
+						if (
+							parameters &&
+							event.target instanceof Element &&
+							event.target.closest('[data-slot="slider"]')
+						)
+							parameters = startGesture(finishGesture(parameters));
+					}}
+					class={["grid min-w-0 p-4 sm:p-5", visible.some((p) => p.section) ? "gap-3" : "gap-6"]}
+				>
+					{#if !versionMenuOpen}{@render status()}{/if}
+					{#if previewControls}
+						<div class="flex flex-wrap items-center gap-2">
+							{@render previewControls(dialogEl)}
+						</div>
+					{/if}
+					{#if Panel && parameters}
 						<Panel
 							group={spec.group}
-							parameters={spec.parameters}
-							{initial}
-							theme={pageDark ? "dark" : "light"}
-							testid={`${spec.component}-dials`}
+							{historyButtons}
+							parameters={visible}
+							values={parameters.values}
+							baseline={parameters.spec.baseline}
+							container={dialogEl}
+							component={spec.component}
 							{tokens}
-							tokensHref={localizeHref("/themes?edit=tokens", getLocale())}
+							{swatches}
+							tokensHref={localizeHref("/themes/studio", getLocale())}
 							onchange={(values) => {
-								draft = changedValues(baseline!, values);
+								if (parameters) parameters = editParameters(parameters, values);
 								confirming = false;
 							}}
+							onreset={(key) => {
+								if (parameters)
+									parameters = editParameters(parameters, {
+										[key]: parameters.spec.baseline[key]!,
+									});
+							}}
+							onresetall={() => {
+								if (parameters) parameters = resetParameters(parameters);
+							}}
 						/>
-					{/key}
-				{/if}
-				{#if !canWrite}
-					<p
-						class="mt-auto border-t-[0.5px] border-border pt-3 text-[11px] leading-relaxed text-muted-foreground"
-					>
-						{wb(
-							"写回只在本地开发站（pnpm dev）提供；当前站点只能保存和导出版本。",
-							"Writing to the library requires the local development server (pnpm dev). Here you can save and export versions."
-						)}
-					</p>
-				{/if}
-			</aside>
+					{/if}
+				</aside>
+			</ScrollArea>
 		</div>
 	</Dialog.Content>
 </Dialog.Root>
@@ -769,7 +991,8 @@
 		<AlertDialog.Header>
 			<AlertDialog.Title>{wb("写回组件库", "Write to library")}</AlertDialog.Title>
 			<AlertDialog.Description>
-				{wb("将写入", "This will update")} <code>docs/{styleOverridePath(styleName)}</code>
+				{wb("将写入", "This will update")}
+				<code class="[overflow-wrap:anywhere]">docs/{styleOverridePath(styleName)}</code>
 				{wb(
 					"并重建 registry。上游样式文件不变；以后从 Valar 安装的",
 					"and rebuild the registry. Upstream style files will not change. Future Valar installations of"
@@ -778,11 +1001,22 @@
 				{wb("都会使用以下修改：", "will use these changes:")}
 			</AlertDialog.Description>
 		</AlertDialog.Header>
-		<ul class="list-disc pl-5 text-sm">
-			{#each changed as key (key)}<li>
-					{LABELS[key]}{wb("：", ": ")}{baseline?.[key]} → {draft[key]}
-				</li>{/each}
-		</ul>
+		<ScrollArea
+			appearance="settings"
+			type="hover"
+			overscroll="contain"
+			class="max-h-[min(36dvh,360px)] min-w-0"
+			viewportLabel={wb("将写回的参数", "Changes to write")}
+		>
+			<ul class="grid gap-2 pr-3 text-[13px] [overflow-wrap:anywhere]">
+				{#each changed as key (key)}<li>
+						<span class="font-medium">{fieldsByKey[key]?.label}</span>
+						<span class="block text-muted-foreground"
+							>{valueLabel(key, baseline?.[key])} → {valueLabel(key, draft[key])}</span
+						>
+					</li>{/each}
+			</ul>
+		</ScrollArea>
 		<AlertDialog.Footer>
 			<AlertDialog.Cancel disabled={writing}>{wb("返回修改", "Back to editing")}</AlertDialog.Cancel
 			>
@@ -794,6 +1028,62 @@
 </AlertDialog.Root>
 
 <style>
+	.playground-layout {
+		display: grid;
+		min-height: 0;
+		grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 360px);
+		grid-template-rows: minmax(0, 1fr);
+		flex: 1;
+		/* Only the two ScrollArea viewports should scroll when a control receives focus. */
+		overflow: clip;
+	}
+	.playground-layout :global(.controls) {
+		border-left: 1px solid var(--border);
+	}
+	.canvas {
+		display: grid;
+		min-width: 0;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		min-height: calc(100dvh - 54px);
+		padding: clamp(14px, 2.3vw, 36px);
+		container-type: inline-size;
+	}
+	.panes {
+		display: grid;
+		margin-inline: auto;
+		width: 100%;
+		max-width: 1024px;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+	.comparing .panes {
+		max-width: none;
+	}
+	@container (min-width:980px) {
+		.comparing .panes {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@container (min-width:690px) {
+		.focused.comparing .panes {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (max-width: 755px) and (min-height: 491px), (max-width: 634px) {
+		.playground-layout {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(0, 56fr) minmax(0, 44fr);
+		}
+		.playground-layout :global(.controls) {
+			border-left: 0;
+			border-top: 1px solid var(--border);
+		}
+		.canvas {
+			min-height: calc((100dvh - 54px) * 0.56);
+			padding: 14px;
+		}
+	}
 	.tuner {
 		position: relative;
 		width: 100%;
@@ -812,14 +1102,7 @@
 		align-items: center;
 		justify-content: center;
 		min-height: 120px;
-		max-height: 28rem;
 		padding: 24px 16px;
-		overflow: auto;
-		border: 0.5px solid var(--border);
-		border-radius: 12px;
-	}
-	.sample-unclipped {
-		max-height: none;
 	}
 	.probe {
 		position: absolute;

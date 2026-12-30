@@ -7,8 +7,11 @@ links:
 ---
 
 <script>
+	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 </script>
+
+<ComponentPreview name="issue-composer-demo"><div></div></ComponentPreview>
 
 [Try the interactive issue composer](/advanced/new-issue).
 
@@ -17,6 +20,8 @@ links:
 <PMAddComp name="issue-composer" />
 
 ## Usage
+
+Change the preview size in the Playground, expand the composer and open the status and priority menus to check spacing around the title, attachments and footer. Copy usage includes only the component styling. Drafts, selected files and example issues stay in the local preview.
 
 ```svelte
 <script lang="ts">
@@ -37,6 +42,8 @@ links:
   onCreate={(issue) => (issues = [...issues, issue])}
 />
 ```
+
+The title receives focus when the composer opens. In an embedded preview that opens on page load, set `autoFocusTitle={false}` to keep keyboard focus on the surrounding controls.
 
 Use a single composer for the list header and empty-state action. Set `returnFocus` to the current trigger or a visible fallback. The dialog keeps the draft when the editor is expanded or collapsed. With **Create more** enabled, each submission clears the title, description, and attachments and keeps the selected status and priority.
 

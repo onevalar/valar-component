@@ -118,9 +118,9 @@ function inputOtpCss(
 	const slot = select('[data-slot="input-otp-slot"]');
 	const height = tierHeight(safe.slotSize, context);
 	if (height !== undefined) rules.push(`${slot} { height: ${height}px; width: ${height}px; }`);
-	// Bits puts data-slot="input-otp" on the real input, not its flex container.
+	// The public slot marks the flex root in the SDK-backed component.
 	if (safe.groupGap !== undefined)
-		rules.push(`${select("[data-pin-input-root]")} { gap: ${safe.groupGap}px; }`);
+		rules.push(`${select('[data-slot="input-otp"]')} { gap: ${safe.groupGap}px; }`);
 	if (safe.radius !== undefined && safe.radius !== STYLE_VALUE) {
 		const radius = radiusCss(safe.radius);
 		rules.push(

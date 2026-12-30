@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { readDesignSource } from "./design/baseline.js";
+import { cardDesign } from "./design/card.js";
 import {
 	RADIUS_CHOICES,
 	RADIUS_LABELS,
@@ -12,6 +14,7 @@ import {
 
 const valuesSchema = z
 	.object({
+		...cardDesign.shape,
 		spacing: z.number().int().min(0).max(48).multipleOf(2),
 		smallSpacing: z.number().int().min(0).max(48).multipleOf(2),
 		headerGap: z.number().int().min(0).max(24).multipleOf(2),
@@ -71,16 +74,19 @@ export function cardOverrideClasses(overrides: CardOverrides): Record<string, st
 		header.push(`rounded-t-${safe.radius}`);
 		footer.push(`rounded-b-${safe.radius}`);
 	}
-	return Object.fromEntries(
-		(
-			[
-				["cn-card", root],
-				["cn-card-header", header],
-				["cn-card-footer", footer],
-			] as const
+	return cardDesign.write(
+		safe,
+		Object.fromEntries(
+			(
+				[
+					["cn-card", root],
+					["cn-card-header", header],
+					["cn-card-footer", footer],
+				] as const
+			)
+				.filter(([, classes]) => classes.length)
+				.map(([name, classes]) => [name, classes.join(" ")])
 		)
-			.filter(([, classes]) => classes.length)
-			.map(([name, classes]) => [name, classes.join(" ")])
 	);
 }
 
@@ -102,6 +108,7 @@ function cardCss(select: (slot: string) => string, overrides: CardOverrides): st
 			`${select("card-footer")}, ${root} > img:last-child { border-bottom-left-radius: ${radius}; border-bottom-right-radius: ${radius}; }`
 		);
 	}
+	rules.push(cardDesign.preview(select, safe));
 	return rules.join("\n");
 }
 
@@ -130,7 +137,9 @@ export const CARD_SPEC: TunerSpec<CardValues, null> = {
 				...RADIUS_LEVELS.map((value) => ({ value, label: RADIUS_LABELS[value] })),
 			],
 		},
+		...cardDesign.fields,
 	],
+	extensionDefaults: cardDesign.defaults,
 	valuesSchema,
 	tokens: [
 		["--radius", "圆角基数"],
@@ -142,7 +151,9 @@ export const CARD_SPEC: TunerSpec<CardValues, null> = {
 		const load =
 			registryCards[`/src/__registry__/json/styles/${style.replace("style-", "")}/card.json`];
 		if (!load) throw new Error(`没有 ${style} 的 Card registry`);
-		return parseCardSource((await load()).files);
+		const [registry, custom] = await Promise.all([load(), readDesignSource(style)]);
+		const parsed = parseCardSource(registry.files);
+		return { ...parsed, values: { ...cardDesign.read(custom), ...parsed.values } };
 	},
 	previewCss: (scope, overrides) => cardCss((slot) => `${scope} [data-slot="${slot}"]`, overrides),
 	pageCss: (overrides) => cardCss((slot) => `[data-slot="${slot}"]${NOT_EDITOR}`, overrides),

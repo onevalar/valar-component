@@ -7,8 +7,11 @@ links:
 ---
 
 <script>
+	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 </script>
+
+<ComponentPreview name="issue-composer-demo"><div></div></ComponentPreview>
 
 [试用新建问题弹窗](/zh/advanced/new-issue)。
 
@@ -17,6 +20,8 @@ links:
 <PMAddComp name="issue-composer" />
 
 ## 用法
+
+在 Playground 中切换预览尺寸，展开弹窗、打开状态和优先级菜单，检查标题、附件及底栏的间距。「复制用法」只带出组件样式。输入的内容、所选文件和创建结果留在本地预览中。
 
 ```svelte
 <script lang="ts">
@@ -38,6 +43,8 @@ links:
   onCreate={(issue) => (issues = [...issues, issue])}
 />
 ```
+
+用户主动打开时，焦点默认移到标题输入框。嵌入预览并随页面自动打开时，可传 `autoFocusTitle={false}` 保留外部控件的键盘焦点。
 
 列表标题栏和空状态入口可以共用同一个弹窗。`returnFocus` 返回当次触发器或仍可见的备用控件。展开和收起时保留草稿。打开「继续创建」后，每次提交会清空标题、描述和附件，并保留已选的状态和优先级。
 

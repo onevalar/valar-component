@@ -20,7 +20,7 @@ for (const slug of [
 ]) {
 	test(`${slug} English canvas does not inherit Chinese defaults`, async ({ page }) => {
 		await page.goto(`/docs/components/${slug}`);
-		await page.getByRole("button", { name: "Style tuner", exact: true }).first().click();
+		await page.getByRole("button", { name: "Playground", exact: true }).first().click();
 		const canvas = page.locator("[role=dialog][data-component-tuner] [data-tuning-current]");
 		await expect(canvas).toBeVisible();
 		const leaks = await canvas.evaluate((root) => {
@@ -44,9 +44,14 @@ for (const slug of [
 
 for (const zh of [false, true]) {
 	const prefix = zh ? "/zh" : "";
-	test(`theme preview notifications can be dismissed in ${zh ? "Chinese" : "English"}`, async ({ page }) => {
+	test(`theme preview notifications can be dismissed in ${zh ? "Chinese" : "English"}`, async ({
+		page,
+	}) => {
 		await page.goto(`${prefix}/preview/sonner`);
-		await page.getByRole("button", { name: zh ? "显示通知" : "Show Toast" }).first().click();
+		await page
+			.getByRole("button", { name: zh ? "显示通知" : "Show Toast" })
+			.first()
+			.click();
 		const region = page.getByRole("region", { name: zh ? /^通知 / : /^Notifications / });
 		const text = region.getByText(zh ? "日程已创建" : "Event has been created");
 		await expect(text).toBeVisible();
@@ -60,7 +65,7 @@ for (const zh of [false, true]) {
 		await page.goto(`${prefix}/themes`, { waitUntil: "networkidle" });
 		await page
 			.getByRole("button", {
-				name: zh ? "全局样式调节器" : "Global style tuner",
+				name: zh ? "主题设计" : "Theme Studio",
 				exact: true,
 			})
 			.click();
@@ -71,49 +76,47 @@ for (const zh of [false, true]) {
 		});
 		await expect(slider).toBeVisible();
 		await slider.press("Enter");
-		await expect(slider.getByRole("textbox")).toHaveAccessibleName(
-			zh ? "基础圆角（px）数值" : "Base radius (px) value",
-		);
+		await expect(
+			aside.getByRole("textbox", {
+				name: zh ? "基础圆角（px）数值" : "Base radius (px) value",
+			})
+		).toBeFocused();
 	});
 
 	test(`Alert tuner uses ${zh ? "Chinese" : "English"} in controls and independent comparison panes`, async ({
 		page,
 	}) => {
 		await page.goto(`${prefix}/docs/components/alert`);
-		await page
-			.getByRole("button", { name: zh ? "样式调节器" : "Style tuner", exact: true })
-			.first()
-			.click();
+		await page.getByRole("button", { name: "Playground", exact: true }).first().click();
 		const editor = page.getByRole("dialog");
 		await expect(
 			editor.getByRole("slider", {
 				name: zh ? "横向留白（px）" : "Horizontal padding (px)",
 				exact: true,
-			}),
+			})
 		).toBeVisible();
-		await editor.getByText(zh ? "并排对比" : "Side by side", { exact: true }).click();
+		await editor
+			.getByRole("radio", { name: zh ? "并排对比" : "Side by side", exact: true })
+			.click();
 		const draft = editor.locator("[data-tuning-current]");
 		const before = editor.locator("[data-tuning-before]");
 		await draft.getByRole("button", { name: zh ? "撤销" : "Undo", exact: true }).click();
 		await expect(
-			draft.getByRole("region", { name: zh ? "已撤销示例操作" : "Example action undone" }),
+			draft.getByRole("region", { name: zh ? "已撤销示例操作" : "Example action undone" })
 		).toBeVisible();
 		await expect(
-			before.getByRole("region", { name: zh ? "示例项目已归档" : "Example project archived" }),
+			before.getByRole("region", { name: zh ? "示例项目已归档" : "Example project archived" })
 		).toBeVisible();
 		await expect(
-			editor.getByRole("link", { name: zh ? "全局设计规范页" : "global design guidelines page" }),
-		).toHaveAttribute("href", `${prefix}/themes?edit=tokens`);
+			editor.getByRole("link", { name: zh ? "全局设计规范页" : "global design guidelines page" })
+		).toHaveAttribute("href", `${prefix}/themes/studio`);
 	});
 	for (const example of ["sonner", "sidebar"] as const) {
 		test(`${example} preview inherits the ${zh ? "Chinese" : "English"} route`, async ({
 			page,
 		}) => {
 			await page.goto(`${prefix}/docs/components/${example}`);
-			await page
-				.getByRole("button", { name: zh ? "样式调节器" : "Style tuner", exact: true })
-				.first()
-				.click();
+			await page.getByRole("button", { name: "Playground", exact: true }).first().click();
 			const frame = page.getByRole("dialog").locator(`[data-preview-frame="${example}"]`);
 			await expect(frame).toHaveAttribute("src", `${prefix}/${example}-preview`);
 			const preview = frame.contentFrame();
@@ -123,14 +126,14 @@ for (const zh of [false, true]) {
 					.getByRole("button", { name: zh ? "撤销" : "Undo", exact: true })
 					.press("Enter");
 				await expect(preview.locator("[data-sonner-preview-result]")).toHaveText(
-					zh ? "已撤销本地演示操作" : "Local demo action undone",
+					zh ? "已撤销本地演示操作" : "Local demo action undone"
 				);
 			} else {
 				await expect(
-					preview.getByRole("heading", { name: zh ? "项目工作台" : "Project workspace" }),
+					preview.getByRole("heading", { name: zh ? "项目工作台" : "Project workspace" })
 				).toBeVisible();
 				await expect(preview.locator('[data-sidebar="trigger"]')).toHaveAccessibleName(
-					zh ? "切换侧边栏" : "Toggle sidebar",
+					zh ? "切换侧边栏" : "Toggle sidebar"
 				);
 			}
 		});

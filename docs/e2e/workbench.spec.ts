@@ -11,10 +11,20 @@ async function ensureVersionMenu(editor: Locator) {
 	}
 }
 
+async function selectVersion(page: Page, name: string, version: string) {
+	const trigger = page.getByRole("combobox", { name, exact: true }).first();
+	await trigger.click();
+	await page
+		.getByRole("listbox", { name, exact: true })
+		.getByRole("option", { name: version, exact: true })
+		.click();
+	await expect(trigger).toHaveText(version);
+}
+
 function tunerButton(page: Page, title: string) {
 	return page
 		.getByRole("region", { name: `${title} 样式调节`, exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true });
+		.getByRole("button", { name: "Playground", exact: true });
 }
 
 async function setNumber(page: Page, label: string, value: number) {
@@ -27,16 +37,16 @@ async function setNumber(page: Page, label: string, value: number) {
 }
 
 for (const [prefix, opener, label, inputName] of [
-	["/zh", "样式调节器", "横向留白（px）", "横向留白（px）数值"],
-	["", "Style tuner", "Horizontal padding (px)", "Horizontal padding (px) value"],
+	["/zh", "Playground", "横向留白（px）", "横向留白（px）数值"],
+	["", "Playground", "Horizontal padding (px)", "Horizontal padding (px) value"],
 ] as const) {
-	test(`DialKit names the editable value “${inputName}”`, async ({ page }) => {
+	test(`Playground names the editable value “${inputName}”`, async ({ page }) => {
 		await page.goto(`${prefix}/docs/components/alert`);
 		await page.getByRole("button", { name: opener, exact: true }).first().click();
 		const editor = page.getByRole("dialog");
 		const slider = editor.getByRole("slider", { name: label, exact: true });
 		await slider.press("Enter");
-		const input = slider.getByRole("textbox");
+		const input = editor.getByRole("textbox", { name: inputName, exact: true });
 		await expect(input).toBeFocused();
 		await expect(input).toHaveAccessibleName(inputName);
 		await input.fill("18");
@@ -122,7 +132,7 @@ for (const sample of [
 	{
 		slug: "marker",
 		title: "Marker",
-		label: "Border 底部留白（基准 px）",
+		label: "border 底部留白（基准 px）",
 		value: 22,
 		selector: '[data-slot="marker"][data-variant="border"]',
 		property: "padding-bottom",
@@ -168,10 +178,7 @@ for (const sample of [
 		await page.keyboard.press("Escape");
 		await expect(opener).toBeFocused();
 		await page.reload({ waitUntil: "networkidle" });
-		await page
-			.getByRole("combobox", { name: `${sample.title} 使用版本`, exact: true })
-			.first()
-			.selectOption({ label: "E14 宽松" });
+		await selectVersion(page, `${sample.title} 使用版本`, "E14 宽松");
 		await opener.click();
 		await expect(editor.getByRole("slider", { name: sample.label, exact: true })).toHaveAttribute(
 			"aria-valuenow",
@@ -194,11 +201,11 @@ test("E14 Aspect Ratio separates saved boundaries from temporary aspect ratios",
 	const current = editor.locator("[data-tuning-current]");
 	const ratio = current.locator('[data-slot="aspect-ratio"]');
 	await expect(ratio).toHaveCSS("overflow", "visible");
-	await editor.getByRole("button", { name: /^容器圆角/ }).click();
+	await editor.getByRole("combobox", { name: /^容器圆角/ }).click();
 	await page.getByRole("option", { name: "lg · 1 × 基数", exact: true }).click();
 	await expect(ratio).toHaveCSS("border-top-left-radius", "10px");
 	await expect(ratio).toHaveCSS("overflow", "visible");
-	await editor.getByRole("button", { name: /^内容裁切/ }).click();
+	await editor.getByRole("combobox", { name: /^内容裁切/ }).click();
 	await page.getByRole("option", { name: "裁切溢出内容", exact: true }).click();
 	await expect(ratio).toHaveCSS("overflow", "hidden");
 	await current.getByLabel("场景宽高比（不保存）").selectOption({ label: "1:1 方形" });
@@ -216,9 +223,7 @@ test("E14 Aspect Ratio separates saved boundaries from temporary aspect ratios",
 	await page.keyboard.press("Escape");
 	await expect(opener).toBeFocused();
 	await page.reload({ waitUntil: "networkidle" });
-	await page
-		.getByRole("combobox", { name: "Aspect Ratio 使用版本", exact: true })
-		.selectOption({ label: "E14 媒体边界" });
+	await selectVersion(page, "Aspect Ratio 使用版本", "E14 媒体边界");
 	await opener.click();
 	await expect(ratio).toHaveCSS("overflow", "hidden");
 	await expect(ratio).toHaveCSS("border-top-left-radius", "10px");
@@ -261,7 +266,7 @@ test("E14 labels, collapsible state and separator semantics remain real and isol
 	await page.goto("/zh/docs/components/label", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Label 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true })
+		.getByRole("button", { name: "Playground", exact: true })
 		.click();
 	let editor = page.getByRole("dialog", { name: "Label · 组件参数", exact: true });
 	await editor.getByRole("radio", { name: "并排对比", exact: true }).click();
@@ -279,7 +284,7 @@ test("E14 labels, collapsible state and separator semantics remain real and isol
 	await page.goto("/zh/docs/components/collapsible", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Collapsible 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true })
+		.getByRole("button", { name: "Playground", exact: true })
 		.click();
 	editor = page.getByRole("dialog", { name: "Collapsible · 组件参数", exact: true });
 	await editor.getByRole("radio", { name: "并排对比", exact: true }).click();
@@ -300,7 +305,7 @@ test("E14 labels, collapsible state and separator semantics remain real and isol
 	await page.goto("/zh/docs/components/separator", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Separator 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true })
+		.getByRole("button", { name: "Playground", exact: true })
 		.click();
 	editor = page.getByRole("dialog", { name: "Separator · 组件参数", exact: true });
 	current = editor.locator("[data-tuning-current]");
@@ -316,7 +321,7 @@ test("E14 Resizable and Scroll Area preserve native keyboard interaction across 
 	await page.goto("/zh/docs/components/resizable", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Resizable 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true })
+		.getByRole("button", { name: "Playground", exact: true })
 		.click();
 	let editor = page.getByRole("dialog", { name: "Resizable · 组件参数", exact: true });
 	await editor.getByRole("radio", { name: "并排对比", exact: true }).click();
@@ -338,7 +343,7 @@ test("E14 Resizable and Scroll Area preserve native keyboard interaction across 
 	await page.goto("/zh/docs/components/scroll-area", { waitUntil: "networkidle" });
 	await page
 		.getByRole("region", { name: "Scroll Area 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true })
+		.getByRole("button", { name: "Playground", exact: true })
 		.click();
 	editor = page.getByRole("dialog", { name: "Scroll Area · 组件参数", exact: true });
 	await editor.getByRole("radio", { name: "并排对比", exact: true }).click();
@@ -443,7 +448,7 @@ for (const sample of [
 	{
 		slug: "attachment",
 		title: "Attachment",
-		label: "Default 留白（px，纯文字横向 +2）",
+		label: "default 留白（px，纯文字横向 +2）",
 		value: 14,
 		selector: '[data-slot="attachment"][data-size="default"]:has([data-slot="attachment-media"])',
 		property: "padding-left",
@@ -553,9 +558,7 @@ for (const sample of [
 		await page.keyboard.press("Escape");
 		await expect(opener).toBeFocused();
 		await page.reload({ waitUntil: "networkidle" });
-		await page
-			.getByRole("combobox", { name: `${sample.title} 使用版本`, exact: true })
-			.selectOption({ label: "P3 密度" });
+		await selectVersion(page, `${sample.title} 使用版本`, "P3 密度");
 		await opener.click();
 		await expect(page.getByRole("slider", { name: sample.label, exact: true })).toHaveAttribute(
 			"aria-valuenow",
@@ -663,9 +666,7 @@ test("Chart editor scopes real portaled tooltips and preserves accessible data",
 	await editor.getByRole("button", { name: "保存版本", exact: true }).click();
 	await page.keyboard.press("Escape");
 	await page.reload({ waitUntil: "networkidle" });
-	await page
-		.getByRole("combobox", { name: "Chart 使用版本", exact: true })
-		.selectOption({ label: "图表提示留白" });
+	await selectVersion(page, "Chart 使用版本", "图表提示留白");
 	await tunerButton(page, "Chart").click();
 	await expect(
 		page.getByRole("slider", { name: "横向留白（基准 px）", exact: true })
@@ -677,7 +678,7 @@ test("Chart keeps date labels inside the narrow plot without overlaps", async ({
 	await page.goto("/docs/components/chart");
 	const chart = page
 		.getByRole("region", { name: "Chart style settings", exact: true })
-		.locator("[data-chart]");
+		.locator("[data-tuning-current] [data-chart]");
 	await expect
 		.poll(() =>
 			chart.evaluate((plot) => {
@@ -760,9 +761,7 @@ test("Sidebar editor isolates cookies, breakpoint portals and nested Escape", as
 	await expect(editor).toHaveCount(0);
 	await expect(opener).toBeFocused();
 	await page.reload({ waitUntil: "networkidle" });
-	await page
-		.getByRole("combobox", { name: "Sidebar 使用版本", exact: true })
-		.selectOption({ label: "侧栏密度" });
+	await selectVersion(page, "Sidebar 使用版本", "侧栏密度");
 	await expect(sample.locator('[data-slot="sidebar-wrapper"]')).toHaveCSS(
 		"--sidebar-width-default",
 		"20rem"
@@ -778,7 +777,7 @@ test("Sonner editor isolates notification stores and leaves unstyled layout unto
 	const showToast = tuner.getByRole("button", { name: "显示通知", exact: true }).first();
 	await showToast.click();
 	await expect(page.locator("[data-sonner-toast]")).toHaveCount(1);
-	const opener = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	const opener = tuner.getByRole("button", { name: "Playground", exact: true });
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Sonner · 组件参数", exact: true });
 	await expect(editor.getByTestId("sonner-dials")).toBeVisible();
@@ -820,9 +819,7 @@ test("Sonner editor isolates notification stores and leaves unstyled layout unto
 	await expect(editor).toHaveCount(0);
 	await expect(opener).toBeFocused();
 	await page.reload({ waitUntil: "networkidle" });
-	await page
-		.getByRole("combobox", { name: "Sonner 使用版本", exact: true })
-		.selectOption({ label: "通知密度" });
+	await selectVersion(page, "Sonner 使用版本", "通知密度");
 	await showToast.click();
 	await expect(page.locator('[data-sonner-toast][data-styled="true"]')).toHaveCSS(
 		"padding-left",
@@ -910,10 +907,11 @@ test("Avatar editor dev writeback refreshes the registry baseline and subsequent
 		},
 	});
 	try {
-		await page.goto("/zh/docs/components/avatar", { waitUntil: "networkidle" });
+		await page.goto("/zh/docs/components/avatar?framework=svelte", { waitUntil: "networkidle" });
 		await tunerButton(page, "Avatar").click();
 		await setNumber(page, "小 · 尺寸（px）", 28);
 		await setNumber(page, "默认 · 尺寸（px）", 44);
+		await page.getByRole("button", { name: "版本与备份" }).click();
 		await page.getByRole("button", { name: "写回组件库…", exact: true }).click();
 		const response = page.waitForResponse(
 			(r) => r.url().endsWith("/__valar/style-overrides") && r.request().method() === "POST"
@@ -922,6 +920,10 @@ test("Avatar editor dev writeback refreshes the registry baseline and subsequent
 		const result = await response;
 		expect(result.status()).toBe(200);
 		expect(readFileSync(file, "utf8")).toBe(written);
+		await expect(page).toHaveURL(/\/zh\/docs\/components\/avatar\?framework=svelte$/, {
+			timeout: 30_000,
+		});
+		await expect(page.locator('[data-playground="avatar"]')).toHaveCount(0);
 		await expect(tunerButton(page, "Avatar")).toBeEnabled({
 			timeout: 30_000,
 		});
@@ -959,7 +961,7 @@ test("Number Field editor links outer height and buttons while preserving locali
 	const quantity = current.getByRole("spinbutton", { name: "数量", exact: true });
 	const root = current.locator('[data-slot="number-field"]').first();
 	await expect(root).toHaveCSS("height", "32px");
-	await editor.getByRole("button", { name: /^外框高度档位/ }).click();
+	await editor.getByRole("combobox", { name: /^外框高度档位/ }).click();
 	await page.getByRole("option", { name: "同 Button 大", exact: true }).click();
 	await expect(root).toHaveCSS("height", "36px");
 	const innerHeight = await quantity.evaluate((el) => getComputedStyle(el).height);
@@ -968,7 +970,7 @@ test("Number Field editor links outer height and buttons while preserving locali
 	await expect(increment).toHaveCSS("width", innerHeight);
 	await setNumber(page, "数字区横向留白（px）", 14);
 	await expect(quantity).toHaveCSS("padding-left", "14px");
-	await editor.getByRole("button", { name: /^圆角档位/ }).click();
+	await editor.getByRole("combobox", { name: /^圆角档位/ }).click();
 	await page.getByRole("option", { name: "none · 直角", exact: true }).click();
 	await expect(root).toHaveCSS("border-radius", "0px");
 	await expect(increment).toHaveCSS("border-start-end-radius", "0px");
@@ -1103,7 +1105,7 @@ test("Avatar editor links asymmetric sizes to badges and mixed group counts and 
 	await expect(badge.locator("svg")).toBeHidden();
 	await expect(mixed).toHaveCSS("width", "64px");
 	await expect(mixed.locator("svg")).toHaveCSS("width", "32px");
-	await editor.getByRole("button", { name: /^圆角档位/ }).click();
+	await editor.getByRole("combobox", { name: /^圆角档位/ }).click();
 	await page.getByRole("option", { name: "none · 直角", exact: true }).click();
 	await expect(root).toHaveCSS("border-radius", "0px");
 	await expect(root.locator('[data-slot="avatar-image"]')).toHaveCSS("border-radius", "0px");
@@ -1139,7 +1141,7 @@ test("Avatar editor links asymmetric sizes to badges and mixed group counts and 
 	await expect(page.locator('.sample [data-slot="avatar"]').first()).toHaveCSS("width", "64px");
 	await opener.click();
 	await editor.getByRole("radio", { name: "并排对比", exact: true }).click();
-	await editor.getByRole("combobox", { name: "Avatar 对比版本", exact: true }).selectOption("");
+	await selectVersion(page, "Avatar 对比版本", "当前组件库样式");
 	await expect(editor.locator('[data-tuning-before] [data-slot="avatar"]').first()).toHaveCSS(
 		"width",
 		"24px"
@@ -1153,7 +1155,7 @@ test("Item editor keeps independent size density and native list actions while c
 	await page.goto("/zh/docs/components/item", { waitUntil: "networkidle" });
 	const opener = page
 		.getByRole("region", { name: "Item 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true });
+		.getByRole("button", { name: "Playground", exact: true });
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Item · 组件参数" });
 	await expect(editor.getByTestId("item-dials")).toBeVisible();
@@ -1289,7 +1291,7 @@ test("Alert Dialog editor preserves size variants and real confirmation focus, c
 	await setNumber(page, "内边距（px）", 30);
 	await setNumber(page, "内容间距（px）", 22);
 	await setNumber(page, "遮罩不透明度（%）", 40);
-	await editor.getByRole("button", { name: /^默认尺寸宽度/ }).click();
+	await editor.getByRole("combobox", { name: /^默认尺寸宽度/ }).click();
 	await page.getByRole("option", { name: "lg · 512px", exact: true }).click();
 	await expect(content).toHaveCSS("padding", "30px");
 	await expect(content).toHaveCSS("max-width", "512px");
@@ -1371,7 +1373,7 @@ test("Alert editor preserves icon and action columns without replaying static al
 	await page.goto("/zh/docs/components/alert", { waitUntil: "networkidle" });
 	const opener = page
 		.getByRole("region", { name: "Alert 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true });
+		.getByRole("button", { name: "Playground", exact: true });
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Alert · 组件参数" });
 	await expect(editor.getByTestId("alert-dials")).toBeVisible();
@@ -1436,7 +1438,7 @@ test("Empty editor tunes only the root while keeping media, buttons and demo act
 	await expect(current.locator('[data-slot="empty"]')).toHaveCount(3);
 	await setNumber(page, "外层留白（px）", 54);
 	await setNumber(page, "主区间距（px）", 30);
-	await editor.getByRole("button", { name: /^圆角档位/ }).click();
+	await editor.getByRole("combobox", { name: /^圆角档位/ }).click();
 	await page.getByRole("option", { name: "none · 直角", exact: true }).click();
 	await expect(root).toHaveCSS("padding-top", "54px");
 	await expect(root).toHaveCSS("gap", "30px");
@@ -1494,7 +1496,7 @@ test("Badge editor preserves icon insets and native links while saving isolated 
 	await expect(current.getByRole("link")).toHaveCount(6);
 	await setNumber(page, "文字侧水平留白（px）", 22);
 	await setNumber(page, "图文间距（px）", 10);
-	await editor.getByRole("button", { name: /^圆角档位/ }).click();
+	await editor.getByRole("combobox", { name: /^圆角档位/ }).click();
 	await page.getByRole("option", { name: "none · 直角", exact: true }).click();
 	await expect(plain).toHaveCSS("padding-left", "22px");
 	await expect(plain).toHaveCSS("height", "20px");
@@ -1626,10 +1628,13 @@ test("Native Select editor preserves native selection, size alignment and isolat
 		current.getByRole("combobox", { name: "默认尺寸 · 禁用", exact: true })
 	).toBeDisabled();
 	await expect(control).toHaveCSS("height", "32px");
-	await editor.getByRole("button", { name: /^默认尺寸高度 / }).click();
+	await editor.getByRole("combobox", { name: /^默认尺寸高度 / }).click();
 	await page.getByRole("option", { name: "同 Button 大", exact: true }).click();
-	await editor.getByRole("button", { name: /^小尺寸高度 / }).click();
-	await page.getByRole("option", { name: "同 Button 特小", exact: true }).click();
+	await editor.getByRole("combobox", { name: /^小尺寸高度 / }).click();
+	await page
+		.getByRole("listbox", { name: /^小尺寸高度 / })
+		.getByRole("option", { name: "同 Button 特小", exact: true })
+		.click();
 	await setNumber(page, "文字侧内边距（px）", 22);
 	await expect(control).toHaveCSS("height", "36px");
 	await expect(control).toHaveCSS("padding-left", "22px");
@@ -1684,12 +1689,12 @@ test("Input Group editor changes inline geometry without compressing block addon
 	const blockHeights = await blocks.evaluateAll((els) =>
 		els.map((el) => el.getBoundingClientRect().height)
 	);
-	await editor.getByRole("button", { name: /^单行高度档位 / }).click();
+	await editor.getByRole("combobox", { name: /^单行高度档位 / }).click();
 	await page.getByRole("option", { name: "同 Button 大", exact: true }).click();
 	await setNumber(page, "行内附加内容外侧留白（px）", 22);
 	await setNumber(page, "块状附加内容横向留白（px）", 18);
 	await setNumber(page, "附加内容间距（px）", 12);
-	await editor.getByRole("button", { name: /^组合圆角档位 / }).click();
+	await editor.getByRole("combobox", { name: /^组合圆角档位 / }).click();
 	await page.getByRole("option", { name: "md · 0.8 × 基数", exact: true }).click();
 	await expect(row.locator('[data-slot="input-group"]')).toHaveCSS("height", "36px");
 	await expect(control).toHaveCSS("height", "34px");
@@ -1763,10 +1768,10 @@ test("Input OTP editor retains actual paste, deletion, grouped endpoints and iso
 	await control.press("Delete");
 	await expect(control).toHaveValue("8302");
 	await expect(current.getByRole("textbox", { name: "禁用验证码", exact: true })).toBeDisabled();
-	await editor.getByRole("button", { name: /^方形槽尺寸档位 / }).click();
+	await editor.getByRole("combobox", { name: /^方形槽尺寸档位 / }).click();
 	await page.getByRole("option", { name: "同 Button 大", exact: true }).click();
 	await setNumber(page, "组间距（px）", 22);
-	await editor.getByRole("button", { name: /^分组圆角档位 / }).click();
+	await editor.getByRole("combobox", { name: /^分组圆角档位 / }).click();
 	await page.getByRole("option", { name: "xl · 1.4 × 基数", exact: true }).click();
 	const group = current.locator('[data-slot="input-otp-group"]').first();
 	const slots = group.locator('[data-slot="input-otp-slot"]');
@@ -1819,7 +1824,7 @@ test("Toggle Group editor preserves joined endpoints, selection and shared Toggl
 		"true"
 	);
 	await setNumber(page, "拼接项文字侧内边距（px）", 30);
-	await editor.getByRole("button", { name: /^拼接圆角档位 / }).click();
+	await editor.getByRole("combobox", { name: /^拼接圆角档位 / }).click();
 	await page.getByRole("option", { name: "md · 0.8 × 基数", exact: true }).click();
 	await expect(first).toHaveCSS("padding-left", "6px");
 	await expect(first).toHaveCSS("padding-right", "30px");
@@ -1894,7 +1899,7 @@ test("Toggle editor shares geometry with Group while preserving joined and icon 
 	await setNumber(page, "默认 · 高度（px）", 46);
 	await setNumber(page, "默认 · 横向内边距（px）", 22);
 	await setNumber(page, "图文间距（px）", 10);
-	await editor.getByRole("button", { name: /^圆角档位 / }).click();
+	await editor.getByRole("combobox", { name: /^圆角档位 / }).click();
 	await page.getByRole("option", { name: "md · 0.8 × 基数", exact: true }).click();
 	await expect(text).toHaveCSS("height", "46px");
 	await expect(text).toHaveCSS("min-width", "46px");
@@ -2032,7 +2037,7 @@ test("Checkbox editor preserves mixed state, labels, keyboard focus and comparis
 	await page.goto("/zh/docs/components/checkbox", { waitUntil: "networkidle" });
 	const opener = page
 		.getByRole("region", { name: "Checkbox 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true });
+		.getByRole("button", { name: "Playground", exact: true });
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Checkbox · 组件参数" });
 	const current = editor.locator("[data-tuning-current]");
@@ -2056,7 +2061,7 @@ test("Checkbox editor preserves mixed state, labels, keyboard focus and comparis
 		current.getByRole("checkbox", { name: "禁用 · 已选中", exact: true })
 	).toBeDisabled();
 	await setNumber(page, "方框尺寸（px）", 28);
-	await editor.getByRole("button", { name: /^圆角档位 / }).click();
+	await editor.getByRole("combobox", { name: /^圆角档位 / }).click();
 	await editor.getByRole("option", { name: "md · 0.8 × 基数", exact: true }).click();
 	await expect(unchecked).toHaveCSS("width", "28px");
 	await expect(unchecked).toHaveCSS("border-radius", "8px");
@@ -2157,7 +2162,7 @@ test("Switch editor links track and thumb dimensions while preserving small size
 	await page.goto("/zh/docs/components/switch", { waitUntil: "networkidle" });
 	const opener = page
 		.getByRole("region", { name: "Switch 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true });
+		.getByRole("button", { name: "Playground", exact: true });
 	await opener.click();
 	const editor = page.getByRole("dialog", { name: "Switch · 组件参数" });
 	const current = editor.locator("[data-tuning-current]");
@@ -2176,7 +2181,7 @@ test("Switch editor links track and thumb dimensions while preserving small size
 	await expect(small.getByRole("switch").first()).toHaveCSS("width", "22px");
 	await setNumber(page, "小尺寸滑块高度（px）", 12);
 	await expect(small.getByRole("switch").first()).toHaveCSS("width", "26px");
-	await editor.getByRole("button", { name: /^切换动效档位 / }).click();
+	await editor.getByRole("combobox", { name: /^切换动效档位 / }).click();
 	await editor.getByRole("option", { name: "慢（全局 token）", exact: true }).click();
 	await expect(control).toHaveCSS("transition-duration", "0.3s");
 	await expect(control.locator('[data-slot="switch-thumb"]')).toHaveCSS(
@@ -2246,12 +2251,12 @@ test("Tabs editor tunes both orientations and variants without changing keyboard
 			expect.closeTo(-0.00293444, 6),
 			expect.closeTo(0.6, 6),
 		]);
-	await editor.getByRole("button", { name: /^水平列表高度 / }).click();
+	await editor.getByRole("combobox", { name: /^水平列表高度 / }).click();
 	await editor.getByRole("option", { name: "40px", exact: true }).click();
 	await setNumber(page, "列表与内容间距（px）", 14);
-	await editor.getByRole("button", { name: /^标签横向内边距 / }).click();
+	await editor.getByRole("combobox", { name: /^标签横向内边距 / }).click();
 	await editor.getByRole("option", { name: "14px · 统一", exact: true }).click();
-	await editor.getByRole("button", { name: /^默认列表圆角 / }).click();
+	await editor.getByRole("combobox", { name: /^默认列表圆角 / }).click();
 	await editor.getByRole("option", { name: "sm · 0.6 × 基数", exact: true }).click();
 	for (const orientation of ["horizontal", "vertical"]) {
 		for (const variant of ["default", "line"]) {
@@ -2292,7 +2297,7 @@ test("Tabs editor tunes both orientations and variants without changing keyboard
 		"true"
 	);
 	await page.setViewportSize({ width: 390, height: 844 });
-	await editor.getByRole("button", { name: /^标签横向内边距 / }).click();
+	await editor.getByRole("combobox", { name: /^标签横向内边距 / }).click();
 	await editor.getByRole("option", { name: "16px · 统一", exact: true }).click();
 	for (const pane of [current, before])
 		expect(await pane.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
@@ -2314,7 +2319,7 @@ test("Card editor keeps both sizes, shared spacing, edge content and versions al
 	await page.goto("/zh/docs/components/card", { waitUntil: "networkidle" });
 	const openButton = page
 		.getByRole("region", { name: "Card 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true });
+		.getByRole("button", { name: "Playground", exact: true });
 	await openButton.click();
 	const editor = page.getByRole("dialog", { name: "Card · 组件参数" });
 	await expect(editor).toBeVisible();
@@ -2328,16 +2333,23 @@ test("Card editor keeps both sizes, shared spacing, edge content and versions al
 	await editor.getByRole("radio", { name: "浅色", exact: true }).click();
 	await expect(projectName).toHaveCSS("color", "oklch(0.218 0.003 282)");
 	await expect(normal).toHaveCSS("row-gap", "16px");
-	await expect(small).toHaveCSS("row-gap", "12px");
+	const selectSize = async (name: string) => {
+		await editor.getByRole("combobox", { name: "卡片尺寸" }).click();
+		await page.getByRole("option", { name, exact: true }).click();
+	};
+	await expect(small).toHaveCount(0);
 	await setNumber(page, "默认尺寸留白（px）", 22);
 	await expect(normal).toHaveCSS("padding-top", "22px");
 	// Changing only default spacing must not silently override the small-size variable.
+	await selectSize("小尺寸");
 	await expect(small).toHaveCSS("row-gap", "12px");
 	await setNumber(page, "小尺寸留白（px）", 10);
 	await setNumber(page, "标题区间距（px）", 12);
 	await expect(small.locator('[data-slot="card-content"]')).toHaveCSS("padding-left", "10px");
+	await selectSize("默认");
 	await expect(normal.locator('[data-slot="card-header"]')).toHaveCSS("row-gap", "12px");
 	await expect(normal.locator('[data-slot="card-footer"]')).toHaveCSS("padding-left", "22px");
+	await editor.getByRole("switch", { name: "封面" }).click();
 	const edge = current.locator("[data-card-edge]");
 	await expect(edge).toHaveCSS("padding-top", "0px");
 	await expect(edge.locator("[data-card-bleed]")).toHaveCSS("margin-left", "-22px");
@@ -2383,44 +2395,59 @@ test("Button editor tunes every variant full screen, compares and restores versi
 	const editor = page.getByRole("dialog", { name: "Button · 组件参数" });
 	const cell = (pane: string, variant: string, size: string) =>
 		editor.locator(`[data-tuning-${pane}] [data-variant="${variant}"][data-size="${size}"]`);
-	const openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	const openButton = tuner.getByRole("button", { name: "Playground", exact: true });
 	await expect(page.getByTestId("button-dials")).toHaveCount(0);
 	await expect(pageSample).toHaveCSS("height", "32px");
 	await openButton.click();
 	await expect(editor).toBeVisible();
-	// DialKit is embedded in the editor, not floating over the page.
+	// The parameter panel is embedded in the editor, not floating over the page.
 	await expect(editor.getByTestId("button-dials")).toBeVisible();
-	for (const [label, value] of [
-		["特小 · 高度（px）", "24"],
-		["小 · 高度（px）", "28"],
-		["默认 · 高度（px）", "32"],
-		["默认 · 横向内边距（px）", "12"],
-		["大 · 高度（px）", "36"],
-	])
-		await expect(editor.getByRole("slider", { name: label, exact: true })).toHaveAttribute(
-			"aria-valuenow",
-			value
-		);
-	const radius = editor.getByRole("button", { name: "圆角档位 full · 胶囊" });
+	await expect(editor.getByRole("slider")).toHaveCount(3);
+	await editor.getByRole("switch", { name: "预览全部尺寸" }).click();
+	for (const [size, value] of [
+		["特小", "24"],
+		["小", "28"],
+		["大", "36"],
+		["默认", "32"],
+	] as const) {
+		await editor.getByRole("combobox", { name: "按钮尺寸" }).click();
+		await page.getByRole("option", { name: size, exact: true }).click();
+		await expect(editor.getByRole("slider")).toHaveCount(3);
+		await expect(
+			editor.getByRole("slider", { name: size + " · 高度（px）", exact: true })
+		).toHaveAttribute("aria-valuenow", value);
+	}
+	await expect(editor.getByRole("slider", { name: "默认 · 横向内边距（px）" })).toHaveAttribute(
+		"aria-valuenow",
+		"12"
+	);
+	const radius = editor.getByRole("combobox", { name: "圆角档位 full · 胶囊" });
 	await expect(radius).toBeVisible();
 	await radius.click();
 	await page.getByRole("option", { name: "lg · 1 × 基数", exact: true }).click();
 	await expect(cell("current", "outline", "default")).toHaveCSS("border-top-left-radius", "10px");
-	await editor.getByRole("button", { name: "圆角档位 lg · 1 × 基数" }).click();
+	await editor.getByRole("combobox", { name: "圆角档位 lg · 1 × 基数" }).click();
 	await page.getByRole("option", { name: "full · 胶囊", exact: true }).click();
 	// Global tokens are read-only and point to the token page.
+	await editor.getByRole("button", { name: "继承全局" }).click();
 	await expect(editor.getByText("圆角基数", { exact: true })).toBeVisible();
 	await expect(editor.getByRole("link", { name: "全局设计规范页" })).toHaveAttribute(
 		"href",
-		"/zh/themes?edit=tokens"
+		"/zh/themes/studio"
 	);
+	await ensureVersionMenu(editor);
 	if (process.env.E2E_BASE_URL) {
 		await expect(editor.getByRole("button", { name: "写回组件库…" })).toBeVisible();
 	} else {
 		await expect(editor.getByRole("button", { name: "写回组件库…" })).toHaveCount(0);
 		await expect(editor.getByText("写回只在本地开发站")).toBeVisible();
 	}
+	await editor.getByRole("button", { name: "版本与备份" }).click();
 
+	// Text-only variants use the regular padding on both sides.
+	await editor.getByRole("button", { name: "预览选项" }).click();
+	await editor.getByRole("combobox", { name: "图标位置" }).click();
+	await page.getByRole("option", { name: "无图标" }).click();
 	await setNumber(page, "默认 · 高度（px）", 44);
 	await setNumber(page, "默认 · 横向内边距（px）", 16);
 	// Every variant of the default size follows, plus the matching icon button.
@@ -2444,19 +2471,18 @@ test("Button editor tunes every variant full screen, compares and restores versi
 	await ensureVersionMenu(editor);
 	await editor.getByRole("textbox", { name: "Button 版本名称" }).fill("宽松 v2");
 	await editor.getByRole("button", { name: "保存版本", exact: true }).click();
-	await editor
-		.getByRole("combobox", { name: "Button 对比版本" })
-		.selectOption({ label: "宽松 v1" });
+	await selectVersion(page, "Button 对比版本", "宽松 v1");
 	await expect(cell("before", "default", "default")).toHaveCSS("height", "44px");
 	await expect(cell("current", "default", "default")).toHaveCSS("height", "52px");
 	await page.keyboard.press("Escape");
 	await expect(editor).toHaveCount(0);
 	await expect(openButton).toBeFocused();
+	await expect(page).not.toHaveURL(/playground=1/);
 	// The page sample shows the selected saved version (v2 after saving).
 	await expect(pageSample).toHaveCSS("height", "52px");
 	await page.reload({ waitUntil: "networkidle" });
 	await expect(pageSample).toHaveCSS("height", "32px");
-	await tuner.getByRole("combobox", { name: "Button 使用版本" }).selectOption({ label: "宽松 v1" });
+	await selectVersion(page, "Button 使用版本", "宽松 v1");
 	await expect(pageSample).toHaveCSS("height", "44px");
 	await openButton.click();
 	await expect(
@@ -2510,11 +2536,12 @@ test("Button radius level follows the global radius and drafts survive storage f
 	const current = editor.locator(
 		'[data-tuning-current] [data-variant="outline"][data-size="default"]'
 	);
-	await tuner.getByRole("button", { name: "样式调节器", exact: true }).click();
-	await editor.getByRole("button", { name: "圆角档位 full · 胶囊" }).click();
+	await tuner.getByRole("button", { name: "Playground", exact: true }).click();
+	await editor.getByRole("combobox", { name: "圆角档位 full · 胶囊" }).click();
 	await page.getByRole("option", { name: "xl · 1.4 × 基数", exact: true }).click();
 	// xl is 1.4 × the theme radius (0.625rem = 10px), not a fixed pixel value.
 	await expect(current).toHaveCSS("border-top-left-radius", "14px");
+	await editor.getByRole("switch", { name: "预览全部尺寸" }).click();
 	await expect(
 		editor.locator('[data-tuning-current] [data-variant="outline"][data-size="xs"]')
 	).toHaveCSS("border-top-left-radius", "14px");
@@ -2551,7 +2578,7 @@ test("Dialog editor reuses the shared shell and previews layout, overlay and mot
 	const editor = page.getByRole("dialog", { name: "Dialog · 组件参数" });
 	const part = (pane: string, slot: string) =>
 		editor.locator(`[data-tuning-${pane}] [data-slot="dialog-${slot}"]`);
-	const openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	const openButton = tuner.getByRole("button", { name: "Playground", exact: true });
 	await openButton.click();
 	await expect(editor.getByTestId("dialog-dials")).toBeVisible();
 	// Baseline comes from the installed valar source.
@@ -2569,7 +2596,7 @@ test("Dialog editor reuses the shared shell and previews layout, overlay and mot
 
 	await setNumber(page, "内边距（px）", 28);
 	await setNumber(page, "遮罩不透明度（%）", 50);
-	await editor.getByRole("button", { name: /^动效档位/ }).click();
+	await editor.getByRole("combobox", { name: /^动效档位/ }).click();
 	await page.getByRole("option", { name: "慢（全局 token）" }).click();
 	await expect(part("current", "content")).toHaveCSS("padding-top", "28px");
 	await expect(part("current", "footer")).toHaveCSS("margin-left", "0px");
@@ -2609,7 +2636,7 @@ test("Popover editor previews padding, slide distance and motion tier on a real 
 			name
 		);
 	const openButton = tuner.getByRole("button", {
-		name: "样式调节器",
+		name: "Playground",
 		exact: true,
 	});
 	await openButton.click();
@@ -2620,13 +2647,13 @@ test("Popover editor previews padding, slide distance and motion tier on a real 
 			"aria-valuenow",
 			"10"
 		);
-	await expect(editor.getByRole("button", { name: /^出现时滑入距离/ })).toContainText("8px");
+	await expect(editor.getByRole("combobox", { name: /^出现时滑入距离/ })).toContainText("8px");
 	await expect(content("current")).toHaveAttribute("data-side", "bottom");
 
 	await setNumber(page, "内边距（px）", 20);
-	await editor.getByRole("button", { name: /^出现时滑入距离/ }).click();
+	await editor.getByRole("combobox", { name: /^出现时滑入距离/ }).click();
 	await page.getByRole("option", { name: "16px" }).click();
-	await editor.getByRole("button", { name: /^动效档位/ }).click();
+	await editor.getByRole("combobox", { name: /^动效档位/ }).click();
 	await page.getByRole("option", { name: "慢（全局 token）" }).click();
 	await expect(content("current")).toHaveCSS("padding-top", "20px");
 	await expect(content("current")).toHaveCSS("animation-duration", "0.3s");
@@ -2668,7 +2695,7 @@ test("Sheet editor previews width, padding, overlay, slide distance and motion t
 	const part = (pane: string, slot: string) =>
 		editor.locator(`[data-tuning-${pane}] [data-slot="sheet-${slot}"]`);
 	const openButton = tuner.getByRole("button", {
-		name: "样式调节器",
+		name: "Playground",
 		exact: true,
 	});
 	await openButton.click();
@@ -2683,17 +2710,17 @@ test("Sheet editor previews width, padding, overlay, slide distance and motion t
 			value
 		);
 	// The slide distance is Sheet's own parameter; the upstream default is 10 steps = 40px.
-	await expect(editor.getByRole("button", { name: /^滑入距离/ })).toContainText("40px");
+	await expect(editor.getByRole("combobox", { name: /^滑入距离/ })).toContainText("40px");
 	await expect(editor.getByText("300ms（默认）")).toBeVisible();
 	await expect(part("current", "content")).toHaveCSS("width", "384px");
 
 	await setNumber(page, "页眉页脚内边距（px）", 24);
 	await setNumber(page, "遮罩不透明度（%）", 50);
-	await editor.getByRole("button", { name: /^左右侧宽度/ }).click();
+	await editor.getByRole("combobox", { name: /^左右侧宽度/ }).click();
 	await page.getByRole("option", { name: "lg · 512px" }).click();
-	await editor.getByRole("button", { name: /^滑入距离/ }).click();
-	await page.getByRole("option", { name: "整个面板", exact: true }).press("Enter");
-	await editor.getByRole("button", { name: /^动效档位/ }).click();
+	await editor.getByRole("combobox", { name: /^滑入距离/ }).click();
+	await page.getByRole("option", { name: "整个面板", exact: true }).click();
+	await editor.getByRole("combobox", { name: /^动效档位/ }).click();
 	await page.getByRole("option", { name: "慢（全局 token）" }).click();
 	await expect(part("current", "header")).toHaveCSS("padding-top", "24px");
 	await expect(part("current", "footer")).toHaveCSS("padding-left", "24px");
@@ -2733,21 +2760,21 @@ test("Input editor picks Button's height tier and radius level, compares and sav
 	const tuner = page.getByRole("region", { name: "Input 样式调节", exact: true });
 	const editor = page.getByRole("dialog", { name: "Input · 组件参数" });
 	const input = (pane: string) => editor.locator(`[data-tuning-${pane}] [data-slot="input"]`);
-	const openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	const openButton = tuner.getByRole("button", { name: "Playground", exact: true });
 	const pageSample = tuner.locator('[data-tuning-current] [data-slot="input"]');
 	await expect(pageSample).toHaveCSS("height", "32px");
 	await expect(pageSample).toHaveCSS("border-radius", "8px");
 	await openButton.click();
 	await expect(editor.getByTestId("input-dials")).toBeVisible();
 	// Measured from valar: the Input is as tall as Button's default size.
-	await expect(editor.getByRole("button", { name: "高度档位 同 Button 默认" })).toBeVisible();
-	await expect(editor.getByRole("button", { name: "圆角档位 md · 0.8 × 基数" })).toBeVisible();
+	await expect(editor.getByRole("combobox", { name: "高度档位 同 Button 默认" })).toBeVisible();
+	await expect(editor.getByRole("combobox", { name: "圆角档位 md · 0.8 × 基数" })).toBeVisible();
 	await expect(
 		editor.getByRole("slider", { name: "横向内边距（px）", exact: true })
 	).toHaveAttribute("aria-valuenow", "12");
 	await expect(editor.getByText("输入框边框", { exact: true })).toBeVisible();
 
-	await editor.getByRole("button", { name: "高度档位 同 Button 默认" }).click();
+	await editor.getByRole("combobox", { name: "高度档位 同 Button 默认" }).click();
 	await page.getByRole("option", { name: "同 Button 大", exact: true }).click();
 	await setNumber(page, "横向内边距（px）", 16);
 	// Button's large size is 36px in valar; every Input in the draft follows, Buttons do not.
@@ -2789,13 +2816,13 @@ test("Select and Textarea editors share the shell and Button's levels", async ({
 		editor
 			.locator(`[data-tuning-${pane}] [data-slot="select-trigger"][data-size="${size}"]`)
 			.first();
-	let openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	let openButton = tuner.getByRole("button", { name: "Playground", exact: true });
 	await openButton.click();
 	await expect(editor.getByTestId("select-dials")).toBeVisible();
-	await expect(editor.getByRole("button", { name: "默认尺寸高度 同 Button 默认" })).toBeVisible();
-	await editor.getByRole("button", { name: "小尺寸高度 同 Button 小" }).click();
+	await expect(editor.getByRole("combobox", { name: "默认尺寸高度 同 Button 默认" })).toBeVisible();
+	await editor.getByRole("combobox", { name: "小尺寸高度 同 Button 小" }).click();
 	await page.getByRole("option", { name: "同 Button 默认", exact: true }).click();
-	await editor.getByRole("button", { name: "圆角档位 md · 0.8 × 基数" }).click();
+	await editor.getByRole("combobox", { name: "圆角档位 md · 0.8 × 基数" }).click();
 	await page.getByRole("option", { name: "none · 直角", exact: true }).click();
 	await expect(trigger("current", "sm")).toHaveCSS("height", "32px");
 	await expect(trigger("current", "default")).toHaveCSS("height", "32px");
@@ -2813,12 +2840,12 @@ test("Select and Textarea editors share the shell and Button's levels", async ({
 	editor = page.getByRole("dialog", { name: "Textarea · 组件参数" });
 	const textarea = (pane: string) =>
 		editor.locator(`[data-tuning-${pane}] [data-slot="textarea"]`).first();
-	openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	openButton = tuner.getByRole("button", { name: "Playground", exact: true });
 	await openButton.click();
 	await expect(
 		editor.getByRole("slider", { name: "纵向内边距（px）", exact: true })
 	).toHaveAttribute("aria-valuenow", "8");
-	await editor.getByRole("button", { name: "圆角档位 md · 0.8 × 基数" }).click();
+	await editor.getByRole("combobox", { name: "圆角档位 md · 0.8 × 基数" }).click();
 	await page.getByRole("option", { name: "2xl · 1.8 × 基数", exact: true }).click();
 	await setNumber(page, "纵向内边距（px）", 12);
 	// 2xl is 1.8 × the theme radius (10px).
@@ -2847,7 +2874,7 @@ test("Dropdown Menu editor previews panel, item spacing and motion tier on a rea
 	const editor = page.getByRole("dialog", { name: "Dropdown Menu · 组件参数" });
 	const part = (pane: string, slot: string) =>
 		editor.locator(`[data-tuning-${pane}] [data-slot="dropdown-menu-${slot}"]`);
-	const openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	const openButton = tuner.getByRole("button", { name: "Playground", exact: true });
 	await openButton.click();
 	await expect(editor.getByTestId("dropdown-menu-dials")).toBeVisible();
 	// Baseline comes from the installed valar source.
@@ -2866,10 +2893,10 @@ test("Dropdown Menu editor previews panel, item spacing and motion tier on a rea
 
 	await setNumber(page, "面板内边距（px）", 8);
 	await setNumber(page, "菜单项横向内边距（px）", 12);
-	await editor.getByRole("button", { name: /^动效档位/ }).click();
+	await editor.getByRole("combobox", { name: /^动效档位/ }).click();
 	await page.getByRole("option", { name: "慢（全局 token）" }).click();
-	await expect(editor.getByRole("button", { name: /^出现时滑入距离/ })).toContainText("8px");
-	await editor.getByRole("button", { name: /^出现时滑入距离/ }).click();
+	await expect(editor.getByRole("combobox", { name: /^出现时滑入距离/ })).toContainText("8px");
+	await editor.getByRole("combobox", { name: /^出现时滑入距离/ }).click();
 	await page.getByRole("option", { name: "16px" }).click();
 	// The menu opens below its trigger, so it starts 16px above and slides down.
 	expect(
@@ -2914,7 +2941,7 @@ test("Tooltip editor previews padding, motion tier and the real show delay", asy
 	const hovered = editor.locator(
 		'[data-tuning-current] [data-tooltip-hover] [data-slot="tooltip-content"]'
 	);
-	const openButton = tuner.getByRole("button", { name: "样式调节器", exact: true });
+	const openButton = tuner.getByRole("button", { name: "Playground", exact: true });
 	await openButton.click();
 	await expect(editor.getByTestId("tooltip-dials")).toBeVisible();
 	for (const [label, value] of [
@@ -2931,7 +2958,7 @@ test("Tooltip editor previews padding, motion tier and the real show delay", asy
 
 	await setNumber(page, "横向内边距（px）", 16);
 	await setNumber(page, "显示延迟（ms）", 700);
-	await editor.getByRole("button", { name: /^动效档位/ }).click();
+	await editor.getByRole("combobox", { name: /^动效档位/ }).click();
 	await page.getByRole("option", { name: "中（全局 token）" }).click();
 	await expect(pinned("current")).toHaveCSS("padding-left", "16px");
 	await expect(pinned("current")).toHaveCSS("animation-duration", "0.2s");
@@ -2981,7 +3008,7 @@ test("Drawer editor previews real directional surfaces, drag, comparison and sav
 	await setNumber(page, "页脚内边距（px）", 30);
 	await setNumber(page, "页脚按钮间距（px）", 14);
 	await setNumber(page, "遮罩不透明度（%）", 40);
-	await editor.getByRole("button", { name: /^圆角档位/ }).click();
+	await editor.getByRole("combobox", { name: /^圆角档位/ }).click();
 	await page.getByRole("option", { name: "none · 直角" }).click();
 	await expect(part("current", "header")).toHaveCSS("padding-top", "22px");
 	await expect(part("current", "footer")).toHaveCSS("padding-left", "30px");
@@ -3002,6 +3029,9 @@ test("Drawer editor previews real directional surfaces, drag, comparison and sav
 			direction
 		);
 	}
+	// Changing direction remounts the opened drawer. Vaul rejects vertical drags
+	// for its first 500ms even if the initial frame already reports transform: none.
+	await page.waitForTimeout(500);
 	await expect(part("current", "content")).toHaveCSS("transform", "none");
 	const box = (await part("current", "header").boundingBox())!;
 	await page.mouse.move(box.x + box.width / 2, box.y + 10);
@@ -3044,9 +3074,9 @@ test("Hover Card editor keeps real hover behavior, previews motion and saves ind
 	);
 	await expect(pinned("current")).toHaveCSS("padding-top", "10px");
 	await setNumber(page, "内边距（px）", 22);
-	await editor.getByRole("button", { name: /^动效档位/ }).click();
+	await editor.getByRole("combobox", { name: /^动效档位/ }).click();
 	await page.getByRole("option", { name: "慢（全局 token）" }).click();
-	await editor.getByRole("button", { name: /^出现时滑入距离/ }).click();
+	await editor.getByRole("combobox", { name: /^出现时滑入距离/ }).click();
 	await page.getByRole("option", { name: "16px", exact: true }).click();
 	await expect(pinned("current")).toHaveCSS("padding-top", "22px");
 	await expect(pinned("current")).toHaveCSS("animation-duration", "0.3s");
@@ -3092,7 +3122,7 @@ test("Context Menu editor supports real right-click, keyboard submenu and isolat
 	await page.goto("/zh/docs/components/context-menu", { waitUntil: "networkidle" });
 	const openButton = page
 		.getByRole("region", { name: "Context Menu 样式调节", exact: true })
-		.getByRole("button", { name: "样式调节器", exact: true });
+		.getByRole("button", { name: "Playground", exact: true });
 	await openButton.click();
 	const editor = page.getByRole("dialog", { name: "Context Menu · 组件参数" });
 	await expect(editor.getByTestId("context-menu-dials")).toBeVisible();
@@ -3102,7 +3132,7 @@ test("Context Menu editor supports real right-click, keyboard submenu and isolat
 	await setNumber(page, "面板内边距（px）", 8);
 	await setNumber(page, "菜单项横向内边距（px）", 10);
 	await setNumber(page, "图文间距（px）", 8);
-	await editor.getByRole("button", { name: /^动效档位/ }).click();
+	await editor.getByRole("combobox", { name: /^动效档位/ }).click();
 	await page.getByRole("option", { name: "慢（全局 token）" }).click();
 	await expect(part("current", "content")).toHaveCSS("padding-top", "8px");
 	await expect(part("current", "content")).toHaveCSS("animation-duration", "0.3s");

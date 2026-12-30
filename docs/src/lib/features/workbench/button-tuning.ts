@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { readDesignSource } from "./design/baseline.js";
+import { buttonDesign, buttonSizes } from "./design/button.js";
+import { TYPE_SCALE_DEFAULTS, type TypeToken } from "./token-overrides.js";
 import {
 	RADIUS_LABELS,
 	RADIUS_LEVELS,
@@ -7,16 +10,12 @@ import {
 	spacing,
 	type RadiusLevel,
 	type TunerSpec,
+	type TunerValues,
 } from "./tuner.js";
 
 // Button's own parameters. Global tokens (colors, `--radius`, type scale) are read-only here
 // and belong to the theme configuration, so every component stays consistent with them.
-export const BUTTON_SIZES = [
-	{ id: "xs", label: "特小", icon: "icon-xs" },
-	{ id: "sm", label: "小", icon: "icon-sm" },
-	{ id: "default", label: "默认", icon: "icon" },
-	{ id: "lg", label: "大", icon: "icon-lg" },
-] as const;
+export const BUTTON_SIZES = buttonSizes;
 export type ButtonSize = (typeof BUTTON_SIZES)[number]["id"];
 
 const SIZE_FIELDS = [
@@ -39,11 +38,33 @@ export const BUTTON_NUMBER_PARAMETERS = BUTTON_SIZES.flatMap((size) =>
 );
 const RADIUS_LABEL = "圆角档位";
 
-export type ButtonValues = { radius: RadiusLevel } & Record<SizeKey, number>;
+/** Preserve space for one line, the glyph and the border on text and square icon buttons. */
+function heightRange(size: ButtonSize, values: TunerValues) {
+	const root = typeof document !== "undefined" ? getComputedStyle(document.documentElement) : null;
+	const level = ("text-" + values[size + ".textSize"]) as TypeToken;
+	const raw = root?.getPropertyValue("--" + level).trim() || TYPE_SCALE_DEFAULTS[level];
+	const font =
+		raw && /^\d+(?:\.\d+)?(?:rem|px)$/.test(raw)
+			? Number.parseFloat(raw) *
+				(raw.endsWith("rem") ? Number.parseFloat(root?.fontSize ?? "") || 16 : 1)
+			: size === "xs" || size === "sm"
+				? 12
+				: 13;
+	const line = Math.ceil(font * 1.25);
+	const border = Number.parseFloat(root?.getPropertyValue("--border-width") ?? "") || 1;
+	const extra =
+		values.borderWidth === "bold" ? 2 * border : values.borderWidth === "theme" ? border : 1;
+	const min = Math.max(line, Number(values[size + ".iconSize"])) + 2 * (Math.ceil(extra) + 1);
+	return { min: Math.min(96, Math.ceil(min / 2) * 2) };
+}
+
+export type ButtonValues = { radius: RadiusLevel } & Record<SizeKey, number> &
+	Record<string, string | number>;
 export type ButtonOverrides = Partial<ButtonValues>;
 
 const valuesSchema = z
 	.object({
+		...buttonDesign.shape,
 		radius: z.enum(RADIUS_LEVELS),
 		...(Object.fromEntries(
 			BUTTON_NUMBER_PARAMETERS.map((p) => [p.key, z.number().int().min(p.min).max(p.max)])
@@ -95,6 +116,7 @@ export function buttonOverrideCss(scope: string, overrides: ButtonOverrides): st
 		rules.push(
 			`${scope} [data-slot="button"]:not([data-shape="pill"], [data-slot="button-group"] *) { border-radius: ${radiusCss(safe.radius)}; }`
 		);
+	rules.push(buttonDesign.preview((slot) => `${scope} [data-slot="${slot}"]`, safe));
 	return rules.join("\n");
 }
 
@@ -126,8 +148,11 @@ export function buttonOverrideClasses(overrides: ButtonOverrides): Record<string
 			add(size.icon, `rounded-${safe.radius}`);
 		}
 	}
-	return Object.fromEntries(
-		Object.entries(classes).map(([className, list]) => [className, list.join(" ")])
+	return buttonDesign.write(
+		safe,
+		Object.fromEntries(
+			Object.entries(classes).map(([className, list]) => [className, list.join(" ")])
+		)
 	);
 }
 
@@ -144,8 +169,16 @@ export const BUTTON_SPEC: TunerSpec<ButtonValues> = {
 			label: RADIUS_LABEL,
 			options: RADIUS_LEVELS.map((value) => ({ value, label: RADIUS_LABELS[value] })),
 		},
-		...BUTTON_NUMBER_PARAMETERS.map((p) => ({ kind: "number" as const, ...p })),
+		...BUTTON_NUMBER_PARAMETERS.map((p) => ({
+			kind: "number" as const,
+			...p,
+			...(p.field === "height"
+				? { bounds: (values: TunerValues) => heightRange(p.size, values) }
+				: {}),
+		})),
+		...buttonDesign.fields,
 	],
+	extensionDefaults: buttonDesign.defaults,
 	valuesSchema: valuesSchema as z.ZodType<ButtonValues>,
 	tokens: [
 		["--radius", "圆角基数"],
@@ -155,7 +188,10 @@ export const BUTTON_SPEC: TunerSpec<ButtonValues> = {
 		["--foreground", "文字色"],
 		["--border", "边框色"],
 	],
-	readBaseline: async (probe) => ({ values: readButtonValues(probe), context: undefined }),
+	readBaseline: async (probe, style) => ({
+		values: { ...buttonDesign.read(await readDesignSource(style)), ...readButtonValues(probe) },
+		context: undefined,
+	}),
 	previewCss: (scope, overrides) => buttonOverrideCss(scope, overrides),
 	overrideClasses: (overrides) => buttonOverrideClasses(overrides),
 };

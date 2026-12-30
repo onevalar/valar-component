@@ -48,6 +48,8 @@ links:
 
 ## 用法
 
+在 Playground 中切换卡片尺寸，打开封面或操作栏，再调整对应区域的留白、文字、边框和交互反馈。切换布局会保留已调参数，表单内容和显示开关仅用于试用。
+
 ```svelte showLineNumbers
 <script lang="ts">
   import * as Card from "$lib/components/ui/card/index.js";

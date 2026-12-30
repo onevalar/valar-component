@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { localizedSpec } from "../src/lib/features/workbench/spec-copy.js";
-import type { TunerSpec } from "../src/lib/features/workbench/tuner.js";
+import type { PlaygroundSpec } from "../src/lib/features/workbench/tuner.js";
 
 const modules = import.meta.glob<Record<string, unknown>>(
 	"../src/lib/features/workbench/*-tuning.ts",
@@ -9,7 +9,7 @@ const modules = import.meta.glob<Record<string, unknown>>(
 const specs = Object.values(modules).flatMap((module) =>
 	Object.entries(module)
 		.filter(([name]) => name.endsWith("_SPEC"))
-		.map(([, value]) => value as TunerSpec)
+		.map(([, value]) => value as PlaygroundSpec)
 );
 
 it.each(specs)(
@@ -19,10 +19,10 @@ it.each(specs)(
 		const en = localizedSpec(source, "en");
 		expect(en.tokens.map(([name]) => name)).toEqual(source.tokens.map(([name]) => name));
 		expect(en.parameters.map((p) => p.key)).toEqual(source.parameters.map((p) => p.key));
-		const values = (spec: TunerSpec) =>
+		const values = (spec: PlaygroundSpec) =>
 			spec.parameters.flatMap((p) => (p.kind === "select" ? p.options.map((o) => o.value) : []));
 		expect(values(en)).toEqual(values(source));
-		// DialKit indexes controls by display label; translations must also be unique per panel.
+		// Accessible control labels must stay unique in both languages.
 		expect(new Set(en.parameters.map((p) => p.label)).size).toBe(en.parameters.length);
 		const copy = [
 			en.group,

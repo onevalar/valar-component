@@ -49,6 +49,10 @@ Copy and paste the following code into your project.
 
 ## Usage
 
+Choose a button size in the Playground. Turn on Preview all sizes to compare all four while editing the height, padding and icon gap of just the selected size. Text and icon buttons share a height at each size. Larger text or icons raise the minimum height to keep the content visible.
+
+Use Edit variant to adjust appearance and interaction states. Open Preview options to try shapes, icon positions, disabled buttons and loading states.
+
 ```svelte
 <script lang="ts">
   import { Button } from "$lib/components/ui/button/index.js";

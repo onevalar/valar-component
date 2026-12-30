@@ -18,7 +18,7 @@
 		avoidCollisions: false,
 		trapFocus: false,
 		interactOutsideBehavior: "ignore",
-		onOpenAutoFocus: (event) => event.preventDefault(),
+		// Let the panel receive focus so Escape dismisses it before the outer Playground.
 	};
 	let states = $state({
 		current: { value: "#1e40af", events: 0, feedback: wb("尚未提交", "Not submitted yet") },
@@ -27,7 +27,7 @@
 	function submit(event: SubmitEvent, pane: Pane) {
 		event.preventDefault();
 		states[pane].feedback = JSON.stringify(
-			Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement)),
+			Object.fromEntries(new FormData(event.currentTarget as HTMLFormElement))
 		);
 	}
 </script>
@@ -37,7 +37,7 @@
 		<p class="text-xs text-muted-foreground">
 			{wb(
 				"打开真实取色器，可拖拽色板与色相/不透明度滑条、切换 HEX/RGB/HSL/OKLCH，或输入 #abc 后回车。 只调整自有布局，不修改主题 token。",
-				"Open the color picker and drag the palette, hue, or opacity slider. Switch between HEX, RGB, HSL, and OKLCH, or type #abc and press Enter. These settings affect layout, not theme tokens.",
+				"Open the color picker and drag the palette, hue, or opacity slider. Switch between HEX, RGB, HSL, and OKLCH, or type #abc and press Enter. These settings affect layout, not theme tokens."
 			)}
 		</p>
 		<form class="grid min-w-0 gap-4" onsubmit={(event) => submit(event, pane)}>
@@ -72,10 +72,10 @@
 			<p role="status" class="text-sm text-muted-foreground">
 				{wb("当前值：", "Current value: ")}{states[pane].value}{wb(
 					"；变更事件：",
-					"; change events: ",
+					"; change events: "
 				)}{states[pane].events}{wb(
 					"（重复选同色不会增加）",
-					"(selecting the same color does not increment the count)",
+					"(selecting the same color does not increment the count)"
 				)}
 			</p>
 			<output aria-live="polite" class="min-w-0 text-sm break-words text-muted-foreground"

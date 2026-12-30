@@ -17,6 +17,8 @@ component: true
 
 ## Contract
 
+Switch between container and viewport in the Playground and try a click, typing or a save pulse. Choose Custom · Theme stops to loop through four theme colors. Copy usage resolves the stops to RGB values for the current canvas. Switch themes and copy again for the other palette.
+
 Available across Svelte, React, and Vue via the same zero-dependency MIT Canvas 2D engine (`takuyajodai/edge-aura` v0.6.0).
 
 - `mode`: `"container"` (default, hugs nearest positioned parent with `ResizeObserver`) or `"viewport"` (fixed full-viewport click-through overlay).

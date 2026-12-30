@@ -9,7 +9,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 			const visit = async (name: string) => {
 				await page.goto(`/zh/docs/components/${name}`);
 				await expect(page.locator("html")).toHaveCSS("color-scheme", colorScheme);
-				await expect(page.getByRole("button", { name: "样式调节器", exact: true })).toBeEnabled();
+				await expect(page.getByRole("button", { name: "Playground", exact: true })).toBeEnabled();
 			};
 			const focusColor = colorScheme === "light" ? "lch(46 70 267)" : "lch(48 72 267)";
 			const radius = (name: string, value: string) =>

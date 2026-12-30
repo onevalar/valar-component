@@ -69,10 +69,7 @@ for (const zh of [false, true]) {
 			)
 		).toEqual(["#aabbcc", "#dc2626"]);
 		await page.keyboard.press("Escape");
-		await page
-			.getByRole("button", { name: zh ? "样式调节器" : "Style tuner", exact: true })
-			.first()
-			.click();
+		await page.getByRole("button", { name: "Playground", exact: true }).first().click();
 		const tuner = page.locator("[data-tuning-current]");
 		await tuner.getByRole("button", { name: zh ? /^演示颜色 #/ : /^Demo color #/ }).click();
 		await expect(
@@ -81,6 +78,15 @@ for (const zh of [false, true]) {
 				exact: true,
 			})
 		).toBeVisible();
+		// A Playground URL reopens that editor on reload. Close its picker first,
+		// then return to the docs sample to verify that recent colors persist there.
+		await page.keyboard.press("Escape");
+		await expect(
+			tuner.getByRole("button", { name: zh ? /^演示颜色 #/ : /^Demo color #/ })
+		).toBeFocused();
+		await page.keyboard.press("Escape");
+		await expect(page.locator("[data-playground]")).toHaveCount(0);
+		await expect(page).not.toHaveURL(/playground=1/);
 		await page.reload({ waitUntil: "networkidle" });
 		await page
 			.getByRole("button", { name: zh ? /^主色 #/ : /^Primary color #/ })

@@ -23,6 +23,7 @@
 	import DialogTuner from "$lib/features/workbench/dialog-tuner.svelte";
 	import DrawerTuner from "$lib/features/workbench/drawer-tuner.svelte";
 	import DropdownMenuTuner from "$lib/features/workbench/dropdown-menu-tuner.svelte";
+	import EdgeAuraTuner from "$lib/features/workbench/edge-aura-tuner.svelte";
 	import EmptyTuner from "$lib/features/workbench/empty-tuner.svelte";
 	import FieldTuner from "$lib/features/workbench/field-tuner.svelte";
 	import FormTuner from "$lib/features/workbench/form-tuner.svelte";
@@ -30,6 +31,7 @@
 	import InputGroupTuner from "$lib/features/workbench/input-group-tuner.svelte";
 	import InputOtpTuner from "$lib/features/workbench/input-otp-tuner.svelte";
 	import InputTuner from "$lib/features/workbench/input-tuner.svelte";
+	import IssueComposerTuner from "$lib/features/workbench/issue-composer-tuner.svelte";
 	import ItemTuner from "$lib/features/workbench/item-tuner.svelte";
 	import KbdTuner from "$lib/features/workbench/kbd-tuner.svelte";
 	import LabelTuner from "$lib/features/workbench/label-tuner.svelte";
@@ -207,6 +209,8 @@
 						"badge-demo",
 						"table-demo",
 						"button-demo",
+						"edge-aura-demo",
+						"issue-composer-demo",
 						"card-demo",
 						"checkbox-demo",
 						"radio-group-demo",
@@ -326,6 +330,10 @@
 				<TableTuner>{@render PreviewExample()}</TableTuner>
 			{:else if name === "button-demo"}
 				<ButtonTuner>{@render PreviewExample()}</ButtonTuner>
+			{:else if name === "edge-aura-demo"}
+				<EdgeAuraTuner>{@render PreviewExample()}</EdgeAuraTuner>
+			{:else if name === "issue-composer-demo"}
+				<IssueComposerTuner>{@render PreviewExample()}</IssueComposerTuner>
 			{:else if name === "card-demo"}
 				<CardTuner>{@render PreviewExample()}</CardTuner>
 			{:else if name === "checkbox-demo"}

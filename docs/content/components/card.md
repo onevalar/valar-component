@@ -48,6 +48,8 @@ Copy and paste the following code into your project.
 
 ## Usage
 
+In the Playground, pick a size and show the cover or footer to edit its spacing, typography, borders and interaction feedback. Switching layouts keeps your design edits. Form entries and visibility switches stay in the preview.
+
 ```svelte showLineNumbers
 <script lang="ts">
   import * as Card from "$lib/components/ui/card/index.js";
