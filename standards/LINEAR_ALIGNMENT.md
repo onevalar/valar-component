@@ -1,5 +1,24 @@
 # Linear 组件对齐清单
 
+## 2026-12-30 · 按钮组与内联菜单
+
+在 `/zh/docs/components/button` 的消息工具栏复现。展开「更多选项」后，旧选择器把菜单当成末项，省略号按钮右端变直，菜单左边框和左侧圆角消失。现按[形状规则](DESIGN.md#形状规则)计算参与拼接的控件。沿用已有实测规范，本次未增加 Linear 样本。
+
+- 暗色 970 × 875、设备像素比 2 复测。「稍后提醒」宽 78 px，紧邻 32 × 32 px 的省略号按钮。三种状态下按钮位置、胶囊外端和直角接缝一致。菜单宽 160 px，距触发器 4 px，靠尾端对齐，四角 12 px，四边等宽。
+- `/zh/docs/components/button-group` 同时检查胶囊动作、会话下拉、任务浮层和选择框。自定义 6 px 端点后，菜单和选项面板仍保持 12 px。`docs/e2e/button-group-shape.spec.ts` 覆盖浅深色、360 px 窄屏、鼠标及键盘开合、Esc 归焦和保存版本后的文档示例。React 与 Vue 示例分别在 320 px 深色和 1000 px 浅色下复测左右布局。
+- 安装入口为 `docs/static/registry/styles/valar/button-group.json` 和 `@valar/svelte-ui/button-group`。下次调整组合样式时，同步检查默认、展开和应用本地样式后的首尾，尤其留意原位浮层和隐藏表单字段。
+- 构建及类型检查通过。构建后的文档站通过 48 项 Chromium 和 14 项 WebKit 回归测试。另在开启动画时展开「添加标签」子菜单，核实两级菜单各有完整的 12 px 圆角和四边描边，逐级按 Esc 后归焦到「更多选项」。
+
+## 工作台与组件样板
+
+2026-12-30 · [Playground 调参栏](PLAYGROUND.md)复用 Valar 已对齐的控件，区分画布预览范围和编辑目标，按部位展开细节。四个样板保留键盘、浅深色、窄屏与悬浮滚动。参数名、滑块、数字框留 8 px 间距，放大镜查找、箭头展开、锁形图标标记继承项。复验入口见 `docs/e2e/design-controls.spec.ts` 及[调参栏验收](PLAYGROUND.md#调参栏简化)。本次调整限于文档站，沿用现有 Linear 参考和组件默认样式，基础目录计数不变。组件文档以 `?playground=1` 试用，`docs/static/registry/styles/valar/` 和 `packages/ui/dist/valar/ui/` 的四个组件均已核对。下一步先按此分组方式试用四个样板。
+
+2026-12-30 · [四个组件 Playground 样板](PLAYGROUND_COMPONENTS.md)沿用现有组件设计，未新增 Linear 实页样本，基础目录计数不变。Card 联动封面、标题、徽标、输入和操作区。Button 对照前后置图标、图标按钮和四档高度。Edge Aura 分别试用容器与视口。Issue Composer 对照折叠和展开的标题栏、长描述、菜单、属性、附件及底栏，覆盖 390 px 手机、桌面和大屏预览。浅深画布独立，悬浮 Scroll Area 不占宽，Tab 核对焦点，Esc 退出查找或关闭当前浮层。验证见 `docs/e2e/design-controls.spec.ts`。公开用法见各组件文档的 Playground，本批组件继续通过 `docs/static/registry/styles/valar/` 及 `@valar/svelte-ui/<安装名>` 提供。下一批按样板字段索引复核其余组件。
+
+2026-12-30 · [组件 Playground](PLAYGROUND.md#playground-使用与接入) 是 Valar 文档站工具，沿用已有对齐记录，未新增 Linear 采样或改变目录验收计数。54 px 顶栏保留返回、预览与对比、太阳和月亮、版本入口。右侧以 16–20 px 内边距排列选择框、开关、滑块和数值框，窄屏放在预览下方。Button 的加号与收藏图标用于核对图文间距，文字和图标按钮同档联动。Card 的标题、描述、徽标与表单用于核对封面和操作栏。检查同一画布在不同宿主明暗下的文字、表面、边框和阴影。键盘焦点留在控件内，长列表采用悬浮 Scroll Area。验证见 `docs/e2e/playground.spec.ts` 与 `docs/e2e/workbench.spec.ts`。
+
+2026-12-30 · [Theme Studio](PLAYGROUND.md) 是 Valar 的调参工具。本轮复用已入库组件、图标、浅深主题及六个已有场景，没有新增 Linear 采样或调整基础组件验收计数。`/zh/themes/studio` 的总览重点复核同档 Input、Select 和 Button 的高度、胶囊与图标比例、表单间距、弹层定位、键盘归焦和悬浮滚动条。设置、我的问题、项目与 Agent 场景使用语义变量回退，未指定覆盖时沿用原实测配色。后续按[工作台路线图](WORKBENCH.md)做单组件编辑样板。
+
 2026-12-22 · 共 94 个目录。[Effects 八项](porting-records/libraries-effects.md)通过 `/effects`、本地注册表及 `@valar/svelte-ui/<安装名>` 试用。已对照各官网 Preview，复核深浅主题、窄屏、图标、相邻间距、展开与拖动、自动听写、反射及照片显现。非 Linear 实页，暂不列入基础目录、导航或搜索。下一批复核真机、其他浏览器和长时间运行。
 
 2026-12-14 · `docs/src/lib/registry/ui/` 共 86 个目录。以下库存保留原有 80 项；[Iconiq 四批集成记录](porting-records/iconiq-adoption.md)单列 6 个部分验收候选，不计为 Linear 整体对齐。

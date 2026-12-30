@@ -1,5 +1,29 @@
 # Valar Studio 参数工作台
 
+## 2026-12-30 · 当前路线图
+
+以 [调参设计规范与实施计划](PLAYGROUND.md) 为准。沿用组件文档页微调，新增独立 Theme Studio。历史记录中的 Studio 指早期工作台。
+
+| 阶段 | 进度 | 交付及下一步 |
+| --- | --- | --- |
+| 规范与实施计划 | 已记录 | 统一全局和组件的编辑语义 |
+| 统一参数引擎 | 已接入 | 全局与 70 份组件参数定义共用校验、历史与撤销重做，68 份既有定义保留样式输出路径 |
+| Theme Studio | 已实现 | `/zh/themes/studio` 与 `/themes/studio`，首屏 4 组组件和 7 项常用参数。按需查看 7 套基础主题、10 组参数、7 组组件总览、6 个真实场景及状态矩阵 |
+| 本地验收 | 已通过 | 构建、458 项单测、145 项 Chromium 生产预览测试、33 项 WebKit 测试及隔离副本中的开发站写回验证。见[本轮验收记录](PLAYGROUND.md#验收记录) |
+| 组件 Playground | 已接入 | 左侧试用，右侧按部位调参。Card 62 项、Button 147 项、Edge Aura 58 项、Issue Composer 98 项。详见[操作说明](PLAYGROUND_COMPONENTS.md)和[完整字段索引](PLAYGROUND_FIELDS.md) |
+| 调参栏简化 | 已接入 | 首屏保留常用项，其余按部位单组展开。Button 同时预览四档时只编辑当前档。搜索保留完整名称，全局只读值按需查看 |
+
+下一步先试用这四个样板，核对常用项和分组是否便于定位，再确定后续组件的接入顺序。
+
+### 使用入口
+
+- 主导航「主题设计」直接进入全局工作台。「设计规范」继续用于查阅。旧入口 `/themes?edit=tokens` 会转至相同语言的工作台。
+- 组件文档标题旁的 Playground 编辑单个组件。支持 `?playground=1` 直达。全局参数保留只读入口，打开新标签页时原组件草稿保留。示例中的输入、选中、弹层与滚动位置不写进设计文件。
+- 组件总览与状态矩阵用真实组件试用。浅深并排用于比较两套配色，对照用于比较库内版本与当前草稿。真实场景包括设置、我的问题、新建问题、项目、Agent 对话与仪表盘。
+- `docs/src/lib/features/workbench/parameter-engine.ts` 提供参数引擎。`token-editor.svelte` 与 `studio/` 提供全局工具，`component-tuner.svelte` 通过 `componentParameters` 接入组件参数。改动后检查 `docs/tests/design-controls.test.ts`、`docs/e2e/design-controls.spec.ts`、`docs/tests/theme-studio.test.ts`、`docs/e2e/playground.spec.ts`、`docs/e2e/theme-studio.spec.ts` 和现有工作台回归。
+
+## 历史决定与交付记录
+
 > **2026-11-07 更新**：站点只保留一个组件风格 `valar`（即原 Nova），其余七套（Vega、Maia、Lyra、Mira、Luma、Sera、Rhea）已移除，风格切换入口不再提供。下文凡提到“八套样式”的验收记录均为当时的历史记录，不代表当前状态。
 
 2026-11-10 起，组件库保留原有默认动效、边框和滚动样式。全局动效 token 仅作用于显式选用档位的定制。下方旧记录中的自动转换是历史实现。

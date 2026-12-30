@@ -108,6 +108,8 @@ Valar 应能用自己的组件复现 Linear 的典型界面。对齐范围包括
 | 状态切换（Toggle、Toggle Group、Checkbox） | 圆角矩形 | 表示开／关或已选，不是一次性操作 |
 | 已应用的标签（Badge `label`） | 胶囊 | 被动标记 |
 
+按钮组只按直接参与拼接的可见按钮、链接、输入与选择控件和 ButtonGroup.Text 确定首尾。分隔线、隐藏表单字段、嵌套组和原位挂载的菜单或浮层都不参与计算。展开、切换子菜单、收起时，触发器外侧圆角及接缝保持不变。菜单四边保留自己的描边，默认四角均为 12 px。验收要在浮层已打开时测量，并核对自定义端点圆角、键盘归焦和从右到左布局。
+
 已知例外，均有 Linear 实测依据：页内视图切换 Tabs `capsule` 的触发器为胶囊；Issue 元数据的属性胶囊（团队、负责人、状态等 24 px 入口，即使由 Combobox 或 Select 承载）为胶囊；Toggle Group `toolbar` 为 4 px；Textarea `settings` 外壳为 10 px；Switch、Radio、Avatar 天然为圆形。新增例外须先写进本表。
 
 2026-12-02 审计发现的实现偏差已全部修正：Combobox 触发器改为 32 px、8 px 矩形；Input Group 内文字按钮恢复胶囊（纯图标按钮须用 `icon-xs`／`icon-sm`）；工具栏图标、日历翻月键和窄屏分页箭头改为圆角矩形；Native Select、Textarea 默认外观、Input OTP 统一 8 px；Combobox 已选标签复用 Badge `label` 胶囊；Kbd 在任何容器内保持自身圆角；Menubar、Navigation Menu 浮层统一 12 px，Hover Card 默认 8 px；菜单行高亮统一 8 px；Toggle 与幽灵按钮的按下底色共用 `--valar-pressed`；深色焦点色 `--ring` 与按钮强调色一致；Checkbox 只保留一种焦点轮廓。

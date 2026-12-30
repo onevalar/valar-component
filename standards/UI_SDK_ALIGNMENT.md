@@ -1,5 +1,15 @@
 # Valar UI SDK 统一化追踪台账
 
+2026-12-30 · Button Group、Dropdown Menu、Select。保留现有 SDK 的浮层挂载、菜单交互与归焦。按钮组只计算参与拼接的子控件，Svelte、React 和 Vue 共用 `style-valar.css` 中的端点与接缝规则。组件编辑器预览和写回使用相同的控件范围，写回仅接受固定端点选择器和圆角档位。回归见 `docs/e2e/button-group-shape.spec.ts` 和 `docs/tests/workbench.test.ts`。没有新增 SDK、运行依赖或公开属性。
+
+2026-12-30 · [Playground 调参栏](PLAYGROUND_COMPONENTS.md)使用仓库内的 Accordion 单开模式、Collapsible、Select、Switch、Slider、Input 与悬浮 Scroll Area。分组、短标签、全局只读值折叠及窄屏对照逻辑限于工作台。SDK 接口、默认样式及运行依赖保持不变。交互回归见 `docs/e2e/design-controls.spec.ts`。
+
+2026-12-30 · [四个样板的设计参数](PLAYGROUND_FIELDS.md)复用 Valar Button、Input、Select、Switch、Slider、Collapsible 与悬浮 Scroll Area。搜索、分组、联动范围与版本校验归属文档站。Edge Aura 调用现有 Canvas 引擎，Issue Composer 通过组件作用域内的样式变量和原有弹层、菜单、附件处理扩展。没有新增 SDK 原语、运行依赖或目录计数。验收见 `docs/tests/design-controls.test.ts` 和 `docs/e2e/design-controls.spec.ts`。
+
+2026-12-30 · [组件 Playground](PLAYGROUND.md) 的尺寸和版本菜单复用 Valar Select，数值用 Slider 配合 Input，工具栏沿用 Button、Toggle Group、Popover、Dialog，长列表使用 Scroll Area。Card、Button 和 Edge Aura 渲染真实组件，Issue Composer 在同源画布内复用真实弹窗和菜单。参数历史、画布通信和用法生成属于文档站，未添加新的交互原语或第三方控件。复核入口为 `docs/e2e/playground.spec.ts`。
+
+2026-12-30 · [Theme Studio](PLAYGROUND.md) 复用现有 Button、Select、Slider、Color Picker、Dialog、Scroll Area 等组件。参数状态与历史由无框架依赖的 TypeScript 管理，画布隔离和草稿存储属于文档站。未新增 SDK 原语、注册表组件目录或运行依赖，不改变下列计数。
+
 > 基准版本：`@ui-sdk/{core,svelte,react,vue}@0.1.0-beta.17`（Apache-2.0）
 > 最近全库复核：2026-12-16
 > 适用范围：`docs/src/lib/registry/ui/` 全部 95 个组件目录（2026-12-22 增量复核 Effects 八项；并含本地新增 `edge-aura`，同步追踪后续跨框架收口）。
