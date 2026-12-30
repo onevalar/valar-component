@@ -33,22 +33,29 @@
 	}
 </script>
 
-<header class="z-50 w-full shrink-0 border-b-[0.5px] border-border/80 bg-background/95 backdrop-blur-xs">
+<header
+	class="z-50 w-full shrink-0 border-b-[0.5px] border-border/80 bg-background/95 backdrop-blur-xs"
+>
 	<div
 		class="container-wrapper px-3 group-has-data-[slot=designer]/layout:max-w-none sm:px-6 3xl:fixed:px-0"
 	>
 		<div
 			class="flex h-(--header-height) items-center **:data-[slot=separator]:h-4! **:data-[slot=separator]:self-center group-has-data-[slot=designer]/layout:fixed:max-w-none 3xl:fixed:container"
 		>
-			<MobileNav bind:this={mobileNavRef} class="flex lg:hidden" />
+			<!-- The six English links need room for the search and project actions. -->
+			<MobileNav
+				bind:this={mobileNavRef}
+				class={locale === "zh" ? "flex lg:hidden" : "flex xl:hidden"}
+			/>
 
 			<a
 				href={locale === "zh" ? "/zh" : "/"}
 				aria-label={t("header.home")}
-				class="mr-1.5 ml-2 flex shrink-0 items-baseline sm:mr-5 lg:ml-0"
-				><span class="text-lg font-semibold tracking-tight">Valar</span></a
+				class="mr-1.5 ml-2 flex shrink-0 items-baseline sm:mr-5 {locale === 'zh'
+					? 'lg:ml-0'
+					: 'xl:ml-0'}"><span class="text-lg font-semibold tracking-tight">Valar</span></a
 			>
-			<MainNav items={mainNavItems} class="hidden lg:flex" />
+			<MainNav items={mainNavItems} class={locale === "zh" ? "hidden lg:flex" : "hidden xl:flex"} />
 			<div class="ml-auto flex items-center gap-1 sm:gap-2 md:flex-1 md:justify-end">
 				{#if atHome}
 					<AgentHistory />

@@ -6,8 +6,7 @@
 	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 	import DesignSpecOverview from "$lib/components/design-spec-overview.svelte";
 	import Metadata from "$lib/components/metadata.svelte";
-	import TokenEditor from "$lib/features/workbench/token-editor.svelte";
-	import { localeFromPathname } from "$lib/i18n/config.js";
+	import { localeFromPathname, localizeHref } from "$lib/i18n/config.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
 
 	const locale = $derived(localeFromPathname(page.url.pathname));
@@ -20,24 +19,14 @@
 	);
 
 	let tab = $state<"colors" | "sizing" | "motion" | "ai">("colors");
-	let editorOpen = $state(false);
-	let openButton = $state<HTMLElement | null>(null);
+	const studio = $derived(localizeHref("/themes/studio", locale));
 
 	$effect(() => {
 		if (!browser) return;
 		if (page.url.searchParams.get("edit") === "tokens") {
-			editorOpen = true;
+			void goto(studio, { replaceState: true });
 		}
 	});
-
-	function handleEditorClose() {
-		if (!browser) return;
-		if (page.url.searchParams.has("edit")) {
-			const url = new URL(page.url);
-			url.searchParams.delete("edit");
-			void goto(url, { replaceState: true, keepFocus: true, noScroll: true });
-		}
-	}
 </script>
 
 <Metadata {title} {description} />
@@ -49,15 +38,9 @@
 				<h1 class="text-3xl font-semibold tracking-tight">{title}</h1>
 				<p class="max-w-2xl text-sm text-muted-foreground sm:text-base">{description}</p>
 			</div>
-			<Button
-				variant="outline"
-				size="sm"
-				class="shrink-0"
-				bind:ref={openButton}
-				onclick={() => (editorOpen = true)}
-			>
+			<Button variant="outline" size="sm" class="shrink-0" onclick={() => goto(studio)}>
 				<SlidersHorizontalIcon aria-hidden="true" />
-				{zh ? "全局样式调节器" : "Global style tuner"}
+				{zh ? "主题设计" : "Theme Studio"}
 			</Button>
 		</div>
 
@@ -109,5 +92,3 @@
 		</Tabs.Content>
 	</Tabs.Root>
 </div>
-
-<TokenEditor bind:open={editorOpen} {openButton} onClose={handleEditorClose} />

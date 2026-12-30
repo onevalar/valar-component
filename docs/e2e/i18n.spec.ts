@@ -37,6 +37,7 @@ test("language switching preserves the document and URL state", async ({ page })
 		"AI 对话",
 		"基础组件",
 		"高级组件",
+		"主题设计",
 		"设计规范",
 		"说明文档",
 	]);

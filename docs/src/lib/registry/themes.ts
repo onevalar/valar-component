@@ -530,10 +530,10 @@ export const UPSTREAM_BASE_THEMES = [
 ] as const satisfies RegistryItem[];
 
 /**
- * Valar token overrides (`styles/valar/tokens.json`, written by the `/themes` page) on top of the
+ * Valar token overrides (`styles/valar/tokens.json`, written by Theme Studio) on top of the
  * defaults. `registry/colors/<base>.json`, which `init` installs, is built from these.
  */
-const VALAR_TOKENS = tokenOverrideFileSchema.parse(valarTokens);
+export const VALAR_TOKENS = tokenOverrideFileSchema.parse(valarTokens);
 /**
  * Upstream themes plus Valar's own tokens (motion, border width) at their defaults. This is the
  * baseline `/themes` diffs against and restores to; `tokens.json` stores only differences from it.

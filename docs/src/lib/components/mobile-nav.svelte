@@ -7,6 +7,7 @@
 	import { t } from "$lib/i18n/index.js";
 	import { getMainNavItems, getSidebarNavItems, PAGES_NEW } from "$lib/navigation.js";
 	import { Button, type ButtonProps } from "$lib/registry/ui/button/index.js";
+	import { ScrollArea } from "$lib/registry/ui/scroll-area/index.js";
 	import { cn } from "$lib/utils.js";
 	import LanguageSwitcher from "./language-switcher.svelte";
 	import type { HTMLAnchorAttributes } from "svelte/elements";
@@ -86,62 +87,70 @@
 		{/snippet}
 	</Popover.Trigger>
 	<Popover.Content
-		class="no-scrollbar h-(--bits-popover-content-available-height) w-(--bits-popover-content-available-width) overflow-y-auto rounded-none border-none bg-background/90 p-0 shadow-none backdrop-blur duration-100"
+		class="h-(--bits-popover-content-available-height) w-(--bits-popover-content-available-width) overflow-hidden! rounded-none border-none bg-background/90 p-0 shadow-none backdrop-blur duration-100"
 		align="start"
 		side="bottom"
 		alignOffset={-16}
 		sideOffset={14}
 		preventScroll
 	>
-		<div class="flex flex-col gap-12 overflow-auto px-6 py-6">
-			<div class="flex items-center justify-between">
-				<div class="text-sm font-medium text-muted-foreground">{t("nav.menu")}</div>
-				<LanguageSwitcher class="-mr-2" />
-			</div>
-			<div class="flex flex-col gap-4">
-				<div class="flex flex-col gap-3">
-					{#each mainNavItems as item, i (i)}
-						{@render MobileLink({ href: item.href, content: item.title })}
+		<ScrollArea
+			type="hover"
+			appearance="settings"
+			overscroll="contain"
+			viewportLabel={t("nav.menu")}
+			class="h-full w-full"
+		>
+			<div class="flex flex-col gap-12 px-6 py-6">
+				<div class="flex items-center justify-between">
+					<div class="text-sm font-medium text-muted-foreground">{t("nav.menu")}</div>
+					<LanguageSwitcher class="-mr-2" />
+				</div>
+				<div class="flex flex-col gap-4">
+					<div class="flex flex-col gap-3">
+						{#each mainNavItems as item, i (i)}
+							{@render MobileLink({ href: item.href, content: item.title })}
+						{/each}
+					</div>
+				</div>
+				<div class="flex flex-col gap-8">
+					{#each sidebarNavItems as group (group.title)}
+						<div class="flex flex-col gap-4">
+							<div class="text-sm font-medium text-muted-foreground">
+								{group.title}
+							</div>
+							{#if group.subgroups}
+								{#each group.subgroups as sub (sub.key)}
+									<Collapsible.Root>
+										<Collapsible.Trigger
+											class="group/cat flex w-full items-center gap-2 py-1 text-lg font-semibold text-foreground"
+										>
+											<ChevronRightIcon
+												class="size-4 text-muted-foreground transition-transform group-data-[state=open]/cat:rotate-90"
+											/>
+											{sub.title}
+											<span class="ml-auto text-sm font-normal text-muted-foreground tabular-nums">
+												{sub.items.length}
+											</span>
+										</Collapsible.Trigger>
+										<Collapsible.Content class="flex flex-col gap-3 pt-3 pl-6">
+											{#each sub.items as item, i (i)}
+												{@render MobileLink({ href: item.href, content: item.title })}
+											{/each}
+										</Collapsible.Content>
+									</Collapsible.Root>
+								{/each}
+							{:else}
+								<div class="flex flex-col gap-3">
+									{#each group.items as item, i (i)}
+										{@render MobileLink({ href: item.href, content: item.title })}
+									{/each}
+								</div>
+							{/if}
+						</div>
 					{/each}
 				</div>
 			</div>
-			<div class="flex flex-col gap-8">
-				{#each sidebarNavItems as group (group.title)}
-					<div class="flex flex-col gap-4">
-						<div class="text-sm font-medium text-muted-foreground">
-							{group.title}
-						</div>
-						{#if group.subgroups}
-							{#each group.subgroups as sub (sub.key)}
-								<Collapsible.Root>
-									<Collapsible.Trigger
-										class="group/cat flex w-full items-center gap-2 py-1 text-lg font-semibold text-foreground"
-									>
-										<ChevronRightIcon
-											class="size-4 text-muted-foreground transition-transform group-data-[state=open]/cat:rotate-90"
-										/>
-										{sub.title}
-										<span class="ml-auto text-sm font-normal text-muted-foreground tabular-nums">
-											{sub.items.length}
-										</span>
-									</Collapsible.Trigger>
-									<Collapsible.Content class="flex flex-col gap-3 pt-3 pl-6">
-										{#each sub.items as item, i (i)}
-											{@render MobileLink({ href: item.href, content: item.title })}
-										{/each}
-									</Collapsible.Content>
-								</Collapsible.Root>
-							{/each}
-						{:else}
-							<div class="flex flex-col gap-3">
-								{#each group.items as item, i (i)}
-									{@render MobileLink({ href: item.href, content: item.title })}
-								{/each}
-							</div>
-						{/if}
-					</div>
-				{/each}
-			</div>
-		</div>
+		</ScrollArea>
 	</Popover.Content>
 </Popover.Root>

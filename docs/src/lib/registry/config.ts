@@ -10,7 +10,8 @@ import {
 import { z } from "zod";
 import { fonts } from "./fonts.js";
 import { STYLES, type Style } from "./styles/index.js";
-import { BASE_THEMES, THEMES, type BaseTheme, type Theme } from "./themes.js";
+import { BASE_THEMES, THEMES, VALAR_TOKENS, type BaseTheme, type Theme } from "./themes.js";
+import { globalTokenRules } from "../features/workbench/token-overrides.js";
 export { STYLES, type Style };
 export { THEMES, type Theme };
 export { BASE_THEMES, type BaseTheme };
@@ -264,6 +265,10 @@ export function buildRegistryBase(config: PresetConfig) {
 		css: {
 			'@import "tw-animate-css"': {},
 			'@import "@valar/svelte-cli/tailwind.css"': {},
+			...globalTokenRules(VALAR_TOKENS[config.baseColor], {
+				includeVariables: false,
+				bindAllColors: config.baseColor !== "neutral",
+			}),
 			"@layer base": {
 				"*": { "@apply border-border outline-ring/50": {} },
 				body: { "@apply bg-background text-foreground": {} },

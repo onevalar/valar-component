@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { BASE_THEMES } from "../docs/src/lib/registry/themes.ts";
+import { globalTokenBridgeCss } from "../docs/src/lib/features/workbench/token-overrides.ts";
+import { BASE_THEMES, VALAR_TOKENS } from "../docs/src/lib/registry/themes.ts";
 import { transformCss } from "../packages/cli/src/utils/transform-css.ts";
 import {
 	injectStyleClasses,
@@ -67,7 +68,9 @@ export function createThemeCss(root: string, sources = ["./ui", "./hooks", "./li
 			},
 		}) +
 		"\n" +
-		fs.readFileSync(path.join(root, "packages/cli/src/tailwind.css"), "utf8")
+		fs.readFileSync(path.join(root, "packages/cli/src/tailwind.css"), "utf8") +
+		"\n" +
+		globalTokenBridgeCss(VALAR_TOKENS.neutral)
 	);
 }
 

@@ -1,511 +1,379 @@
-<!--
-	Full-screen Global Style Tuner for `/themes`. Edits shared colors (light & dark), `--radius`,
-	border width, type scale, and motion tokens using the unified DialKit inspector + localized
-	Linear workspace preview canvas, and in dev writes differences to `styles/valar/tokens.json`.
--->
 <script lang="ts">
-	import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
-	import CopyIcon from "@lucide/svelte/icons/copy";
-	import RotateCcwIcon from "@lucide/svelte/icons/rotate-ccw";
-	import SlidersHorizontalIcon from "@lucide/svelte/icons/sliders-horizontal";
-	import { wb, workbenchChinese } from "$lib/features/workbench/copy.js";
-	import { getLocale } from "$lib/i18n/index.js";
-	import { onMount, tick, untrack, type Component } from "svelte";
-	import * as AlertDialog from "$lib/registry/ui/alert-dialog/index.js";
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+	import ArrowLeft from "@lucide/svelte/icons/arrow-left";
+	import Split from "@lucide/svelte/icons/columns-2";
+	import Ellipsis from "@lucide/svelte/icons/ellipsis";
+	import Compare from "@lucide/svelte/icons/git-compare-arrows";
+	import Moon from "@lucide/svelte/icons/moon";
+	import Redo from "@lucide/svelte/icons/redo-2";
+	import Sliders from "@lucide/svelte/icons/sliders-horizontal";
+	import Sun from "@lucide/svelte/icons/sun";
+	import Undo from "@lucide/svelte/icons/undo-2";
+	import { onMount } from "svelte";
+	import { SvelteMap } from "svelte/reactivity";
 	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
-	import { BASE_THEMES, DEFAULT_BASE_THEMES } from "$lib/registry/themes.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import { getLocale, localizeHref } from "$lib/i18n/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
-	import { NativeSelect, NativeSelectOption } from "$lib/registry/ui/native-select/index.js";
-	import GlobalTokenPreview from "./global-token-preview.svelte";
-	import type { TokenDraft } from "./token-dials.svelte";
-	import {
-		BASE_THEME_NAMES,
-		COLOR_TOKENS,
-		DURATION_TOKENS,
-		EASE_TOKENS,
-		TOKEN_OVERRIDE_PATH,
-		TYPE_SCALE_DEFAULTS,
-		diffTokens,
-		globalTokenBridgeCss,
-		hexToOklch,
-		parseOklch,
-		type ColorToken,
-		type TypeToken,
-	} from "./token-overrides.js";
+	import Choice from "./studio/choice.svelte";
+	import Inspector from "./studio/inspector.svelte";
+	import Presets from "./studio/presets.svelte";
+	import Review from "./studio/review.svelte";
+	import Stage from "./studio/stage.svelte";
+	import { wb, workbenchChinese } from "./copy.js";
+	import { startGesture, finishGesture, travel } from "./parameter-engine.js";
+	import { views, scenes, type View, type Scene } from "./studio/canvas.js";
+	import { activeKey, flashKey, restoreDraft, saveDraft } from "./studio/storage.js";
+	import { fields, openTheme, type Base, type Scheme, type ThemeSession } from "./studio/theme.js";
+	import { BASE_THEME_NAMES } from "./token-overrides.js";
 
-	let {
-		open = $bindable(false),
-		openButton = null,
-		onClose,
-	}: {
-		open?: boolean;
-		openButton?: HTMLElement | null;
-		onClose?: () => void;
-	} = $props();
-
-	const canWrite = import.meta.env.DEV;
-	const FLASH_KEY = "valar.token-writeback.flash";
-	type Base = (typeof BASE_THEME_NAMES)[number];
-
-	const BASE_LABELS: Record<Base, [string, string]> = {
-		neutral: ["neutral · 标准中性灰", "neutral · Standard"],
-		zinc: ["zinc · 冷调锌灰", "zinc · Cool zinc"],
-		stone: ["stone · 暖调石灰", "stone · Warm stone"],
-		mauve: ["mauve · 淡紫灰", "mauve · Soft mauve"],
-		olive: ["olive · 橄榄灰", "olive · Olive"],
-		mist: ["mist · 雾蓝灰", "mist · Mist"],
-		taupe: ["taupe · 褐灰", "taupe · Taupe"],
-	};
-
-	const COLOR_SET = new Set<string>(COLOR_TOKENS);
-	const sectionLabel = (section: "light" | "dark" | "theme", token: string) =>
-		section === "theme"
-			? wb("字号", "Type size")
-			: section === "dark"
-				? wb("深色", "Dark")
-				: COLOR_SET.has(token)
-					? wb("浅色", "Light")
-					: wb("通用", "Shared");
-
-	const read = (list: readonly { name: string; cssVars?: unknown }[], baseName: Base): TokenDraft => {
-		const vars = list.find((theme) => theme.name === baseName)?.cssVars as
-			| Partial<TokenDraft>
-			| undefined;
-		return {
-			light: { ...vars?.light },
-			dark: { ...vars?.dark },
-			theme: { ...TYPE_SCALE_DEFAULTS, ...vars?.theme },
-		};
-	};
-
-	let mounted = $state(false);
-	let pageDark = $state(false);
+	const zh = $derived(workbenchChinese());
+	const sessions = new SvelteMap<Base, ThemeSession>();
+	const bases = BASE_THEME_NAMES.map((value) => ({
+		value,
+		label: value.charAt(0).toUpperCase() + value.slice(1),
+	}));
+	const previewChoices = $derived([
+		...(["sample", "overview", "matrix"] as const).map((value) => ({
+			value,
+			label: views[value][zh ? 0 : 1],
+		})),
+		...Object.entries(scenes).map(([value, label]) => ({ value, label: label[zh ? 0 : 1] })),
+	]);
+	function selectPreview(value: string) {
+		if (value === "sample" || value === "overview" || value === "matrix") view = value;
+		else if (Object.hasOwn(scenes, value)) {
+			scene = value as Scene;
+			view = "scenes";
+		}
+	}
+	let more = $state(false);
 	let base = $state<Base>("neutral");
-	let scheme = $state<"light" | "dark">("light");
-	let dialogEl = $state<HTMLElement | null>(null);
-	let presetMenuOpen = $state(false);
-	let confirming = $state(false);
-	let writing = $state(false);
-	let message = $state("");
-	let panelKey = $state(0);
-
-	let TokenDialsPanel = $state<
-		Component<{
-			draft: TokenDraft;
-			scheme: "light" | "dark";
-			theme: "light" | "dark";
-			onRadiusChange: (px: number) => void;
-			onBorderWidthChange: (px: number) => void;
-			onTypeChange: (token: TypeToken, px: number) => void;
-			onDurationChange: (token: (typeof DURATION_TOKENS)[number], ms: number) => void;
-			onEaseChange: (token: (typeof EASE_TOKENS)[number], value: string) => void;
-			onColorChange: (token: ColorToken, value: string) => void;
-		}>
-	>();
-
-	const upstream = $derived(read(DEFAULT_BASE_THEMES, base));
-	const saved = $derived(read(BASE_THEMES, base));
-	let draft = $state<TokenDraft>(untrack(() => read(BASE_THEMES, "neutral")));
-
-	const sections = ["light", "dark", "theme"] as const;
-	const changes = $derived(
-		sections.flatMap((section) =>
-			diffTokens(saved[section], draft[section]).map((change) => ({ section, ...change })),
-		),
+	let session = $state.raw<ThemeSession>(openTheme("neutral"));
+	let view = $state<View>("sample");
+	let scene = $state<Scene>("settings");
+	let scheme = $state<Scheme>("light");
+	let display = $state<"single" | "dual" | "compare">("single");
+	let showPanel = $state(true);
+	const modeAction = $derived(
+		scheme === "light" ? wb("深色预览", "Dark preview") : wb("浅色预览", "Light preview")
 	);
-	const fromUpstream = $derived(
-		sections.reduce(
-			(count, section) => count + diffTokens(upstream[section], draft[section]).length,
-			0,
-		),
+	let review = $state(false);
+	let notice = $state("");
+	let noticeTimer: ReturnType<typeof setTimeout>;
+	const edited = $derived(
+		fields.filter((f) => session.spec.baseline[f.key] !== session.values[f.key]).length
 	);
-
-	onMount(() => {
-		mounted = true;
-		const syncTheme = () => {
-			pageDark = document.documentElement.classList.contains("dark");
-		};
-		syncTheme();
-		scheme = pageDark ? "dark" : "light";
-		const observer = new MutationObserver(syncTheme);
-		observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-		message = sessionStorage.getItem(FLASH_KEY) ?? "";
-		sessionStorage.removeItem(FLASH_KEY);
-		return () => observer.disconnect();
-	});
-
-	$effect(() => {
-		if (!open || !mounted) return;
-		scheme = pageDark ? "dark" : "light";
-		presetMenuOpen = false;
-		if (!TokenDialsPanel) {
-			void import("./token-dials.svelte").then((mod) => {
-				TokenDialsPanel = mod.default;
-			});
-		}
-	});
-
-	async function close() {
-		open = false;
-		presetMenuOpen = false;
-		confirming = false;
-		onClose?.();
-		await tick();
-		openButton?.focus({ preventScroll: true });
+	function notify(text: string) {
+		notice = text;
+		clearTimeout(noticeTimer);
+		noticeTimer = setTimeout(() => (notice = ""), 4200);
 	}
-
-	function selectBase(next: Base) {
-		base = next;
-		draft = read(BASE_THEMES, next);
-		panelKey++;
-	}
-
-	function resetToSaved() {
-		draft = read(BASE_THEMES, base);
-		presetMenuOpen = false;
-		panelKey++;
-	}
-
-	function resetToDefaults() {
-		draft = read(DEFAULT_BASE_THEMES, base);
-		presetMenuOpen = false;
-		panelKey++;
-	}
-
-	const toRem = (px: number) => `${Number((px / 16).toFixed(4))}rem`;
-
-	function setColor(token: ColorToken, raw: string) {
-		const trimmed = raw.trim();
-		if (trimmed.startsWith("oklch(")) {
-			draft[scheme][token] = trimmed;
-			return;
-		}
-		const hex = trimmed.startsWith("#") ? trimmed.slice(0, 7) : trimmed;
-		const alpha = parseOklch(draft[scheme][token] ?? "")?.alpha;
-		draft[scheme][token] = hexToOklch(hex, alpha);
-	}
-
-	const declarations = (vars: Record<string, string>) =>
-		Object.entries(vars)
-			.map(([key, value]) => `--${key}: ${value};`)
-			.join(" ");
-
-	const css = $derived(
-		`.valar-token-preview.valar-token-preview { ${declarations(draft.light)} ${declarations(draft.theme)} }\n` +
-			`.dark .valar-token-preview.valar-token-preview, .valar-token-preview.valar-token-preview.dark { ${declarations(draft.dark)} }`,
-	);
-
-	function overridePayload() {
-		const pick = (section: (typeof sections)[number]) =>
-			Object.fromEntries(
-				diffTokens(upstream[section], draft[section]).map(({ token, to }) => [token, to]),
-			);
-		return { light: pick("light"), dark: pick("dark"), theme: pick("theme") };
-	}
-
-	const globalDraftCss = $derived(
-		open && base === "neutral"
-			? globalTokenBridgeCss(
-					{
-						light: Object.fromEntries(
-							diffTokens(saved.light, draft.light).map(({ token, to }) => [token, to]),
-						),
-						dark: Object.fromEntries(
-							diffTokens(saved.dark, draft.dark).map(({ token, to }) => [token, to]),
-						),
-						theme: Object.fromEntries(
-							diffTokens(saved.theme, draft.theme).map(({ token, to }) => [token, to]),
-						),
-					},
-					".valar-token-preview",
-					".valar-token-preview.dark",
-				)
-			: "",
-	);
-
-	function cssCode() {
-		const block = (selector: string, vars: Record<string, string>) =>
-			`${selector} {\n${Object.entries(vars)
-				.map(([key, value]) => `\t--${key}: ${value};`)
-				.join("\n")}\n}`;
-		return [
-			block(":root", draft.light),
-			block(".dark", draft.dark),
-			block("@theme inline", draft.theme),
-		].join("\n\n");
-	}
-
-	async function copyCss() {
-		try {
-			await navigator.clipboard.writeText(cssCode());
-			presetMenuOpen = false;
-			message = wb("已复制当前草稿的 CSS 变量。", "Draft CSS variables copied.");
-		} catch {
-			message = wb(
-				"复制失败：浏览器未允许访问剪贴板。",
-				"Copy failed. The browser did not allow clipboard access.",
-			);
-		}
-	}
-
-	async function writeBack() {
-		writing = true;
-		message = wb(
-			"正在写回并重建 registry，约需 10 秒…",
-			"Writing changes and rebuilding the registry. This takes about 10 seconds…",
+	function storageWarning() {
+		notify(
+			wb(
+				"草稿暂存不可用，请在离开前导出 JSON。",
+				"Draft storage unavailable. Export before leaving."
+			)
 		);
-		try {
-			const response = await fetch("/__valar/token-overrides", {
-				method: "POST",
-				headers: { "content-type": "application/json" },
-				body: JSON.stringify({ base, override: overridePayload() }),
-			});
-			const body = await response.json().catch(() => ({}));
-			if (!response.ok) throw new Error(body.error ?? `HTTP ${response.status}`);
-			sessionStorage.setItem(
-				FLASH_KEY,
-				workbenchChinese()
-					? `已写回 ${body.file}，${base} 主题的全局 token 已更新，registry 已重建。改动尚未提交到 Git。`
-					: `Updated ${body.file} and the global tokens for the ${base} theme. The registry was rebuilt. Changes are not committed to Git.`,
-			);
-			location.reload();
-		} catch (error) {
-			message = workbenchChinese()
-				? `写回失败：${error instanceof Error ? error.message : "未知错误"}。草稿仍保留。`
-				: `Could not write changes: ${error instanceof Error ? error.message : "Unknown error"}. Your draft is still here.`;
-			writing = false;
+	}
+	function update(next: ThemeSession) {
+		if (next === session) return;
+		session = next;
+		if (!next.gesture) {
+			try {
+				saveDraft(sessionStorage, base, next);
+			} catch {
+				storageWarning();
+			}
 		}
 	}
+	function switchBase(next: Base) {
+		sessions.set(base, finishGesture(session));
+		base = next;
+		const cached = sessions.get(next);
+		if (cached) session = cached;
+		else restore(next);
+		try {
+			sessionStorage.setItem(activeKey, base);
+		} catch {
+			storageWarning();
+		}
+	}
+	function restore(next: Base) {
+		try {
+			const result = restoreDraft(sessionStorage, next);
+			session = result.session;
+			if (result.stale)
+				notify(
+					wb(
+						"库内版本已变化，已保留草稿中的修改。写回前请核对差异。",
+						"Library updated. Review your restored edits before writing."
+					)
+				);
+		} catch {
+			session = openTheme(next);
+			storageWarning();
+		}
+	}
+	function history(dir: "undo" | "redo") {
+		update(travel(session, dir));
+	}
+	function begin(event: PointerEvent) {
+		if (
+			event.target instanceof Element &&
+			event.target.closest(
+				'[data-slot="slider"], [data-slot="color-picker-area"], [data-slot="color-picker-hue"], [data-slot="color-picker-alpha"]'
+			)
+		) {
+			session = startGesture(finishGesture(session));
+		}
+	}
+	function finish() {
+		if (session.gesture) update(finishGesture(session));
+	}
+	function keydown(event: KeyboardEvent) {
+		if (
+			!(event.metaKey || event.ctrlKey) ||
+			event.altKey ||
+			event.defaultPrevented ||
+			event.isComposing
+		)
+			return;
+		if (
+			event.target instanceof Element &&
+			event.target.closest('input, textarea, select, [contenteditable], [role="dialog"]')
+		)
+			return;
+		const k = event.key.toLowerCase();
+		if (k !== "z" && k !== "y") return;
+		event.preventDefault();
+		history(k === "y" || event.shiftKey ? "redo" : "undo");
+	}
+	onMount(() => {
+		try {
+			const active = sessionStorage.getItem(activeKey);
+			base = BASE_THEME_NAMES.find((value) => value === active) ?? "neutral";
+			restore(base);
+			if (sessionStorage.getItem(flashKey) === base) {
+				sessionStorage.removeItem(flashKey);
+				notify(wb("已写回并重新生成组件库", "Library updated and rebuilt"));
+			}
+		} catch {
+			storageWarning();
+		}
+		window.addEventListener("pointerdown", begin, true);
+		window.addEventListener("pointerup", finish);
+		window.addEventListener("pointercancel", finish);
+		window.addEventListener("blur", finish);
+		window.addEventListener("keydown", keydown);
+		return () => {
+			clearTimeout(noticeTimer);
+			window.removeEventListener("pointerdown", begin, true);
+			window.removeEventListener("pointerup", finish);
+			window.removeEventListener("pointercancel", finish);
+			window.removeEventListener("blur", finish);
+			window.removeEventListener("keydown", keydown);
+		};
+	});
 </script>
 
-<svelte:head>
-	<!-- Values come from the color picker / sliders after validation into oklch()/rem strings. -->
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-	{@html `<style>${css}${globalDraftCss ? `\n${globalDraftCss}` : ""}</style>`}
-</svelte:head>
-
-<Dialog.Root
-	bind:open
-	onOpenChange={(next) => {
-		if (!next) close();
-	}}
+<div
+	class="studio flex h-dvh w-full min-w-0 flex-col overflow-hidden bg-background text-foreground"
 >
-	<Dialog.Content
-		bind:ref={dialogEl}
-		portalProps={mounted ? { to: "body" } : undefined}
-		showCloseButton={false}
-		class="flex h-dvh max-h-dvh w-screen max-w-none flex-col gap-0 rounded-none border-0 p-0 ring-0 sm:max-w-none"
-		onCloseAutoFocus={(event) => {
-			event.preventDefault();
-			openButton?.focus({ preventScroll: true });
-		}}
-	>
-		<header
-			class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b-[0.5px] border-border bg-background px-3 py-2.5 md:px-4"
+	<header class="flex h-[54px] shrink-0 items-center gap-1 border-b bg-card px-2 sm:gap-2 sm:px-4">
+		<Button
+			variant="ghost"
+			size="icon-sm"
+			href={localizeHref("/themes", getLocale())}
+			aria-label={wb("返回设计规范", "Back to design system")}
+			title={wb("返回设计规范", "Back to design system")}><ArrowLeft /></Button
 		>
-			<div class="flex min-w-0 items-center gap-2.5">
-				<Button
-					variant="ghost"
-					size="sm"
-					class="gap-1.5 px-2 text-muted-foreground hover:text-foreground"
-					aria-label={wb("关闭", "Close")}
-					onclick={close}
-				>
-					<ArrowLeftIcon class="size-3.5" aria-hidden="true" />
-					<span aria-hidden="true">{wb("返回", "Back")}</span>
-				</Button>
-				<span class="h-4 w-[0.5px] shrink-0 bg-border" aria-hidden="true"></span>
-				<div class="flex min-w-0 items-center gap-1.5">
-					<Dialog.Title class="truncate text-sm font-semibold text-foreground">
-						{wb("全局设计规范", "Global design system")}
-					</Dialog.Title>
-					<Dialog.Description class="sr-only">
-						{wb(
-							"统一调节影响全站组件的色彩、圆角、字号、边框与动效规范。",
-							"Tune shared colors, radius, type scale, borders, and motion across all components.",
-						)}
-					</Dialog.Description>
-					<span class="hidden text-xs text-muted-foreground sm:inline">
-						{wb("样式调节", "Style tuner")}
-					</span>
-				</div>
-			</div>
-
-			<div class="order-3 flex w-full flex-wrap items-center gap-2 md:order-2 md:mx-auto md:w-auto">
-				<ToggleGroup.Root
-					type="single"
-					variant="outline"
-					size="sm"
-					value={scheme}
-					onValueChange={(value) => {
-						if (value === "light" || value === "dark") scheme = value;
-					}}
-					aria-label={wb("编辑与预览明暗", "Preview and edit color scheme")}
-				>
-					<ToggleGroup.Item value="light">{wb("浅色", "Light")}</ToggleGroup.Item>
-					<ToggleGroup.Item value="dark">{wb("深色", "Dark")}</ToggleGroup.Item>
-				</ToggleGroup.Root>
-			</div>
-
-			<div class="order-2 ml-auto flex flex-wrap items-center gap-2 md:order-3 md:ml-0">
-				<Popover.Root bind:open={presetMenuOpen}>
-					<Popover.Trigger>
-						{#snippet child({ props })}
-							<Button variant="outline" size="sm" {...props}>
-								<SlidersHorizontalIcon class="size-3.5" aria-hidden="true" />
-								{wb("预设与导出", "Presets & CSS")}
-							</Button>
-						{/snippet}
-					</Popover.Trigger>
-					<Popover.Content
-						align="end"
-						sideOffset={6}
-						container={dialogEl}
-						class="z-60 w-72 p-3.5"
+		<h1 class="hidden shrink-0 items-center gap-3 text-sm font-semibold min-[590px]:flex">
+			{wb("主题设计", "Theme Studio")} <span class="font-normal text-muted-foreground/40">/</span>
+		</h1>
+		<Choice
+			value={view === "scenes" ? scene : view}
+			label={wb("预览内容", "Preview content")}
+			items={previewChoices}
+			class="w-fit min-w-0 border-none bg-transparent! px-1.5 text-[13px] shadow-none! hover:bg-muted!"
+			onselect={selectPreview}
+		/>
+		<div class="flex-1"></div>
+		{#snippet historyButtons()}
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				disabled={!session.past.length}
+				aria-label={wb("撤销", "Undo")}
+				title={wb("撤销", "Undo")}
+				onclick={() => history("undo")}><Undo /></Button
+			>
+			<Button
+				variant="ghost"
+				size="icon-sm"
+				disabled={!session.future.length}
+				aria-label={wb("重做", "Redo")}
+				title={wb("重做", "Redo")}
+				onclick={() => history("redo")}><Redo /></Button
+			>
+		{/snippet}
+		<div class="hidden gap-0.5 sm:flex">{@render historyButtons()}</div>
+		<div class="hidden h-4 border-l sm:block"></div>
+		<Button
+			variant="ghost"
+			size="icon-sm"
+			title={modeAction}
+			aria-label={modeAction}
+			onclick={() => {
+				if (display === "dual") display = "single";
+				scheme = scheme === "light" ? "dark" : "light";
+			}}
+		>
+			{#if scheme === "light"}<Moon />{:else}<Sun />{/if}
+		</Button>
+		<Popover.Root bind:open={more}>
+			<Popover.Trigger>
+				{#snippet child({ props })}
+					<Button
+						{...props}
+						size="icon-sm"
+						variant="ghost"
+						aria-label={wb("预览选项", "Preview options")}
+						title={wb("预览选项", "Preview options")}><Ellipsis /></Button
 					>
-						<div class="flex flex-col gap-3">
-							<label class="grid gap-1.5 text-xs font-medium text-foreground">
-								{wb("基础中性色系", "Base neutral palette")}
-								<NativeSelect
-									size="sm"
-									value={base}
-									onchange={(event) => selectBase(event.currentTarget.value as Base)}
-								>
-									{#each BASE_THEME_NAMES as themeName (themeName)}
-										<NativeSelectOption value={themeName}>
-											{wb(BASE_LABELS[themeName][0], BASE_LABELS[themeName][1])}
-										</NativeSelectOption>
-									{/each}
-								</NativeSelect>
-							</label>
-							<div class="flex flex-col gap-1 border-t-[0.5px] border-border pt-2.5">
-								<Button variant="ghost" size="sm" class="w-full justify-start" onclick={copyCss}>
-									<CopyIcon class="size-3.5" aria-hidden="true" />
-									{wb("复制 CSS 变量", "Copy CSS variables")}
-								</Button>
-								<Button
-									variant="ghost"
-									size="sm"
-									class="w-full justify-start"
-									disabled={!changes.length}
-									onclick={resetToSaved}
-								>
-									<RotateCcwIcon class="size-3.5" aria-hidden="true" />
-									{wb("恢复当前已存值", "Revert unsaved changes")}
-								</Button>
-								<Button
-									variant="ghost"
-									size="sm"
-									class="w-full justify-start"
-									disabled={!fromUpstream}
-									onclick={resetToDefaults}
-								>
-									<RotateCcwIcon class="size-3.5" aria-hidden="true" />
-									{wb("恢复出厂默认", "Restore defaults")}
-								</Button>
-							</div>
-						</div>
-					</Popover.Content>
-				</Popover.Root>
-
-				{#if canWrite}
-					<Button size="sm" disabled={!changes.length || writing} onclick={() => (confirming = true)}>
-						{wb("写回组件库…", "Write to library…")}
+				{/snippet}
+			</Popover.Trigger>
+			<Popover.Content align="end" class="grid w-fit min-w-44 gap-1 p-1.5">
+				<div class="flex items-center gap-2 border-b px-2 pb-1 sm:hidden">
+					<span class="mr-auto text-xs text-muted-foreground">{wb("编辑", "Edit")}</span>
+					{@render historyButtons()}
+				</div>
+				{#each [{ key: "compare", label: wb("与库内版本对照", "Compare with library"), icon: Compare }, { key: "dual", label: wb("浅深并排", "Light and dark"), icon: Split }] as item (item.key)}
+					<Button
+						size="sm"
+						variant="ghost"
+						class="justify-start rounded-md aria-pressed:bg-muted"
+						aria-pressed={display === item.key}
+						onclick={() => {
+							display = display === item.key ? "single" : (item.key as typeof display);
+							more = false;
+						}}
+					>
+						<item.icon />{item.label}
 					</Button>
-				{/if}
-			</div>
-		</header>
-
-		<div
-			class="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_320px] lg:overflow-hidden"
-		>
-			<section
-				aria-label={wb("预览", "Preview")}
-				class="flex min-w-0 flex-col bg-muted/35 p-4 md:p-6 lg:overflow-y-auto dark:bg-muted/15"
-			>
-				<div
-					class={[
-						"valar-token-preview theme-container mx-auto w-full max-w-5xl rounded-2xl border-[0.5px] border-border bg-background p-4 text-foreground shadow-2xs md:p-6",
-						scheme === "dark" && "dark",
-					]}
+				{/each}
+				<Button
+					size="sm"
+					variant="ghost"
+					class="justify-start rounded-md"
+					aria-pressed={showPanel}
+					aria-label={wb("显示参数面板", "Toggle panel")}
+					onclick={() => {
+						showPanel = !showPanel;
+						more = false;
+					}}
 				>
-					<GlobalTokenPreview />
+					<Sliders />{showPanel
+						? wb("隐藏参数", "Hide parameters")
+						: wb("显示参数", "Show parameters")}
+				</Button>
+			</Popover.Content>
+		</Popover.Root>
+		{#if !showPanel || display !== "single"}
+			<Button
+				size="sm"
+				variant="outline"
+				class="hidden md:flex"
+				onclick={() => {
+					display = "single";
+					showPanel = true;
+				}}>{wb("返回编辑", "Back to editing")}</Button
+			>
+		{/if}
+		<Button size="sm" aria-label={wb("审查更改", "Review changes")} onclick={() => (review = true)}>
+			{wb("查看更改", "Review")}{#if edited}<span class="text-xs tabular-nums">{edited}</span>{/if}
+		</Button>
+	</header>
+	<div class="body" class:wide={!showPanel}>
+		<main class="flex min-h-0 min-w-0 flex-col">
+			<Stage
+				{base}
+				{display}
+				{scheme}
+				{view}
+				{scene}
+				values={session.values}
+				baseline={session.spec.baseline}
+			/>
+		</main>
+		<div class="panel" hidden={!showPanel}>
+			<Inspector
+				{session}
+				{scheme}
+				dual={display === "dual"}
+				onmode={(next) => (scheme = next)}
+				{update}
+			>
+				<div class="flex items-center gap-2">
+					<span class="mr-auto text-[13px]">{wb("基础主题", "Base theme")}</span>
+					<Choice
+						value={base}
+						label={wb("基础主题", "Base theme")}
+						items={bases}
+						class="w-fit min-w-0"
+						onselect={(value) => switchBase(value as Base)}
+					/>
+					<Presets {base} {session} {update} {notify} />
 				</div>
-			</section>
-
-			<aside
-				aria-label={wb("全局 token", "Global tokens")}
-				class="flex min-w-0 flex-col gap-4 border-t-[0.5px] border-border bg-background p-4 lg:overflow-y-auto lg:border-t-0 lg:border-l-[0.5px]"
-			>
-				{#if message}
-					<p
-						role="status"
-						class="rounded-lg border-[0.5px] border-border px-3 py-2 text-xs text-muted-foreground"
-					>
-						{message}
-					</p>
-				{/if}
-				{#if TokenDialsPanel}
-					{#key `${panelKey}:${base}:${scheme}:${getLocale()}`}
-						<TokenDialsPanel
-							{draft}
-							{scheme}
-							theme={pageDark ? "dark" : "light"}
-							onRadiusChange={(px) => (draft.light.radius = toRem(px))}
-							onBorderWidthChange={(px) => (draft.light["border-width"] = `${px}px`)}
-							onTypeChange={(token, px) => (draft.theme[token] = toRem(px))}
-							onDurationChange={(token, ms) => (draft.light[token] = `${ms}ms`)}
-							onEaseChange={(token, value) => (draft.light[token] = value)}
-							onColorChange={setColor}
-						/>
-					{/key}
-				{/if}
-				{#if !canWrite}
-					<p class="mt-auto border-t-[0.5px] border-border pt-3 text-[11px] leading-relaxed text-muted-foreground">
-						{wb(
-							"写回只在本地开发站（pnpm dev）提供；当前站点可预览并复制 CSS 变量。",
-							"Writing changes requires the local development server (pnpm dev). Here you can preview and copy CSS variables.",
-						)}
-					</p>
-				{/if}
-			</aside>
+			</Inspector>
 		</div>
-	</Dialog.Content>
-</Dialog.Root>
+	</div>
+	{#if notice}
+		<div
+			role="status"
+			class="pointer-events-none fixed bottom-5 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 rounded-xl border bg-popover px-4 py-2 text-sm text-popover-foreground shadow-md"
+		>
+			{notice}
+		</div>
+	{/if}
+</div>
+<Review bind:open={review} {base} {session} />
 
-<AlertDialog.Root bind:open={confirming}>
-	<AlertDialog.Content portalProps={mounted ? { to: "body" } : undefined} class="sm:max-w-lg">
-		<AlertDialog.Header>
-			<AlertDialog.Title>{wb("写回全局 token", "Write global tokens")}</AlertDialog.Title>
-			<AlertDialog.Description>
-				{wb("将写入", "This will update")} <code>docs/{TOKEN_OVERRIDE_PATH}</code>
-				{wb(
-					"并重建 registry。这会影响所有组件；以后用",
-					"and rebuild the registry. This affects every component. Projects initialized with the",
-				)} <code>{base}</code>
-				{wb("主题初始化的项目都会使用以下值：", "theme will use these values:")}
-			</AlertDialog.Description>
-		</AlertDialog.Header>
-		<ul class="grid max-h-64 gap-1 overflow-y-auto text-xs">
-			{#each changes as change (change.section + change.token)}
-				<li class="flex flex-wrap items-center gap-1.5">
-					<Badge variant="secondary">{sectionLabel(change.section, change.token)}</Badge>
-					<code>{change.token}</code>
-					<span class="text-muted-foreground"
-						>{change.from || wb("（无）", "(none)")} → {change.to}</span
-					>
-				</li>
-			{/each}
-		</ul>
-		<AlertDialog.Footer>
-			<AlertDialog.Cancel disabled={writing}>{wb("返回修改", "Back to editing")}</AlertDialog.Cancel
-			>
-			<AlertDialog.Action onclick={writeBack} disabled={writing}
-				>{writing ? wb("写回中…", "Writing…") : wb("确认写回", "Confirm write")}</AlertDialog.Action
-			>
-		</AlertDialog.Footer>
-	</AlertDialog.Content>
-</AlertDialog.Root>
+<style>
+	.body {
+		display: grid;
+		min-height: 0;
+		flex: 1;
+		grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 360px);
+		grid-template-rows: minmax(0, 1fr);
+	}
+	.body.wide {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.panel {
+		min-width: 0;
+		min-height: 0;
+		border-left: 1px solid var(--border);
+	}
+	.panel :global(aside) {
+		height: 100%;
+	}
+	@media (max-width: 795px) {
+		.body {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: minmax(0, 1fr) minmax(0, 42%);
+		}
+		.body.wide {
+			grid-template-rows: minmax(0, 1fr);
+		}
+		.panel {
+			border-left: none;
+			border-top: 1px solid var(--border);
+		}
+	}
+	@media (max-height: 490px) and (min-width: 635px) {
+		.body:not(.wide) {
+			grid-template-columns: minmax(0, 1fr) 300px;
+			grid-template-rows: minmax(0, 1fr);
+		}
+	}
+</style>

@@ -32,7 +32,7 @@ export type NavItem = {
 	section?: NavSection;
 };
 
-export type NavSection = "home" | "components" | "advanced" | "docs" | "themes";
+export type NavSection = "home" | "components" | "advanced" | "docs" | "themes" | "studio";
 
 const ADVANCED_THEME_PATHS = new Set(ADVANCED_SCENES.map((scene) => `/themes/${scene.slug}`));
 
@@ -52,6 +52,7 @@ export function sectionOf(pathname: string, locale: Locale): NavSection | null {
 	}
 	if (under("/docs/components")) return "components";
 	if (under("/docs")) return "docs";
+	if (under("/themes/studio")) return "studio";
 	if (under("/themes")) return "themes";
 	return null;
 }
@@ -426,6 +427,11 @@ export function getMainNavItems(locale: Locale = "en"): NavItem[] {
 			title: zh ? "高级组件" : "Advanced Components",
 			href: to(locale, "/docs/ai-elements"),
 			section: "advanced",
+		},
+		{
+			title: zh ? "主题设计" : "Theme Studio",
+			href: to(locale, "/themes/studio"),
+			section: "studio",
 		},
 		{
 			title: zh ? "设计规范" : "Design System",

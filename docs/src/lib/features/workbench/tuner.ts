@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { changes, createParameters, type ParameterState } from "./parameter-engine.js";
 import { MOTION_DURATION_DEFAULTS } from "./token-overrides.js";
 
 /**
@@ -105,19 +106,31 @@ export function slideCss(select: (suffix: string) => string, distance: SlideDist
 export const sourceWord = (pattern: string, source: string) =>
 	new RegExp(`(?<![\\w:/-])${pattern}(?![\\w-])`).exec(source)?.[1];
 
-export type TunerParameter =
+export type TunerParameter = {
+	/** The ungrouped fields are the everyday controls. More detail lives in disclosures. */
+	section?: string;
+	sectionEn?: string;
+	en?: string;
+	note?: string;
+	noteEn?: string;
+	when?: readonly [key: string, ...values: string[]];
+	/** A tighter range for a dependent field. The UI and version importer use this same rule. */
+	bounds?: (values: TunerValues) => { min?: number; max?: number };
+} & (
 	| { kind: "number"; key: string; label: string; min: number; max: number; step?: number }
 	| {
 			kind: "select";
 			key: string;
 			label: string;
-			options: readonly { value: string; label: string }[];
-	  };
+			options: readonly { value: string; label: string; en?: string; swatch?: string }[];
+	  }
+);
 
 export type TunerValues = Record<string, string | number>;
 
 /** Validated geometry and presentation for one independently mounted editor canvas. */
-export type TunerCanvasState<V extends TunerValues = TunerValues> = {
+export type PreviewTheme = { dark: boolean; tokens?: readonly { name: string; value: string }[] };
+export type TunerCanvasState<V extends TunerValues = TunerValues> = PreviewTheme & {
 	overrides: Partial<V>;
 	style: string;
 	dark: boolean;
@@ -132,9 +145,11 @@ export type TunerSpec<V extends TunerValues = TunerValues, C = unknown> = {
 	/** One line under the editor title. */
 	description: string;
 	storageKey: string;
-	/** DialKit group title. */
+	/** Component parameter group title. */
 	group: string;
 	parameters: readonly TunerParameter[];
+	/** Fill fields introduced since a v2 backup was created. Never add them to a patch. */
+	extensionDefaults?: TunerValues;
 	valuesSchema: z.ZodType<V>;
 	/** Global tokens shown read-only in the editor: [CSS variable, label]. */
 	tokens: readonly (readonly [string, string])[];
@@ -152,8 +167,23 @@ export type TunerSpec<V extends TunerValues = TunerValues, C = unknown> = {
 	pageCss?(overrides: Partial<V>, context: C): string;
 };
 
-export function versionSchemas<V extends TunerValues>(component: string, values: z.ZodType<V>) {
-	const object = values as unknown as z.ZodObject;
+/** Props-only components provide a copyable use site, never a stylesheet write target. */
+export type PlaygroundSpec<V extends TunerValues = TunerValues, C = unknown> =
+	| (TunerSpec<V, C> & { usage?: never })
+	| (Omit<TunerSpec<V, C>, "overrideClasses"> & {
+			usage: (values: V, theme?: PreviewTheme) => string;
+			overrideClasses?: never;
+	  });
+
+export function versionSchemas<V extends TunerValues>(
+	component: string,
+	values: z.ZodType<V>,
+	extensionDefaults?: TunerValues
+) {
+	// Backups must not smuggle global tokens or unrelated fields into a component draft.
+	const object = (
+		values as unknown as z.ZodObject<Record<string, z.ZodType<TunerValues[string]>>>
+	).strict();
 	const version = z
 		.object({
 			format: z.literal(2),
@@ -162,7 +192,12 @@ export function versionSchemas<V extends TunerValues>(component: string, values:
 			name: z.string().trim().min(1).max(60),
 			createdAt: z.string().datetime(),
 			source: z.object({ style: z.string().regex(/^style-[a-z]+$/) }).strict(),
-			baseline: values,
+			baseline: extensionDefaults
+				? z.preprocess((raw) => {
+						if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+						return { ...extensionDefaults, ...raw };
+					}, object)
+				: object,
 			overrides: object.partial(),
 		})
 		.strict();
@@ -180,9 +215,39 @@ export type TunerVersion = {
 };
 
 export function changedValues<V extends TunerValues>(baseline: V, values: V): Partial<V> {
-	return Object.fromEntries(
-		Object.entries(values).filter(([key, value]) => baseline[key] !== value)
-	) as Partial<V>;
+	return changes(baseline, values);
+}
+
+/** Reuse each existing component's schema, including its component-specific invariants. */
+export function componentParameters<V extends TunerValues, C>(
+	spec: PlaygroundSpec<V, C>,
+	baseline: V,
+	overrides: Partial<TunerValues> = {}
+): ParameterState<TunerValues> {
+	const resolved = { ...spec.extensionDefaults, ...baseline };
+	const linked = spec.parameters.filter((p) => p.bounds);
+	function parse(candidate: TunerValues) {
+		const result: TunerValues = spec.valuesSchema.parse(candidate);
+		// Resolve dependent dimensions as part of this edit, never as a second undo step.
+		for (const p of linked) {
+			if (p.kind !== "number") continue;
+			const { min = p.min, max = p.max } = p.bounds!(result);
+			result[p.key] = Math.min(max, Math.max(min, Number(result[p.key])));
+		}
+		return result;
+	}
+	return createParameters<TunerValues>(
+		{
+			scope: { kind: "component", component: spec.component },
+			fields: spec.parameters.map((field) => ({
+				...field,
+				group: field.section ?? spec.component,
+			})),
+			baseline: resolved,
+			parse,
+		},
+		{ ...resolved, ...overrides } as TunerValues
+	);
 }
 
 /** Finds the radius level whose computed value matches `element`'s top-left radius. */

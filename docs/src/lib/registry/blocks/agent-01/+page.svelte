@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy, tick } from "svelte";
 	import { prefersReducedMotion } from "svelte/motion";
+	import { SvelteMap, SvelteSet } from "svelte/reactivity";
 	import * as Bubble from "$lib/registry/ui/bubble/index.js";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Command from "$lib/registry/ui/command/index.js";
@@ -30,25 +31,25 @@
 	const id = $props.id();
 	const portal = { to: '[id="' + id + '"]' };
 	const tokens = `
-		--agent-panel: light-dark(#f7f7f8, #131313);
-		--agent-base: light-dark(#ededee, #0b0b0b);
-		--agent-composer: light-dark(lch(99.997% .5 282), lch(7.32% .85 272));
-		--agent-composer-ink: light-dark(lch(9.794% 0 282), white);
-		--agent-reply: light-dark(#fff, #1e1f21);
-		--agent-file: light-dark(#f2f2f4, #252628);
-		--agent-bubble: light-dark(lch(96.5% 0 282), #222325);
-		--agent-placeholder: light-dark(#77777c, #929296);
-		--agent-send: light-dark(lch(46% 70 267), lch(48% 72 267));
-		--agent-focus: light-dark(lch(46% 70 267), lch(48% 72 267));
-		--foreground: light-dark(lch(9.794% 0 282), lch(90.826% 1.425 272));
-		--muted-foreground: light-dark(lch(39.176% 1.25 282), lch(65% 1.2 272));
-		--border: light-dark(#e3e3e7, #29292b);
-		--popover: light-dark(white, #222223);
-		--popover-foreground: var(--foreground);
-		--accent: light-dark(#eaeaec, #262628);
-		--accent-foreground: var(--foreground);
-		--muted: var(--accent);
-		--ring: var(--agent-focus);
+		--agent-panel: var(--valar-theme-background, light-dark(#f7f7f8, #131313));
+		--agent-base: var(--valar-theme-sidebar, light-dark(#ededee, #0b0b0b));
+		--agent-composer: var(--valar-theme-card, light-dark(lch(99.997% .5 282), lch(7.32% .85 272)));
+		--agent-composer-ink: var(--valar-theme-card-foreground, light-dark(lch(9.794% 0 282), white));
+		--agent-reply: var(--valar-theme-popover, light-dark(#fff, #1e1f21));
+		--agent-file: var(--valar-theme-muted, light-dark(#f2f2f4, #252628));
+		--agent-bubble: var(--valar-theme-secondary, light-dark(lch(96.5% 0 282), #222325));
+		--agent-placeholder: var(--valar-theme-muted-foreground, light-dark(#77777c, #929296));
+		--agent-send: var(--valar-theme-primary, light-dark(lch(46% 70 267), lch(48% 72 267)));
+		--agent-focus: var(--valar-theme-ring, light-dark(lch(46% 70 267), lch(48% 72 267)));
+		--foreground: var(--valar-theme-foreground, light-dark(lch(9.794% 0 282), lch(90.826% 1.425 272)));
+		--muted-foreground: var(--valar-theme-muted-foreground, light-dark(lch(39.176% 1.25 282), lch(65% 1.2 272)));
+		--border: var(--valar-theme-border, light-dark(#e3e3e7, #29292b));
+		--popover: var(--valar-theme-popover, light-dark(white, #222223));
+		--popover-foreground: var(--valar-theme-popover-foreground, var(--foreground));
+		--accent: var(--valar-theme-accent, light-dark(#eaeaec, #262628));
+		--accent-foreground: var(--valar-theme-accent-foreground, var(--foreground));
+		--muted: var(--valar-theme-muted, var(--accent));
+		--ring: var(--valar-theme-ring, var(--agent-focus));
 	`;
 
 	let chats = $state<Chat[]>(sampleChats(text));
@@ -62,9 +63,9 @@
 	let nextTurn = 0;
 	let nextFile = 0;
 	let focusOnClose = false;
-	const turnTimers = new Map<string, ReturnType<typeof setTimeout>>();
-	const fileTimers = new Map<number, ReturnType<typeof setTimeout>>();
-	const objectUrls = new Set<string>();
+	const turnTimers = new SvelteMap<string, ReturnType<typeof setTimeout>>();
+	const fileTimers = new SvelteMap<number, ReturnType<typeof setTimeout>>();
+	const objectUrls = new SvelteSet<string>();
 
 	const chat = $derived(chats.find((item) => item.id === activeId));
 	const draft = $derived(drafts[activeId ?? "new"]);

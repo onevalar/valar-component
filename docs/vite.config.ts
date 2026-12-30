@@ -72,11 +72,19 @@ function flattenedRegistry(): Plugin {
 		path.join(__dirname, "src/__registry__"),
 		path.join(__dirname, "static/registry"),
 	];
+	// The composer has scoped CSS and no cn-* classes of its own. Keep its Svelte
+	// module unqueried so dev SSR can load the virtual stylesheet after a cold start.
+	// Still resolve its UI children against the installed style.
+	const composer = path.join(rawUiDir, "issue-composer", "issue-composer.svelte");
 	const flattenedImporters = [
+		composer,
 		path.join(__dirname, "src/lib/registry/examples"),
 		path.join(__dirname, "src/lib/registry/blocks"),
 		path.join(__dirname, "content"),
 		path.join(__dirname, "src/lib/components"),
+		path.join(__dirname, "src/lib/features/workbench/studio"),
+		path.join(__dirname, "src/lib/features/workbench/token-editor.svelte"),
+		path.join(__dirname, "src/lib/features/workbench/parameter-dials.svelte"),
 		path.join(__dirname, "src/routes/[[lang]]"),
 	];
 	const tunerDir = path.join(__dirname, "src/lib/features/workbench");
@@ -158,7 +166,8 @@ function flattenedRegistry(): Plugin {
 			const file = splitId(resolved.id).file;
 			// `sonner.svelte` owns a `<style>` block whose virtual CSS subrequest strips custom queries in
 			// `vite-plugin-svelte` dev SSR; `.style-valar` and `sonner-tuning` already style `.cn-toast`.
-			if (file === path.join(rawUiDir, "sonner", "sonner.svelte")) return resolved;
+			if (file === composer || file === path.join(rawUiDir, "sonner", "sonner.svelte"))
+				return resolved;
 			const isUi = within(file, [rawUiDir]);
 			// Local helpers imported by an already-styled module need the same query, or
 			// their UI imports resolve to a different flattened instance (split context).
@@ -183,7 +192,7 @@ function flattenedRegistry(): Plugin {
 			return injectStyleClasses(content, getStyleMap(params.get(QUERY) ?? DEFAULT_STYLE));
 		},
 		/**
-		 * Dev-only: Button docs and `/themes` "写回组件库" write Valar's override files and rebuild the
+		 * Dev-only: Component editors and Theme Studio "写回组件库" write Valar's override files and rebuild the
 		 * registry so docs, `static/registry` and CLI installs all use the new classes. Never
 		 * present in `vite build` / `vite preview`, so the deployed site cannot write files.
 		 */
@@ -205,7 +214,11 @@ function flattenedRegistry(): Plugin {
 			const writeEndpoint = <T>(
 				route: string,
 				schema: { safeParse(value: unknown): { success: true; data: T } | { success: false } },
-				write: (data: T) => { target: string; previous: string; next: string } | string
+				write: (
+					data: T
+				) =>
+					| { target: string; previous: string; next: string; rollbackOutput?: () => void }
+					| string
 			) =>
 				server.middlewares.use(route, (req, res) => {
 					const reply = (status: number, body: object) => {
@@ -236,6 +249,7 @@ function flattenedRegistry(): Plugin {
 							})()
 						);
 						if (!parsed.success) return reply(400, { error: "参数无效，未写入任何文件" });
+						if (writing) return reply(409, { error: "上一次写回尚未完成" });
 						writing = true;
 						try {
 							const result = write(parsed.data);
@@ -244,7 +258,13 @@ function flattenedRegistry(): Plugin {
 							try {
 								await rebuildRegistry();
 							} catch (error) {
+								if (fs.readFileSync(result.target, "utf8") !== result.next)
+									throw new Error(
+										"重建期间检测到其他修改，请核对文件 / Source changed during rebuild.",
+										{ cause: error }
+									);
 								fs.writeFileSync(result.target, result.previous);
+								result.rollbackOutput?.();
 								throw error;
 							}
 							styleMaps.clear();
@@ -255,6 +275,7 @@ function flattenedRegistry(): Plugin {
 										mod.id &&
 										(isFlattened(mod.id) ||
 											mod.file === path.join(__dirname, "src/app.css") ||
+											mod.file === result.target ||
 											(mod.file && within(mod.file, registryDirs)))
 									)
 										env.moduleGraph.invalidateModule(mod);
@@ -264,7 +285,7 @@ function flattenedRegistry(): Plugin {
 							});
 						} catch (error) {
 							reply(500, {
-								error: `写回失败，文件已恢复：${error instanceof Error ? error.message : error}`,
+								error: `写回失败 / Write failed: ${error instanceof Error ? error.message : error}`,
 							});
 						} finally {
 							writing = false;
@@ -284,11 +305,29 @@ function flattenedRegistry(): Plugin {
 			writeEndpoint(
 				"/__valar/token-overrides",
 				tokenOverridePayloadSchema,
-				({ base, override }) => {
+				({ base, override, expected }) => {
 					const target = path.join(__dirname, TOKEN_OVERRIDE_PATH);
 					const previous = fs.readFileSync(target, "utf8");
 					const file = tokenOverrideFileSchema.parse(JSON.parse(previous));
-					return { target, previous, next: serializeTokenOverrides({ ...file, [base]: override }) };
+					if (
+						expected &&
+						serializeTokenOverrides({ [base]: expected }) !==
+							serializeTokenOverrides({ [base]: file[base] })
+					)
+						return "主题已更新，请先导出草稿并刷新页面核对差异 / Theme changed. Export the draft and reload.";
+					// Colors are generated before the catalog and skill. A later failure must not
+					// leave the CLI reading values that have already been rolled back in source.
+					const output = path.join(__dirname, "static/registry/colors", base + ".json");
+					const original = fs.existsSync(output) ? fs.readFileSync(output) : undefined;
+					return {
+						target,
+						previous,
+						next: serializeTokenOverrides({ ...file, [base]: override }),
+						rollbackOutput() {
+							if (original) fs.writeFileSync(output, original);
+							else if (fs.existsSync(output)) fs.unlinkSync(output);
+						},
+					};
 				}
 			);
 		},
@@ -369,6 +408,27 @@ export default defineConfig({
 				},
 			},
 		},
+	},
+	// The two studio routes are lazy. Include their new icons in the first optimization pass
+	// so opening a canvas cannot invalidate the parent document during hydration.
+	optimizeDeps: {
+		// These are sample strings inside the Code Block examples, not dependencies.
+		exclude: ["react", "@ai-sdk/react", "@/components/ui/button", "@/components/ui/input"],
+		include: [
+			"@tabler/icons-svelte/icons/mail",
+			...[
+				"columns-2",
+				"git-compare-arrows",
+				"link-2",
+				"lock-open",
+				"panel-left",
+				"panel-top",
+				"redo-2",
+				"rows-3",
+				"undo-2",
+				"unlink-2",
+			].map((name) => "@lucide/svelte/icons/" + name),
+		],
 	},
 	ssr: {
 		// The workbench exporter uses PostCSS at runtime. Its ESM entry wraps CJS;

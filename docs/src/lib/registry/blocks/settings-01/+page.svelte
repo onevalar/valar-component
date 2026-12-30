@@ -26,24 +26,24 @@
 	]);
 	const row = "min-h-16 items-start! justify-between gap-3 p-4 @md/field-group:items-center!";
 	const tokens = `
-		--sidebar: light-dark(lch(93.83% .5 282), lch(2.5% .4 272));
-		--sidebar-foreground: light-dark(lch(37.776% 1.25 282), lch(61.803% 1.2 272));
-		--sidebar-accent: light-dark(lch(89.54% .5 282), lch(13.845% 1.3 272));
-		--sidebar-accent-foreground: light-dark(lch(9.444% 0 282), white);
-		--card: light-dark(white, lch(9.232% .85 272));
-		--card-foreground: light-dark(lch(9.794% 0 282), white);
-		--muted-foreground: light-dark(lch(39.176% 1.25 282), lch(61.803% 1.2 272));
-		--border: light-dark(lch(92.5% 0 282), lch(18.5% .85 272));
-		--settings-panel: light-dark(lch(97.94% .5 282), lch(5.52% .4 272));
-		--settings-card-shadow: 0 0 0 .5px light-dark(rgb(0 0 0 / .088), rgb(255 255 255 / .083)), 0 .5px 1px 1px light-dark(transparent, rgb(0 0 0 / .3)), 0 3px 6px -2px light-dark(rgb(0 0 0 / .02), transparent), 0 1px 1px light-dark(rgb(0 0 0 / .04), transparent);
-		--settings-control: light-dark(white, lch(13.861% 1.139 272));
-		--settings-control-hover: light-dark(lch(95% .5 282), lch(18.49% 1.525 272));
-		--settings-control-text: light-dark(lch(20% 1 282), lch(90.826% 1.425 272));
+		--sidebar: var(--valar-theme-sidebar, light-dark(lch(93.83% .5 282), lch(2.5% .4 272)));
+		--sidebar-foreground: var(--valar-theme-sidebar-foreground, light-dark(lch(37.776% 1.25 282), lch(61.803% 1.2 272)));
+		--sidebar-accent: var(--valar-theme-sidebar-accent, light-dark(lch(89.54% .5 282), lch(13.845% 1.3 272)));
+		--sidebar-accent-foreground: var(--valar-theme-sidebar-accent-foreground, light-dark(lch(9.444% 0 282), white));
+		--card: var(--valar-theme-card, light-dark(white, lch(9.232% .85 272)));
+		--card-foreground: var(--valar-theme-card-foreground, light-dark(lch(9.794% 0 282), white));
+		--muted-foreground: var(--valar-theme-muted-foreground, light-dark(lch(39.176% 1.25 282), lch(61.803% 1.2 272)));
+		--border: var(--valar-theme-border, light-dark(lch(92.5% 0 282), lch(18.5% .85 272)));
+		--settings-panel: var(--valar-theme-background, light-dark(lch(97.94% .5 282), lch(5.52% .4 272)));
+		--settings-card-shadow: var(--valar-theme-card-shadow, 0 0 0 .5px light-dark(rgb(0 0 0 / .088), rgb(255 255 255 / .083)), 0 .5px 1px 1px light-dark(transparent, rgb(0 0 0 / .3)), 0 3px 6px -2px light-dark(rgb(0 0 0 / .02), transparent), 0 1px 1px light-dark(rgb(0 0 0 / .04), transparent));
+		--settings-control: var(--valar-theme-secondary, light-dark(white, lch(13.861% 1.139 272)));
+		--settings-control-hover: var(--valar-theme-accent, light-dark(lch(95% .5 282), lch(18.49% 1.525 272)));
+		--settings-control-text: var(--valar-theme-secondary-foreground, light-dark(lch(20% 1 282), lch(90.826% 1.425 272)));
 		--settings-control-shadow: 0 0 0 .5px light-dark(#00000024, #ffffff26);
-		--settings-menu: light-dark(white, lch(16.433% 1.3 272));
-		--settings-menu-highlight: light-dark(lch(94% .5 282), lch(25.69% 1.975 272));
+		--settings-menu: var(--valar-theme-popover, light-dark(white, lch(16.433% 1.3 272)));
+		--settings-menu-highlight: var(--valar-theme-accent, light-dark(lch(94% .5 282), lch(25.69% 1.975 272)));
 		--settings-menu-shadow: 0 0 0 .5px light-dark(lch(86.5% 0 282), lch(38.032% 2.38 272)), 0 6px 18px light-dark(rgb(0 0 0 / .02), transparent), 0 3px 9px light-dark(rgb(0 0 0 / .04), transparent), 0 3px 8px light-dark(transparent, rgb(0 0 0 / .125)), 0 2px 5px light-dark(transparent, rgb(0 0 0 / .125)), 0 1px 1px light-dark(rgb(0 0 0 / .04), rgb(0 0 0 / .125));
-		--settings-focus: light-dark(lch(46% 70 267), lch(48% 72 267));
+		--settings-focus: var(--valar-theme-ring, light-dark(lch(46% 70 267), lch(48% 72 267)));
 		--settings-switch-off: light-dark(lch(82.484% .054 281.837), lch(47.551% .913 271.998));
 	`;
 </script>
@@ -202,7 +202,11 @@
 										class="w-[202px] [&>div]:px-0"
 									>
 										{#each themes as item (item.value)}
-											<Select.Item value={item.value} label={item.label} class="ps-1.5 pe-8 font-[450]">
+											<Select.Item
+												value={item.value}
+												label={item.label}
+												class="ps-1.5 pe-8 font-[450]"
+											>
 												{@render thumbnail(item.value)}
 												{item.label}
 											</Select.Item>

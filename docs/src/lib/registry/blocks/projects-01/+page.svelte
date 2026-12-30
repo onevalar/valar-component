@@ -76,20 +76,20 @@
 	const label = (key: keyof typeof labels) => labels[key][chinese ? 0 : 1];
 	const iconButton = "cn-toolbar-icon";
 	const tokens = `
-		--project-panel: light-dark(lch(97.94% .5 282), lch(5.52% .4 272));
-		--project-dialog: light-dark(white, lch(9.232% .85 272));
-		--project-control: light-dark(white, lch(13.861% 1.139 272));
-		--project-placeholder: light-dark(lch(57% 1.25 282), lch(49% 1.2 272));
-		--project-accent: light-dark(lch(46% 70 267), lch(48% 72 267));
-		--foreground: light-dark(lch(9.794% 0 282), white);
-		--muted-foreground: light-dark(lch(39.176% 1.25 282), lch(61.803% 1.2 272));
-		--border: light-dark(lch(92.5% 0 282), lch(22% .85 272));
-		--popover: light-dark(white, lch(16.433% 1.3 272));
-		--popover-foreground: var(--foreground);
-		--accent: light-dark(lch(93.9% .5 282), lch(19% .979 272));
-		--accent-foreground: var(--foreground);
-		--muted: var(--accent);
-		--ring: var(--project-accent);
+		--project-panel: var(--valar-theme-background, light-dark(lch(97.94% .5 282), lch(5.52% .4 272)));
+		--project-dialog: var(--valar-theme-card, light-dark(white, lch(9.232% .85 272)));
+		--project-control: var(--valar-theme-secondary, light-dark(white, lch(13.861% 1.139 272)));
+		--project-placeholder: var(--valar-theme-muted-foreground, light-dark(lch(57% 1.25 282), lch(49% 1.2 272)));
+		--project-accent: var(--valar-theme-primary, light-dark(lch(46% 70 267), lch(48% 72 267)));
+		--foreground: var(--valar-theme-foreground, light-dark(lch(9.794% 0 282), white));
+		--muted-foreground: var(--valar-theme-muted-foreground, light-dark(lch(39.176% 1.25 282), lch(61.803% 1.2 272)));
+		--border: var(--valar-theme-border, light-dark(lch(92.5% 0 282), lch(22% .85 272)));
+		--popover: var(--valar-theme-popover, light-dark(white, lch(16.433% 1.3 272)));
+		--popover-foreground: var(--valar-theme-popover-foreground, var(--foreground));
+		--accent: var(--valar-theme-accent, light-dark(lch(93.9% .5 282), lch(19% .979 272)));
+		--accent-foreground: var(--valar-theme-accent-foreground, var(--foreground));
+		--muted: var(--valar-theme-muted, var(--accent));
+		--ring: var(--valar-theme-ring, var(--project-accent));
 	`;
 
 	let created = $state<Project[]>([]);

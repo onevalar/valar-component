@@ -47,19 +47,19 @@
 		canceled: "border-current",
 	};
 	const tokens = `
-		--issue-panel: light-dark(lch(97.94% .5 282), lch(5.52% .4 272));
-		--issue-control: light-dark(white, lch(10.149% .593 272));
-		--issue-selected: light-dark(lch(93.483% .5 282), lch(16.706% .979 272));
-		--issue-hover: light-dark(lch(94.854% .5 282), lch(14.006% .593 272));
-		--issue-accent: light-dark(lch(46% 70 267), lch(48% 72 267));
-		--foreground: light-dark(lch(9.794% 0 282), white);
-		--muted-foreground: light-dark(lch(39.176% 1.25 282), lch(61.803% 1.2 272));
-		--border: light-dark(lch(92.5% 0 282), lch(18.5% .85 272));
-		--popover: light-dark(white, lch(16.433% 1.3 272));
-		--popover-foreground: var(--foreground);
-		--accent: var(--issue-hover);
-		--accent-foreground: var(--foreground);
-		--ring: var(--issue-accent);
+		--issue-panel: var(--valar-theme-background, light-dark(lch(97.94% .5 282), lch(5.52% .4 272)));
+		--issue-control: var(--valar-theme-card, light-dark(white, lch(10.149% .593 272)));
+		--issue-selected: var(--valar-theme-muted, light-dark(lch(93.483% .5 282), lch(16.706% .979 272)));
+		--issue-hover: var(--valar-theme-accent, light-dark(lch(94.854% .5 282), lch(14.006% .593 272)));
+		--issue-accent: var(--valar-theme-primary, light-dark(lch(46% 70 267), lch(48% 72 267)));
+		--foreground: var(--valar-theme-foreground, light-dark(lch(9.794% 0 282), white));
+		--muted-foreground: var(--valar-theme-muted-foreground, light-dark(lch(39.176% 1.25 282), lch(61.803% 1.2 272)));
+		--border: var(--valar-theme-border, light-dark(lch(92.5% 0 282), lch(18.5% .85 272)));
+		--popover: var(--valar-theme-popover, light-dark(white, lch(16.433% 1.3 272)));
+		--popover-foreground: var(--valar-theme-popover-foreground, var(--foreground));
+		--accent: var(--valar-theme-accent, var(--issue-hover));
+		--accent-foreground: var(--valar-theme-accent-foreground, var(--foreground));
+		--ring: var(--valar-theme-ring, var(--issue-accent));
 	`;
 	const iconButton =
 		"size-7 rounded-full border-border bg-(--issue-control) p-0 text-muted-foreground shadow-none hover:bg-(--issue-hover) aria-expanded:bg-(--issue-selected) aria-pressed:bg-(--issue-selected) [&_svg]:size-3.5";
