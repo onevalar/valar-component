@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 
 /**
  * Shape rule: action text buttons are pills whether standalone or grouped.
@@ -76,3 +76,131 @@ for (const colorScheme of ["light", "dark"] as const) {
 		expect(verticalTop).toBeLessThan(14);
 	});
 }
+
+async function corners(control: Locator) {
+	return control.evaluate((el) => {
+		const s = getComputedStyle(el);
+		return [
+			s.borderStartStartRadius,
+			s.borderEndStartRadius,
+			s.borderStartEndRadius,
+			s.borderEndEndRadius,
+		].map(parseFloat);
+	});
+}
+
+// An SDK popup may be mounted directly after the trigger, including during its exit.
+// Verify the visible controls and the entire floating surface while the menu is open.
+for (const [colorScheme, width] of [
+	["dark", 1200],
+	["light", 360],
+] as const) {
+	test(`Button keeps the split trigger and floating menu separate in ${colorScheme}`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+		await page.setViewportSize({ width, height: 840 });
+		await page.goto("/zh/docs/components/button");
+		const group = page.getByRole("group", { name: "稍后提醒和更多消息操作" });
+		const trigger = group.getByRole("button", { name: "更多选项" });
+		const first = group.getByRole("button", { name: "稍后提醒", exact: true });
+		await trigger.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+		const before = await corners(trigger);
+		expect(before.slice(0, 2)).toEqual([0, 0]);
+		expect(before[2]).toBeGreaterThanOrEqual(16);
+		expect(before[2]).toBe(before[3]);
+		const firstBox = (await first.boundingBox())!;
+		const anchor = (await trigger.boundingBox())!;
+		expect(anchor.x).toBeCloseTo(firstBox.x + firstBox.width, 1);
+		if (width === 360) await trigger.press("Enter");
+		else await trigger.click();
+		const menu = page.getByRole("menu");
+		await expect(menu).toBeVisible();
+		await expect(trigger).toHaveAttribute("aria-expanded", "true");
+		expect.soft(await corners(trigger)).toEqual(before);
+		expect.soft(await corners(menu)).toEqual([12, 12, 12, 12]);
+		const borders = await menu.evaluate((el) => {
+			const style = getComputedStyle(el);
+			return [
+				style.borderLeftWidth,
+				style.borderRightWidth,
+				style.borderTopWidth,
+				style.borderBottomWidth,
+			].map(parseFloat);
+		});
+		expect.soft(Math.min(...borders)).toBeGreaterThan(0);
+		expect.soft(new Set(borders).size).toBe(1);
+		expect(await trigger.boundingBox()).toEqual(anchor);
+		const popup = (await menu.boundingBox())!;
+		// The floating surface snaps to device pixels even on a half-pixel anchor.
+		expect(Math.abs(popup.x + popup.width - anchor.x - anchor.width)).toBeLessThanOrEqual(0.5);
+		expect(Math.abs(popup.y - anchor.y - anchor.height - 4)).toBeLessThanOrEqual(0.5);
+		await page.keyboard.press("Escape");
+		await expect(menu).toBeHidden();
+		await expect(trigger).toBeFocused();
+		expect(await corners(trigger)).toEqual(before);
+	});
+}
+
+test("Button Group preserves both pill and regular split ends when a popup opens", async ({
+	page,
+}) => {
+	await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+	await page.setViewportSize({ width: 1080, height: 820 });
+	await page.goto("/zh/docs/components/button-group");
+	for (const name of ["选择编程工具", "更多会话操作", "打开任务面板"]) {
+		const trigger = page.getByRole("button", { name, exact: true });
+		await trigger.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+		const before = await corners(trigger);
+		expect(before[2]).toBeGreaterThanOrEqual(14);
+		await trigger.click();
+		await expect(trigger).toHaveAttribute("aria-expanded", "true");
+		expect.soft(await corners(trigger), name).toEqual(before);
+		if (name !== "打开任务面板") {
+			const menu = page.getByRole("menu");
+			await expect(menu).toBeVisible();
+			expect.soft(await corners(menu), name).toEqual([12, 12, 12, 12]);
+		}
+		await page.keyboard.press("Escape");
+		await expect(trigger).toHaveAttribute("aria-expanded", "false");
+		await expect(trigger).toBeFocused();
+	}
+});
+
+test("a saved Button Group radius follows controls, never the adjacent listbox or menu", async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 1200, height: 860 });
+	await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+	await page.goto("/zh/docs/components/button-group?playground=1");
+	const editor = page.locator('[data-playground="button-group"]');
+	const current = editor.locator("[data-tuning-current]");
+	const format = current.getByRole("combobox", { name: "导出格式" });
+	await expect(format).toBeVisible();
+	expect(await corners(format)).toEqual([0, 0, 8, 8]);
+	await editor.locator("[data-component-parameter=joinedRadius]").getByRole("combobox").click();
+	await page.getByRole("option", { name: /^sm ·/ }).click();
+	expect.soft(await corners(format)).toEqual([0, 0, 6, 6]);
+	await format.click();
+	await expect(page.getByRole("option", { name: "SVG" })).toBeVisible();
+	expect.soft(await corners(format)).toEqual([0, 0, 6, 6]);
+	expect(await corners(page.getByRole("listbox"))).toEqual([12, 12, 12, 12]);
+	await page.keyboard.press("Escape");
+	await expect(format).toBeFocused();
+	await editor.getByRole("button", { name: "版本与备份" }).click();
+	await editor.getByRole("textbox", { name: /版本名称/ }).fill("Rounded ends");
+	await editor.getByRole("button", { name: "保存版本", exact: true }).click();
+	await expect(
+		editor.getByRole("status").filter({ hasText: "已保存「Rounded ends」" })
+	).toBeVisible();
+	await page.keyboard.press("Escape");
+	await expect(editor).toBeHidden();
+	const trigger = page.getByRole("button", { name: "更多选项", exact: true });
+	await trigger.click();
+	const menu = page.getByRole("menu");
+	await expect(menu).toBeVisible();
+	expect.soft(await corners(trigger)).toEqual([0, 0, 6, 6]);
+	expect(await corners(menu)).toEqual([12, 12, 12, 12]);
+	await page.keyboard.press("Escape");
+	await expect(trigger).toBeFocused();
+});

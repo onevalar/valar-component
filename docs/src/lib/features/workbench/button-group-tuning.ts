@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import { z } from "zod";
+import { FIRST_CONTROL, LAST_CONTROL, GROUP_START, GROUP_END } from "./button-group-selectors.js";
 import {
 	RADIUS_CHOICES,
 	RADIUS_LABELS,
@@ -19,11 +20,6 @@ const valuesSchema = z
 export type ButtonGroupValues = z.infer<typeof valuesSchema>;
 export type ButtonGroupOverrides = Partial<ButtonGroupValues>;
 export type ButtonGroupContext = null;
-
-const FIRST = "[&>[data-slot]:first-child]";
-// A native Select may append a hidden select after its visible trigger.
-const LAST = "[&>[data-slot]:not(:has(~[data-slot]))]";
-const LAST_NOT_FIRST = "[&>[data-slot]:not(:has(~[data-slot])):not(:first-child)]";
 
 function source(files: { target: string; content: string }[], name: string): string {
 	const content = files.find((file) => file.target.split("/").at(-1) === `${name}.svelte`)?.content;
@@ -58,13 +54,13 @@ export function parseButtonGroupSource(files: { target: string; content: string 
 	const textRadius = text.find((word) => /^rounded-[\w]+$/.test(word))?.slice(8);
 	const radii = [textRadius];
 	for (const [orientation, start, end] of [
-		["horizontal", "l", "r"],
+		["horizontal", "s", "e"],
 		["vertical", "t", "b"],
 	] as const) {
 		const words = variantClasses(root, orientation).split(/\s+/);
 		for (const [selector, side] of [
-			[FIRST, start],
-			[LAST, end],
+			[GROUP_START, start],
+			[GROUP_END, end],
 		]) {
 			const prefix = `${selector}:rounded-${side}-`;
 			radii.push(
@@ -100,15 +96,12 @@ export function buttonGroupOverrideClasses(
 		const radius = safe.joinedRadius;
 		text.push(`rounded-${radius}`);
 		for (const [orientation, start, end] of [
-			["horizontal", "l", "r"],
+			["horizontal", "s", "e"],
 			["vertical", "t", "b"],
 		]) {
 			result[`cn-button-group-orientation-${orientation}`] = [
-				`${FIRST}:rounded-${start}-${radius}!`,
-				// Replace Sera's all-corner important reset as well as other styles' side radius.
-				`${LAST}:rounded-${radius}!`,
-				`${LAST}:rounded-${end}-${radius}!`,
-				`${LAST_NOT_FIRST}:rounded-${start}-none!`,
+				`${GROUP_START}:rounded-${start}-${radius}!`,
+				`${GROUP_END}:rounded-${end}-${radius}!`,
 			].join(" ");
 		}
 	}
@@ -125,30 +118,20 @@ function buttonGroupCss(select: (slot: string) => string, overrides: ButtonGroup
 	if (safe.textGap !== undefined) rules.push(`${text} { gap: ${safe.textGap}px; }`);
 	if (safe.joinedRadius !== undefined && safe.joinedRadius !== STYLE_VALUE) {
 		const radius = radiusCss(safe.joinedRadius);
-		rules.push(`${text} { border-radius: ${radius}; }`);
+		// Layered important shape rules outrank unlayered CSS. Match their layer
+		// and change only the outer corners, leaving the component's inner seams intact.
+		rules.push("@layer base {");
 		for (const [orientation, start, end] of [
-			["horizontal", "left", "right"],
-			["vertical", "top", "bottom"],
-		] as const) {
+			["horizontal", "end-start", "start-end"],
+			["vertical", "start-end", "end-start"],
+		]) {
 			const root = `${select("button-group")}[data-orientation="${orientation}"]`;
-			const last = `${root} > [data-slot]:not(:has(~[data-slot]))`;
-			const corners = (side: string, value: string) => {
-				const names =
-					side === "left" || side === "right"
-						? [`top-${side}`, `bottom-${side}`]
-						: [`${side}-left`, `${side}-right`];
-				return names.map((corner) => `border-${corner}-radius: ${value} !important;`).join(" ");
-			};
 			rules.push(
-				// A scoped Text radius must not outrank the group's original inner-corner resets.
-				`${root} > [data-slot]:not(:first-child) { ${corners(start, "0")} }`,
-				`${root} > [data-slot]:has(~[data-slot]) { ${corners(end, "0")} }`,
-				`${root} > [data-slot]:first-child { ${corners(start, radius)} }`,
-				`${last} { border-radius: ${radius} !important; }`,
-				`${last}:not(:first-child) { ${corners(start, "0")} }`,
-				`${last} { ${corners(end, radius)} }`
+				`${root} > ${FIRST_CONTROL} { border-start-start-radius: ${radius} !important; border-${start}-radius: ${radius} !important; }`,
+				`${root} > ${LAST_CONTROL} { border-${end}-radius: ${radius} !important; border-end-end-radius: ${radius} !important; }`
 			);
 		}
+		rules.push("}");
 	}
 	return rules.join("\n");
 }

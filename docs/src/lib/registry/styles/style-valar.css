@@ -268,23 +268,30 @@
 
   /* MARK: Button Group */
   .cn-button-group {
-    @apply has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-e-md;
+    @apply has-[>[data-slot=button-group]]:gap-2 [&>:is(button,a,input,select,textarea):focus-visible]:relative [&>:is(button,a,input,select,textarea):focus-visible]:z-10;
   }
 
+  /* Count only controls in the joined row. An inline menu, hidden form field,
+     separator or nested group must not acquire a seam or change either end.
+     Keep the member selector in sync with workbench/button-group-selectors.ts. */
   .cn-button-group-orientation-horizontal {
-    @apply [&>[data-slot]:not(:has(~[data-slot]))]:rounded-e-lg! [&:not([data-variant=pill])>[data-slot]:not(:has(~[data-slot])):is([data-size=xs],[data-size=sm],[data-size=icon-xs],[data-size=icon-sm])]:rounded-e-[min(var(--radius-md),10px)]!;
-    @apply [&[data-variant=default]:has(>:is(button,a)[data-size]:not([data-size^=icon]):not([role=combobox])):not(:has(>:is(input,select,textarea,[role=combobox],[data-slot=button-group-text],[data-slot=input-group],[data-slot=input],[data-shape=square])))>:is(button,a):not(:is([data-slot]~*))]:rounded-s-full! [&[data-variant=default]:has(>:is(button,a)[data-size]:not([data-size^=icon]):not([role=combobox])):not(:has(>:is(input,select,textarea,[role=combobox],[data-slot=button-group-text],[data-slot=input-group],[data-slot=input],[data-shape=square])))>:is(button,a):not(:has(~[data-slot]))]:rounded-e-full!;
-    @apply [&[data-variant=default]:has(>:is(input,textarea,[role=combobox],[data-slot=input-group],[data-slot=input],[data-slot=button-group-text]))>[data-slot]:not(:is([data-slot]~*))]:rounded-s-md! [&[data-variant=default]:has(>:is(input,textarea,[role=combobox],[data-slot=input-group],[data-slot=input],[data-slot=button-group-text]))>[data-slot]:not(:has(~[data-slot]))]:rounded-e-md!;
+    @apply [&>:nth-child(n+2_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:rounded-s-none [&>:nth-child(n+2_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:border-s-0;
+    @apply [&>:nth-last-child(n+2_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:rounded-e-none;
+    @apply [&:where([data-variant=default]:has(>:is(button,a)[data-size]:not([data-size^=icon],[role=combobox],[hidden],[aria-hidden=true])):not(:has(>:is(input,select,textarea,[role=combobox],[data-slot=button-group-text],[data-slot=input-group],[data-slot=native-select-wrapper],[data-shape=square]):not([hidden],[type=hidden],[aria-hidden=true]))))>:nth-child(1_of_:is(button,a):not([hidden],[aria-hidden=true]))]:rounded-s-full!;
+    @apply [&:where([data-variant=default]:has(>:is(button,a)[data-size]:not([data-size^=icon],[role=combobox],[hidden],[aria-hidden=true])):not(:has(>:is(input,select,textarea,[role=combobox],[data-slot=button-group-text],[data-slot=input-group],[data-slot=native-select-wrapper],[data-shape=square]):not([hidden],[type=hidden],[aria-hidden=true]))))>:nth-last-child(1_of_:is(button,a):not([hidden],[aria-hidden=true]))]:rounded-e-full!;
+    @apply [&:where([data-variant=default]:has(>:is(input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true])))>:nth-child(1_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:rounded-s-md!;
+    @apply [&:where([data-variant=default]:has(>:is(input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true])))>:nth-last-child(1_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:rounded-e-md!;
   }
 
   .cn-button-group-orientation-vertical {
-    @apply [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-lg! [&:not([data-variant=pill])>[data-slot]:not(:has(~[data-slot])):is([data-size=xs],[data-size=sm],[data-size=icon-xs],[data-size=icon-sm])]:rounded-b-[min(var(--radius-md),10px)]!;
+    @apply [&>:nth-child(n+2_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:rounded-t-none [&>:nth-child(n+2_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:border-t-0;
+    @apply [&>:nth-last-child(n+2_of_:is(button,a,input,select,textarea,[role=combobox],[data-slot=input-group],[data-slot=button-group-text],[data-slot=native-select-wrapper]):not([hidden],[type=hidden],[aria-hidden=true]))]:rounded-b-none;
   }
 
   .cn-button-group-variant-pill {
     @apply items-center rounded-full bg-[lch(99.997%_0.5_282)] text-[color:lch(39.176%_1.25_282)] shadow-[0_0_0_0.5px_rgb(0_0_0_/_9%),0_3px_6px_-2px_rgb(0_0_0_/_2%),0_1px_1px_rgb(0_0_0_/_4%)] dark:bg-[lch(10.149%_0.689_272)] dark:text-[color:lch(61.803%_1.2_272)] dark:shadow-[0_0_0_0.5px_rgb(255_255_255_/_13.7%),0_0.5px_1px_1px_rgb(0_0_0_/_30%)];
     @apply [&>:is(button,a)]:border-0 [&>:is(button,a)]:text-inherit [&>:is(button,a)]:shadow-none [&>:is(button,a)]:active:translate-y-0;
-    @apply [&[data-variant=pill]>:is(button,a):first-child]:rounded-s-full! [&[data-variant=pill]>:is(button,a):last-child]:rounded-e-full!;
+    @apply [&[data-variant=pill]>:nth-child(1_of_:is(button,a):not([hidden],[aria-hidden=true]))]:rounded-s-full! [&[data-variant=pill]>:nth-last-child(1_of_:is(button,a):not([hidden],[aria-hidden=true]))]:rounded-e-full!;
     @apply [&>:is(button,a):is(:hover,[aria-expanded=true])]:bg-[lch(95.883%_0.157_282)] [&>:is(button,a):is(:hover,[aria-expanded=true])]:text-[color:lch(19.588%_1.25_282)] dark:[&>:is(button,a):is(:hover,[aria-expanded=true])]:bg-[lch(14.777%_1.075_272)] dark:[&>:is(button,a):is(:hover,[aria-expanded=true])]:text-[color:lch(90.451%_1.2_272)];
     @apply [&>:is(button,a):focus-visible]:ring-0 [&>:is(button,a):focus-visible]:outline-1 [&>:is(button,a):focus-visible]:-outline-offset-1 [&>:is(button,a):focus-visible]:outline-solid [&>:is(button,a):focus-visible]:outline-[color:lch(46%_70_267)] dark:[&>:is(button,a):focus-visible]:outline-[color:lch(48%_72_267)];
     @apply [&>[data-slot=button-group-separator]]:m-0 [&>[data-slot=button-group-separator]]:h-5 [&>[data-slot=button-group-separator]]:w-[0.5px] [&>[data-slot=button-group-separator]]:self-center [&>[data-slot=button-group-separator]]:bg-black/[4.5%] dark:[&>[data-slot=button-group-separator]]:bg-white/[6.85%];

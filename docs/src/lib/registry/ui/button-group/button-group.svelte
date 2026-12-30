@@ -2,17 +2,15 @@
 	import { tv, type VariantProps } from "tailwind-variants";
 
 	export const buttonGroupVariants = tv({
-		base: "cn-button-group group/button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+		base: "cn-button-group group/button-group flex w-fit items-stretch [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
 		variants: {
 			variant: {
 				default: "",
 				pill: "",
 			},
 			orientation: {
-				horizontal:
-					"cn-button-group-orientation-horizontal [&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:not(:last-child)]:rounded-e-none",
-				vertical:
-					"cn-button-group-orientation-vertical flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none",
+				horizontal: "cn-button-group-orientation-horizontal",
+				vertical: "cn-button-group-orientation-vertical flex-col",
 			},
 		},
 		compoundVariants: [

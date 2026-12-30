@@ -8,23 +8,20 @@ export type ButtonGroupVariant = "default" | "pill";
 export type ButtonGroupOrientation = "horizontal" | "vertical";
 
 export const buttonGroupVariants = cva(
-	"cn-button-group group/button-group flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+	"cn-button-group group/button-group flex w-fit items-stretch [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
 	{
 		variants: {
 			variant: { default: "", pill: "" },
 			orientation: {
-				horizontal:
-					"cn-button-group-orientation-horizontal [&>*:not(:first-child)]:rounded-s-none [&>*:not(:first-child)]:border-s-0 [&>*:not(:last-child)]:rounded-e-none rtl:[&>[data-slot]:not(:has(~[data-slot]))]:rounded-l-lg! rtl:[&>[data-slot]:not(:has(~[data-slot])):not(:first-child)]:rounded-r-none!",
-				vertical:
-					"cn-button-group-orientation-vertical flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none",
+				horizontal: "cn-button-group-orientation-horizontal",
+				vertical: "cn-button-group-orientation-vertical flex-col",
 			},
 		},
 		compoundVariants: [
 			{
 				variant: "pill",
 				orientation: "horizontal",
-				class:
-					"cn-button-group-variant-pill rtl:[&[data-variant=pill]>:is(button,a):first-child]:rounded-r-full! rtl:[&[data-variant=pill]>:is(button,a):first-child:not(:last-child)]:rounded-l-none! rtl:[&[data-variant=pill]>:is(button,a):last-child]:rounded-l-full! rtl:[&[data-variant=pill]>:is(button,a):last-child:not(:first-child)]:rounded-r-none!",
+				class: "cn-button-group-variant-pill",
 			},
 		],
 		defaultVariants: { variant: "default", orientation: "horizontal" },

@@ -1003,6 +1003,11 @@ describe("Parallel editor installation contracts", () => {
 			{ "cn-pagination-ellipsis": "size-[24px]" },
 			{ "cn-button-group-text": "h-8" },
 			{ "cn-button-group-orientation-horizontal": "[&>*]:rounded-full!" },
+			// The old selector also matches in-place menu panels and hidden form proxies.
+			{
+				"cn-button-group-orientation-horizontal":
+					"[&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-full!",
+			},
 		])
 			expect(styleOverridePayloadSchema.safeParse({ style: "valar", classes }).success).toBe(false);
 	});

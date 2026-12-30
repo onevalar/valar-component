@@ -1,4 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
+import { cssColor } from "./css-color.js";
 
 for (const colorScheme of ["light", "dark"] as const) {
 	test(`Dropdown Menu keeps selection and keyboard highlight distinct in ${colorScheme}`, async ({
@@ -123,7 +124,7 @@ test("Dropdown Menu opens the delete confirmation from a neutral action and rest
 	const trigger = page.getByRole("button", { name: "Actions", exact: true });
 	await trigger.press("Enter");
 	const remove = page.getByRole("menuitem", { name: "Delete…", exact: true });
-	await expect(remove).toHaveCSS("color", "lch(91.178 1.425 272)");
+	await expect(remove).toHaveCSS("color", await cssColor(page, "lch(91.178 1.425 272)"));
 	await page.keyboard.press("End");
 	await expect(remove).toBeFocused();
 	await expect(remove).toHaveCSS("color", "rgb(255, 255, 255)");
