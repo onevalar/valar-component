@@ -71,6 +71,7 @@ const valuesSchema = z
 		) as Record<SizeKey, z.ZodNumber>),
 	})
 	.strict();
+const overridesSchema = valuesSchema.partial();
 
 /** Reads the rendered value of each size from unmodified probe buttons. */
 function readButtonValues(probe: HTMLElement): ButtonValues {
@@ -92,7 +93,7 @@ function readButtonValues(probe: HTMLElement): ButtonValues {
 
 /** Live preview inside the docs page. Mirrors exactly what `buttonOverrideClasses` writes. */
 export function buttonOverrideCss(scope: string, overrides: ButtonOverrides): string {
-	const safe = valuesSchema.partial().parse(overrides);
+	const safe = overridesSchema.parse(overrides);
 	const rules: string[] = [];
 	for (const size of BUTTON_SIZES) {
 		const self = `${scope} [data-slot="button"][data-size="${size.id}"]`;
@@ -122,7 +123,7 @@ export function buttonOverrideCss(scope: string, overrides: ButtonOverrides): st
 
 /** Tailwind classes for Valar's style override file. Icon sizes follow their text size. */
 export function buttonOverrideClasses(overrides: ButtonOverrides): Record<string, string> {
-	const safe = valuesSchema.partial().parse(overrides);
+	const safe = overridesSchema.parse(overrides);
 	const classes: Record<string, string[]> = {};
 	const add = (className: string, utility: string) =>
 		(classes[`cn-button-size-${className}`] ??= []).push(utility);

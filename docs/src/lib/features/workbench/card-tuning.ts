@@ -21,6 +21,8 @@ const valuesSchema = z
 		radius: z.enum(RADIUS_CHOICES),
 	})
 	.strict();
+const overridesSchema = valuesSchema.partial();
+
 export type CardValues = z.infer<typeof valuesSchema>;
 export type CardOverrides = Partial<CardValues>;
 
@@ -57,7 +59,7 @@ export function parseCardSource(files: { target: string; content: string }[]): {
 }
 
 export function cardOverrideClasses(overrides: CardOverrides): Record<string, string> {
-	const safe = valuesSchema.partial().parse(overrides);
+	const safe = overridesSchema.parse(overrides);
 	const root: string[] = [];
 	const header: string[] = [];
 	const footer: string[] = [];
@@ -91,7 +93,7 @@ export function cardOverrideClasses(overrides: CardOverrides): Record<string, st
 }
 
 function cardCss(select: (slot: string) => string, overrides: CardOverrides): string {
-	const safe = valuesSchema.partial().parse(overrides);
+	const safe = overridesSchema.parse(overrides);
 	const root = select("card");
 	const rules: string[] = [];
 	if (safe.spacing !== undefined)
